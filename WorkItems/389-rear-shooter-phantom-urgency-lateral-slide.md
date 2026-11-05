@@ -86,6 +86,22 @@ re-observe; 2/3 only if the shape survives.
 
 ## Notes
 
+- 2026-11-04: **Re-observed in Chris's 1v1 game on v0.4.1** (replay
+  `replay-20261105-003847-High-Elf-Fleets-vs-Lightning-Ladies.fdgreplay`; Strategist as Blessed Sisters, zone
+  y 0-9 on a 72x48 table, forward = +y). Chris: "Definitely had the age old problem of moving something
+  laterally at the back of the deployment zone again. In this case, Biker sisters. And the Warrior Sisters also
+  moved in ways that didn't benefit them." Centroid displacements (forward / lateral):
+  - Biker Sisters R1 #088 3.7in: (17.2,2.6) -> (20.1,3.2), +0.6 / +2.9. A sideways shuffle *inside* the
+    Sunken mire they deployed in (see #466), so they tested Dangerous again in R2.
+  - Biker Sisters R2 #177 6in: +3.3 / +5.8, mostly lateral, but it left the mire.
+  - Warrior Sisters (second squad) R2 #149 6in: (24.1,14.8) -> (19.9,18.3), +3.5 / -4.2, mostly lateral.
+  - The other Warrior Sisters squad spent the whole game behind the Hab block (x 1.7-12.2, y 19.5-23.5) dead
+    ahead of it plus an Ancient wood at (15.2,15.3). That is #389's walled-in rear-shooter shape again, this
+    time walled by terrain (#264's side) rather than friendlies. Moves: R1 #067 5.6in +2.8; R2 #123 5.1in +3.3;
+    R3 #240 6in +4.6; R4 #297 3.8in +3.7.
+  - Scoring entry point is the `substantive` sum in `TacticianPlanner.cs` (~:1225-1244). Repro cuts:
+    `--replay <file> --at 88` / `--at 149 --make-save`.
+
 - 2026-08-31 (cont. 3): **Clean gate landed - numbers of record (post-#392 lineage: per-game
   armies, Server GC, dop 24, Release; 1920 games/leg, seeds 1000+, ~190s/leg).**
   - baseline-v2, engine `a64ef2f`+`16977e7`: matrix **88.3** / mirrors 88.5 / worst 61.7
