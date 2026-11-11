@@ -4,6 +4,7 @@ Completed and closed work items, moved verbatim out of `WorkItemsList.md` (2026-
 always-read index lean. Numbers are permanent and never reused — the per-clone pre-push hook checks
 this file as well as the index when blocking duplicate numbers.
 
+- [x] 467 — AI terrain placement was uniform-random (a Long wall 1.2" from the back edge, a Stream inside a deployment zone, 2026-11-04 game); it now scores its spots with a side-agnostic mid-table bias. **Closed 2026-11-10.** ([WorkItems/467](467-ai-terrain-placement-heuristic.md))
 - [x] 466 — AI deployment ignored Dangerous terrain (Strategist deployed three units into its own Sunken mire, 2026-11-04 game); the placer now prefers legal spots clear of it and a unit standing in it gets a way out. **Closed 2026-11-10.** ([WorkItems/466](466-ai-deploys-into-dangerous-terrain.md))
 - [x] 465 — Spendable Spotter markers / Tag tokens were offered on an attack with zero hits (fatigued charge, 2026-11-04 game); the save stage now skips the prompt and the markers stay. **Closed 2026-11-04.** ([WorkItems/465](465-marker-spend-on-zero-hits.md))
 - [x] 415 — OPR 3.6 upgrade umbrella: plan, ground rules, master merges, release gate. **Closed 2026-11-02: released as v0.4.0 (OPR 3.6.0).** ([WorkItems/415](415-opr-3-6-upgrade-umbrella.md))

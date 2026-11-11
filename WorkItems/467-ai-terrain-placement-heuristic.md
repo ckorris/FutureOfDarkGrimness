@@ -1,6 +1,6 @@
 # 467 — AI terrain placement is uniform-random: dead pieces against the table edges
 
-**Status**: todo
+**Status**: done
 **Related**: #002 (terrain placement; its Decisions scoped "smart terrain AI" out), #466 (the AI's own mire
 ended up in its own zone), #443 (3.6 terrain)
 
@@ -25,6 +25,25 @@ after terrain: P2 at y 0-9, P1 at y 39-48. Chris: "a long wall and stream toward
 
 ## Notes
 
+- 2026-11-10: side-agnostic heuristic landed (engine `db0b876c`). Engine suite 4653/0, full build, headless
+  smoke green.
+  - `AiPlaceOneTerrainResolver` still draws the template at random: the first legal sample fixes it, so the
+    mix of pieces is what the old first-legal-draw gave. It then scores up to 16 legal samples (rotation +
+    centre) of that template and places the best.
+  - Sampling keeps every footprint 3in off the long (deployment) edges and every centre 3in off the short
+    ones. Only after 150 attempts without one legal spot does it sample the whole table, and after 200 it
+    falls to the grid search, which now takes the best-scoring cell instead of the first (low-x, low-y) one.
+  - `Score` terms, all symmetric between the two long edges:
+    - inches the centre falls short of the mid band (y 12-36 on a 48in table: 3in clear of each zone);
+    - a footprint reaching into either 9in zone strip: -3, and -8 more if the piece is Dangerous (#466);
+    - open lane: up to +3 for the share of the footprint's width that no earlier mid-table piece already
+      stands in front of;
+    - across the line: up to +/-2 for lying along the long edges rather than end-on to them.
+  - Tests: `AiPlaceOneTerrainResolverTests` (new, 5). The seeded sweep places 10 pieces from the default
+    palette on each of 40 tables: no centre within 3in of an edge, no footprint within 3in of a deployment
+    edge, no Dangerous piece in a zone strip, >= 90% of centres in the mid band (a uniform draw gives ~50%).
+  - Not seen in a live game: the headless smoke uses the AutoFromLayout terrain mode, which never calls the
+    placer. The sweep test drives the resolver directly with the real palette.
 - 2026-11-04: filed from the replay. Code context: `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, registered for
   every AI profile in `Ai/AiResolverRegistryFactory.cs`.
   - It picks a random template, a random 45-degree rotation and a uniform random interior point
@@ -40,3 +59,15 @@ after terrain: P2 at y 0-9, P1 at y 39-48. Chris: "a long wall and stream toward
   - prefer pieces that break long open lines across the centre.
 - Design fork to raise with Chris before building: whether the AI should also place to suit its own army
   (cover for a gunline, blocking for melee), which needs a scoring pass rather than a sampling bias.
+- The template draw was deliberately left alone. Scoring across templates would have changed WHICH pieces
+  the AI picks (Dangerous ones would lose to everything), which is a different decision from where to put
+  them and interacts with the points budget (#301).
+- 2026-11-10: the design fork above (placing to suit the AI's own army) was NOT built and has not been put
+  to Chris yet beyond this note. It needs a scoring pass over the army list, and zones are still unknown
+  at terrain time, so it could only ever be "terrain my army likes somewhere mid-table".
+
+## Outcome
+
+Closed 2026-11-10. The AI places terrain in the band between the two possible deployment zones, off the
+table edges, with Dangerous pieces out of both zone strips, preferring lanes no earlier piece closes.
+Deferred: army-aware placement (the open design fork in Decisions; no item filed).
