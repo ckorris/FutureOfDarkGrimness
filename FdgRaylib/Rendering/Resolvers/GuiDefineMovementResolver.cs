@@ -104,6 +104,7 @@ public class GuiDefineMovementResolver
     // source only, and a frame-old value must never decide which model a click on the table selects.
     private IModel? _panelHoveredModel;
     private bool _stayInAdvance; // toggle — off by default, reset each Resolve
+    private bool _stayInRush;    // #468: same, clamping to Rush (keeps a move out of the charge-only band)
     /// <summary>#333: the "models still on the start line" confirmation is up. While it is, it owns the
     /// keyboard and the table — otherwise the same Enter press would answer the popup and re-press Done
     /// behind it, and a stray click would drop a waypoint the player never saw them place.</summary>
@@ -377,6 +378,7 @@ public class GuiDefineMovementResolver
             _pathTemplate  = template;
             _selectedModel = first;
             _stayInAdvance = false;
+            _stayInRush = false;
             _groupRotation = 0f;
             _groupFacingAngle = 0f;
             _groupGhostPositions = null;
@@ -413,6 +415,9 @@ public class GuiDefineMovementResolver
         // WantCaptureMouse would cover the clicks, but the table gate below says so explicitly too.
         bool wantInput = !io.WantCaptureMouse && !io.WantCaptureKeyboard && !_donePopupOpen;
         bool advanceOnly = _stayInAdvance || ImGui.IsKeyDown(ImGuiKey.LeftShift) || ImGui.IsKeyDown(ImGuiKey.RightShift);
+        // #468: the Rush counterpart - checkbox, or hold Ctrl. (Ctrl+Wheel still cycles the formation; the
+        // clamp simply applies while the key is down.)
+        bool rushOnly = _stayInRush || ImGui.IsKeyDown(ImGuiKey.LeftCtrl) || ImGui.IsKeyDown(ImGuiKey.RightCtrl);
         bool group = _formationMode.IsGroup;
 
         // #295: in single mode, clicking a model on the table also switches to it. Hit-test the pointer once
@@ -563,7 +568,7 @@ public class GuiDefineMovementResolver
                 paths.TryGetValue(_selectedModel, out var anchorPath)
                     ? anchorPath : (IReadOnlyList<Position>)System.Array.Empty<Position>()).facing;
             float totalSoFar = pt.GetTotalDistanceMoved(_selectedModel);
-            float cap        = advanceOnly ? maxAdvance : maxCharge;
+            float cap        = ChargeBandGate.MoveCap(advanceOnly, rushOnly, maxAdvance, maxRush, maxCharge);
             float remaining  = cap - totalSoFar;
             var (mx, mz) = PixelToInches(io.MousePos.X, io.MousePos.Y);
             // #162: magnetic snap to a focused-pin band boundary / threat frontier (Alt disables). Snapping
@@ -677,6 +682,24 @@ public class GuiDefineMovementResolver
             }
             ghostOverlaps |= ghostCrossesImpassible;
 
+            // #468: the charge-only band. A step that ends past Rush is legal only as a charge - some model
+            // of the unit (this ghost, or one already planned) within melee reach of an enemy. Refused here,
+            // at the click, by the engine's own predicate, instead of at Done; and labelled either way, so
+            // the orange band says what it is before anything is clicked.
+            bool ghostChargeOnly = hasChargeBand && allowed > 0.001f
+                && MovementUtilities.IsPastRush(cumWithGhost, maxRush);
+            bool ghostChargeRefused = ghostChargeOnly && ChargeBandGate.RefusesPendingStep(
+                pt.GetResultsAsList(EPathFacingDerivation.TravelDirection),
+                new Dictionary<IModel, ChargeBandGate.PendingStep>
+                    { [_selectedModel] = new ChargeBandGate.PendingStep(ghostPos.Value, ghostFacing) },
+                id => request.BudgetFor(id).Item2, GetEnemyFootprintsForRequest(request));
+            ghostOverlaps |= ghostChargeRefused;
+            if (ghostChargeOnly)
+                DrawTerrainReasonLabel(dl, ghostPos.Value, _selectedModel.BaseShape.CircumscribedRadiusInches,
+                    ChargeBandGate.HEADER,
+                    ghostChargeRefused ? ChargeBandGate.DetailRefused : ChargeBandGate.DETAIL_ALLOWED,
+                    ghostChargeRefused ? ImpassibleTextCol : ChargeColor);
+
             // Preview line from anchor to ghost. #155/#213: red solid if the model's path (committed + this
             // ghost) crosses Dangerous OR Impassible terrain, dotted gray if it crosses Difficult, else band.
             bool ghDanger = committedCrossedDangerous.Contains(_selectedModel);
@@ -732,7 +755,7 @@ public class GuiDefineMovementResolver
         // group ghost's own commit / undo clicks, which read io.WantCaptureMouse rather than wantInput.
         if (group)
             DrawGroupGhostAndInput(dl, io, request, pt, paths, overTable && !_donePopupOpen, wantInput,
-                maxAdvance, maxRush, maxCharge, hasChargeBand, advanceOnly,
+                maxAdvance, maxRush, maxCharge, hasChargeBand, advanceOnly, rushOnly,
                 terrain, difficultActive, dangerousActive,
                 committedCrossedDifficult, committedCrossedDangerous, bindings);
 
@@ -827,7 +850,7 @@ public class GuiDefineMovementResolver
                 else if (_selectedModel != null && ghostPos.HasValue && !ghostOverlaps)
                 {
                     float totalSoFar = pt.GetTotalDistanceMoved(_selectedModel);
-                    float cap = advanceOnly ? maxAdvance : maxCharge;
+                    float cap = ChargeBandGate.MoveCap(advanceOnly, rushOnly, maxAdvance, maxRush, maxCharge);
                     if (cap - totalSoFar > 0.001f)
                         pt.AddStep(_selectedModel, ghostPos.Value, _manualOffsets.GetValueOrDefault(_selectedModel));
                 }
@@ -922,7 +945,7 @@ public class GuiDefineMovementResolver
         DefineMovementPathRequest request, PathTemplate pt,
         IReadOnlyDictionary<IModel, IReadOnlyList<Position>> paths,
         bool overTable, bool wantInput,
-        float maxAdvance, float maxRush, float maxCharge, bool hasChargeBand, bool advanceOnly,
+        float maxAdvance, float maxRush, float maxCharge, bool hasChargeBand, bool advanceOnly, bool rushOnly,
         List<ITerrain> terrain, bool difficultActive, bool dangerousActive,
         HashSet<IModel> committedCrossedDifficult, HashSet<IModel> committedCrossedDangerous,
         Dictionary<IModel, DataBinding<ModelData>> bindings)
@@ -952,8 +975,8 @@ public class GuiDefineMovementResolver
             // whichever model has the least remaining budget. Land just shy of the cap so a model that
             // travels its full allowance still classifies as Advance (not Rush) and clears the engine's
             // shoot-after-advance gate — matches single mode.
-            var (mAdvance, _, mCharge) = request.BudgetFor(m.ID);
-            float cap = advanceOnly ? mAdvance : mCharge;
+            var (mAdvance, mRush, mCharge) = request.BudgetFor(m.ID);
+            float cap = ChargeBandGate.MoveCap(advanceOnly, rushOnly, mAdvance, mRush, mCharge);
             // #155: a model whose committed path already crossed difficult terrain has its whole move
             // capped at 6" total - fold that into its group budget (the clamp margin keeps the plan's
             // budget-limited steps under what ClampTravelForDifficultTerrain will allow below).
@@ -1290,6 +1313,36 @@ public class GuiDefineMovementResolver
             DrawTerrainReasonLabel(dl, stack.at, stack.radiusInches,
                 SelfOverlapLabel.HEADER, SelfOverlapLabel.DETAIL, ImpassibleTextCol);
 
+        // #468: the charge-only band, group form - the step is refused when any phantom ends past its own
+        // Rush budget and no model of the unit would be within melee reach of an enemy (see single mode).
+        // One label for the unit, over the formation's centre.
+        bool groupChargeRefused = false;
+        if (anyMovement && plan.WithinBudget && !terrainBlocked)
+        {
+            bool anyPastRush = false;
+            var pending = new Dictionary<IModel, ChargeBandGate.PendingStep>(models.Count);
+            for (int i = 0; i < models.Count; i++)
+            {
+                pending[models[i]] = new ChargeBandGate.PendingStep(newPositions[i], groupFacings[i]);
+                var (_, mRush, mCharge) = request.BudgetFor(models[i].ID);
+                float cum = pt.GetTotalDistanceMoved(models[i]) + Position.GetDistance2D(lastPositions[i], newPositions[i]);
+                anyPastRush |= mCharge > mRush + 0.0001f && MovementUtilities.IsPastRush(cum, mRush);
+            }
+            if (anyPastRush)
+            {
+                groupChargeRefused = ChargeBandGate.RefusesPendingStep(
+                    pt.GetResultsAsList(EPathFacingDerivation.TravelDirection), pending,
+                    id => request.BudgetFor(id).Item2, GetEnemyFootprintsForRequest(request));
+                if (groupChargeRefused) allValid = false;
+                float labelRadius = 0f;
+                foreach (var m in models) labelRadius = MathF.Max(labelRadius, m.BaseShape.CircumscribedRadiusInches);
+                DrawTerrainReasonLabel(dl, GroupFormationUtilities.Centroid(newPositions), labelRadius,
+                    ChargeBandGate.HEADER,
+                    groupChargeRefused ? ChargeBandGate.DetailRefused : ChargeBandGate.DETAIL_ALLOWED,
+                    groupChargeRefused ? ImpassibleTextCol : ChargeColor);
+            }
+        }
+
         // #317: difficult-terrain shortfall pass - one pale phantom per model that the terrain held back, each
         // linked to its real phantom by a dotted gray line, with ONE label for the unit (a copy per model would
         // bury the formation in text). Drawn before the real phantoms so those paint over it where they overlap.
@@ -1329,7 +1382,8 @@ public class GuiDefineMovementResolver
             float stepDist = Position.GetDistance2D(lastPositions[i], newPositions[i]);
             float cum = pt.GetTotalDistanceMoved(models[i]) + stepDist;
             MoveBand band = ClassifyBand(cum, maxAdvance, maxRush, hasChargeBand);
-            bool bad = blocked[i] || !plan.WithinBudget || terrainBlocked;
+            bool bad = blocked[i] || !plan.WithinBudget || terrainBlocked
+                || (groupChargeRefused && band == MoveBand.Charge);
             uint fill = bad ? OverlapFill : FillColorFor(band);
 
             bool danger = committedCrossedDangerous.Contains(models[i]);
@@ -1610,6 +1664,17 @@ public class GuiDefineMovementResolver
         ImGui.TextDisabled(group ? "whole unit moves together" : "one model at a time");
 
         ImGui.Checkbox("Stay within Advance (hold Shift to force)", ref _stayInAdvance);
+        // #468: only where there is a charge-only band to stay out of - without one Rush IS the full reach.
+        // Asked per model (#093): a joined hero can have the band when the rest of the unit does not.
+        if (request.UnitDataBinding.GetValue().Models.Any(m =>
+                { var (_, rush, charge) = request.BudgetFor(m.ID); return charge > rush + 0.0001f; }))
+        {
+            ImGui.Checkbox("Stay within Rush (hold Ctrl to force)", ref _stayInRush);
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("This unit can charge further than it can Rush. The orange band past Rush range is\n" +
+                                 "charge only: a model may end there only if some model of the unit ends within\n" +
+                                 $"{GameWideConstants.MELEE_RANGE_INCHES_HORIZONTAL:0.#}\" of an enemy. Tick this to keep moves inside Rush range.");
+        }
         ImGui.Checkbox("Show targeting", ref _showTargeting);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip("Show ranged weapons in range AND with line of sight to each enemy unit (green), how many of your models can charge it (yellow), fire lines from the selected model, and a charge line when the ghost is within melee range. Fire lines turn yellow and dashed when the shot passes through cover (+1 to the target's defense roll). When no enemy model is visible to a weapon, a red blocked-stub with an X marks where the shot would hit a wall. Ranged info hides if the unit has moved too far to shoot.");
