@@ -12,7 +12,7 @@ namespace FdgRaylib.Rendering.Resolvers;
 
 public class GuiPlaceObjectsResolver<T>
     : IStageResolver<PlaceObjectsRequest<T>, CancellableResult<List<PlacedObjectEntry<T>>>>, IGuiResolver, IGuiCanvasOverlay,
-      IEnemyExclusionProvider, IPreviewSource, IGhostFieldSource
+      IEnemyExclusionProvider, IPreviewSource, IGhostFieldSource, IVacatingModelSource
 {
     private readonly ITableState _tableState;
     private readonly FormationModeState _formationMode;
@@ -79,6 +79,21 @@ public class GuiPlaceObjectsResolver<T>
         unit = _ghostFieldUnit!;
         ghosts = _ghostFieldPositions;
         return _ghostFieldUnit != null && _ghostFieldPositions.Count > 0;
+    }
+
+    /// <summary>
+    /// #472 — a model is vacating its real base once this placement has given it a new spot (dropped,
+    /// clicked, Auto-placed, or picked up again to be re-dropped). Main-thread only, like <see cref="_placed"/>.
+    /// Deployment, Ambush and spillout models also count once placed, but their units are off the table
+    /// until the placement commits, so the renderer draws nothing for them either way. Matched by ID, not
+    /// reference: a networked client's store replaces model instances on replicated updates (#309).
+    /// </summary>
+    public bool IsVacating(IModel model)
+    {
+        if (!HasPendingRequest) return false;
+        foreach (PlacedObjectEntry<T> entry in _placed)
+            if (entry.Binding.GetValue() is ModelData placed && placed.ID.Equals(model.ID)) return true;
+        return false;
     }
 
     /// <summary>

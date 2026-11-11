@@ -143,6 +143,22 @@ public class GuiResolverOverlay
     }
 
     /// <summary>
+    /// #472: the currently active resolver's vacating models, if it opts in - the renderer draws their real
+    /// bases as faint outlines while a reposition placement is pending. Null when no resolver is pending or
+    /// the active one moves nothing.
+    /// </summary>
+    public IVacatingModelSource? ActiveVacatingSource
+    {
+        get
+        {
+            foreach (IGuiResolver r in _resolvers)
+                if (r.HasPendingRequest)
+                    return r as IVacatingModelSource;
+            return null;
+        }
+    }
+
+    /// <summary>
     /// The currently active resolver's enemy-exclusion zone (Ambush reserve placement), if it opts in.
     /// Null when no resolver is pending or the active one imposes no enemy-distance constraint.
     /// </summary>

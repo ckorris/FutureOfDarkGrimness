@@ -1154,8 +1154,14 @@ public class RaylibRenderer : IReplayCanvas
         var ring  = new Color(r, g, b, (byte)(130 + 90 * pulse));
         var halo  = new Color(r, g, b, (byte)(40 + 30 * pulse));
 
+        // #472: no halo on a spot the unit is being re-placed away from - it would ring the faint outline
+        // DrawModels leaves there and make it read as a live base again.
+        IVacatingModelSource? vacating = _resolverOverlay?.ActiveVacatingSource;
+
         foreach (IModel model in active.Models)
         {
+            if (vacating?.IsVacating(model) == true) continue;
+
             // Same position source as DrawModels so the halo tracks gliding/hurt/dying state.
             ModelDrawState draw = _presentationPlayer?.GetModelDrawState(model)
                 ?? (model.GetIsAlive()
@@ -1181,6 +1187,9 @@ public class RaylibRenderer : IReplayCanvas
         }
     }
 
+    // #472: alpha of the outline left on a base a pending reposition placement is moving away from.
+    private const byte VacatingOutlineAlpha = 110;
+
     private void DrawModels(Layout l)
     {
         // #309: resolve each model's owning unit from LIVE table state, not the instance captured at
@@ -1197,6 +1206,11 @@ public class RaylibRenderer : IReplayCanvas
                 foreach (IModel m in u.Models)
                     liveUnitByModel[m.ID] = u;
         }
+
+        // #472: models a pending reposition placement (Teleport etc.) has already given a new spot. Their
+        // real base stays where it is until Done, so drawn solid it sat under the placement's cyan bases
+        // and an old/new pair looked like one model stacked on another.
+        IVacatingModelSource? vacating = _resolverOverlay?.ActiveVacatingSource;
 
         foreach (var (model, (color, cachedUnit)) in _placedModels)
         {
@@ -1221,6 +1235,15 @@ public class RaylibRenderer : IReplayCanvas
             // position - the authoritative one is already at the END of the move while the glide is playing,
             // so drawing model.Facing here would snap the turn on before the model set off.
             Float2 facing = draw.Facing ?? model.Facing;
+
+            // #472: the spot being vacated - a faint outline in the player's colour, no fill, heading or
+            // hero star, so it reads as "leaving here" rather than as a second model.
+            if (vacating?.IsVacating(model) == true)
+            {
+                ModelBaseRenderer.DrawOutlineRaylib(model.BaseShape, cx, cy, l.Scale,
+                    new Color(color.R, color.G, color.B, VacatingOutlineAlpha), thickness: 1f, facing: facing);
+                continue;
+            }
 
             Color baseColor = draw.Tint is { } tint ? new Color(tint.R, tint.G, tint.B, (byte)255) : color;
             byte a = (byte)Math.Clamp(draw.Alpha * 255f, 0f, 255f);

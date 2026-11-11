@@ -1,6 +1,6 @@
 # 472 — Teleport placement draws the vacated bases solid under the new ones, so models look stacked
 
-**Status**: todo (cause probable, not confirmed; ask Chris whether the stack vanished after Done)
+**Status**: implemented 2026-11-10 (faded-outline fix); awaiting GUI hand-verify
 **Related**: #214 / #269 (reposition placement), #471 (Teleport 3.6 split), #366 (real same-unit stacking, snake)
 
 ## Goal
@@ -25,6 +25,21 @@ before, not sure."
 
 ## Notes
 
+- 2026-11-10: fix landed (app-side). Chris picked the faded-outline option. New `IVacatingModelSource`
+  (`IsVacating(model)`, matched by model ID, not reference, for #309 networked clients), implemented by
+  `GuiPlaceObjectsResolver` (true once the model has an entry in `_placed`) and routed by
+  `GuiResolverOverlay.ActiveVacatingSource` (pending resolver only). `RaylibRenderer.DrawModels` draws a
+  vacating model's real base as a 1px outline in the player colour at alpha 110, with no fill, heading or hero
+  star. `DrawActiveUnitSpotlight` skips its halo, because a halo on the old spot would make it read as a live
+  base again. Off-table placements (deployment, Ambush, spillout) are untouched: their units are not on the
+  battlefield, so nothing was drawn there before either. Tests: `VacatingModelSourceTests` (6). App suite
+  4213/0, build clean, headless smoke exit 0.
+  - **Hand-verify:** `--replay replay-20261105-003847-High-Elf-Fleets-vs-Lightning-Ladies.fdgreplay --at 267
+    --make-save t.fdgsave`, then `--scenario t.fdgsave`, Teleport the Shifters as a group about 5" left. Before
+    Done, each old spot should be a faint outline with no star, and the cyan new bases should be solid. After
+    Done, the outlines should be gone and the units drawn normally.
+  - The cause is still inferred, not confirmed: Chris did not say whether the stack vanished after Done. If he
+    sees a stack again with this build, reopen and audit the #266 move-planning draw (see below).
 - 2026-11-04: filed. Most likely mechanism (medium-low confidence):
   - The #268 teleport was one rigid group drop. Every model shifted by (-5.33, +1.80), which is
     `DrawGroupDeploy`'s current-shape option in `GuiPlaceObjectsResolver.cs`.
