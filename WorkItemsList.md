@@ -90,7 +90,7 @@ Numbers 415-447 are reserved for the upgrade. Released as v0.4.0 on 2026-11-02 (
 
 ## Shooting & cover
 
-- [ ] 470 — Spent Spotter markers apply to the first weapon only; "+AP(X) on their weapons" covers the unit's whole attack on that target (2026-11-04: Shifters' 2nd/3rd weapons showed `markers +0`). ([WorkItems/470](WorkItems/470-spent-markers-cover-whole-attack.md))
+- [~] 470 — Removed Spotter markers / Tag tokens now cover the unit's whole attack on that target: one prompt per attack (`MarkerSpendLedger` on the action context), every weapon folds it. Awaiting GUI hand-verify; Holy Rage one-shot check deferred. ([WorkItems/470](WorkItems/470-spent-markers-cover-whole-attack.md))
 - [~] 385 — Dead models swayed the cover roll and kept occluded shots alive (stages iterated raw bindings; the preview filtered alive). Cover majority and the unit-sees-unit gate are now single shared engine functions (`CoverMajority`, `ShotEligibility.UnitSeesUnit`) used by preview + resolution alike. Implemented + tested; awaiting GUI hand-verify. ([WorkItems/385](WorkItems/385-dead-models-cover-occlusion.md))
 
 - [~] 201 — Shooting *out of* cover grants the defender cover: fixed 2026-07-21 via lobby-toggled proximity house rules (default on: 2" exit w/ both-hugging amendment + 6" shared cover), previews kept truthful; implemented + tested on `201-cover-proximity`, awaiting GUI hand-verify. ([WorkItems/201](WorkItems/201-cover-attacker-side.md))
