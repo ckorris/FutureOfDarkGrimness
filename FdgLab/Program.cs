@@ -9,7 +9,7 @@ return args.FirstOrDefault() switch
     "bench" => await RunBench(args.Skip(1).ToArray()),
     "smoke" => await RunSmoke(args.Skip(1).ToArray()),
     "probes" => await RunProbes(args.Skip(1).ToArray()),
-    "analyze" => FdgLab.Analyze.Run(args.Skip(1).ToArray()),
+    "analyze" => TryApplyWeights(args) ? FdgLab.Analyze.Run(args.Skip(1).ToArray()) : 2, // #474: --weights here too
     "b0" => await FdgLab.B0Spike.RunAsync(args.Skip(1).ToArray()),
     "selfplay" => await RunSelfPlay(args.Skip(1).ToArray()),
     _ => Usage(),
