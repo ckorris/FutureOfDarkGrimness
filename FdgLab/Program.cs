@@ -46,7 +46,8 @@ static int Usage()
                   [--out DIR]        report directory (default FdgLab/reports)
                   [--dump-logs DIR]  write each game's full log (stable filenames - diff two runs
                                      file by file to hunt divergence, #210); [--trace] adds the
-                                     #198 position-write trace next to each log
+                                     #198 position-write trace next to each log; [--replays] adds
+                                     each game's .fdgreplay (#474; opens in the app's replay viewer)
                   [--triangle]       pool: unordered pairs only (pre-2026-07-10 shape; skews the
                                      aggregate toward profile A's alphabetically-early armies)
                   [--evaluator PATH|hand]   #191 step 14/15b: the Strategist's leaf. A weights JSON
@@ -257,6 +258,7 @@ static async Task<int> RunBench(string[] args)
         PauseFilePath: Arg(args, "--pause-file"),
         DumpLogsDir: Arg(args, "--dump-logs"),
         Trace: args.Contains("--trace"),
+        Replays: args.Contains("--replays"),
         WeightOverrides: Arg(args, "--weights"),
         Fresh: args.Contains("--fresh"),
         SearchBudget: searchBudget,

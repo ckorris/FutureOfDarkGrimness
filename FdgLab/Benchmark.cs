@@ -34,6 +34,8 @@ public sealed record BenchmarkOptions(
     // the #198 position-write trace next to each log.
     string? DumpLogsDir = null,
     bool Trace = false,
+    // #474: with DumpLogsDir, also write each game's .fdgreplay next to its log.
+    bool Replays = false,
     // #191 automated tuning: the raw --weights spec already applied to TacticianWeights, recorded
     // in the report header so a tuned run can never be mistaken for a default one.
     string? WeightOverrides = null,
@@ -218,7 +220,7 @@ public static class Benchmark
         List<SlotSpec> slots = swapped ? sideB.Concat(sideA).ToList() : sideA.Concat(sideB).ToList();
         return new GameSpec(slots, seed, options.Randomness, options.WatchdogSeconds,
             CaptureLog: dump, Trace: dump && options.Trace, SearchBudget: options.SearchBudget,
-            Evaluator: options.Evaluator);
+            Evaluator: options.Evaluator, RecordReplay: dump && options.Replays);
     }
 
     // #210: write the game's log/trace the moment it completes and strip them from the kept
@@ -235,7 +237,9 @@ public static class Benchmark
             File.WriteAllLines(Path.Combine(dir, baseName + ".log"), record.Log);
         if (record.Trace != null)
             File.WriteAllLines(Path.Combine(dir, baseName + ".trace"), record.Trace);
-        return record with { Log = null, Trace = null };
+        if (record.Replay != null)
+            File.WriteAllBytes(Path.Combine(dir, baseName + ".fdgreplay"), record.Replay);
+        return record with { Log = null, Trace = null, Replay = null };
     }
 
     private static string Sanitize(string label)
