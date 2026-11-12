@@ -471,7 +471,7 @@ static int IntArg(string[] args, string name, int fallback) =>
 /// game in the cell and report it as a fault. An explicit --timeout still wins.
 /// </summary>
 static int DefaultWatchdogSeconds(params FDG.Ai.EAiProfile[] profiles) =>
-    profiles.Any(p => p == FDG.Ai.EAiProfile.Strategist) ? 900 : 120;
+    profiles.Any(p => p is FDG.Ai.EAiProfile.Strategist or FDG.Ai.EAiProfile.StrategistV1) ? 900 : 120;
 
 /// <summary>
 /// #191 step 10: --search-budget benchmark|interactive. The lab has always benched the 1-2s
