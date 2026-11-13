@@ -46,6 +46,14 @@ ARMIES = "FdgLab/armies"
 # probed at +/-30% on 2026-07-26 (all flat), so the wide multipliers re-probe them last.
 # MoveDamage is the scale anchor and stays fixed; MoveReachableBonus is a tie-breaker.
 KNOBS = [
+    # #474 phase 3: terms that ship at 0 (built, not shown to help on their own) - probed ON, see EXPLICIT.
+    ("MeleeResult", 0.0),
+    ("ShootingMorale", 0.0),
+    ("ChargedResult", 0.0),
+    ("PostAttackMove", 0.0),
+    ("MoveObjectiveSupport", 0.3),
+    ("MoveFiringPosition", 0.15),
+    ("ObjectiveUrgencyBase", 0.55),
     ("MoveScreen", 0.8),
     ("MoveObjective", 0.75),
     ("MoveObjectiveApproach", 0.4),
@@ -56,13 +64,18 @@ KNOBS = [
     ("MoveRetaliation", 0.45),
     ("RetaliationShareFloor", 0.25),
     ("MoveProjectedThreat", 0.15),
-    ("MoveFiringPosition", 0.15),
-    ("ObjectiveUrgencyBase", 0.55),
-    ("MoveObjectiveSupport", 0.3),
     ("PostureRetaliationRelief", 0.35),
     ("PostureObjectiveBoost", 0.30),
 ]
 CANDIDATE_MULTIPLIERS = [0.5, 2.0]
+# Knobs whose candidates are VALUES, not multiples of the current one: a default of 0 has no multiples, and a
+# switch has only its other position.
+EXPLICIT = {
+    "MeleeResult": [1.0],
+    "ShootingMorale": [1.0],
+    "ChargedResult": [1.0],
+    "PostAttackMove": [1.0],
+}
 
 # Tactician plays army A (profile A) vs the solo bot on army B.
 CELLS = [
@@ -274,19 +287,24 @@ def main():
         adopted_this_round = 0
         for name, _default in KNOBS:
             trials = []
-            for mult in CANDIDATE_MULTIPLIERS:
+            if name in EXPLICIT:
+                candidate_values = [v for v in EXPLICIT[name] if v != values[name]]
+            else:
+                candidate_values = [round(values[name] * mult, 3) for mult in CANDIDATE_MULTIPLIERS]
+            for cand_value in candidate_values:
                 if not time_for(args.games):
-                    log(f"deadline: stopping before r{rnd} {name} x{mult}")
+                    log(f"deadline: stopping before r{rnd} {name}={cand_value}")
                     stopped = True
                     break
-                cand_value = round(values[name] * mult, 3)
                 cand = dict(current)
                 cand[name] = cand_value
                 mean, _ = evaluate(cand, f"r{rnd} {name}={cand_value}",
                                    args.games, args.seed_base)
                 trials.append((mean, cand_value, cand))
             if not trials:
-                break
+                if stopped:
+                    break
+                continue  # an explicit knob already at its only candidate
             best_mean, best_value, best = max(trials, key=lambda t: t[0])
             if best_mean - base_mean >= args.threshold:
                 hit = {"knob": name, "value": best_value, "screen_mean": best_mean,
