@@ -46,6 +46,7 @@ KNOBS = [
     ("RetaliationShareFloor", 0.25),
     ("MoveProjectedThreat", 0.15),
     ("MoveFiringPosition", 0.15),
+    ("ObjectiveUrgencyBase", 0.55),
     ("PostureRetaliationRelief", 0.35),
     ("PostureObjectiveBoost", 0.30),
 ]
