@@ -1,6 +1,6 @@
 # 471 — Teleport 3.6: 3" with Advance/Charge, 6" with Rush. Engine allows a flat 6"; placement has no band colouring
 
-**Status**: todo
+**Status**: in progress - engine + placement UI built 2026-11-13, awaiting Chris's GUI hand-verify; one facet open (see Notes)
 **Related**: #214 / #269 (reposition reach ring + placement), #434 / #436 (D6: the gap was noted there as a
 "new-number candidate" but never filed), #468 (band colouring in normal movement)
 
@@ -31,6 +31,62 @@ and then shot, which 3.6 caps at 3":
 
 ## Notes
 
+- 2026-11-13: **engine + placement UI built.** Rulings from Chris the same day (the open question below, and
+  one more):
+  - **Distance decides.** No "declare the action" prompt. A teleport of 3in or less costs nothing; past 3in
+    (up to 6in) the activation is a Rush - no shooting, no charging - whether the teleport came before or
+    after the Move. This replaces the old line "a teleport after an Advance caps at 3in": a short Move can
+    still become a Rush by teleporting far, exactly as a Move is an Advance or a Rush by its own distance.
+  - **A unit that teleported has moved.** 3.6 gives Teleport only "when using Advance/Charge or Rush actions",
+    so a unit that teleports and then shoots without taking its Move is Advancing, not Holding: Hold-only
+    bonuses are off, Cumbersome's "can't shoot when moving" applies, and `MovedThisRound` is stamped.
+  - **No illegal ends.** A teleport past 3in may not leave the unit inside an enemy's 1in standoff - it would
+    owe a charge (#206) that a Rush forbids.
+  - UI asks (Chris): hold Shift to force the 3in limit as when moving; clear text when the teleport has gone
+    too far to attack; the models coloured by band.
+
+  Engine (`7a685b24`):
+  - `PlaceObjectsRequest` gains `FreeDistanceFromStartInches`, `BeyondFreeDistanceNote`,
+    `BeyondFreeDistanceStandoffNote` (the stage words both lines; no front end restates a distance).
+    `PlacementBandRules` is the one reading of "which band" and of the standoff rule, shared by the stage and
+    the resolvers. `ForcedChargeUtilities.EnemyPoses` is the enemy side of it.
+  - `TeleportStage`: 6in reach with a 3in free band; a unit that may not Rush (Cumbersome) gets 3in and no
+    outer band. The reply is validated in the stage through `ValidatedRequesting` (reach, and the standoff
+    rule) - asked again, then the unit stays put. Past 3in: `IUnitActionContext.RushCommitted`.
+  - `IUnitActionContext`: `HasTeleported`, `RushCommitted`, `IsNotHolding` (= moved or teleported). Charge is
+    closed by `RushCommitted`; Shoot is closed the way a Rush closes it (Quick Shot / Quick Shot marks still
+    apply); the shoot and melee stages read `IsNotHolding` for "attacker moved". The Move itself is not spent.
+  - A Hold-only unit (Immobile) is no longer offered Teleport.
+  - The solo AI still stands still on a Teleport offer and the Tactician never picks it, so no AI path
+    changed. (AI use of Teleport: after this item, own work item - see #474 notes.)
+  - Tests: `Teleport36BandTests` (14). Engine 4698 passed.
+
+  App:
+  - `GuiPlaceObjectsResolver`: two rings per model (green to 3in, yellow to 6in - `MoveBandColors`, now the
+    movement resolver's source for the same two hues); ghosts and placed models tinted by the band they are
+    in; a "Stay within 3in (hold Shift to force)" toggle - a single ghost slides round the inside of the 3in
+    ring, a whole-unit drop follows the cursor only as far as every model stays inside
+    (`PlacementBandPlan`); a band line in the panel - grey reminder, Rush yellow with the consequence the
+    moment any model (placed or under the cursor) is past 3in, red and blocking Done when the placement as it
+    stands would end in an enemy's face. A ghost that would do that is red at click time with the reason.
+  - CLI resolver prints the two lines and flags a position past 3in; the stage does the judging.
+  - Tests: `PlacementBandPlanTests` (7). App suite 4229 passed; headless smoke clean.
+
+  **Not done yet (same item):** after a past-3in teleport the unit may still take its Move, and that Move can
+  itself end inside an enemy's standoff (the movement validator allows it - #206 - because normally the unit
+  then charges). Charge is closed, so that end must be refused too, and the Move's charge-only band hidden.
+  Next slice.
+
+  **For Chris to hand-verify in the GUI** (nothing here was looked at on screen):
+  1. Teleport a Shifter unit: green 3in ring and yellow 6in ring per model; ghost green inside 3in, yellow
+     past it; the panel line turns yellow with "Beyond 3in: counts as a Rush - no shooting or charging this
+     activation." as soon as a ghost crosses.
+  2. Hold Shift (or tick the box): single mode, the ghost stops at the green ring; group mode, the formation
+     stops following the cursor at the point the first model reaches its ring.
+  3. After a past-3in teleport: Shoot and Charge are greyed in the action menu with the reason; Move is not.
+  4. Try to drop a past-3in teleport within 1in of an enemy: red ghost, reason shown, Done disabled if a
+     placed set ends up that way. The same spot from within 3in is allowed (it is a charge).
+
 - 2026-11-04: filed. Code context:
   - Teleport is layered. It sets neither HasMoved nor HasAttacked, can come before or after the move, and adds
     a `TeleportedThisActivation` token. The engine does not record which band was used.
@@ -46,5 +102,5 @@ and then shot, which 3.6 caps at 3":
   - The placement request carries two radii. A teleport past 3" records a Rush commitment, which gates Shoot
     and Charge and caps any later movement to the Rush budget. A teleport after an Advance caps at 3".
   - The CLI resolver and the AI teleport path need the same constraint.
-- Open design question for Chris: when the teleport comes *before* the move, the action isn't chosen yet.
-  Either the 3"/6" choice commits the action (proposed), or the player declares the action first.
+- ~~Open design question~~ answered 2026-11-13 (Chris): the distance decides, before or after the Move; see
+  the dated note. The earlier bullet's "a teleport after an Advance caps at 3in" is superseded by it.

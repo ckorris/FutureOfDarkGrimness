@@ -4,6 +4,7 @@ using FDG.Ai.Resolvers;
 using FDG.Data;
 using FDG.StageResolution;
 using FDG.StageResolution.Requests;
+using FDG.Utilities;
 using FdgRaylib.Placement;
 using FdgRaylib.Rendering.Previews;
 using ImGuiNET;
@@ -189,6 +190,23 @@ public class GuiPlaceObjectsResolver<T>
     // nowhere over 9" from the enemy leaves the player unable to finish a mandatory placement at all.
     private bool _autoPlaced;
 
+    // #471: a two-band reposition (Teleport 3.6: 3" free, up to 6" as a Rush - no shooting or charging).
+    // The toggle - or holding Shift, exactly as when moving - keeps every ghost inside the free band.
+    // Reset each Resolve.
+    private bool _stayInFreeBand;
+    // Whether this frame's ghosts are being held inside the free band (the toggle or Shift). Set in Draw.
+    private bool _frameLimitToFree;
+    // This frame's enemy bases, for the outer band's "may not end within 1in of an enemy" rule. Rebuilt in
+    // Draw, and only for a request that carries the rule.
+    private readonly List<ForcedChargeUtilities.StandoffPose> _frameEnemyStandoff = new();
+
+    // Band tints: the movement resolver's Advance green and Rush yellow (MoveBandColors), so a teleport
+    // ghost reads like a move ghost. Placed models are tinted more solidly than the ghost under the cursor.
+    private static readonly uint AdvanceGhostFill  = MoveBandColors.AdvanceAt(0.50f);
+    private static readonly uint RushGhostFill     = MoveBandColors.RushAt(0.50f);
+    private static readonly uint AdvancePlacedFill = MoveBandColors.AdvanceAt(0.85f);
+    private static readonly uint RushPlacedFill    = MoveBandColors.RushAt(0.85f);
+
     public GuiPlaceObjectsResolver(ITableState tableState, FormationModeState formationMode)
     {
         _tableState = tableState;
@@ -220,6 +238,7 @@ public class GuiPlaceObjectsResolver<T>
             _formationCycle = null;
             _errorMessage = null;
             _autoPlaced = false;
+            _stayInFreeBand = false;
             _selfModels = new HashSet<object>(ReferenceEqualityComparer.Instance);
             foreach (DataBinding<T> binding in request.ModelsToPlace)
             {
@@ -259,9 +278,17 @@ public class GuiPlaceObjectsResolver<T>
         bool overTable = IsOverTable(io.MousePos.X, io.MousePos.Y);
         bool wantInput = !io.WantCaptureMouse && !io.WantCaptureKeyboard;
 
+        // #471: the two-band reposition. Shift forces the free band for as long as it is held - the same key,
+        // read the same way, as the movement resolver's "stay within Advance".
+        _frameLimitToFree = IsBanded(request) && (_stayInFreeBand
+            || ImGui.IsKeyDown(ImGuiKey.LeftShift) || ImGui.IsKeyDown(ImGuiKey.RightShift));
+        _frameEnemyStandoff.Clear();
+        if (IsBanded(request) && request.BeyondFreeDistanceStandoffNote.Length > 0)
+            CollectEnemyStandoff(request.TargetPlayerID);
+
         DrawZone(dl, zone);
         DrawReachRings(dl, request);
-        DrawPlacedSoFar(dl, _dragIndex ?? -1);
+        DrawPlacedSoFar(dl, request, _dragIndex ?? -1);
 
         // G toggles Group/Single for the rest of the game (shared with movement).
         if (wantInput && ImGui.IsKeyPressed(ImGuiKey.G))
@@ -362,12 +389,17 @@ public class GuiPlaceObjectsResolver<T>
             int k = _dragIndex.Value;
             var binding = _placed[k].Binding;
             float r = GetBaseRadius(binding.GetValue());
-            var cand = new Position(mouseInX, mouseInZ);
+            Position dragStart = StartPositionOf(binding.GetValue());
+            var cand = HoldInFreeBand(request, new Position(mouseInX, mouseInZ), dragStart);
             bool valid = IsPlacementValid(cand, r, GetBaseShape(binding.GetValue()), facing, zone, enemies,
-                minEnemyDist, k, StartPositionOf(binding.GetValue()), request.MaxDistanceFromStartInches, out string? why);
+                minEnemyDist, k, dragStart, request.MaxDistanceFromStartInches, out string? why);
+            if (valid && BandStandoffProblem(request, k, cand, facing) is string dragBandWhy)
+            { valid = false; why = dragBandWhy; }
             if (overTable)
             {
-                DrawGhost(dl, GetBaseShape(binding.GetValue()), io.MousePos, _scale, valid, facing);
+                // Drawn at the candidate, not the cursor: held inside the free band the two differ (#471).
+                DrawGhost(dl, GetBaseShape(binding.GetValue()), ToPixelVec(cand), _scale, valid, facing,
+                    BandGhostFill(request, cand, dragStart));
                 _ghostSnapshot[k] = (cand, facing); // #280
             }
             if (clicked)
@@ -402,12 +434,16 @@ public class GuiPlaceObjectsResolver<T>
         // Place the next model.
         var currentBinding = request.ModelsToPlace[_placed.Count];
         float curR = GetBaseRadius(currentBinding.GetValue());
-        var candidate = new Position(mouseInX, mouseInZ);
+        Position curStart = StartPositionOf(currentBinding.GetValue());
+        var candidate = HoldInFreeBand(request, new Position(mouseInX, mouseInZ), curStart);
         bool ok = IsPlacementValid(candidate, curR, GetBaseShape(currentBinding.GetValue()), facing, zone, enemies,
-            minEnemyDist, -1, StartPositionOf(currentBinding.GetValue()), request.MaxDistanceFromStartInches, out string? reason);
+            minEnemyDist, -1, curStart, request.MaxDistanceFromStartInches, out string? reason);
+        if (ok && BandStandoffProblem(request, _placed.Count, candidate, facing) is string bandWhy)
+        { ok = false; reason = bandWhy; }
         if (overTable)
         {
-            DrawGhost(dl, GetBaseShape(currentBinding.GetValue()), io.MousePos, _scale, ok, facing);
+            DrawGhost(dl, GetBaseShape(currentBinding.GetValue()), ToPixelVec(candidate), _scale, ok, facing,
+                BandGhostFill(request, candidate, curStart));
             _ghostSnapshot[_placed.Count] = (candidate, facing); // #280
         }
         if (clicked)
@@ -504,20 +540,50 @@ public class GuiPlaceObjectsResolver<T>
         }
 
         float cos = MathF.Cos(_groupRotationDeploy), sin = MathF.Sin(_groupRotationDeploy);
-        var facings = new Float2[n];
-        var positions = new Position[n];
-        bool allValid = true;
+        var rotated = new (float dx, float dz)[n];
         for (int i = 0; i < n; i++)
         {
             float dx = offsets[i].dx, dz = offsets[i].dz;
-            float rx = dx * cos - dz * sin, rz = dx * sin + dz * cos;
-            positions[i] = new Position(centroid.x + rx, centroid.z + rz);
+            rotated[i] = (dx * cos - dz * sin, dx * sin + dz * cos);
+        }
+
+        // #471: held inside the free band (the toggle or Shift), the formation follows the cursor only as far
+        // as every model stays within its free radius. When the chosen formation or rotation alone puts a
+        // model past it there is nothing to clamp to - the ghosts show the band they are in instead.
+        if (_frameLimitToFree
+            && PlacementBandPlan.LargestShiftFraction(currentPositions, rotated,
+                GroupFormationUtilities.Centroid(currentPositions), centroid,
+                request.FreeDistanceFromStartInches) is float fraction)
+        {
+            Position rest = GroupFormationUtilities.Centroid(currentPositions);
+            centroid = new Position(rest.x + (centroid.x - rest.x) * fraction,
+                rest.z + (centroid.z - rest.z) * fraction);
+        }
+
+        var facings = new Float2[n];
+        var positions = new Position[n];
+        var slotValid = new bool[n];
+        bool allValid = true;
+        for (int i = 0; i < n; i++)
+        {
+            positions[i] = new Position(centroid.x + rotated[i].dx, centroid.z + rotated[i].dz);
             facings[i] = RotateFloat2(baseFacings[i], _groupRotationDeploy);
-            bool valid = IsGroupSlotValid(positions[i], radii[i], GetBaseShape(models[i].GetValue()), facings[i],
+            slotValid[i] = IsGroupSlotValid(positions[i], radii[i], GetBaseShape(models[i].GetValue()), facings[i],
                 zone, enemies, minEnemyDist, StartPositionOf(models[i].GetValue()), request.MaxDistanceFromStartInches);
-            DrawGhost(dl, GetBaseShape(models[i].GetValue()), ToPixelVec(positions[i]), _scale, valid, facings[i]);
+            if (!slotValid[i]) allValid = false;
+        }
+
+        // #471: a drop that uses the outer band may not leave the unit in an enemy's face. A whole-unit rule,
+        // so every ghost turns red together and the click says why.
+        string? groupBandProblem = GroupBandStandoffProblem(request, positions, facings);
+        if (groupBandProblem != null) allValid = false;
+
+        for (int i = 0; i < n; i++)
+        {
+            DrawGhost(dl, GetBaseShape(models[i].GetValue()), ToPixelVec(positions[i]), _scale,
+                slotValid[i] && groupBandProblem == null, facings[i],
+                BandGhostFill(request, positions[i], currentPositions[i]));
             _ghostSnapshot[i] = (positions[i], facings[i]); // #280
-            if (!valid) allValid = false;
         }
 
         if (overTable && !io.WantCaptureMouse && ImGui.IsMouseClicked(ImGuiMouseButton.Left))
@@ -543,7 +609,8 @@ public class GuiPlaceObjectsResolver<T>
             {
                 _errorMessage = allValid
                     ? "Must come on touching a table edge - move the formation to an edge."
-                    : "Some models are in an invalid spot - rotate or reposition the formation.";
+                    : groupBandProblem
+                      ?? "Some models are in an invalid spot - rotate or reposition the formation.";
                 _errorExpiry = ImGui.GetTime() + 2.5;
             }
         }
@@ -667,15 +734,157 @@ public class GuiPlaceObjectsResolver<T>
 
             Position start = StartPositionOf(binding.GetValue());
             var (px, py) = InchesToPixel(start.x, start.z);
-            dl.AddCircle(new Vector2(px, py), reach * _scale,
-                ring.IsActive ? ActiveReachRingCol : PendingReachRingCol, 64, ring.IsActive ? 2f : 1.5f);
+            if (!IsBanded(request))
+            {
+                dl.AddCircle(new Vector2(px, py), reach * _scale,
+                    ring.IsActive ? ActiveReachRingCol : PendingReachRingCol, 64, ring.IsActive ? 2f : 1.5f);
+                continue;
+            }
+
+            // #471: two rings per model, in the movement bands' colours - green to the free radius, yellow
+            // out to the full reach. While the free band is being held (toggle / Shift) the outer ring fades:
+            // it is still the rule, but not where this click can land.
+            float activeAlpha = ring.IsActive ? 0.75f : 0.30f;
+            float outerAlpha = _frameLimitToFree ? 0.15f : activeAlpha;
+            float thickness = ring.IsActive ? 2f : 1.5f;
+            dl.AddCircle(new Vector2(px, py), request.FreeDistanceFromStartInches * _scale,
+                MoveBandColors.AdvanceAt(activeAlpha), 64, thickness);
+            dl.AddCircle(new Vector2(px, py), reach * _scale, MoveBandColors.RushAt(outerAlpha), 64, thickness);
         }
     }
 
-    private void DrawPlacedSoFar(ImDrawListPtr dl, int skipIndex)
+    // --- #471: the two-band reposition (Teleport 3.6) ---
+
+    private static bool IsBanded(PlaceObjectsRequest<T> request) =>
+        PlacementBandPlan.IsBanded(request.FreeDistanceFromStartInches, request.MaxDistanceFromStartInches);
+
+    /// <summary>The cursor spot, pulled inside the model's free radius while the free band is being held.</summary>
+    private Position HoldInFreeBand(PlaceObjectsRequest<T> request, Position cursor, Position start) =>
+        _frameLimitToFree
+            ? PlacementBandPlan.ClampToRadius(start, cursor, request.FreeDistanceFromStartInches)
+            : cursor;
+
+    /// <summary>A valid ghost's fill for a banded request - Advance green inside the free radius, Rush yellow
+    /// past it - or null (the resolver's plain green) for every other placement.</summary>
+    private static uint? BandGhostFill(PlaceObjectsRequest<T> request, Position at, Position start)
     {
-        uint fill    = ImGui.ColorConvertFloat4ToU32(new Vector4(0.40f, 0.95f, 1.00f, 0.90f));
+        if (!IsBanded(request)) return null;
+        return PlacementBandRules.IsPastFreeDistance(at, start, request.FreeDistanceFromStartInches)
+            ? RushGhostFill : AdvanceGhostFill;
+    }
+
+    private void CollectEnemyStandoff(PlayerID self)
+    {
+        foreach (var unit in _tableState.Units.Objects)
+        {
+            if (!TeamAwareness.IsEnemyUnit(_tableState, self, unit)) continue;
+            if (!unit.GetIsOnBattlefield()) continue;
+            foreach (var model in unit.Models)
+            {
+                if (model.GetIsAlive())
+                    _frameEnemyStandoff.Add(new ForcedChargeUtilities.StandoffPose(model.Position, model.BaseShape, model.Facing));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Where every model of the placement would end up if model <paramref name="overrideIndex"/> went to
+    /// <paramref name="overridePosition"/>: placed models where they were put, the rest where they stand.
+    /// Pass -1 for the placement exactly as it is.
+    /// </summary>
+    private void IntendedEnds(PlaceObjectsRequest<T> request, int overrideIndex, Position overridePosition,
+        Float2 overrideFacing, List<(Position Start, Position End)> moves, List<ForcedChargeUtilities.StandoffPose> poses)
+    {
+        for (int i = 0; i < request.ModelsToPlace.Count; i++)
+        {
+            T value = request.ModelsToPlace[i].GetValue();
+            Position start = StartPositionOf(value);
+            Float2 facing = value is ModelData m ? m.Facing : new Float2(0f, 1f);
+            Position end = start;
+            if (i == overrideIndex) { end = overridePosition; facing = overrideFacing; }
+            else if (i < _placed.Count) { end = _placed[i].Position; facing = _placed[i].Facing ?? facing; }
+            moves.Add((start, end));
+            poses.Add(new ForcedChargeUtilities.StandoffPose(end, GetBaseShape(value), facing));
+        }
+    }
+
+    /// <summary>
+    /// Click-time form of the outer band's standoff rule: the request's reason when putting model
+    /// <paramref name="index"/> at <paramref name="candidate"/> would make this an outer-band placement AND
+    /// leave that model inside an enemy's 1" standoff. Early feedback only - the finished placement is judged
+    /// whole by <see cref="FinalBandProblem"/>, which is what gates Done (and the engine checks it again).
+    /// </summary>
+    private string? BandStandoffProblem(PlaceObjectsRequest<T> request, int index, Position candidate, Float2 facing)
+    {
+        if (_frameEnemyStandoff.Count == 0 || request.BeyondFreeDistanceStandoffNote.Length == 0) return null;
+
+        var moves = new List<(Position Start, Position End)>();
+        var poses = new List<ForcedChargeUtilities.StandoffPose>();
+        IntendedEnds(request, index, candidate, facing, moves, poses);
+        if (!PlacementBandRules.AnyPastFreeDistance(moves, request.FreeDistanceFromStartInches)) return null;
+
+        return PlacementBandRules.OuterBandEndsInStandoff(true, new[] { poses[index] }, _frameEnemyStandoff)
+            ? request.BeyondFreeDistanceStandoffNote
+            : null;
+    }
+
+    /// <summary>The same rule for a whole-unit drop, where every model's end is known at once.</summary>
+    private string? GroupBandStandoffProblem(PlaceObjectsRequest<T> request, Position[] positions, Float2[] facings)
+    {
+        if (_frameEnemyStandoff.Count == 0 || request.BeyondFreeDistanceStandoffNote.Length == 0) return null;
+
+        var moves = new List<(Position Start, Position End)>(positions.Length);
+        var poses = new List<ForcedChargeUtilities.StandoffPose>(positions.Length);
+        for (int i = 0; i < positions.Length; i++)
+        {
+            T value = request.ModelsToPlace[i].GetValue();
+            moves.Add((StartPositionOf(value), positions[i]));
+            poses.Add(new ForcedChargeUtilities.StandoffPose(positions[i], GetBaseShape(value), facings[i]));
+        }
+
+        return PlacementBandRules.OuterBandEndsInStandoff(
+            PlacementBandRules.AnyPastFreeDistance(moves, request.FreeDistanceFromStartInches), poses, _frameEnemyStandoff)
+            ? request.BeyondFreeDistanceStandoffNote
+            : null;
+    }
+
+    /// <summary>
+    /// The placement as it stands, judged whole: the request's reason when some model sits in the outer band
+    /// and any model of the unit is inside an enemy's 1" standoff - it would owe a charge its Rush forbids.
+    /// Gates Done. Null for any request without the rule.
+    /// </summary>
+    internal string? FinalBandProblem(PlaceObjectsRequest<T> request)
+    {
+        if (!IsBanded(request) || request.BeyondFreeDistanceStandoffNote.Length == 0) return null;
+        if (_frameEnemyStandoff.Count == 0) CollectEnemyStandoff(request.TargetPlayerID);
+
+        var moves = new List<(Position Start, Position End)>();
+        var poses = new List<ForcedChargeUtilities.StandoffPose>();
+        IntendedEnds(request, -1, default, default, moves, poses);
+        return PlacementBandRules.OuterBandEndsInStandoff(
+            PlacementBandRules.AnyPastFreeDistance(moves, request.FreeDistanceFromStartInches), poses, _frameEnemyStandoff)
+            ? request.BeyondFreeDistanceStandoffNote
+            : null;
+    }
+
+    /// <summary>Whether any model - placed, or under the cursor right now - is in the outer band.</summary>
+    private bool AnyIntendedPastFree(PlaceObjectsRequest<T> request)
+    {
+        for (int i = 0; i < request.ModelsToPlace.Count; i++)
+        {
+            if (TryIntendedPosition(i, out Position at)
+                && PlacementBandRules.IsPastFreeDistance(at, StartPositionOf(request.ModelsToPlace[i].GetValue()),
+                    request.FreeDistanceFromStartInches))
+                return true;
+        }
+        return false;
+    }
+
+    private void DrawPlacedSoFar(ImDrawListPtr dl, PlaceObjectsRequest<T> request, int skipIndex)
+    {
+        uint plainFill = ImGui.ColorConvertFloat4ToU32(new Vector4(0.40f, 0.95f, 1.00f, 0.90f));
         uint outline = ImGui.ColorConvertFloat4ToU32(new Vector4(1f, 1f, 1f, 1f));
+        bool banded = IsBanded(request);
         for (int i = 0; i < _placed.Count; i++)
         {
             if (i == skipIndex) continue; // hidden while being dragged
@@ -683,15 +892,21 @@ public class GuiPlaceObjectsResolver<T>
             var (px, py) = InchesToPixel(entry.Position.x, entry.Position.z);
             var shape = GetBaseShape(entry.Binding.GetValue());
             Float2 facing = entry.Facing ?? new Float2(0f, 1f);
+            // #471: on a two-band placement each placed model wears the band it landed in.
+            uint fill = !banded ? plainFill
+                : PlacementBandRules.IsPastFreeDistance(entry.Position, StartPositionOf(entry.Binding.GetValue()),
+                    request.FreeDistanceFromStartInches) ? RushPlacedFill : AdvancePlacedFill;
             ModelBaseRenderer.DrawFilledImGui(dl, shape, new Vector2(px, py), _scale, fill, outline, 1f, facing);
             ModelBaseRenderer.DrawHeadingImGui(dl, shape, new Vector2(px, py), _scale, facing, outline);
         }
     }
 
-    private static void DrawGhost(ImDrawListPtr dl, IBaseShape shape, Vector2 center, float scale, bool valid, Float2 facing)
+    // validFill (#471): the fill for a VALID ghost when the placement tints by band; an invalid one is always red.
+    private static void DrawGhost(ImDrawListPtr dl, IBaseShape shape, Vector2 center, float scale, bool valid, Float2 facing,
+        uint? validFill = null)
     {
         uint fill = valid
-            ? ImGui.ColorConvertFloat4ToU32(new Vector4(0.20f, 1.00f, 0.20f, 0.50f))
+            ? validFill ?? ImGui.ColorConvertFloat4ToU32(new Vector4(0.20f, 1.00f, 0.20f, 0.50f))
             : ImGui.ColorConvertFloat4ToU32(new Vector4(1.00f, 0.20f, 0.20f, 0.50f));
         uint outline = ImGui.ColorConvertFloat4ToU32(new Vector4(1f, 1f, 1f, 0.80f));
         ModelBaseRenderer.DrawFilledImGui(dl, shape, center, scale, fill, outline, 1f, facing);
@@ -739,6 +954,17 @@ public class GuiPlaceObjectsResolver<T>
                                  "Hovering any unit shows that unit's reach instead, while you hover it.");
         }
 
+        // #471: the placement's "stay within Advance". Shift does the same for as long as it is held.
+        bool banded = IsBanded(request);
+        if (banded)
+        {
+            ImGui.Checkbox($"Stay within {request.FreeDistanceFromStartInches:0.#}\" (hold Shift to force)", ref _stayInFreeBand);
+            if (ImGui.IsItemHovered() && request.BeyondFreeDistanceNote.Length > 0)
+                ImGui.SetTooltip($"Green ring: up to {request.FreeDistanceFromStartInches:0.#}\" - no restriction.\n" +
+                                 $"Yellow ring: up to {request.MaxDistanceFromStartInches:0.#}\". {request.BeyondFreeDistanceNote}\n" +
+                                 "Tick this (or hold Shift) to keep every model inside the green ring.");
+        }
+
         // Everything below the stat box is composed BEFORE it is drawn, so its height can be measured and
         // the stat box given exactly the space that is left (#288). Order of appearance is unchanged.
         string statusText = _errorMessage ??
@@ -763,6 +989,19 @@ public class GuiPlaceObjectsResolver<T>
         string? warningText = cohesionIssue ?? (autoPlaceProblem == null ? null
             : $"No fully legal spot - Auto-place took the closest one ({autoPlaceProblem}). Done accepts it as is.");
 
+        // #471: the band line. Red and blocking when the placement as it stands is illegal (outer band, ending
+        // in an enemy's face); Rush yellow the moment any model - placed or under the cursor - is past the free
+        // radius, with what that costs; otherwise a quiet reminder of the two bands.
+        string? bandProblem = banded ? FinalBandProblem(request) : null;
+        bool inOuterBand = banded && AnyIntendedPastFree(request);
+        string? bandText = !banded ? null
+            : bandProblem ?? (inOuterBand
+                ? request.BeyondFreeDistanceNote
+                : $"Within {request.FreeDistanceFromStartInches:0.#}\": no restriction. {request.BeyondFreeDistanceNote}");
+        Vector4 bandColor = bandProblem != null ? new Vector4(1f, 0.4f, 0.4f, 1f)
+            : inOuterBand ? MoveBandColors.Rush
+            : new Vector4(0.6f, 0.6f, 0.6f, 1f);
+
         // #029: edge-constrained placement (Aircraft redeploy) — surface the touch requirement live.
         bool touchingEdge = request.MustTouchTableEdge && PlacedTouchesEdge(request);
         string? edgeText = !request.MustTouchTableEdge ? null
@@ -780,7 +1019,7 @@ public class GuiPlaceObjectsResolver<T>
         {
             ImGui.Spacing();
             float statsH = PlacementPanelLayout.StatsHeight(ImGui.GetContentRegionAvail().Y,
-                MeasureFooterHeight(request, statusText, warningText, edgeText),
+                MeasureFooterHeight(request, statusText, warningText, edgeText, bandText),
                 ImGui.GetTextLineHeight());
             ImGui.BeginChild("##DeployStats", new Vector2(0, statsH), ImGuiChildFlags.Borders);
             // Wrap descriptions at the child's own width: the shared renderer's tooltip default (300px)
@@ -811,6 +1050,13 @@ public class GuiPlaceObjectsResolver<T>
             ImGui.PopStyleColor();
         }
 
+        if (bandText != null)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, bandColor);
+            ImGui.TextWrapped(bandText);
+            ImGui.PopStyleColor();
+        }
+
         ImGui.Spacing();
         float fullW = panelW - ImGui.GetStyle().WindowPadding.X * 2;
         // #298: button heights come from the font via PlacementPanelLayout, which is also what
@@ -825,7 +1071,8 @@ public class GuiPlaceObjectsResolver<T>
         // #458: an Auto-placed unit may stand on a not-quite-legal best spot (see _autoPlaced); Done takes it.
         bool canDone = _placed.Count == total && !_dragIndex.HasValue
             && (!request.MustTouchTableEdge || PlacedTouchesEdge(request) || _autoPlaced)
-            && cohesionIssue == null;
+            && cohesionIssue == null
+            && bandProblem == null;
         if (ResolverButtons.Primary("Done", new Vector2(fullW, doneH), enabled: canDone))
         {
             Complete(tcs, new List<PlacedObjectEntry<T>>(_placed));
@@ -963,7 +1210,7 @@ public class GuiPlaceObjectsResolver<T>
     /// drawn (the ImGui measuring lives here; the arithmetic is over there, where it is unit-tested).
     /// </summary>
     private static float MeasureFooterHeight(PlaceObjectsRequest<T> request,
-        string statusText, string? cohesionIssue, string? edgeText)
+        string statusText, string? cohesionIssue, string? edgeText, string? bandText)
     {
         float wrapW = ImGui.GetContentRegionAvail().X;
         return PlacementPanelLayout.FooterHeight(
@@ -972,7 +1219,8 @@ public class GuiPlaceObjectsResolver<T>
             WrappedTextHeight(statusText, wrapW),
             cohesionIssue != null ? WrappedTextHeight(cohesionIssue, wrapW) : null,
             edgeText != null ? WrappedTextHeight(edgeText, wrapW) : null,
-            request.AllowCancel);
+            request.AllowCancel,
+            bandText != null ? WrappedTextHeight(bandText, wrapW) : null);
     }
 
     private static float WrappedTextHeight(string text, float wrapWidth) =>
