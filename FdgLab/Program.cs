@@ -100,7 +100,7 @@ static int Usage()
                                      step 10 "ffa-smoke" gate cell: one 4-slot free-for-all game
                                      (own-team-each), default 4 distinct 2k armies, must produce a
                                      GameResult with no fault
-          analyze <save.fdgsave> [--unit substr] [--no-board] [--terms] [--candidates N]   per-unit Tactician candidate-score
+          analyze <save.fdgsave> [--unit substr] [--no-board] [--scene] [--terms] [--candidates N]   per-unit Tactician candidate-score
                   dump + the action it would take from that exact state - point it at a parked
                   save from a hand-played game (#191 tooling); [--urgency] prepends each army's
                   activation-urgency table + the unit the resolver would pick next (#389)

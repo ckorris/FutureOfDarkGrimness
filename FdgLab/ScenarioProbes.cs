@@ -1,8 +1,10 @@
 using System.Text.Json;
 using FDG;
+using FDG.Ai.Tactician;
 using FDG.Ai.Tactician.Search;
 using FDG.Data;
 using FDG.SaveLoad;
+using FDG.Stages;
 using FDG.Simulation;
 
 namespace FdgLab;
@@ -95,12 +97,20 @@ public static class ScenarioProbes
 
             string unitName = store.GetDataBinding<UnitData>(unitRef).GetValue().Name;
             bool unitOk = unitName.Contains(expect.UnitNameContains, StringComparison.OrdinalIgnoreCase);
+            // #474: a charge from range is prescribed as the Move that ends in contact (the engine's
+            // Charge menu entry only means "fight the enemy you already touch" - see
+            // TacticianActionSpace). The expectation names the PLAY, so that Move reads as "Charge".
+            // Only a charge that REACHES: a ChargeToContact approach (a Rush toward the enemy) is a Move.
+            string played = choice.Prescription.Action ?? "(unit only)";
+            bool chargeByMove = played == ChooseActionStage.MOVEMENT_CHOICE_NAME
+                && choice.Prescription.Macro is { Intent: EMacroIntent.ChargeToContact, ActionType: FDG.Rules.Definitions.EActionType.Charge };
+            if (chargeByMove) played = ChooseActionStage.CHARGE_CHOICE_NAME;
             bool actionOk = expect.Action == "*"
-                || string.Equals(choice.Prescription.Action, expect.Action, StringComparison.Ordinal);
+                || string.Equals(played, expect.Action, StringComparison.Ordinal);
             bool pass = unitOk && actionOk;
             if (!pass) failed++;
             Console.WriteLine($"  {(pass ? "PASS" : "FAIL")}  {name}: expected [{expect.UnitNameContains}] -> " +
-                $"{expect.Action}, got [{unitName}] -> {choice.Prescription.Action} " +
+                $"{expect.Action}, got [{unitName}] -> {played}{(chargeByMove ? " (a Move into contact)" : "")} " +
                 $"({choice.Visits} visits, {result.Iterations} iterations)" +
                 (expect.Note != null ? $" | {expect.Note}" : ""));
             if (!pass)

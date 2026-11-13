@@ -42,6 +42,7 @@ public static class Analyze
         var planner = new TacticianPlanner(tableState, evaluator);
 
         if (board) PrintBoard(tableState);
+        if (args.Contains("--scene")) PrintScene(tableState); // #474: for cutting a scenario probe from a save
         if (urgency) PrintUrgency(tableState, evaluator);
 
         foreach (IArmy army in tableState.Armies.Objects)
@@ -145,6 +146,62 @@ public static class Analyze
                 Position c = Centroid(u);
                 string where = u.GetIsOnBattlefield() ? $"({c.x:F1},{c.z:F1})" : "(off-table)";
                 Console.WriteLine($"unit [{ShortId(u.PlayerID)}] {u.Name} models={LivingModels(u)} {where}");
+            }
+        }
+        Console.WriteLine("-------------");
+    }
+
+    // #474: the pieces a scenario JSON needs (Scenarios/README.md) - terrain in its "terrain" form and
+    // every on-table unit's per-model [x,z] - so a probe can be rebuilt from a replay cut by hand.
+    private static void PrintScene(ITableState tableState)
+    {
+        static string N(float v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+        Console.WriteLine("--- scene ---");
+        foreach (ITerrain piece in tableState.Terrain.Objects)
+        {
+            string type = piece.TerrainType.ToString().Replace(", ", "|");
+            // A composite piece prints one line per part (the scenario format has no composite; the parts
+            // block sight and movement the same way). Rotations are carried out to each part's own center.
+            void Emit(IZone shape, Func<Float2, Float2> toWorld, float rotation)
+            {
+                switch (shape)
+                {
+                    case RotatedZoneWrapper w:
+                        Emit(w.Inner, p => toWorld(ZoneExtensions.RotateAround(p, w.Pivot, w.AngleDegrees)),
+                            rotation + w.AngleDegrees);
+                        return;
+                    case CompositeZone composite:
+                        foreach (IZone part in composite.Parts) Emit(part, toWorld, rotation);
+                        return;
+                }
+                string body;
+                if (shape is RectangularZone r)
+                {
+                    Float2 c = toWorld(new Float2((r.Left + r.Right) / 2, (r.Bottom + r.Top) / 2));
+                    body = $"\"shape\": \"Rectangle\", \"center\": [{N(c.X)}, {N(c.Y)}], " +
+                        $"\"size\": [{N(r.Right - r.Left)}, {N(r.Top - r.Bottom)}]" +
+                        (rotation % 360f != 0f ? $", \"rotationDegrees\": {N(rotation % 360f)}" : "");
+                }
+                else if (shape is CircularZone circle)
+                {
+                    Float2 c = toWorld(circle.Center);
+                    body = $"\"shape\": \"Circle\", \"center\": [{N(c.X)}, {N(c.Y)}], \"diameter\": {N(circle.Radius * 2)}";
+                }
+                else body = $"\"shape\": \"?{shape.GetType().Name}\"";
+                Console.WriteLine($"{{ \"type\": \"{type}\", {body}, \"heightInches\": {N(piece.HeightInches)} }},");
+            }
+            Emit(piece.Shape, p => p, 0f);
+        }
+        foreach (IArmy army in tableState.Armies.Objects)
+        {
+            if (army is not ArmyData data) continue;
+            foreach (DataBinding<UnitData> unit in data.UnitBindings)
+            {
+                UnitData u = unit.GetValue();
+                if (!u.GetIsAlive() || !u.GetIsOnBattlefield()) continue;
+                string models = string.Join(", ", u.Models.Where(m => m.GetIsAlive())
+                    .Select(m => $"[{N(m.Position.x)}, {N(m.Position.z)}]"));
+                Console.WriteLine($"unit [{ShortId(u.PlayerID)}] {u.Name}: [{models}]");
             }
         }
         Console.WriteLine("-------------");
