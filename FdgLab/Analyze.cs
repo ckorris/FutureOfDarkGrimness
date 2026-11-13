@@ -30,6 +30,11 @@ public static class Analyze
         string? unitFilter = ArgValue(args, "--unit");
         bool board = !args.Contains("--no-board");
         bool urgency = args.Contains("--urgency");
+        bool terms = args.Contains("--terms"); // #474: the weighted terms behind each score
+        // #474: --candidates N lifts the generator's pruning budget (default 16) so the table shows what the
+        // diversity pruning dropped; ChooseAction above it still plays the shipped budget.
+        int candidateBudget = int.TryParse(ArgValue(args, "--candidates"), out int parsedBudget)
+            ? parsedBudget : MacroActionGenerator.DefaultCandidateBudget;
 
         GameDataStore store = GameSaveSerializer.Load(File.ReadAllText(savePath));
         var tableState = new TableState(store);
@@ -58,9 +63,10 @@ public static class Analyze
                 Console.WriteLine($"  ChooseAction -> {choice ?? "(null: solo fallback)"}");
 
                 planner.BeginActivation(unit); // fresh state: ChooseAction above cached a plan
-                foreach ((MacroAction k, float score) in MacroActionGenerator
-                             .Enumerate(evaluator, tableState, unit)
-                             .Select(k => (k, planner.Score(k)))
+                foreach ((MacroAction k, float score, TacticianPlanner.ScoreTerms t) in MacroActionGenerator
+                             .Enumerate(evaluator, tableState, unit, candidateBudget, rank: planner.Score)
+                             .Select(k => (k, planner.Score(k), planner.LastScoreTerms))
+                             .ToList()
                              .OrderByDescending(p => p.Item2))
                 {
                     string target = k.TargetEnemy != null ? $" vs {k.TargetEnemy.Name}"
@@ -69,10 +75,23 @@ public static class Analyze
                             : k.TargetAlly != null ? $" ally {k.TargetAlly.Name}" : "";
                     Console.WriteLine($"  {score,8:F4}  {k.Intent,-18} {k.ActionType,-8} {k.Feasibility,-13} " +
                         $"end=({k.ProjectedCentroid.x:F1},{k.ProjectedCentroid.z:F1}){target}");
+                    if (terms) Console.WriteLine("            " + TermLine(t));
                 }
             }
         }
         return 0;
+    }
+
+    // #474: only the terms that moved the score, signed and already weighted (they sum to it).
+    private static string TermLine(TacticianPlanner.ScoreTerms t)
+    {
+        var parts = new List<string>();
+        void Add(string name, float value) { if (Math.Abs(value) >= 0.0005f) parts.Add($"{name} {value:+0.000;-0.000}"); }
+        Add("dmg", t.Offense); Add("retal", t.Retaliation); Add("projThreat", t.ProjectedThreat);
+        Add("firePos", t.FiringPosition); Add("cover", t.Cover); Add("obj", t.Objective);
+        Add("objApproach", t.ObjectiveApproach); Add("approach", t.Approach); Add("screen", t.Screen);
+        Add("laneBlock", t.LaneBlock); Add("dangerous", t.Dangerous); Add("reachable", t.ReachableBonus);
+        return parts.Count == 0 ? "(all terms zero)" : string.Join("  ", parts);
     }
 
     // #389: the activation-ordering layer, per army - each living unit's urgency score plus the
