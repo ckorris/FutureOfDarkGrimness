@@ -15,8 +15,10 @@ namespace FdgLab;
 /// (last-round-steal, charge-vs-shoot) gate the B-merge. Each probe is a <see cref="ScenarioCompiler"/>
 /// JSON (Scenarios/README.md format) under the probes directory, plus a sidecar
 /// "&lt;name&gt;.expect.json" naming the unit and the top-level action ("Move"/"Charge"/"Shoot"/
-/// "Cast"/"Pass" - <c>ChooseActionStage</c>'s vocabulary, or "*" when only the UNIT matters, e.g.
-/// the last-round tempo probes where the expected pick is "the irrelevant unit, doing anything")
+/// "Cast"/"Pass" - <c>ChooseActionStage</c>'s vocabulary; "A|B" accepts either (#474: an advance that fires
+/// the same volley is a "Move", so "Shoot|Move" is how a probe says "use the gun, do not charge"); or "*" when
+/// only the UNIT matters, e.g. the last-round tempo probes where the expected pick is "the irrelevant unit,
+/// doing anything")
 /// expected for that unit's very next activation. The scenario compiles to exactly the boundary <c>StrategistActivationResolver</c>
 /// snapshots at (<c>DeterminePlayerTurnStage.Enter</c>), so this drives the real B5 search
 /// (<see cref="UctSearch"/>) on the compiled position, not a plain-policy shortcut.
@@ -106,7 +108,7 @@ public static class ScenarioProbes
                 && choice.Prescription.Macro is { Intent: EMacroIntent.ChargeToContact, ActionType: FDG.Rules.Definitions.EActionType.Charge };
             if (chargeByMove) played = ChooseActionStage.CHARGE_CHOICE_NAME;
             bool actionOk = expect.Action == "*"
-                || string.Equals(played, expect.Action, StringComparison.Ordinal);
+                || expect.Action.Split('|', StringSplitOptions.TrimEntries).Contains(played, StringComparer.Ordinal);
             bool pass = unitOk && actionOk;
             if (!pass) failed++;
             Console.WriteLine($"  {(pass ? "PASS" : "FAIL")}  {name}: expected [{expect.UnitNameContains}] -> " +
