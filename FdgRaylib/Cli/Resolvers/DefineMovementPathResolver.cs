@@ -37,6 +37,8 @@ public class DefineMovementPathResolver : IStageResolver<DefineMovementPathReque
                 Console.WriteLine($"  Rush    : not allowed ({request.AdvanceOnlyRule}: may only use Hold or Advance actions)");
             else
                 Console.WriteLine($"  Rush    (<= {request.MaxDistanceInches:F1}\"): move farther, but cannot shoot this turn");
+            if (request.NoChargeNote != null)
+                Console.WriteLine($"  ! {request.NoChargeNote}");   // #471
             if (models.Count > 1)
             {
                 Console.WriteLine($"  Cohesion: each model must end within {GameWideConstants.MAX_MODEL_DISTANCE_FROM_ANY_OTHER_MODEL_INCHES:F0}\" (base-to-base) of at least one teammate");
@@ -337,6 +339,16 @@ public class DefineMovementPathResolver : IStageResolver<DefineMovementPathReque
         {
             string name = enemies[c.EnemyIndex].unit.Name;
             if (!names.Contains(name)) names.Add(name);
+        }
+
+        // #471: for a unit that may not charge this is not a consequence - the stage refuses the move and asks
+        // again, so say that instead of promising a charge.
+        if (request.NoChargeNote != null)
+        {
+            Console.WriteLine();
+            Console.WriteLine($"  ! NOT ALLOWED: ends within {GameWideConstants.ENEMY_STANDOFF_DISTANCE_INCHES:F0}\" of "
+                + $"{string.Join(", ", names)}. {request.NoChargeNote}");
+            return entries;
         }
 
         Console.WriteLine();

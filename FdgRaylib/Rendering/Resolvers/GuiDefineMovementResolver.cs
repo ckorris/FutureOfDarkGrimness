@@ -1606,11 +1606,22 @@ public class GuiDefineMovementResolver
         // #334: the forced-charge consequence, loudest of the warnings because it is the only one that
         // changes what the player may do NEXT rather than what this move costs. Done stays live - the move is
         // legal (#206), and a unit closing to contact on purpose must not be told it made a mistake.
+        // #471: a unit that teleported beyond 3" is Rushing and cannot charge, so for it the same end is not
+        // a consequence but a refusal - the note is always up, and the warning says "not allowed" (Done is
+        // gated below on the committed path).
+        if (request.NoChargeNote != null)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, MoveBandColors.Rush);
+            ImGui.TextWrapped(request.NoChargeNote);
+            ImGui.PopStyleColor();
+        }
         if (_frameForcedMoverCount > 0)
         {
             ImGui.PushStyleColor(ImGuiCol.Text, StandoffTextCol);
-            ImGui.TextWrapped(ForcedChargeWarning(_frameForcedMoverCount, _frameForcedUnitNames,
-                request.UnitDataBinding.GetValue().GetMeleeWeapons().Count > 0));
+            ImGui.TextWrapped(request.NoChargeNote != null
+                ? NoChargeStandoffWarning(_frameForcedMoverCount, _frameForcedUnitNames)
+                : ForcedChargeWarning(_frameForcedMoverCount, _frameForcedUnitNames,
+                    request.UnitDataBinding.GetValue().GetMeleeWeapons().Count > 0));
             ImGui.PopStyleColor();
         }
 
@@ -1696,6 +1707,16 @@ public class GuiDefineMovementResolver
                 string issue = MovementUtilities.ErrorReasonToString(e.ErrorReasonType);
                 if (!issues.Contains(issue)) issues.Add(issue);
             }
+
+        // #471: the one end the engine's ordinary validator allows and a no-charge move may not have. Judged
+        // on the COMMITTED path (the warning above follows the cursor), with the engine's own pose builder.
+        if (request.NoChargeNote != null && _frameEnemyPoses.Count > 0
+            && ForcedChargeUtilities.FindContacts(
+                ForcedChargeUtilities.FinalPoses(request.UnitDataBinding.GetValue(), results), _frameEnemyPoses).Count > 0)
+        {
+            issues.Add($"Ends within {FormatInches(GameWideConstants.ENEMY_STANDOFF_DISTANCE_INCHES)}\" of an enemy - " +
+                       "this unit can't charge after teleporting beyond 3\"");
+        }
 
         // #333: who is still standing on the start line, in the roster's own order, so the confirmation
         // names the same "Model N" the greyed rows above do.
@@ -2380,6 +2401,17 @@ public class GuiDefineMovementResolver
     /// zero-options fallback. Saying "it must Charge" there would be flatly untrue, and the true version is
     /// the more useful warning of the two.
     /// </summary>
+    /// <summary>#471: the same contact, for a unit that may not charge (it teleported beyond 3", a Rush):
+    /// not a consequence to accept but an end the stage refuses.</summary>
+    internal static string NoChargeStandoffWarning(int moverCount, IReadOnlyList<string> enemyUnitNames)
+    {
+        string models = moverCount == 1 ? "1 model ends" : $"{moverCount} models end";
+        string who = enemyUnitNames.Count == 0 ? "an enemy" : string.Join(", ", enemyUnitNames);
+        return $"NOT ALLOWED: {models} within "
+             + $"{FormatInches(GameWideConstants.ENEMY_STANDOFF_DISTANCE_INCHES)}\" of {who}"
+             + " - this unit teleported beyond 3\" and can't charge.";
+    }
+
     internal static string ForcedChargeWarning(int moverCount, IReadOnlyList<string> enemyUnitNames,
         bool hasMeleeWeapons)
     {

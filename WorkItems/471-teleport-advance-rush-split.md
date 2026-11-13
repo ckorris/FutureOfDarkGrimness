@@ -1,6 +1,6 @@
 # 471 — Teleport 3.6: 3" with Advance/Charge, 6" with Rush. Engine allows a flat 6"; placement has no band colouring
 
-**Status**: in progress - engine + placement UI built 2026-11-13, awaiting Chris's GUI hand-verify; one facet open (see Notes)
+**Status**: built 2026-11-13 (engine, placement UI, the follow-up Move) - awaiting Chris's GUI hand-verify
 **Related**: #214 / #269 (reposition reach ring + placement), #434 / #436 (D6: the gap was noted there as a
 "new-number candidate" but never filed), #468 (band colouring in normal movement)
 
@@ -72,10 +72,17 @@ and then shot, which 3.6 caps at 3":
   - CLI resolver prints the two lines and flags a position past 3in; the stage does the judging.
   - Tests: `PlacementBandPlanTests` (7). App suite 4229 passed; headless smoke clean.
 
-  **Not done yet (same item):** after a past-3in teleport the unit may still take its Move, and that Move can
-  itself end inside an enemy's standoff (the movement validator allows it - #206 - because normally the unit
-  then charges). Charge is closed, so that end must be refused too, and the Move's charge-only band hidden.
-  Next slice.
+  **The Move after a past-3in teleport** (second slice, same day): the unit may still take its Move, and the
+  ordinary validator lets a move end inside an enemy's standoff (#206 - normally the unit then charges).
+  Charge is closed here, so:
+  - `IMovementActionContext.NoChargeNote` (set by `MovementStage` from `RushCommitted`) and the same field
+    on `DefineMovementPathRequest`. `DefinePathStage` drops the charge-only reach (hard cap = Rush, per
+    model too) and refuses a reply that leaves any model inside a standoff - asked again, then the unit
+    holds. `ForcedChargeUtilities.FinalPoses` is the one pose builder for that check and its previews.
+  - Movement panel: the note is always up in Rush yellow; the forced-charge line reads "NOT ALLOWED: ...
+    teleported beyond 3in and can't charge" instead of promising a charge; Done is gated on the committed
+    path. CLI prints the same.
+  - Tests: 3 more in `Teleport36BandTests` (17). Engine 4701 passed, app 4229, smoke clean.
 
   **For Chris to hand-verify in the GUI** (nothing here was looked at on screen):
   1. Teleport a Shifter unit: green 3in ring and yellow 6in ring per model; ghost green inside 3in, yellow
@@ -86,6 +93,8 @@ and then shot, which 3.6 caps at 3":
   3. After a past-3in teleport: Shoot and Charge are greyed in the action menu with the reason; Move is not.
   4. Try to drop a past-3in teleport within 1in of an enemy: red ghost, reason shown, Done disabled if a
      placed set ends up that way. The same spot from within 3in is allowed (it is a charge).
+  5. After a past-3in teleport, take the Move: no orange charge band; the yellow note is in the panel; a path
+     ending within 1in of an enemy shows "NOT ALLOWED" and Done is disabled.
 
 - 2026-11-04: filed. Code context:
   - Teleport is layered. It sets neither HasMoved nor HasAttacked, can come before or after the move, and adds
