@@ -38,7 +38,10 @@ public static class Analyze
 
         GameDataStore store = GameSaveSerializer.Load(File.ReadAllText(savePath));
         var tableState = new TableState(store);
-        var evaluator = new RuleEvaluator(new ProbabilisticDiceRoller());
+        // #474 phase 3d: the evaluator a game's Tactician gets (TacticianResolverRegistryFactory) - with the rule
+        // resolver that makes granted rules readable, unless --weights switches it off.
+        var evaluator = new RuleEvaluator(new ProbabilisticDiceRoller(),
+            ruleResolver: TacticianWeights.ReadGrantedRules > 0f ? new TacticianRuleLookup(tableState) : null);
         var planner = new TacticianPlanner(tableState, evaluator);
 
         if (board) PrintBoard(tableState);
