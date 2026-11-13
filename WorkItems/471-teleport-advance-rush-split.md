@@ -83,6 +83,9 @@ and then shot, which 3.6 caps at 3":
     teleported beyond 3in and can't charge" instead of promising a charge; Done is gated on the committed
     path. CLI prints the same.
   - Tests: 3 more in `Teleport36BandTests` (17). Engine 4701 passed, app 4229, smoke clean.
+  - AI play is untouched: the fixed-budget outcome hash (#474's check - Strategist vs Tactician, RL vs HDF,
+    `iters:48`, 4 games, seed 9100) is `B7E5DB927FE8E6F3` on the pre-471 binary and on this one. No pool army
+    fields a Teleport unit, so the #474 benchmarks are not affected either.
 
   **For Chris to hand-verify in the GUI** (nothing here was looked at on screen):
   1. Teleport a Shifter unit: green 3in ring and yellow 6in ring per model; ghost green inside 3in, yellow
