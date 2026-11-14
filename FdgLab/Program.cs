@@ -49,6 +49,13 @@ static int Usage()
                                      file by file to hunt divergence, #210); [--trace] adds the
                                      #198 position-write trace next to each log; [--replays] adds
                                      each game's .fdgreplay (#474; opens in the app's replay viewer)
+                                     [--log-decisions] adds each planning AI's narration, incl. the
+                                     Strategist's "search ..." line per activation (iterations bought)
+                  [--shard I/N]      play every Nth game of the list, offset I (0-based), into this
+                                     --out; run N processes (--dop 1 each) and concatenate their
+                                     bench.progress.jsonl. One process does not scale searches across
+                                     concurrent games: at --dop 6 a clock budget buys about a tenth of
+                                     its iterations (#474, 2026-11-14)
                   [--triangle]       pool: unordered pairs only (pre-2026-07-10 shape; skews the
                                      aggregate toward profile A's alphabetically-early armies)
                   [--evaluator PATH|hand]   #191 step 14/15b: the Strategist's leaf. A weights JSON
@@ -251,6 +258,18 @@ static async Task<int> RunBench(string[] args)
             out string? benchEvaluatorLabel))
         return 2;
 
+    // #474: --shard I/N plays every Nth game of the list, offset I (0-based) - one process per shard.
+    int shardIndex = 0, shardCount = 1;
+    if (Arg(args, "--shard") is { } shardArg)
+    {
+        string[] parts = shardArg.Split('/');
+        if (parts.Length != 2 || !int.TryParse(parts[0], out shardIndex) || !int.TryParse(parts[1], out shardCount)
+            || shardCount < 1 || shardIndex < 0 || shardIndex >= shardCount)
+        {
+            Console.Error.WriteLine("--shard takes I/N with 0 <= I < N (e.g. --shard 0/8).");
+            return 2;
+        }
+    }
     var options = new BenchmarkOptions(
         Matchups: matchups,
         GamesPerMatchup: IntArg(args, "--games", 200),
@@ -265,6 +284,9 @@ static async Task<int> RunBench(string[] args)
         DumpLogsDir: Arg(args, "--dump-logs"),
         Trace: args.Contains("--trace"),
         Replays: args.Contains("--replays"),
+        LogDecisions: args.Contains("--log-decisions"),
+        ShardIndex: shardIndex,
+        ShardCount: shardCount,
         WeightOverrides: Arg(args, "--weights"),
         Fresh: args.Contains("--fresh"),
         SearchBudget: searchBudget,
