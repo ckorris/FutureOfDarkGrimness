@@ -105,7 +105,8 @@ static int Usage()
                   dump + the action it would take from that exact state - point it at a parked
                   save from a hand-played game (#191 tooling); [--urgency] prepends each army's
                   activation-urgency table + the unit the resolver would pick next (#389)
-          ask <save.fdgsave> [--iters 48,192] [--seeds N] [--evaluator hand] [--top 6] [--brief]   #474: what the
+          ask <save.fdgsave> [--iters 48,192] [--seeds N] [--evaluator hand] [--top 6] [--brief] [--budget interactive]
+                  #474: what the
                   Strategist's search plays from that position at each search effort (iterations per worker, no
                   clock), with the root table (visits, value, scorer prior). The save is a replay cut at a
                   ChooseUnitToActivateRequest step (FdgRaylib --replay F --at N --make-save S).

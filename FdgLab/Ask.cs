@@ -16,6 +16,7 @@ namespace FdgLab;
 /// prior. The edge with the highest prior is what the scorer alone ranks first, so "prior says X, 48 iterations
 /// play X, 192 play Y" is the search talking itself out of the scorer's move.
 /// Fixed iteration counts, no clock: the same save and seed print the same table on any machine.
+/// <c>--budget interactive</c> adds one search under the shipping clock budget and the iterations it bought.
 /// </summary>
 public static class Ask
 {
@@ -33,6 +34,9 @@ public static class Ask
         int seeds = int.TryParse(Value(args, "--seeds"), out int s) ? Math.Max(1, s) : 1;
         int top = int.TryParse(Value(args, "--top"), out int t) ? t : 6;
         bool brief = args.Contains("--brief");
+        // --budget interactive|benchmark: also ask under that CLOCK budget (what a real game runs) and report the
+        // iterations it bought. Not reproducible: the count depends on the box and on what else is running.
+        string? clock = Value(args, "--budget");
         bool hand = string.Equals(Value(args, "--evaluator"), "hand", StringComparison.OrdinalIgnoreCase);
         IPositionEvaluator evaluator = hand ? new HandWeightedEvaluator() : AiProfileFactory.DefaultStrategistLeaf;
 
@@ -67,6 +71,21 @@ public static class Ask
                     Console.WriteLine($"        {edge.Visits,6} visits  value={edge.Value:F3}  prior={edge.Prior:F3}  " +
                                       $"[{UnitName(store, edge)}] {edge.Label}");
             }
+        }
+        if (clock != null)
+        {
+            UctOptions timed = string.Equals(clock, "interactive", StringComparison.OrdinalIgnoreCase)
+                ? UctOptions.Interactive : UctOptions.Benchmark;
+            SearchResult result = await UctSearch.RunAsync(snapshot,
+                timed with { Workers = SearchBudgets.DefaultWorkers, RootSeed = 4242 }, evaluator);
+            string play = result.Choice is { } c ? $"[{UnitName(store, c)}] {c.Label}" : $"no choice ({result.Note})";
+            Console.WriteLine($"  clock {clock}: plays {play}  ({result.Iterations} iterations over {result.Workers} workers, " +
+                              $"{result.ElapsedMs} ms of {result.BudgetMs} ms, {result.RootUnits} root units, " +
+                              $"depth {result.MaxDepth}, {result.Nodes} nodes)");
+            if (!brief)
+                foreach (RootEdgeStat edge in result.Root.OrderByDescending(e => e.Visits).Take(top))
+                    Console.WriteLine($"        {edge.Visits,6} visits  value={edge.Value:F3}  prior={edge.Prior:F3}  " +
+                                      $"[{UnitName(store, edge)}] {edge.Label}");
         }
         return 0;
     }
