@@ -9,6 +9,7 @@ return args.FirstOrDefault() switch
     "bench" => await RunBench(args.Skip(1).ToArray()),
     "smoke" => await RunSmoke(args.Skip(1).ToArray()),
     "probes" => await RunProbes(args.Skip(1).ToArray()),
+    "ask" => await FdgLab.Ask.RunAsync(args.Skip(1).ToArray()), // #474 decision review
     "analyze" => TryApplyWeights(args) ? FdgLab.Analyze.Run(args.Skip(1).ToArray()) : 2, // #474: --weights here too
     "b0" => await FdgLab.B0Spike.RunAsync(args.Skip(1).ToArray()),
     "selfplay" => await RunSelfPlay(args.Skip(1).ToArray()),
@@ -104,6 +105,10 @@ static int Usage()
                   dump + the action it would take from that exact state - point it at a parked
                   save from a hand-played game (#191 tooling); [--urgency] prepends each army's
                   activation-urgency table + the unit the resolver would pick next (#389)
+          ask <save.fdgsave> [--iters 48,192] [--seeds N] [--evaluator hand] [--top 6] [--brief]   #474: what the
+                  Strategist's search plays from that position at each search effort (iterations per worker, no
+                  clock), with the root table (visits, value, scorer prior). The save is a replay cut at a
+                  ChooseUnitToActivateRequest step (FdgRaylib --replay F --at N --make-save S).
           b0      [--a <army>] [--b <army>] [--label L] [--profile P] [--boundary N | --round R]
                   [--round-trips N] [--advances N] [--soak N] [--timeout S]
                   [--search-iterations N [--search-budget benchmark|interactive] [--search-workers W]]

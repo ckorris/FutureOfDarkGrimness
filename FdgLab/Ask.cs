@@ -1,0 +1,82 @@
+using FDG;
+using FDG.Ai;
+using FDG.Ai.Tactician.Search;
+using FDG.Data;
+using FDG.SaveLoad;
+using FDG.Simulation;
+
+namespace FdgLab;
+
+/// <summary>
+/// #474 decision review: ask the Strategist's search about ONE position at several search efforts and print what
+/// it would play at each, with the root table behind the choice. The position is a save cut from a replay at a
+/// "ChooseUnitToActivateRequest" step (<c>FdgRaylib --replay F --dump</c> lists the steps, <c>--at N --make-save S</c>
+/// cuts one) - the boundary <c>StrategistActivationResolver</c> snapshots at.
+/// Per effort: the play chosen, then the most-visited root edges with visits, backed-up value and the scorer's
+/// prior. The edge with the highest prior is what the scorer alone ranks first, so "prior says X, 48 iterations
+/// play X, 192 play Y" is the search talking itself out of the scorer's move.
+/// Fixed iteration counts, no clock: the same save and seed print the same table on any machine.
+/// </summary>
+public static class Ask
+{
+    public static async Task<int> RunAsync(string[] args)
+    {
+        string? savePath = args.FirstOrDefault(a => !a.StartsWith("--") && a.EndsWith(".fdgsave"));
+        if (savePath == null || !File.Exists(savePath))
+        {
+            Console.Error.WriteLine("ask needs a .fdgsave path. See 'fdglab' for usage.");
+            return 2;
+        }
+        int[] rungs = (Value(args, "--iters") ?? "48,192")
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(int.Parse).ToArray();
+        int seeds = int.TryParse(Value(args, "--seeds"), out int s) ? Math.Max(1, s) : 1;
+        int top = int.TryParse(Value(args, "--top"), out int t) ? t : 6;
+        bool brief = args.Contains("--brief");
+        bool hand = string.Equals(Value(args, "--evaluator"), "hand", StringComparison.OrdinalIgnoreCase);
+        IPositionEvaluator evaluator = hand ? new HandWeightedEvaluator() : AiProfileFactory.DefaultStrategistLeaf;
+
+        GameDataStore store = GameSaveSerializer.Load(File.ReadAllText(savePath));
+        string snapshot = SimulationService.Snapshot(store);
+        Console.WriteLine($"ask {Path.GetFileName(savePath)} | leaf: {(hand ? "hand" : "shipped net")} | " +
+                          $"{SearchBudgets.DefaultWorkers} workers | {seeds} seed(s) per effort");
+
+        foreach (int iterations in rungs)
+        {
+            for (int rep = 0; rep < seeds; rep++)
+            {
+                SearchResult result = await UctSearch.RunAsync(snapshot, UctOptions.Benchmark with
+                {
+                    Workers = SearchBudgets.DefaultWorkers,
+                    Iterations = iterations,
+                    RootSeed = 4242 + rep,
+                }, evaluator);
+                if (result.Choice is not { } choice)
+                {
+                    Console.WriteLine($"  iters {iterations,4} seed {rep}: no choice ({result.Note})");
+                    continue;
+                }
+                RootEdgeStat? priorBest = result.Root.OrderByDescending(e => e.Prior).FirstOrDefault();
+                Console.WriteLine($"  iters {iterations,4} seed {rep}: plays [{UnitName(store, choice)}] {choice.Label}" +
+                                  $"  ({choice.Visits} visits, value {choice.Value:F3}, depth {result.MaxDepth}, {result.Nodes} nodes)" +
+                                  (priorBest != null && !ReferenceEquals(priorBest, choice) && priorBest.Label != choice.Label
+                                      ? $"  | scorer's first: [{UnitName(store, priorBest)}] {priorBest.Label}"
+                                      : "  | = scorer's first"));
+                if (brief) continue;
+                foreach (RootEdgeStat edge in result.Root.OrderByDescending(e => e.Visits).Take(top))
+                    Console.WriteLine($"        {edge.Visits,6} visits  value={edge.Value:F3}  prior={edge.Prior:F3}  " +
+                                      $"[{UnitName(store, edge)}] {edge.Label}");
+            }
+        }
+        return 0;
+    }
+
+    private static string UnitName(GameDataStore store, RootEdgeStat edge) =>
+        edge.Prescription.Unit is { } unit ? store.GetDataBinding<UnitData>(unit).GetValue().Name : "?";
+
+    private static string? Value(string[] args, string flag)
+    {
+        int i = Array.IndexOf(args, flag);
+        return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+    }
+}
