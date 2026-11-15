@@ -8,6 +8,8 @@
 #   floor           Strategist vs StrategistV1 while identical (= fwd at the freeze point): the army bias itself
 #   fwd   / rev     Strategist (live) vs StrategistV1 (frozen), and reversed     - the retune measurement
 # Resumable: rerun with the same out dir (bench.progress.jsonl).
+# floor / fwd / rev need the frozen bot, removed after the gate (engine 43a21d2c, 2026-11-15); to run them again
+# regenerate it with freeze_strategist.py. Kept as the record of how the #474 arms were run.
 # Usage: 474-bench.sh <out-dir> <games-per-cell> <arm>...
 set -u
 cd "$(dirname "$0")/../.." || exit 1

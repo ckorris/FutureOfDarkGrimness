@@ -16,6 +16,11 @@ current rules, which is the point (a 3.5-tuned bot on 3.6).
 
 Usage (repo root):  python3 FdgLab/tools/freeze_strategist.py --commit 6408e506 [--tag V1]
                         [--leaf FDG.BuiltInAssets.StrategistLeafV1.json]
+
+The V1 copy this made for #474 was deleted after the gate (engine 43a21d2c, 2026-11-15). The script writes
+only the Ai/Frozen/<TAG> tree; the two lab-only EAiProfile values (StrategistV1, TacticianV1), their cases in
+AiProfileFactory.BuildRegistry and Tests/FrozenStrategistTests.cs were hand-written - take them from that
+commit's diff (git -C FutureOfDarkGrimness show 43a21d2c -- Ai/EAiProfile.cs Ai/AiProfileFactory.cs Tests).
 """
 import argparse, os, re, shutil, subprocess, sys
 

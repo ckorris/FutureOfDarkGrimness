@@ -299,8 +299,7 @@ static async Task<int> RunBench(string[] args)
     // #474 2026-11-14: one process does not scale searches across concurrent games. Under a CLOCK budget every
     // search still spends its wall time but buys a fraction of the iterations (median nodes per worker: 252 at
     // --dop 1, 63 at 3, 24 at 6), so the run silently measures a much weaker bot. iters:N is immune.
-    bool searches = new[] { benchProfileA, benchProfileB }
-        .Any(p => p is FDG.Ai.EAiProfile.Strategist or FDG.Ai.EAiProfile.StrategistV1);
+    bool searches = benchProfileA == FDG.Ai.EAiProfile.Strategist || benchProfileB == FDG.Ai.EAiProfile.Strategist;
     bool onTheClock = (searchBudget ?? GameRunner.LabSearchBudget).Iterations == null
                       || (searchBudgetB != null && searchBudgetB.Iterations == null);
     if (searches && onTheClock && options.DegreeOfParallelism > 1)
@@ -514,7 +513,7 @@ static int IntArg(string[] args, string name, int fallback) =>
 /// game in the cell and report it as a fault. An explicit --timeout still wins.
 /// </summary>
 static int DefaultWatchdogSeconds(params FDG.Ai.EAiProfile[] profiles) =>
-    profiles.Any(p => p is FDG.Ai.EAiProfile.Strategist or FDG.Ai.EAiProfile.StrategistV1) ? 900 : 120;
+    profiles.Any(p => p is FDG.Ai.EAiProfile.Strategist) ? 900 : 120;
 
 /// <summary>
 /// #191 step 10: --search-budget benchmark|interactive. The lab has always benched the 1-2s

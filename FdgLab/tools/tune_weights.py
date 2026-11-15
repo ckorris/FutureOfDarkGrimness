@@ -28,6 +28,8 @@ army A, and the pool holds both (X, Y) and (Y, X), so the pooled (W + 0.5 T) / N
 advantage in it. --games is then games PER PAIRING (64 pairings). The frozen bot has its own copy
 of the weights, so --weights moves only the live side. --lab pins the binary: a tuning run must
 not read a build that changes under it.
+The frozen bot (tacticianv1 / strategistv1) was removed after the #474 gate (engine 43a21d2c). The pool
+objective needs one: regenerate it with freeze_strategist.py (see its docstring) and pass --profile-b.
 
 Usage: python3 FdgLab/tools/tune_weights.py --out DIR [--games 50] [--rounds 2]
          [--threshold 3.0] [--confirm-games 150] [--confirm-seed-base 5000]
@@ -184,7 +186,7 @@ def main():
     ap.add_argument("--deadline-epoch", type=float, default=None)
     ap.add_argument("--objective", choices=["cells", "pool"], default="cells")
     ap.add_argument("--profile-a", default="tactician")
-    ap.add_argument("--profile-b", default=None, help="default: solorules (cells) / tacticianv1 (pool)")
+    ap.add_argument("--profile-b", default=None, help="default: solorules (cells); required for pool (a frozen bot)")
     ap.add_argument("--lab", default=LAB, help="FdgLab binary or .dll - pin a copy for a long run")
     ap.add_argument("--dop", type=int, default=None)
     ap.add_argument("--search-budget", default=None, help="for Strategist profiles, e.g. benchmark")
@@ -193,7 +195,10 @@ def main():
     ap.add_argument("--knobs", default=None, help="comma-separated subset of the knob list")
     args = ap.parse_args()
     if args.profile_b is None:
-        args.profile_b = "tacticianv1" if args.objective == "pool" else "solorules"
+        if args.objective == "pool":
+            ap.error("--objective pool needs --profile-b naming a frozen bot; the #474 one was removed after "
+                     "the gate - regenerate it with FdgLab/tools/freeze_strategist.py")
+        args.profile_b = "solorules"
     global OPTS, KNOBS
     OPTS = args
     if args.knobs:
