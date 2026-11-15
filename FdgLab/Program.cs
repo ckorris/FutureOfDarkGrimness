@@ -296,6 +296,19 @@ static async Task<int> RunBench(string[] args)
         Evaluator: benchEvaluator,
         EvaluatorLabel: benchEvaluatorLabel);
 
+    // #474 2026-11-14: one process does not scale searches across concurrent games. Under a CLOCK budget every
+    // search still spends its wall time but buys a fraction of the iterations (median nodes per worker: 252 at
+    // --dop 1, 63 at 3, 24 at 6), so the run silently measures a much weaker bot. iters:N is immune.
+    bool searches = new[] { benchProfileA, benchProfileB }
+        .Any(p => p is FDG.Ai.EAiProfile.Strategist or FDG.Ai.EAiProfile.StrategistV1);
+    bool onTheClock = (searchBudget ?? GameRunner.LabSearchBudget).Iterations == null
+                      || (searchBudgetB != null && searchBudgetB.Iterations == null);
+    if (searches && onTheClock && options.DegreeOfParallelism > 1)
+        Console.Error.WriteLine(
+            $"WARNING: clock search budget at --dop {options.DegreeOfParallelism}: concurrent games in one process " +
+            "starve each other's searches (about a tenth of the iterations at --dop 6). For a number that means " +
+            "the stated budget use --search-budget iters:N, or --dop 1 with --shard I/N across processes (#474).");
+
     return await Benchmark.RunAsync(options);
 }
 
