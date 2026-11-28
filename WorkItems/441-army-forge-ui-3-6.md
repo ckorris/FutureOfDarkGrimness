@@ -1,6 +1,6 @@
 # 441 — Army Forge + glossary UI for 3.6
 
-**Status**: done pending hand-verify (built 2026-10-31; forks F1-F9 all ruled, built or declined; GUI hand-verify pending)
+**Status**: done (closed 2026-11-28; forks F1-F9 all ruled, built or declined)
 **Related**: #415, #424 (Assault), #430 (force org), #437/#438, #259 (rule hover), #168 (import summary), #304 (join warnings), #378 (system filter)
 **Branch**: `feature/opr-3.6`. Model/effort: Opus 5.5 / medium. Read `docs/ResolverGuide.md` and `ArmyForgeScreen.cs` structure first.
 
@@ -504,6 +504,8 @@ Forks built 2026-10-31 (F1, F2, F4, F5, F6, F7):
       "does nothing without" line; remove Watchborn -> "...: Enhanced Watchborn does nothing without Watchborn".
 
 ## Outcome
+
+**Closed 2026-11-28 on the owner's word ("consider 441 implemented")** - the remaining hand-verify lines are waived.
 
 Built 2026-10-31, **done pending hand-verify and forks**. Goals 1-8 checked against the shipped 3.6 books in
 `FdgRaylib.Tests/ArmyForge36Tests.cs` (19 test cases) plus `RuleGlossaryTests` and an engine `ArmyForgeCompilerTests`

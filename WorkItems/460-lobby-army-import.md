@@ -1,6 +1,6 @@
 # 460 — Import an Army Forge link from the lobby
 
-**Status**: in-progress - implemented + suites green, awaiting GUI hand-verify
+**Status**: done
 **Related**: #241 (share-link importer + Forge popup), #403 (import-first Forge), #356 (Save As embeds the
 editable session), #402 (lobby launch gate: points / Army Source), #153 (catalog-validation confirm)
 
@@ -105,3 +105,7 @@ smoke stays green.
   launch (the catalog scans once per process).
 
 ## Outcome
+
+Closed 2026-11-28 on the owner's word ("consider 460 implemented"). Shipped in v0.4.0: the lobby roster's
+`Import | Load | Random | Remove` actions, the auto-fetching share-link popup with the optional saved copy, and
+the confirm when a list breaks the lobby's settings. Nothing deferred.
