@@ -21,8 +21,10 @@ static int Usage()
         FdgLab - self-play harness (#194)
 
         Commands:
-          bench   --a <army> --b <army> | --pool <dir> | --panel <name>   seeded, side-swapped
-                                     benchmark matrix. --panel reads FdgLab/armies/pool.json's
+          bench   --a <army> --b <army> | --pool <dir|name> | --panel <name>   seeded, side-swapped
+                                     benchmark matrix. --pool takes a directory of .fdgarmy
+                                     files or a named list from pool.json ("main-2k" = the
+                                     eight shipped 2k lists in armies/GDF). --panel reads FdgLab/armies/pool.json's
                                      named generalization panel (B+C campaign, docs/tactician-bc-
                                      campaign.md sec 5): points-1k | points-3k | points-4k |
                                      shape-2v2
@@ -165,8 +167,21 @@ static async Task<int> RunBench(string[] args)
         // more often (Hives in 8 matchups, Robot Legions in 1) and skewed the aggregate toward
         // its best armies. Ordered pairs give every army equal coverage on both sides of the
         // profile split. --triangle restores the old (cheaper, skewed) shape for comparisons.
-        string[] armies = Directory.GetFiles(pool, "*.fdgarmy").OrderBy(p => p).ToArray();
+        // #462: a directory, or a named list from pool.json ("main-2k" = the eight shipped 2k lists).
+        string[] armies;
+        if (Directory.Exists(pool))
+        {
+            armies = Directory.GetFiles(pool, "*.fdgarmy").OrderBy(p => p).ToArray();
+        }
+        else
+        {
+            IReadOnlyList<string>? named = Pool.LoadArmyPool(pool);
+            if (named == null) return 2;
+            armies = named.ToArray();
+        }
         if (armies.Length == 0) { Console.Error.WriteLine($"No .fdgarmy files in {pool}"); return 2; }
+        string? missing = armies.FirstOrDefault(p => !File.Exists(p));
+        if (missing != null) { Console.Error.WriteLine($"--pool {pool}: army not found: {missing}"); return 2; }
         bool triangle = args.Contains("--triangle");
         for (int i = 0; i < armies.Length; i++)
             for (int j = triangle ? i : 0; j < armies.Length; j++)
@@ -338,10 +353,10 @@ static async Task<int> RunFfaSmoke(string[] args)
     if (!TryProfileArg(args, "--profile", out FDG.Ai.EAiProfile profile)) return 2;
     string[] defaultArmies =
     {
-        "FdgLab/armies/Alien Hives 2k - Horde Melee.fdgarmy",
-        "FdgLab/armies/Battle Brothers 2k - Elite Shooting.fdgarmy",
-        "FdgLab/armies/Orks 2k - Horde Mixed.fdgarmy",
-        "FdgLab/armies/Robot Legions 2k - Mixed.fdgarmy",
+        "armies/GDF/2k - Alien Hives - Horde Melee.fdgarmy",
+        "armies/GDF/2k - Battle Brothers - Elite Shooting.fdgarmy",
+        "armies/GDF/2k - Orks - Horde Mixed.fdgarmy",
+        "armies/GDF/2k - Robot Legions - Mixed.fdgarmy",
     };
     string[] armySpecs =
     {

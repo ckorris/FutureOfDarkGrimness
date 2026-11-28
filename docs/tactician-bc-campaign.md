@@ -116,6 +116,8 @@ Each step: goal, deliverables, verify, model/effort, box usage. "Ledger" = dated
   for 2v2. FFA N-slot already works.
 - Pool manifest: `FdgLab/armies/pool.json` listing armies by point level, sourced from the
   existing `armies/` lists (1k/2k/3k/4k) copied into `FdgLab/armies/` with archetype labels.
+  (#462, 2026-11-28: the copies are gone - they went stale against the curated lists. The manifest
+  now names the shipped `armies/GDF` files directly, and the 2k main matrix is `bench --pool main-2k`.)
   Record which lists are held out for C (section 5).
 - `bench --panel <name>` running a named cell set (section 5) with the same report format;
   `bench` gains `--dop` and a `--pause-file` check between games (a data-gen driver and a bench

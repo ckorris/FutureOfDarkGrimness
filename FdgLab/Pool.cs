@@ -33,6 +33,26 @@ public static class Pool
         return cells.Select(c => new Matchup(c.SideA, c.SideB)).ToList();
     }
 
+    /// <summary>
+    /// #462: a named army list for <c>bench --pool &lt;name&gt;</c> (every ordered pair of its members).
+    /// The lab keeps no army files of its own - the names resolve to the shipped lists under
+    /// <c>armies/</c>, so a curated list and the list the benchmarks play are one file.
+    /// </summary>
+    public static IReadOnlyList<string>? LoadArmyPool(string poolName)
+    {
+        PoolManifest? manifest = Load();
+        if (manifest == null) return null;
+
+        if (!manifest.Pools.TryGetValue(poolName, out List<string>? armies))
+        {
+            Console.Error.WriteLine($"--pool: '{poolName}' is neither a directory nor a named pool. Known pools: " +
+                string.Join(", ", manifest.Pools.Keys.OrderBy(k => k)));
+            return null;
+        }
+
+        return armies;
+    }
+
     public static IReadOnlyList<HeldOutEntry>? LoadHeldOut()
     {
         PoolManifest? manifest = Load();
@@ -43,7 +63,7 @@ public static class Pool
     {
         if (!File.Exists(ManifestPath))
         {
-            Console.Error.WriteLine($"--panel: manifest not found at {ManifestPath} (run fdglab from the repo root).");
+            Console.Error.WriteLine($"pool manifest not found at {ManifestPath} (run fdglab from the repo root).");
             return null;
         }
         string json = File.ReadAllText(ManifestPath);
@@ -59,6 +79,7 @@ public static class Pool
     private sealed class PoolManifest
     {
         public List<HeldOutEntry> HeldOut { get; set; } = new();
+        public Dictionary<string, List<string>> Pools { get; set; } = new();
         public Dictionary<string, List<PanelCell>> Panels { get; set; } = new();
     }
 
