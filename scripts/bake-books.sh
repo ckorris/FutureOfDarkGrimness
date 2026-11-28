@@ -25,7 +25,7 @@
 #      --retrofit-effects       faction default effect sets (#239); the import already stamps them.
 #      --retrofit-bases         base orientation (#225); the importer is already length-first, so a no-op.
 #      --import-spells          spells re-stamped from the same snapshots (#377); a no-op on a fresh import.
-#   3. --rule-coverage over outDir (the summary should read Dead: 0) and a list of any .fdgbook in outDir this bake
+#   3. --rule-coverage over outDir (the summary should read Dead: 0), --dead-upgrades over it (#461) and a list of any .fdgbook in outDir this bake
 #      did not write (a stale book from an older bake - delete or git rm it by hand).
 # #439: the bake FAILS (exit 1, after step 1) if the importer skipped any spell as "unrecognized effect text" - a
 # parser gap must never ship as a silently missing spell. A spell whose OPR source text is truncated after its target
@@ -115,6 +115,10 @@ echo "  Spell re-stamp complete: ${#written[@]} book(s) checked, $stamped spell(
 
 echo "== 3. --rule-coverage $OUT"
 "$BIN" --rule-coverage "$OUT" | tail -4
+# #461: Replace sections no loadout can satisfy. 12 are known (the Pathfinder Bikers sergeant chain in four
+# Brothers books, OPR's own data); anything else is an importer or matcher defect to look at before shipping.
+echo "== 3b. --dead-upgrades $OUT (expect Dead 12)"
+"$BIN" --dead-upgrades "$OUT" | tail -1
 stale=0
 for b in "$OUT"/*.fdgbook; do
     keep=0

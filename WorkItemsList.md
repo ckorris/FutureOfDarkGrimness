@@ -136,7 +136,6 @@ Corpus coverage is complete too: shipped `--rule-coverage FdgRaylib/Assets/Books
 
 ## Army Forge
 
-- [ ] 461 — Dead upgrade picks: a chosen Replace option whose target is absent (never on the unit, or consumed by an earlier Replace All) compiles to nothing at 0 pts with no validator line - flag it, and audit the corpus with the compiler's matcher (Pathfinder Bikers sergeant swap is dead on every loadout). ([WorkItems/461](WorkItems/461-dead-upgrade-picks.md))
 - [ ] 410 — Decide which other one-model item rules (Shielded, Caster, Fear, Vengeance...) belong to the model; route those through #407's grants. ([WorkItems/410](WorkItems/410-per-model-item-rules.md))
 - [~] 383 — OPR "Any model may replace/take ..." sections imported as pick-one-per-option checkboxes; they are per-model counted steppers (section total = model count), so e.g. 3 Hive Warriors couldn't take 3x Ravager Gun. Importer classifier + `PerModelBudget` + 22 bundled sections re-stamped; fixed + tested, awaiting GUI hand-verify. ([WorkItems/383](WorkItems/383-per-model-any-upgrade-sections.md))
 - [~] 218 — "Replace All" charged per model instead of flat. Convention confirmed from a real share list and fixed 2026-07-19 (Havoc list reconciles 1120 both ways; 200 priced All options were overcharging). Open: `Affects.Any` pricing unverified (1185 options ride on it) + GUI hand-verify. ([WorkItems/218](WorkItems/218-army-forge-replace-all-cost.md))

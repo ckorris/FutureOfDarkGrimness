@@ -472,6 +472,36 @@ if (coverageIdx >= 0 && coverageIdx + 1 < args.Length)
     return;
 }
 
+// --dead-upgrades <booksDir> [--stripped]  (#461): every Replace section no loadout of its unit can satisfy
+// (a pick there compiles to nothing at 0 pts), found by compiling candidate loadouts with ListCompiler itself -
+// a string compare of target names over-reports by the hundred (plurals, "2x" prefixes, item bundles).
+// --stripped also lists the legal-but-conflicting pairs (one pick leaves another nothing to replace), which
+// the list validator warns about at build time.
+int deadIdx = Array.IndexOf(args, "--dead-upgrades");
+if (deadIdx >= 0 && deadIdx + 1 < args.Length)
+{
+    bool listStripped = args.Contains("--stripped");
+    int books = 0, dead = 0, stripped = 0;
+    foreach (string path in Directory.EnumerateFiles(args[deadIdx + 1], "*" + BookFile.EXTENSION_WITH_PERIOD).OrderBy(p => p))
+    {
+        BookFile? book = JsonSerializer.Deserialize<BookFile>(File.ReadAllText(path), RuleJson.Options);
+        if (book is null) continue;
+        books++;
+        foreach (DeadReplaceSection d in DeadUpgradePicks.NeverApplicable(book))
+        {
+            Console.WriteLine($"DEAD      {d}");
+            dead++;
+        }
+        IReadOnlyList<StrippedReplaceSection> pairs = DeadUpgradePicks.StrippedByAnotherPick(book);
+        stripped += pairs.Count;
+        if (listStripped)
+            foreach (StrippedReplaceSection s in pairs) Console.WriteLine($"STRIPPED  {s}");
+    }
+    Console.WriteLine($"{books} books: Dead {dead}, stripped-by-another-pick pairs {stripped}" +
+        (listStripped ? "." : " (--stripped lists them)."));
+    return;
+}
+
 // --book-to-army <book.fdgbook> <out.fdgarmy>  (#153): dev/verify — compile every unit of a book at base size,
 // proving the whole book compiles; writes a small (first-few-units) playable army for a headless smoke.
 int b2aIdx = Array.IndexOf(args, "--book-to-army");

@@ -579,7 +579,9 @@ public class ArmyForge36Tests
         // Census 2026-11-01 over the 88 shipped 3.6.0 books: 3662 Replace sections, 841 of which cannot land on the
         // base loadout alone (their target comes from another section - "Replace Sgt. Hand Weapon" below the Sergeant
         // upgrade that grants it) and so report one line each; 51 D3 pass-through pairs, none reporting.
-        Assert.That((lonePicks, loneLines, passThroughPairs), Is.EqualTo((3662, 841, 51)), "census");
+        // #461: 840 since the "-ies" plural fix - the 841st was AoF Ghostly Undead Banshees' "Replace all Banshee
+        // Cries", which was never fed by another section: its target simply failed to match "Banshee Cry".
+        Assert.That((lonePicks, loneLines, passThroughPairs), Is.EqualTo((3662, 840, 51)), "census");
     }
 
     // After the 3.6 re-bake the import preview's "RULES NOT ENFORCED" list and the launch-time "N special rules ...
