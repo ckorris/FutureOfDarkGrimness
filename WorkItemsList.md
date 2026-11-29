@@ -7,6 +7,7 @@ and **never reused**, even across deletions; a split item's line stays and point
 - Completed / closed items: `WorkItems/Archive.md` (entries moved there verbatim).
 - Number-collision log: `WorkItems/Reconciliations.md` — read before filing new numbers on a branch that has drifted from origin/master. A per-clone pre-push hook blocks duplicate numbers across this file and the archive.
 - **OPR 3.6 upgrade (2026-10-29 ->):** `docs/opr-3.6-upgrade-plan.md` - the plan, ground rules for agents, and the item table. Work happens on branch `feature/opr-3.6` in both repos; items #415-#445 below are reserved for it.
+- **OPR 3.6.1 hotfix (2026-11-28 ->):** `docs/opr-3.6.1-upgrade-plan.md`. Work happens on branch `feature/opr-3.6.1` in both repos; items #476-#484 below are reserved for it.
 - **Replay system (2026-10-30 ->):** `docs/replay-plan.md` - record-what-happened replays (host + client), auto-saved, embedded in saves, GUI viewer + CLI tools. Work happens on branch `feature/replay` in both repos; items #449-#457 below are reserved for it.
 - Cross-session priority handoff: `WorkItems/FableWindowPlan.md` — what shipped during the 2026-07 Fable window and the agreed order for what's next (top item: #169 design fork, sign-off before building).
 
@@ -14,6 +15,22 @@ and **never reused**, even across deletions; a split item's line stays and point
 title, one-sentence scope/status, link. Running notes, commit hashes, root-cause narratives, and test
 tallies belong in the item's detail file, never here — move overflow there the same day it appears.
 When closing an item: write the Outcome in its detail file, tick the line, and move it to the archive.
+
+---
+
+## OPR 3.6.1 hotfix upgrade (branch `feature/opr-3.6.1`, plan: `docs/opr-3.6.1-upgrade-plan.md`)
+
+Numbers 476-484 are reserved for the upgrade (filed 2026-11-28). Order and decisions: plan sections 4 and 5.
+
+- [ ] 476 — OPR 3.6.1 umbrella: plan, branch policy, number reservation, master merges, release as v0.4.2. ([WorkItems/476](WorkItems/476-opr-3-6-1-umbrella.md))
+- [ ] 477 — 3.6.1 small batch: Immobile "may not move or be moved", Fragment / Obliterate / Reap re-roll 4-6, the five Ignores Cover / Regeneration renames, description parity.
+- [ ] 478 — 3.6.1 "closest valid target": the offensive army-wide family and its Enhanced variants; Targeting Visor / Buccaneer rework (Brutal Gunner).
+- [ ] 479 — 3.6.1 "haven't activated and moved": the defensive, morale and range-debuff families and their Enhanced variants; free moves now count as moving.
+- [ ] 480 — 3.6.1 AI, Combat Calculator and GUI forecast parity for both new conditions, with a bench.
+- [ ] 481 — Re-bake all 88 books from the 3.6.1 snapshots: spells (528), new-weapon effect keywords, shipped-data re-pins.
+- [ ] 482 — 3.6.1 derived data: `--reforge` on major.minor, Random Army catalog, FdgLab pool, scenarios; amber notice for 3.6.0 armies.
+- [ ] 483 — 3.6.1 version and docs: `CurrentStamp`, `RULES_VERSION` x2 plus a test tying them together, app 0.4.2, release notes.
+- [ ] 484 — 3.6.1 final verification and the GUI hand-verify list.
 
 ---
 
