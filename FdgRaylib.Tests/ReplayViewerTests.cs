@@ -354,6 +354,49 @@ public class ReplayViewerTests
         Assert.That(session.Transport.AtEnd, Is.True, "play on from there to the end");
     }
 
+    // #484: a replay recorded before a rules-stamp bump (its snapshots are save texts stamped by that build - here the
+    // example game restamped OPR v3.6.0, which is what the 0.4.1 build wrote) opens in the viewer, plays to its end,
+    // seeks, lists in the browser, and verifies.
+    [Test]
+    public void Session_OpensAReplayRecordedUnderAnOlderRulesStamp()
+    {
+        string text;
+        using (var gzip = new System.IO.Compression.GZipStream(new MemoryStream(File.ReadAllBytes(_replayPath)), System.IO.Compression.CompressionMode.Decompress))
+        using (var reader = new StreamReader(gzip))
+        {
+            text = reader.ReadToEnd();
+        }
+        Assert.That(text, Does.Contain(OprRulesVersion.CurrentStamp), "precondition: the snapshots carry the stamp");
+        string folder = Directory.CreateDirectory(Path.Combine(_root, "older-stamp")).FullName;
+        string oldPath = Path.Combine(folder, "replay-20261128-100000-older-stamp.fdgreplay");
+        using (var file = File.Create(oldPath))
+        using (var gzip = new System.IO.Compression.GZipStream(file, System.IO.Compression.CompressionLevel.Fastest))
+        using (var writer = new StreamWriter(gzip))
+        {
+            writer.Write(text.Replace(OprRulesVersion.CurrentStamp, "OPR v3.6.0"));
+        }
+
+        Assert.That(ReplayCatalog.List(folder).Single().Error, Is.Null, "the browser row reads");
+        var (session, canvas) = Open(oldPath);
+        Assert.That(session.Transport.StepCount, Is.EqualTo(Open(_replayPath).Session.Transport.StepCount).And.GreaterThan(5));
+
+        session.Seek(3);
+        Settle(session);
+        Assert.That((session.Transport.Position, session.Error), Is.EqualTo((3, (string?)null)));
+        Assert.That(canvas.TableState, Is.SameAs(session.Player.TableState));
+
+        session.Transport.Speed = EReplaySpeed.Instant;
+        session.TogglePlay();
+        for (int frame = 0; frame < 100_000 && session.Transport.AtEnd == false; frame++) session.Update(1f / 60f);
+        Assert.That(session.Transport.AtEnd, Is.True);
+        Assert.That(session.Error, Is.Null);
+        Assert.That(session.Notice, Does.StartWith("Game over: "));
+
+        ReplayVerification verification = ReplayVerifier.Verify(session.Timeline);
+        Assert.That(verification.Failures, Is.Empty, string.Join("\n", verification.Failures.Select(f => f.Message)));
+        Assert.That(verification.Notes.Select(n => n.Message), Has.Some.StartsWith("Recorded on OPR v3.6.0; verified under "));
+    }
+
     [Test]
     public void Session_OpensTheReplayASaveCarries()
     {

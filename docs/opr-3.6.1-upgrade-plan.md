@@ -74,7 +74,9 @@ activation round" where the siblings say "during their activation this round". S
 - **Importer shape**: no schema change that matters (`creator` -> `designedByOpr` is not read).
 - **Save / army notices** compare major.minor only (`OprRulesVersion.MajorMinorOf`), so 3.6.0 saves and
   armies load and raise no notice. Whether that silence is right for armies is D6.
-- **Replays** carry no rules stamp; a different release build already warns via the build stamp.
+- **Replays** carry no rules stamp; a different release build already warns via the build stamp. (Corrected by #483 /
+  #484: replay snapshots are save texts and DO carry `RulesVersion`, so `--verify` failed on a pre-bump replay; #484
+  made the verifier rebuild under the recorded stamp.)
 - **Objectives**: already centre-to-base-edge.
 
 ---
@@ -93,8 +95,8 @@ in the shared tree; see section 6 for how they are run and checked.
 | 480 | Tactician / Strategist / Combat Calculator / GUI forecast parity for both new conditions; bench | 478, 479 | O | landed 2026-11-28, review corrections 2026-11-29 (readers per attack kind, strike-backs at a moved charger, approach forecast, per-model charge reach; re-benched on the 3.6.1 data); awaiting GUI hand-verify |
 | 481 | Re-bake all 88 books from the 3.6.1 snapshots; spells; effect-set keywords for new weapons; re-pin shipped-data tests | 477-479 | S | landed 2026-11-29, awaiting GUI hand-verify (88 books, 528 spells, Dead 0; live section-shapes pass not run) |
 | 482 | Derived data: Random Army catalog, FdgLab pool, scenarios; `--reforge` version match | 481 | S | landed 2026-11-29 (40 lists recompiled from their own picks by id, 5 units repaired, 0 nearest fits; 5 lists out of bracket listed for Chris, not re-fitted; 28/28 scenarios + 6 saves; D6 notice built, switches on with #483; owner review: D2, D3, D5, D6, D7 + design fork) |
-| 483 | Version + docs: `CurrentStamp`, `RULES_VERSION` x2, app version, release notes, CLAUDE.md / EngineNotes / ResolverGuide citations | 481 | S | done 2026-11-29 (stamp 3.6.1, RULES_VERSION x2 + agreement test, app 0.4.2, release notes, D6 notice live; finding: `--replay --verify` fails on pre-bump replays, stamp only) |
-| 484 | Final verification and the GUI hand-verify list | all | O | - |
+| 483 | Version + docs: `CurrentStamp`, `RULES_VERSION` x2, app version, release notes, CLAUDE.md / EngineNotes / ResolverGuide citations | 481 | S | done 2026-11-29 (stamp 3.6.1, RULES_VERSION x2 + agreement test, app 0.4.2, release notes, D6 notice live; finding: `--replay --verify` fails on pre-bump replays, stamp only - fixed in #484) |
+| 484 | Final verification and the GUI hand-verify list | all | O | verified 2026-11-29 (suites, build, Dead 0, 88 books 3.6.1, 300+ headless games and their replays `--verify` PASS; replay `--verify` on pre-bump replays fixed; release notes corrected); awaiting the owner's GUI hand-verify, share-link import and decisions - `WorkItems/484-opr-3-6-1-verification.md` |
 
 ### #477 small batch
 

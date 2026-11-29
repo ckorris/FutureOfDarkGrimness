@@ -42,13 +42,13 @@ All 88 army books were re-baked from the 3.6.1 data.
 - 448 unit costs and 1,946 option prices moved, mostly small drops.
 - Four new Age of Fantasy heroes: Zashya and Ivranik (Human Empire), Vlasmyir and Duke Razvran (Vampiric Undead).
 - Six artillery units gain Slow.
-- Some default weapons changed (for example DAO Union Tactical Grunts now carry Carbines, and the Spectrum Scanner is now the Ore-Scanner).
+- Some default weapons changed (for example DAO Union Tactical Grunts now carry Carbines), and some upgrades were renamed (for example the Dwarf Guilds Spectrum Scanner is now the Ore-Scanner).
 - 528 spells. Combat Possession (Age of Fantasy Shadow Stalkers) is no longer cut off in OPR's data, so it is castable now.
-- The pre-built army lists were recompiled on the new books, keeping their loadouts. A few of them now sit a little outside their usual points bracket because of the price changes.
+- The pre-built army lists were recompiled on the new books, keeping their upgrade picks. Units whose default weapon changed now carry the new default. Because of the price changes, three lists are now over their points limit (the 2k and 3k High Elf Fleets lists by 5 and 20 points, the 3k DAO Union list by 90), so they cannot launch at that limit until they are trimmed.
 
 ## AI
 
-The bot understands the new rules: it now prefers the nearest target when that is worth extra hits, and it counts holding still as worth a defensive bonus.
+The Tactician and Strategist bots understand the new rules: they now prefer the nearest target when that is worth extra hits, and they count holding still as worth a defensive bonus. DerpBot plays as before.
 
 ## Bug Fixes
 
@@ -58,7 +58,7 @@ The bot understands the new rules: it now prefers the nearest target when that i
 
 - **Armies built on OPR 3.6.0** still load and play, using the rules they were built with. They now show an amber, non-blocking line in the lobby, the Army Forge status and the CLI: "Army 'X' was built on OPR v3.6.0; re-forge it to update to OPR v3.6.1". The game does not update them for you, and there is no in-app "re-forge" button yet. To get 3.6.1 prices, loadouts and rules, rebuild the list in the Army Forge (import a fresh share link, or build it from the bundled books). Opening an old list in the Forge and saving it keeps it on its old book. Armies built for 3.5 still show their usual "it plays with 3.6 rules" line.
 - **Saves made on 3.6.0** load and resume without any notice, and are stamped 3.6.1 the next time you save.
-- **Replays** recorded on an older build still open, with the usual line that it was recorded by a different build. The developer `--verify` check reports a snapshot mismatch on a replay recorded before 3.6.1, because the old snapshots carry the old rules stamp.
+- **Replays** recorded on an older build still open, with the usual line that it was recorded by a different build. The developer `--verify` check passes on a replay recorded before 3.6.1 and notes the older rules stamp it was recorded under.
 
 ## Which download do I want?
 

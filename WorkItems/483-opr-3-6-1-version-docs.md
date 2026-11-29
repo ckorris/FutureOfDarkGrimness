@@ -14,6 +14,16 @@ those, a test tying the three, the D6 patch notice proven live end to end, and t
 
 ## Notes (newest first)
 
+- 2026-11-29 (#484): **the `--replay --verify` finding below is FIXED** (orchestrator's decision, flagged for the owner in
+  `WorkItems/484-opr-3-6-1-verification.md`). `ReplayVerifier` now rebuilds each snapshot under the rules stamp of the
+  snapshot it was built from (`GameSaveSerializer.SaveWithStamp` / `RulesVersionIn`), so a stamp-only difference is no
+  longer a failure, and an older stamp prints one note: "Recorded on OPR v3.6.0; verified under OPR v3.6.1 (the snapshots
+  are rebuilt with the recorded stamp)." Nothing else is relaxed: a stamp that changes between two snapshots of one session
+  (no resume) still fails, and a corrupted delta in an old-stamp replay is still caught (tests). Three real 0.4.1-dev
+  replays (one recorded by the `fb2d16d` build) now PASS with that note; `--dump` / `--events` / `--stats` / `--at N
+  --make-save` and the resume work on them, and the GUI viewer's load path (`ReplaySession.Load`, browser row, seek,
+  instant autoplay to the end) opens them without an error (app test with a restamped replay, plus a one-off run on the
+  three real files). The release-notes "Replays" bullet now says `--verify` passes and notes the older stamp.
 - 2026-11-29 (done).
   - **Code.** Engine: `OprRulesVersion.CurrentStamp` -> `"OPR v3.6.1"` (+ two doc comments, `GameSaveFile.RulesVersion` comment),
     `LegacySaveNoticeTests` :41 / :53 re-pinned to 3.6.1. App: `RULES_VERSION` -> `OPR_3_6_1` in both files (and the example
