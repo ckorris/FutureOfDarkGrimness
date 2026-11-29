@@ -1,12 +1,12 @@
 # 477 — OPR 3.6.1 small batch: Immobile, Fragment / Obliterate / Reap, Ignores Cover / Regeneration renames, description parity
 
 **Status**: awaiting GUI hand-verify (all four slices landed 2026-11-28; checklist at the bottom). Owner review asked on
-D3, D5, D14 and D15.
+D3, D5, D14, D15, D19 and D22.
 **Related**: #476 (umbrella), plan `docs/opr-3.6.1-upgrade-plan.md` (section 1 H1/H2/R8/R9/R10, section 3 "#477", D5),
 #427 (3.6.0 Immobile/Strider), #431 (3.6.0 weapon rules), #434 (Mind Control once per round), #436 (3.6.0 text parity),
 #439 (spell grammar), #481 (re-bake - makes the supplement changes below reach play).
-Engine `a7e88cee` (A), `03ff54b8` (B), `b476ddb0` (C), `0c4ac7a9` (D); superproject `e6e25c1`, `88a208c`, `91ddf69`
-and the D commit that carries this line.
+Engine `a7e88cee` (A), `03ff54b8` (B), `b476ddb0` (C), `0c4ac7a9` (D), `e13b8af0` (review follow-up); superproject
+`e6e25c1`, `88a208c`, `91ddf69`, `60f571b`, and the follow-up commit that carries this line. Review follow-up D17-D25.
 **Branch**: `feature/opr-3.6.1` in both repos.
 
 ## Goal
@@ -37,6 +37,49 @@ Done = every behaviour change has an integration test with a control; descriptio
 
 ## Notes
 
+- 2026-11-28: **Review follow-up (independent review of slices A-D)** - engine `e13b8af0`. Each finding was checked in the
+  code first; all were real.
+  - (a) **Deploy-time triggered move was refused.** `RuleValidator.IsWholeUnitSelfEffect` accepts a self `TriggeredMove`
+    at `Deployment_OnUnitDeployed`; `DeployUnitStage` ran it through `AbilityEffectChoice.Resolve` ->
+    `GameOperationServices.MoveUnit`, which refused an Immobile unit, while the placement form was allowed. Now
+    `GameOperationServices(ctx, atDeployment)` skips the refusal, `AbilityEffectChoice.Resolve(..., atDeployment)` passes it,
+    `DeployUnitStage` sets it, and `RepositionPlacement.OfferMove` carries it too (D17). Test:
+    `VanguardRuleIntegrationTests.ADeployTimeTriggeredMove_IsOfferedToImmobileAndPlainUnitsAlike` (x2). No shipped rule
+    has the shape.
+  - (b) **Cost paid before the refusal.** `ReconcileEndOfActivationStage` resolved Dash (spent its once-per-round, logged
+    "X applies.") before `OfferFromOperations` refused; `ActivationStartStage` asked "Use X on Y?" for a self move ability.
+    New `RepositionPlacement.OnlyMovesTheBearer(ability)` (activation / deploy reposition effects, or a self-targeted
+    `TriggeredMove`) and `WithoutRefusedMoves(ctx, unit, offers)`, which drops those offers for a unit
+    `MovementForbiddenBy` names (one Debug line per rule; the query is only asked when some offer is a bearer move).
+    Applied at activation start, end of activation and the before-attack offers in `ChooseActionStage` (D18).
+  - (c) **Wolf Drop Pod rolled and lost its back-out.** `ResolvePassiveEntries` evaluated Wolfborn (rolling the D3 inside
+    `Effect.RepositionAtActivation.Apply`) and called `MarkIrreversibleAction()` before the refusal. Now the stage asks
+    `MovementForbiddenBy` once, passes `ActivationStartContext(unit, MovementForbidden: true)`, and the effect emits
+    nothing for it, before the roll; with no other ops the activation stays reversible. Not logged at all (D19).
+  - (d) **`CannotBeMoved` alone left the unit free to walk.** Chose the validator: `RuleValidator.ValidateAuthoring`
+    refuses a rule that authors `cannotBeMoved` without a `restrictActions` entry at `Activation_OnActionChoice` allowing
+    no Advance / Rush / Charge (D20). Test `TheValidator_RejectsCannotBeMoved_WithoutAHoldRestriction`.
+  - (e) **Unclassified paths.** Embark: the offer was not gated on allowed actions, so an Immobile unit in contact with a
+    transport was offered Embark (pre-#477 gap). Now gated like Teleport: no Advance / Rush / Charge allowed -> no Embark,
+    not even greyed (D21). `RedeployAsAmbush` (Ambush Re-Deployment): classified as placement, unchanged (D22, flag).
+  - (f) Tests (all in the engine): multi-model Mind Control target; a three-model Immobile charge target whose third model
+    is over 3" away (only the two in range strike, nothing moves) plus its plain control (the far model piles in and
+    strikes); end-to-end `ActivationStartStage` with a Wolfborn-shaped passive (no die rolled, no request, still
+    reversible, no log) and a Sprint-shaped "you may" move ability (no Yes/No, cost unspent), each with a plain control;
+    `ReconcileEndOfActivationStage` with a Dash-shaped ability (nothing resolved, the round not spent) and its control;
+    Harassing through `PostCombatMoveGate` (`PostCombatMove_ImmobileUnit_NotOffered`, nothing in the player log);
+    disembarking from an Immobile transport; Embark refused; a plain control for the own-triggered-move case.
+    `StriderImmobile36RuleTests.TheDescriptions_AreTheCore360Wording` renamed
+    `TheDescriptions_AreTheCoreWording_Strider360_Immobile361`. App: the Sergeant parity test compares `Activated` too;
+    `TheCommandGroup_IsOneDefinitionForBothSystems` renamed `..._ExceptSergeant` and asserts Sergeant is the one AoF
+    redefinition (its body is pinned by `Sergeant_TheAofCopy_IsTheGdfBody_UnderTheAof361Text`).
+  - Mutation check: turning off each new guard in turn (offer filter, passive skip, deploy flag, post-combat gate, Embark
+    gate) failed exactly the tests written for it (2, 1, 1, 1, 1).
+  - (g) **Unpredictable texts are live now, not after #481.** Verified: the 41 books that use the Unpredictable family
+    reference it as `"kind": "core"` (catalog-resolved); only four "... Mark" helpers are embedded. The hand-verify list
+    is corrected below, and so are D5 / D7.
+  - Verify: engine 4714 -> 4730 passed (1 skipped), app 4236 -> 4236, build 0 errors, `--validate-rules` (both) OK 401,
+    shipped coverage Total 30864 / Dead 0, smoke exit 0 with `Game result:` and `Replay saved to:`.
 - 2026-11-28: **Slice D (description parity) landed** - engine `0c4ac7a9`. Texts taken from the 3.6.1 book snapshots'
   `specialRules` (identical across GDF and AoF) and, for Sergeant, the AoF core PDF:
   - Unpredictable / Unpredictable Fighter / Unpredictable Shooter (catalog): "{When attacking | When in melee | When
@@ -158,11 +201,17 @@ Reviewed by exception. The ones I am least sure of are marked **(flag)**.
   placement shape a saved list can still carry ("place all models anywhere fully within D3"") - because at activation
   time either one is the unit moving. The deploy-time reposition (Vanguard / Fanatic / Drakesworn, "may be placed ...
   after this model is deployed") is part of placing the unit and stays (`atDeployment: true`). If Chris reads the old
-  placement shape as placement, that one line in `OfferFromOperations` flips.
+  placement shape as placement, that one line in `OfferFromOperations` flips. Caveats (review follow-up): the deploy
+  exemption now covers a deploy-time triggered move too (D17); an activation-time move ABILITY is not even offered to
+  an Immobile unit (D18), and a PASSIVE one (Wolfborn) produces nothing, silently (D19) - the refusal log line only
+  remains for the paths that still reach `OfferFromOperations` / `MoveUnit` some other way.
 - **D6 A charged Immobile defender fights with what is already in range.** No pile-in; `DetermineInRangeDefendersStage`
   still picks every model within 3", and the charger has moved into contact itself, so the melee resolves normally.
 - **D7 Consolidation is refused for whichever side would consolidate** (a wipeout survivor in either seat, or the
-  disengaging attacker), with a log line.
+  disengaging attacker), with a log line. Caveats: "the disengaging attacker" is whoever sits in the `AttackingUnit` seat
+  when consolidation runs, and after a Counter / Unwieldy role swap that is the CHARGED unit, not the charger - the
+  pre-existing role-swap bug filed as #485, which changes which unit this check is asked about. And shipped Drop Pods
+  carry no melee weapon, so in real play an Immobile unit never wins a wipeout; the refusal is exercised by tests only.
 - **D8 AI.** The Tactician's spell valuation prices a move-only spell at 0 on an unmovable target. Nothing else
   needed changing: the Tactician never uses Mind Control-style before-attack abilities (it only takes the Spell Drain
   shape, #442); `CombatMath` already assumes every living defender strikes "post pile-in", which is exact for a single
@@ -194,6 +243,44 @@ Reviewed by exception. The ones I am least sure of are marked **(flag)**.
 - **D16 Mind Control needed no behaviour change.** "Each unit may only be moved once per round in this way" is what
   #434 built (a per-target stamp keyed on the rule); only the text moved.
 
+- **D17 Deploy-time moves are placement in either form.** The owner ruling keeps deploy-time repositions possible, so
+  the exemption follows the occasion (deployment), not the effect type: `GameOperationServices` carries an
+  `atDeployment` flag set only by `DeployUnitStage` (and `OfferMove` from the deploy fold).
+- **D18 Abilities that only move the bearer are not offered to an Immobile unit** at activation start, end of activation
+  and before attacking - so no "Use X?" prompt, no cost spent, no "X applies." line. Classified by EFFECT
+  (`RepositionAtActivation`, `RepositionOnDeploy`, self `TriggeredMove`), never by rule name. One Debug line per dropped
+  rule. A multi-ability "pick one effect" rule loses only its move options. Deployment does not filter (D17).
+- **D19 (flag) A passive activation-start move on an Immobile unit is silent.** No player-log line at all: the Wolf
+  Drop Pod would otherwise print a refusal every activation for a rule it can never use. The rule trace (`--trace-rules`)
+  still shows the entry firing; it just produces nothing. Alternative: one player-log line per activation.
+- **D20 The validator, not an implication.** `CannotBeMoved` must be paired with a Hold-only `RestrictActions` in new
+  data (`ValidateAuthoring`, the authoring gate - army load is unaffected, old files still open). Making the op imply the
+  restriction would put two rule answers behind one op and add a capability evaluation to
+  `ActionRestrictionQueries.AllowedActions`, which the Tactician calls constantly.
+- **D21 No Embark for a unit held to Hold.** Entering a transport is the end of a move action, so "may not move ... may
+  only use Hold actions" closes it; gated on the allowed-action set (the Teleport precedent), so Cumbersome (Hold or
+  Advance) can still embark. Not offered rather than greyed. This also fixes the pre-#477 gap the review noted.
+- **D22 (flag) Ambush Re-Deployment is placement.** `RedeployAsAmbush` takes the unit off the table into reserve and it
+  later arrives by Ambush placement; no path is moved, so it stays allowed for an Immobile unit (Ambush arrival is
+  explicitly placement in plan D5). No shipped Immobile unit has the rule. Judgment call - removing a Drop Pod from the
+  table could be read as "being moved".
+- **D23 Harassing / Hit & Run / Guerrilla are gated at `PostCombatMoveGate`**, beside the Shaken gate, Debug-logged and
+  budget kept, so a refused own post-combat move does not reach the player log after every attack (D19's reasoning).
+  Forced moves by an enemy still log their refusal visibly (the caster chose to try).
+- **D24 Disembarking from an Immobile transport is unchanged** - it places the passenger; the pod stays put (test).
+- **D25 Remaining refusals by design**: pile-in still logs "does not pile in" (the charging player sees why the target
+  did not move), and Mind Control-style forced moves still log "it is not moved".
+
+## Notes for #481/#482
+
+- Once the books are re-baked, a 3.6.0 list that does NOT embed its rule definitions (one too old to carry them) would
+  report "Anti-Cover" / "Anti-Regen" (and the three variants) as **Unimplemented** rather than **OutdatedList**:
+  `BundledBookRulebook.Defines` answers from the bundled supplement files, and the old names are gone from them. #482's
+  re-forge and notice work should expect that classification for those five names (or teach `Defines` the 3.6.0 -> 3.6.1
+  renames if the OutdatedList wording matters).
+- After the re-bake, AoF books embed the AoF Sergeant copy (D14) and GDF books the GDF one; Deep Hypnosis / Seductive
+  Invocation must come out keyed by spell name (D15).
+
 ## Deferred
 
 - Nothing in #477's scope was deferred. Out of scope by the brief: the "closest valid target" / "haven't moved" families,
@@ -215,19 +302,26 @@ Reviewed by exception. The ones I am least sure of are marked **(flag)**.
 
 ## Final test counts
 
-Engine 4696 -> 4714 passed (1 skipped throughout); app 4229 -> 4236 passed.
+Engine 4696 -> 4714 (slices A-D) -> 4730 (review follow-up) passed, 1 skipped throughout; app 4229 -> 4236 passed.
 
 ## GUI hand-verify (owner)
 
-Only Immobile is visible before the #481 re-bake (D10); the rest is a post-#481 glance.
+Live now (catalog rules): Immobile and the Unpredictable / Unpredictable Fighter / Unpredictable Shooter texts. The
+supplement changes (Fragment / Obliterate / Reap, the renames, Versatile Expert, Mind Control, AoF Sergeant) reach play
+with the #481 re-bake (D10).
 
 - [ ] Cast Mind Control (or Seductive Invocation / Deep Hypnosis) at a Drop Pod: the Morale Test is shown, a failed
   test logs "... is Immobile (may not move or be moved) - it is not moved." and no move overlay opens.
-- [ ] Charge a Drop Pod: no pile-in, the melee resolves, the pod does not consolidate if it wins.
-- [ ] A Drop Pod still deploys normally and arrives from Ambush.
-- [ ] Rule hover / glossary shows the 3.6.1 Immobile sentence.
+- [ ] Charge a Drop Pod: the log says "... is Immobile (may not move or be moved) - it does not pile in.", the pod does
+  not move, and the melee resolves (the pod has no melee weapon, so it does not strike back). The "does not consolidate"
+  case is test-only: a shipped Drop Pod can never win a wipeout.
+- [ ] Activate a Wolf Drop Pod (Wolf Brothers / Wolf Prime Brothers, Wolfborn): no move is offered, no die is rolled, and Back at
+  the action menu still un-picks it.
+- [ ] A Drop Pod still deploys normally, arrives from Ambush, and its passengers disembark normally.
+- [ ] Rule hover / glossary shows the 3.6.1 Immobile sentence, and a unit with Unpredictable (Fighter / Shooter) shows
+  "... they get AP(+1) on their weapons, and on a 4-6 ...".
 - [ ] After #481: a Fragment / Obliterate / Reap weapon's save re-rolls take the 4s; the glossary shows Ignores Cover /
-  Ignores Regeneration and the 3.6.1 Unpredictable / Versatile Expert / Mind Control / AoF Sergeant texts.
+  Ignores Regeneration and the 3.6.1 Versatile Expert / Mind Control / AoF Sergeant texts.
 
 ## Outcome
 
