@@ -308,7 +308,7 @@
   "book": {
     "name": "High Elf Fleets",
     "faction": "High Elf Fleets",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "grimdark-future",
@@ -679,7 +679,7 @@
               },
               {
                 "id": "S344o9M3",
-                "label": "Burst Laser Carbine (18\u0022, A2, AP(3), Anti-Cover)",
+                "label": "Burst Laser Carbine (18\u0022, A2, AP(3), Ignores Cover)",
                 "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -692,7 +692,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       }
                     ]
                   }
@@ -756,7 +756,7 @@
               {
                 "id": "GABBCj8Qn3",
                 "label": "Scorcher Fusion-Axe (12\u0022, A1, AP(4), Deadly(3), Assault)",
-                "cost": 55,
+                "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2311,7 +2311,7 @@
                 "modelsGained": 0
               },
               {
-                "id": "47Awwe6fe6",
+                "id": "Ai0SlFboIr",
                 "label": "Assault Jetbike (Shard Pistol (12\u0022, A1, Assault, Fracture), Ancient Sword (A3, Rending), Fast, Strider, Tough(3))",
                 "cost": 105,
                 "costUnpriced": false,
@@ -2799,7 +2799,7 @@
               {
                 "id": "m6HtKFM8",
                 "label": "Psy-Marker (Piercing Spotter)",
-                "cost": 20,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2829,7 +2829,7 @@
         "baseModelCount": 5,
         "minModels": 5,
         "maxModels": 5,
-        "basePointCost": 110,
+        "basePointCost": 105,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -2881,7 +2881,7 @@
             "options": [
               {
                 "id": "OUpJ6et",
-                "label": "Gun Platform (Shard Cannon (24\u0022, A3, Anti-Cover, Fracture))",
+                "label": "Gun Platform (Shard Cannon (24\u0022, A3, Ignores Cover, Fracture))",
                 "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2894,7 +2894,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -2919,7 +2919,7 @@
                         "specialRules": [
                           {
                             "kind": "core",
-                            "name": "Anti-Cover"
+                            "name": "Ignores Cover"
                           },
                           {
                             "kind": "core",
@@ -3224,7 +3224,7 @@
               {
                 "id": "T0nK0hB",
                 "label": "Assault Flamer (6\u0022, A1, Blast(3), Reliable, Assault), Strike (A1)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3437,7 +3437,7 @@
               {
                 "id": "YoNqH",
                 "label": "Hologram Platform (Stealth Aura)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4169,7 +4169,7 @@
               {
                 "id": "rN8Bq_jL",
                 "label": "Psy-Marker (Piercing Spotter)",
-                "cost": 20,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4661,7 +4661,7 @@
               {
                 "id": "aafCOEmINF",
                 "label": "Burst Shred-Blaster Pistol (9\u0022, A3, Rending, Assault)",
-                "cost": 30,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4864,7 +4864,7 @@
               {
                 "id": "sjdvj",
                 "label": "Psy-Marker (Piercing Spotter)",
-                "cost": 20,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4894,7 +4894,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 125,
+        "basePointCost": 120,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -5025,7 +5025,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 175,
+        "basePointCost": 170,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -5120,7 +5120,7 @@
             "options": [
               {
                 "id": "YpkLio0",
-                "label": "Shard Cannon (24\u0022, A6, Anti-Cover, Fracture)",
+                "label": "Shard Cannon (24\u0022, A6, Ignores Cover, Fracture)",
                 "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5133,7 +5133,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5190,7 +5190,7 @@
               {
                 "id": "0rzxIIq_",
                 "label": "Psy-Marker (Piercing Spotter)",
-                "cost": 20,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -5391,7 +5391,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 245,
+        "basePointCost": 240,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.5748031,
@@ -5458,7 +5458,7 @@
               {
                 "id": "Ez4Us",
                 "label": "Elemental Cannon (9\u0022, A3, AP(4))",
-                "cost": 25,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5486,7 +5486,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 250,
+        "basePointCost": 245,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -5839,8 +5839,8 @@
             "options": [
               {
                 "id": "4Ppv0SJtPU",
-                "label": "Shard Cannon (24\u0022, A3, Anti-Cover, Fracture)",
-                "cost": 10,
+                "label": "Shard Cannon (24\u0022, A3, Ignores Cover, Fracture)",
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5852,7 +5852,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6049,7 +6049,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6155,7 +6155,7 @@
             "options": [
               {
                 "id": "SpMTFWvWWv",
-                "label": "2x Shard Cannon (24\u0022, A3, Anti-Cover, Fracture)",
+                "label": "2x Shard Cannon (24\u0022, A3, Ignores Cover, Fracture)",
                 "cost": 70,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -6168,7 +6168,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6376,7 +6376,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6393,7 +6393,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6675,7 +6675,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6902,7 +6902,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6919,7 +6919,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -7230,7 +7230,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 365,
+        "basePointCost": 360,
         "base": {
           "shape": "Circle",
           "diameterInches": 2.3622048,
@@ -7429,7 +7429,7 @@
             "options": [
               {
                 "id": "tTCixiuxgR",
-                "label": "Assault Shard Cannon (12\u0022, A3, Anti-Cover, Assault, Fracture)",
+                "label": "Assault Shard Cannon (12\u0022, A3, Ignores Cover, Assault, Fracture)",
                 "cost": 45,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -7442,7 +7442,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -7823,7 +7823,7 @@
               {
                 "id": "U6Ar8",
                 "label": "Hologram Field (Stealth)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -7955,7 +7955,7 @@
               },
               {
                 "id": "9CEWo3111H",
-                "label": "Titan Axe (A2, AP(4), Deadly(6), Anti-Regen), Titan Shield (Fortified)",
+                "label": "Titan Axe (A2, AP(4), Deadly(6), Ignores Regeneration), Titan Shield (Fortified)",
                 "cost": 60,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -7973,7 +7973,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -8061,7 +8061,7 @@
               },
               {
                 "id": "v-5-Zyz",
-                "label": "Dual Heavy Elemental Cannons (24\u0022, A4, AP(4), Deadly(6), Anti-Regen)",
+                "label": "Dual Heavy Elemental Cannons (24\u0022, A4, AP(4), Deadly(6), Ignores Regeneration)",
                 "cost": 245,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8079,7 +8079,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -8102,7 +8102,7 @@
             "options": [
               {
                 "id": "vv4TWBw",
-                "label": "Assault Shard Cannon (12\u0022, A3, Anti-Cover, Assault, Fracture)",
+                "label": "Assault Shard Cannon (12\u0022, A3, Ignores Cover, Assault, Fracture)",
                 "cost": 45,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8115,7 +8115,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -8229,7 +8229,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 835,
+        "basePointCost": 830,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -8311,7 +8311,7 @@
             "options": [
               {
                 "id": "_I85T",
-                "label": "Great Avatar (Elemental Gaze (12\u0022, A1, AP(4), Deadly(6), Anti-Regen, Assault))",
+                "label": "Great Avatar (Elemental Gaze (12\u0022, A1, AP(4), Deadly(6), Assault, Ignores Regeneration))",
                 "cost": 70,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8329,11 +8329,11 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Assault"
                       },
                       {
                         "kind": "core",
-                        "name": "Assault"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -8359,11 +8359,11 @@
                           },
                           {
                             "kind": "core",
-                            "name": "Anti-Regen"
+                            "name": "Assault"
                           },
                           {
                             "kind": "core",
-                            "name": "Assault"
+                            "name": "Ignores Regeneration"
                           }
                         ]
                       }
@@ -8417,7 +8417,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 250,
+        "basePointCost": 245,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -8540,7 +8540,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -8605,7 +8605,7 @@
               {
                 "id": "MHafNqSMKp",
                 "label": "Strafing Burst Lasers (15\u0022, A4, AP(3))",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8928,7 +8928,7 @@
         "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which gets Unwieldy on its weapons in melee once (next time the effect would apply)."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -8949,7 +8949,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -9413,7 +9413,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 280
+      "pointCost": 295
     },
     {
       "name": "Trasara Ioncrinius",
@@ -9837,7 +9837,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -9846,7 +9846,7 @@
           ]
         }
       ],
-      "pointCost": 275
+      "pointCost": 280
     },
     {
       "name": "Combat Walker",
@@ -9945,7 +9945,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -10041,7 +10041,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 175
+      "pointCost": 170
     },
     {
       "name": "Scorchers",
@@ -10087,7 +10087,7 @@
           ]
         }
       ],
-      "pointCost": 165
+      "pointCost": 160
     },
     {
       "name": "Strikers",
@@ -10419,7 +10419,7 @@
       "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which gets Unwieldy on its weapons in melee once (next time the effect would apply)."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -10440,7 +10440,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

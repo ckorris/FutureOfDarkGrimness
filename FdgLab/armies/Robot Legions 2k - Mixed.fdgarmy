@@ -144,7 +144,7 @@
   "book": {
     "name": "Robot Legions",
     "faction": "Robot Legions",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "grimdark-future",
@@ -715,7 +715,7 @@
               },
               {
                 "id": "K_yEcDR6p_",
-                "label": "Heavy Photon Cannon (36\u0022, A6, AP(1), Anti-Cover, Shatter), Hand Weapon (A2)",
+                "label": "Heavy Photon Cannon (36\u0022, A6, AP(1), Ignores Cover, Shatter), Hand Weapon (A2)",
                 "cost": 80,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -728,7 +728,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -1123,11 +1123,11 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Reliable"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Reliable"
               },
               {
                 "kind": "core",
@@ -1245,7 +1245,7 @@
               {
                 "id": "0EyLD5MpA0",
                 "label": "Technomancer Staff (A2, Spell Amplifier)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1754,7 +1754,7 @@
             "options": [
               {
                 "id": "YuOjy8R5",
-                "label": "Burst Transonic Carbine (18\u0022, A3, Anti-Cover, Surge)",
+                "label": "Burst Transonic Carbine (18\u0022, A3, Ignores Cover, Surge)",
                 "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1767,7 +1767,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -1783,7 +1783,7 @@
               {
                 "id": "LVaIAbMl",
                 "label": "Burst Photon Gun (18\u0022, A3, AP(1), Shatter)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1955,7 +1955,7 @@
         "baseModelCount": 5,
         "minModels": 5,
         "maxModels": 5,
-        "basePointCost": 85,
+        "basePointCost": 80,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.2598425,
@@ -2519,15 +2519,19 @@
         },
         "weapons": [
           {
-            "name": "Photon Rifle",
+            "name": "Transonic Carbine",
             "quantity": 5,
-            "rangeInches": 24,
+            "rangeInches": 18,
             "attacks": 1,
             "armorPenetration": 0,
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Shatter"
+                "name": "Ignores Cover"
+              },
+              {
+                "kind": "core",
+                "name": "Surge"
               }
             ]
           },
@@ -2554,11 +2558,11 @@
         "sections": [
           {
             "id": "Lo_uRxc",
-            "label": "Replace all Photon Rifles",
+            "label": "Replace all Transonic Carbines",
             "variant": "Replace",
             "affects": "All",
             "targets": [
-              "Photon Rifles"
+              "Transonic Carbines"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -2566,24 +2570,20 @@
             "options": [
               {
                 "id": "4wl6uX1",
-                "label": "Transonic Carbine (18\u0022, A1, Anti-Cover, Surge)",
+                "label": "Photon Rifle (24\u0022, A1, Shatter)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Transonic Carbine",
+                    "name": "Photon Rifle",
                     "quantity": 1,
-                    "rangeInches": 18,
+                    "rangeInches": 24,
                     "attacks": 1,
                     "armorPenetration": 0,
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
-                      },
-                      {
-                        "kind": "core",
-                        "name": "Surge"
+                        "name": "Shatter"
                       }
                     ]
                   }
@@ -2596,11 +2596,11 @@
           },
           {
             "id": "NHLW-EMY",
-            "label": "Replace one Photon Rifle",
+            "label": "Replace one Transonic Carbine",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Photon Rifle"
+              "Transonic Carbine"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -2686,7 +2686,7 @@
               },
               {
                 "id": "xHvW7RUeDO",
-                "label": "Heavy Photon Cannon (36\u0022, A3, AP(1), Anti-Cover, Shatter)",
+                "label": "Heavy Photon Cannon (36\u0022, A3, AP(1), Ignores Cover, Shatter)",
                 "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2699,7 +2699,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -2733,19 +2733,20 @@
         },
         "weapons": [
           {
-            "name": "Reaper Sniper Rifle",
+            "name": "Spark-Sniper Carbine",
             "quantity": 3,
-            "rangeInches": 30,
+            "rangeInches": 18,
             "attacks": 1,
-            "armorPenetration": 1,
+            "armorPenetration": 0,
             "specialRules": [
               {
-                "kind": "core",
-                "name": "Reliable"
+                "kind": "coreNumeric",
+                "name": "Blast",
+                "numericValue": 3
               },
               {
                 "kind": "core",
-                "name": "Takedown"
+                "name": "Reliable"
               }
             ]
           },
@@ -2772,11 +2773,11 @@
         "sections": [
           {
             "id": "2SR2puvaRx",
-            "label": "Replace all Reaper Sniper Rifles",
+            "label": "Replace all Spark-Sniper Carbines",
             "variant": "Replace",
             "affects": "All",
             "targets": [
-              "Reaper Sniper Rifles"
+              "Spark-Sniper Carbines"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -2784,25 +2785,24 @@
             "options": [
               {
                 "id": "jBn-x7cGba",
-                "label": "Spark-Sniper Carbine (18\u0022, A1, Blast(3), Reliable)",
+                "label": "Reaper Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Spark-Sniper Carbine",
+                    "name": "Reaper Sniper Rifle",
                     "quantity": 1,
-                    "rangeInches": 18,
+                    "rangeInches": 30,
                     "attacks": 1,
-                    "armorPenetration": 0,
+                    "armorPenetration": 1,
                     "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Blast",
-                        "numericValue": 3
-                      },
                       {
                         "kind": "core",
                         "name": "Reliable"
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Takedown"
                       }
                     ]
                   }
@@ -2951,7 +2951,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 180,
+        "basePointCost": 175,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.5748031,
@@ -3513,7 +3513,7 @@
               {
                 "id": "uNweomjyVd",
                 "label": "Fusion Ray (18\u0022, A1, AP(4), Deadly(3)), Strike (A1)",
-                "cost": 100,
+                "cost": 90,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3703,8 +3703,8 @@
               },
               {
                 "id": "xh9Q6-zWwe",
-                "label": "Heavy Fusion Ray (18\u0022, A1, AP(4), Deadly(6), Anti-Regen)",
-                "cost": 25,
+                "label": "Heavy Fusion Ray (18\u0022, A1, AP(4), Deadly(6), Ignores Regeneration)",
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3721,7 +3721,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -3732,7 +3732,7 @@
               },
               {
                 "id": "3G2M1",
-                "label": "Heavy Photon Cannon (36\u0022, A6, AP(1), Anti-Cover, Shatter)",
+                "label": "Heavy Photon Cannon (36\u0022, A6, AP(1), Ignores Cover, Shatter)",
                 "cost": 75,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -3745,7 +3745,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4071,8 +4071,8 @@
             "options": [
               {
                 "id": "uKlvHaMCx-",
-                "label": "Burst Transonic Carbine (18\u0022, A3, Anti-Cover, Surge)",
-                "cost": 30,
+                "label": "Burst Transonic Carbine (18\u0022, A3, Ignores Cover, Surge)",
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4084,7 +4084,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4100,7 +4100,7 @@
               {
                 "id": "MA2pB-p",
                 "label": "Burst Photon Gun (18\u0022, A3, AP(1), Shatter)",
-                "cost": 45,
+                "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4496,7 +4496,7 @@
               },
               {
                 "id": "5rbjt",
-                "label": "Heavy Photon Cannon (36\u0022, A6, AP(1), Anti-Cover, Shatter)",
+                "label": "Heavy Photon Cannon (36\u0022, A6, AP(1), Ignores Cover, Shatter)",
                 "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4509,7 +4509,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4685,7 +4685,7 @@
               },
               {
                 "id": "1T7Emi0jCZ",
-                "label": "Dueling Transonic Pistols (9\u0022, A9, Anti-Cover, Assault, Surge)",
+                "label": "Dueling Transonic Pistols (9\u0022, A9, Ignores Cover, Assault, Surge)",
                 "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4698,7 +4698,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4717,7 +4717,7 @@
               },
               {
                 "id": "LhAB4fgngc",
-                "label": "Hunting Transonic Pistols (15\u0022, A9, Anti-Cover, Assault, Surge)",
+                "label": "Hunting Transonic Pistols (15\u0022, A9, Ignores Cover, Assault, Surge)",
                 "cost": 70,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4730,7 +4730,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4792,7 +4792,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 185,
+        "basePointCost": 180,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -4952,7 +4952,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 300,
+        "basePointCost": 295,
         "base": {
           "shape": "Circle",
           "diameterInches": 2.3622048,
@@ -4961,7 +4961,7 @@
         },
         "weapons": [
           {
-            "name": "Transonic Cannon",
+            "name": "Heavy Transonic Cannon",
             "quantity": 1,
             "rangeInches": 30,
             "attacks": 9,
@@ -4969,7 +4969,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -5026,78 +5026,12 @@
         "items": [],
         "sections": [
           {
-            "id": "D19xqmU",
-            "label": "Replace Radium Ray",
-            "variant": "Replace",
-            "affects": "One",
-            "targets": [
-              "Radium Ray"
-            ],
-            "maxApplications": 0,
-            "minPicks": 0,
-            "maxPicks": 1,
-            "options": [
-              {
-                "id": "ysN0D",
-                "label": "Transonic Cannon (30\u0022, A3, Anti-Cover, Surge)",
-                "cost": 5,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Transonic Cannon",
-                    "quantity": 1,
-                    "rangeInches": 30,
-                    "attacks": 3,
-                    "armorPenetration": 0,
-                    "specialRules": [
-                      {
-                        "kind": "core",
-                        "name": "Anti-Cover"
-                      },
-                      {
-                        "kind": "core",
-                        "name": "Surge"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "mleTL7p",
-                "label": "Photon Cannon (30\u0022, A3, AP(1), Shatter)",
-                "cost": 15,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Photon Cannon",
-                    "quantity": 1,
-                    "rangeInches": 30,
-                    "attacks": 3,
-                    "armorPenetration": 1,
-                    "specialRules": [
-                      {
-                        "kind": "core",
-                        "name": "Shatter"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              }
-            ]
-          },
-          {
             "id": "j875wB3",
-            "label": "Replace Transonic Cannon",
+            "label": "Replace Heavy Transonic Cannon",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Transonic Cannon"
+              "Heavy Transonic Cannon"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -5106,7 +5040,7 @@
               {
                 "id": "O55As",
                 "label": "Overseer Pilot (Burst Photon Gun (18\u0022, A9, AP(1), Shatter), Swift Buff)",
-                "cost": 15,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5170,6 +5104,72 @@
                         "kind": "core",
                         "name": "Indirect"
                       },
+                      {
+                        "kind": "core",
+                        "name": "Shatter"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              }
+            ]
+          },
+          {
+            "id": "D19xqmU",
+            "label": "Replace Radium Ray",
+            "variant": "Replace",
+            "affects": "One",
+            "targets": [
+              "Radium Ray"
+            ],
+            "maxApplications": 0,
+            "minPicks": 0,
+            "maxPicks": 1,
+            "options": [
+              {
+                "id": "ysN0D",
+                "label": "Transonic Cannon (30\u0022, A3, Ignores Cover, Surge)",
+                "cost": 10,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Transonic Cannon",
+                    "quantity": 1,
+                    "rangeInches": 30,
+                    "attacks": 3,
+                    "armorPenetration": 0,
+                    "specialRules": [
+                      {
+                        "kind": "core",
+                        "name": "Ignores Cover"
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Surge"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
+                "id": "mleTL7p",
+                "label": "Photon Cannon (30\u0022, A3, AP(1), Shatter)",
+                "cost": 20,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Photon Cannon",
+                    "quantity": 1,
+                    "rangeInches": 30,
+                    "attacks": 3,
+                    "armorPenetration": 1,
+                    "specialRules": [
                       {
                         "kind": "core",
                         "name": "Shatter"
@@ -5434,7 +5434,7 @@
               {
                 "id": "xMAqzpZGbw",
                 "label": "Uranium Blaster (18\u0022, A2, AP(1), Blast(3))",
-                "cost": 5,
+                "cost": 0,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5459,7 +5459,7 @@
               {
                 "id": "MEdz-w1",
                 "label": "Radium Ray (18\u0022, A4, AP(3), Unstoppable)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5629,7 +5629,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 470,
+        "basePointCost": 460,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -5651,7 +5651,7 @@
               },
               {
                 "kind": "core",
-                "name": "Anti-Regen"
+                "name": "Ignores Regeneration"
               }
             ]
           },
@@ -5701,7 +5701,7 @@
               {
                 "id": "NYSw1",
                 "label": "Linked Heavy Plasma Ray Cannon (30\u0022, A2, AP(3), Blast(6))",
-                "cost": 5,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5726,7 +5726,7 @@
               {
                 "id": "xip22",
                 "label": "Linked Radium Autocannon (30\u0022, A12, AP(1))",
-                "cost": 20,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5744,8 +5744,8 @@
               },
               {
                 "id": "fxqRj",
-                "label": "Linked Heavy Photon Cannon (36\u0022, A12, AP(1), Anti-Cover, Shatter)",
-                "cost": 100,
+                "label": "Linked Heavy Photon Cannon (36\u0022, A12, AP(1), Ignores Cover, Shatter)",
+                "cost": 110,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5757,7 +5757,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5858,7 +5858,7 @@
               {
                 "id": "Ha0VAbb-Mf",
                 "label": "Wraith Strike (A8, Rending)",
-                "cost": 15,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5961,7 +5961,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 760,
+        "basePointCost": 755,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -5992,7 +5992,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6188,7 +6188,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 755,
+        "basePointCost": 750,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -6395,25 +6395,25 @@
         },
         "weapons": [
           {
-            "name": "Great Wraith Strike",
-            "quantity": 1,
-            "rangeInches": 0,
-            "attacks": 6,
-            "armorPenetration": 0,
-            "specialRules": [
-              {
-                "kind": "core",
-                "name": "Rending"
-              }
-            ]
-          },
-          {
             "name": "Stomp",
             "quantity": 1,
             "rangeInches": 0,
             "attacks": 6,
             "armorPenetration": 2,
             "specialRules": []
+          },
+          {
+            "name": "Wraith Staff",
+            "quantity": 1,
+            "rangeInches": 0,
+            "attacks": 4,
+            "armorPenetration": 0,
+            "specialRules": [
+              {
+                "kind": "core",
+                "name": "Spell Amplifier"
+              }
+            ]
           },
           {
             "name": "Dual Seer Swords",
@@ -6484,11 +6484,11 @@
         "sections": [
           {
             "id": "spz5x_WVeM",
-            "label": "Replace Great Wraith Strike",
+            "label": "Replace Wraith Staff",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Great Wraith Strike"
+              "Wraith Staff"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -6496,20 +6496,20 @@
             "options": [
               {
                 "id": "Tz_HUU92wh",
-                "label": "Wraith Staff (A4, Spell Amplifier)",
+                "label": "Great Wraith Strike (A6, Rending)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Wraith Staff",
+                    "name": "Great Wraith Strike",
                     "quantity": 1,
                     "rangeInches": 0,
-                    "attacks": 4,
+                    "attacks": 6,
                     "armorPenetration": 0,
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Spell Amplifier"
+                        "name": "Rending"
                       }
                     ]
                   }
@@ -6666,7 +6666,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 250,
+        "basePointCost": 245,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -6683,7 +6683,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6809,7 +6809,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 265,
+        "basePointCost": 260,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -6826,7 +6826,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -7784,7 +7784,7 @@
         "description": "This model and its unit get No Retreat."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -7805,7 +7805,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -8301,7 +8301,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 170
+      "pointCost": 160
     },
     {
       "name": "Eternals",
@@ -8328,16 +8328,19 @@
       ],
       "weapons": [
         {
-          "name": "Photon Rifle",
+          "name": "Transonic Carbine",
           "quantity": 5,
-          "rangeInches": 24,
+          "rangeInches": 18,
           "attacks": 1,
           "armorPenetration": 0,
-          "effectSet": "laser-beam",
           "specialRules": [
             {
               "kind": "core",
-              "name": "Shatter"
+              "name": "Ignores Cover"
+            },
+            {
+              "kind": "core",
+              "name": "Surge"
             }
           ]
         },
@@ -8502,7 +8505,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 805
+      "pointCost": 800
     },
     {
       "name": "Flesh-Eaters",
@@ -9198,7 +9201,7 @@
       "description": "This model and its unit get No Retreat."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -9219,7 +9222,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

@@ -235,7 +235,7 @@
   "book": {
     "name": "Eternal Dynasty",
     "faction": "Eternal Dynasty",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "grimdark-future",
@@ -530,7 +530,7 @@
               {
                 "id": "e1t2rSi",
                 "label": "Dual Shredder-Fists (18\u0022, A6, Rending)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -543,6 +543,35 @@
                       {
                         "kind": "core",
                         "name": "Rending"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
+                "id": "oQHii",
+                "label": "Dual Missile-Fists (18\u0022, A2, AP(2), Deadly(3), Unstoppable)",
+                "cost": 35,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Dual Missile-Fists",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 2,
+                    "armorPenetration": 2,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Unstoppable"
                       }
                     ]
                   }
@@ -577,38 +606,9 @@
                 "modelsGained": 0
               },
               {
-                "id": "oQHii",
-                "label": "Dual Missile-Fists (18\u0022, A2, AP(2), Deadly(3), Unstoppable)",
-                "cost": 45,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Dual Missile-Fists",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 2,
-                    "armorPenetration": 2,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 3
-                      },
-                      {
-                        "kind": "core",
-                        "name": "Unstoppable"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
                 "id": "eR1qHmr",
                 "label": "Dual Plasma-Fists (18\u0022, A6, AP(2))",
-                "cost": 55,
+                "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -849,7 +849,7 @@
               {
                 "id": "eZc7qKDwPT",
                 "label": "Sergeant (Piercing Marksman Aura)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1063,7 +1063,7 @@
             "options": [
               {
                 "id": "veDH8Xvi_H",
-                "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault), Hand Weapon (A3)",
+                "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault), Hand Weapon (A3)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1076,11 +1076,11 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Reliable"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Reliable"
                       },
                       {
                         "kind": "core",
@@ -1104,7 +1104,7 @@
               {
                 "id": "KL4T-azy5I",
                 "label": "Burst Carbine (18\u0022, A4), Hand Weapon (A1)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1157,7 +1157,7 @@
               },
               {
                 "id": "Sir4tLvasr",
-                "label": "Spear-Flame (6\u0022, A1, Reliable, Anti-Cover, Assault), Royal Spear (A3, AP(1), Surge)",
+                "label": "Spear-Flame (6\u0022, A1, Ignores Cover, Reliable, Assault), Royal Spear (A3, AP(1), Surge)",
                 "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1170,11 +1170,11 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Reliable"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Reliable"
                       },
                       {
                         "kind": "core",
@@ -1787,7 +1787,7 @@
               {
                 "id": "mKMzc",
                 "label": "Sergeant (Piercing Marksman Aura)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1890,11 +1890,11 @@
         },
         "weapons": [
           {
-            "name": "Long Rifle",
+            "name": "Carbine",
             "quantity": 5,
-            "rangeInches": 30,
-            "attacks": 1,
-            "armorPenetration": 1,
+            "rangeInches": 18,
+            "attacks": 2,
+            "armorPenetration": 0,
             "specialRules": []
           },
           {
@@ -1924,27 +1924,6 @@
             "minPicks": 0,
             "maxPicks": 1,
             "options": [
-              {
-                "id": "LA6wLd5",
-                "label": "Energy Drone (Anti-Cover Aura)",
-                "cost": 5,
-                "costUnpriced": false,
-                "weaponsGained": [],
-                "rulesGained": [],
-                "itemsGained": [
-                  {
-                    "name": "Energy Drone",
-                    "quantity": 1,
-                    "rules": [
-                      {
-                        "kind": "core",
-                        "name": "Anti-Cover Aura"
-                      }
-                    ]
-                  }
-                ],
-                "modelsGained": 0
-              },
               {
                 "id": "xiu4bVs",
                 "label": "Attack Drone (Drone Laser Gun (18\u0022, A1, AP(3), Limited))",
@@ -2044,9 +2023,30 @@
                 "modelsGained": 0
               },
               {
+                "id": "LA6wLd5",
+                "label": "Energy Drone (Ignores Cover Aura)",
+                "cost": 10,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Energy Drone",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Ignores Cover Aura"
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              },
+              {
                 "id": "US-KuV2",
                 "label": "Shield Drone (Stealth Aura)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2068,11 +2068,11 @@
           },
           {
             "id": "XNbIM2s",
-            "label": "Replace all Long Rifles",
+            "label": "Replace all Carbines",
             "variant": "Replace",
             "affects": "All",
             "targets": [
-              "Long Rifles"
+              "Carbines"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -2080,16 +2080,16 @@
             "options": [
               {
                 "id": "prDG6tH",
-                "label": "Carbine (18\u0022, A2)",
+                "label": "Long Rifle (30\u0022, A1, AP(1))",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Carbine",
+                    "name": "Long Rifle",
                     "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 2,
-                    "armorPenetration": 0,
+                    "rangeInches": 30,
+                    "attacks": 1,
+                    "armorPenetration": 1,
                     "specialRules": []
                   }
                 ],
@@ -2120,11 +2120,11 @@
           },
           {
             "id": "1lkVLBV",
-            "label": "Replace one Long Rifle",
+            "label": "Replace one Carbine",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Long Rifle"
+              "Carbine"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -2234,58 +2234,9 @@
                 "modelsGained": 0
               },
               {
-                "id": "4qMNiYP",
-                "label": "Shredder Rifle (18\u0022, A3, Rending)",
-                "cost": 20,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Shredder Rifle",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 3,
-                    "armorPenetration": 0,
-                    "specialRules": [
-                      {
-                        "kind": "core",
-                        "name": "Rending"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "D38XYVt",
-                "label": "Fusion Rifle (12\u0022, A1, AP(4), Deadly(3))",
-                "cost": 20,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Fusion Rifle",
-                    "quantity": 1,
-                    "rangeInches": 12,
-                    "attacks": 1,
-                    "armorPenetration": 4,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 3
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
                 "id": "qstLI",
                 "label": "Shishi Turret (Missile Salvo (18\u0022, A1, AP(2), Deadly(3), Unstoppable))",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2336,16 +2287,65 @@
                   }
                 ],
                 "modelsGained": 0
+              },
+              {
+                "id": "4qMNiYP",
+                "label": "Shredder Rifle (18\u0022, A3, Rending)",
+                "cost": 20,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Shredder Rifle",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 3,
+                    "armorPenetration": 0,
+                    "specialRules": [
+                      {
+                        "kind": "core",
+                        "name": "Rending"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
+                "id": "D38XYVt",
+                "label": "Fusion Rifle (12\u0022, A1, AP(4), Deadly(3))",
+                "cost": 20,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Fusion Rifle",
+                    "quantity": 1,
+                    "rangeInches": 12,
+                    "attacks": 1,
+                    "armorPenetration": 4,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
               }
             ]
           },
           {
             "id": "DrAvvDnP",
-            "label": "Replace one Long Rifle and Strike",
+            "label": "Replace one Carbine and Strike",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Long Rifle",
+              "Carbine",
               "Strike"
             ],
             "maxApplications": 0,
@@ -2566,11 +2566,11 @@
         },
         "weapons": [
           {
-            "name": "Long Rifle",
+            "name": "Carbine",
             "quantity": 5,
-            "rangeInches": 30,
-            "attacks": 1,
-            "armorPenetration": 1,
+            "rangeInches": 18,
+            "attacks": 2,
+            "armorPenetration": 0,
             "specialRules": []
           },
           {
@@ -2604,27 +2604,6 @@
             "minPicks": 0,
             "maxPicks": 1,
             "options": [
-              {
-                "id": "LA6wLd5",
-                "label": "Energy Drone (Anti-Cover Aura)",
-                "cost": 5,
-                "costUnpriced": false,
-                "weaponsGained": [],
-                "rulesGained": [],
-                "itemsGained": [
-                  {
-                    "name": "Energy Drone",
-                    "quantity": 1,
-                    "rules": [
-                      {
-                        "kind": "core",
-                        "name": "Anti-Cover Aura"
-                      }
-                    ]
-                  }
-                ],
-                "modelsGained": 0
-              },
               {
                 "id": "xiu4bVs",
                 "label": "Attack Drone (Drone Laser Gun (18\u0022, A1, AP(3), Limited))",
@@ -2724,9 +2703,30 @@
                 "modelsGained": 0
               },
               {
+                "id": "LA6wLd5",
+                "label": "Energy Drone (Ignores Cover Aura)",
+                "cost": 10,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Energy Drone",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Ignores Cover Aura"
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              },
+              {
                 "id": "US-KuV2",
                 "label": "Shield Drone (Stealth Aura)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2748,11 +2748,11 @@
           },
           {
             "id": "s-evu7d",
-            "label": "Replace all Long Rifles",
+            "label": "Replace all Carbines",
             "variant": "Replace",
             "affects": "All",
             "targets": [
-              "Long Rifles"
+              "Carbines"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -2760,16 +2760,16 @@
             "options": [
               {
                 "id": "xIaJd",
-                "label": "Carbine (18\u0022, A2)",
+                "label": "Long Rifle (30\u0022, A1, AP(1))",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Carbine",
+                    "name": "Long Rifle",
                     "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 2,
-                    "armorPenetration": 0,
+                    "rangeInches": 30,
+                    "attacks": 1,
+                    "armorPenetration": 1,
                     "specialRules": []
                   }
                 ],
@@ -2781,11 +2781,11 @@
           },
           {
             "id": "_JowWxq",
-            "label": "Replace one Long Rifle",
+            "label": "Replace one Carbine",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Long Rifle"
+              "Carbine"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -2821,8 +2821,8 @@
               },
               {
                 "id": "gTZ_Mmv",
-                "label": "Energy Rifle (30\u0022, A1, AP(4), Anti-Cover)",
-                "cost": 10,
+                "label": "Energy Rifle (30\u0022, A1, AP(4), Ignores Cover)",
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2834,7 +2834,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       }
                     ]
                   }
@@ -3101,11 +3101,11 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Reliable"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Reliable"
               },
               {
                 "kind": "core",
@@ -3300,7 +3300,7 @@
         "baseModelCount": 5,
         "minModels": 5,
         "maxModels": 5,
-        "basePointCost": 100,
+        "basePointCost": 95,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -3357,7 +3357,7 @@
               {
                 "id": "3azpCi9geA",
                 "label": "Drone Laser Gun (18\u0022, A1, AP(3))",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3610,7 +3610,7 @@
               {
                 "id": "Lil9NHsvqG",
                 "label": "Dual Shredder-Fists (18\u0022, A3, Rending)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3688,7 +3688,7 @@
               {
                 "id": "mmBoHwNVK5",
                 "label": "Dual Plasma-Fists (18\u0022, A3, AP(2))",
-                "cost": 30,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4346,8 +4346,8 @@
               },
               {
                 "id": "0sPFVwxL",
-                "label": "Hull Laser Gun (18\u0022, A4, AP(3), Anti-Cover)",
-                "cost": 35,
+                "label": "Hull Laser Gun (18\u0022, A4, AP(3), Ignores Cover)",
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4359,7 +4359,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       }
                     ]
                   }
@@ -4371,7 +4371,7 @@
               {
                 "id": "OJCec0pW",
                 "label": "Hull Auto-Shredder (18\u0022, A6, Rending)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4462,7 +4462,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 200,
+        "basePointCost": 195,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -4479,7 +4479,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               }
             ]
           },
@@ -4492,7 +4492,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               }
             ]
           },
@@ -4546,7 +4546,7 @@
               {
                 "id": "uw5E9tU",
                 "label": "Linked Heavy Laser Gun (18\u0022, A2, AP(3), Deadly(3))",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4571,7 +4571,7 @@
               {
                 "id": "6nA4JpS2vm",
                 "label": "Linked Heavy Starjade Laser (24\u0022, A2, AP(2), Deadly(3), Destructive)",
-                "cost": 25,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4600,7 +4600,7 @@
               {
                 "id": "QCrah_BR5Q",
                 "label": "Linked Starjade Laser Array (24\u0022, A6, AP(2), Destructive)",
-                "cost": 45,
+                "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4638,7 +4638,7 @@
               {
                 "id": "p-UfcIL-Jw",
                 "label": "Hull Assault Heavy Flamer (6\u0022, A1, AP(1), Blast(3), Reliable, Assault)",
-                "cost": 5,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4669,21 +4669,21 @@
                 "modelsGained": 0
               },
               {
-                "id": "u8W0xuep",
-                "label": "Hull Assault Auto-Shredder (9\u0022, A3, Rending, Assault)",
+                "id": "JXmDRux4zU",
+                "label": "Hull Assault Laser Gun (9\u0022, A2, AP(3), Ignores Cover, Assault)",
                 "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Hull Assault Auto-Shredder",
+                    "name": "Hull Assault Laser Gun",
                     "quantity": 1,
                     "rangeInches": 9,
-                    "attacks": 3,
-                    "armorPenetration": 0,
+                    "attacks": 2,
+                    "armorPenetration": 3,
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Rending"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4697,21 +4697,21 @@
                 "modelsGained": 0
               },
               {
-                "id": "JXmDRux4zU",
-                "label": "Hull Assault Laser Gun (9\u0022, A2, AP(3), Anti-Cover, Assault)",
-                "cost": 10,
+                "id": "u8W0xuep",
+                "label": "Hull Assault Auto-Shredder (9\u0022, A3, Rending, Assault)",
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Hull Assault Laser Gun",
+                    "name": "Hull Assault Auto-Shredder",
                     "quantity": 1,
                     "rangeInches": 9,
-                    "attacks": 2,
-                    "armorPenetration": 3,
+                    "attacks": 3,
+                    "armorPenetration": 0,
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Rending"
                       },
                       {
                         "kind": "core",
@@ -4767,7 +4767,7 @@
               {
                 "id": "38q2S0k2",
                 "label": "Targeting Beam (Increased Shooting Range Mark)",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4995,7 +4995,7 @@
             "options": [
               {
                 "id": "81mrVzAh",
-                "label": "Hull Laser Gun (18\u0022, A2, AP(3), Anti-Cover)",
+                "label": "Hull Laser Gun (18\u0022, A2, AP(3), Ignores Cover)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5008,7 +5008,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       }
                     ]
                   }
@@ -5147,7 +5147,7 @@
             "options": [
               {
                 "id": "2S6hdEyhW5",
-                "label": "Laser Gun Mount (9\u0022, A2, AP(3), Limited, Anti-Cover, Assault)",
+                "label": "Laser Gun Mount (9\u0022, A2, AP(3), Ignores Cover, Limited, Assault)",
                 "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5160,11 +5160,11 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Limited"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Limited"
                       },
                       {
                         "kind": "core",
@@ -5351,7 +5351,7 @@
               {
                 "id": "LovJW_gM",
                 "label": "Targeting Beam (Increased Shooting Range Mark)",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -5447,6 +5447,35 @@
             "maxPicks": 1,
             "options": [
               {
+                "id": "ieoGrU4BKe",
+                "label": "Heavy Missile-Swarm Launcher (18\u0022, A2, AP(3), Deadly(6), Unstoppable)",
+                "cost": 30,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Heavy Missile-Swarm Launcher",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 2,
+                    "armorPenetration": 3,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 6
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Unstoppable"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "__gmQ",
                 "label": "Heavy Rocket-Swarm Launcher (24\u0022, A2, AP(1), Blast(6), Indirect)",
                 "cost": 40,
@@ -5492,35 +5521,6 @@
                         "kind": "coreNumeric",
                         "name": "Blast",
                         "numericValue": 6
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "ieoGrU4BKe",
-                "label": "Heavy Missile-Swarm Launcher (18\u0022, A2, AP(3), Deadly(6), Unstoppable)",
-                "cost": 45,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Heavy Missile-Swarm Launcher",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 2,
-                    "armorPenetration": 3,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 6
-                      },
-                      {
-                        "kind": "core",
-                        "name": "Unstoppable"
                       }
                     ]
                   }
@@ -5760,7 +5760,7 @@
               {
                 "id": "UEt81Wo",
                 "label": "Titan Plasma Arm-Gun (18\u0022, A3, AP(2), Blast(6))",
-                "cost": 20,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5785,7 +5785,7 @@
               {
                 "id": "QNj4c6l",
                 "label": "Titan Shredder Arm-Gun (18\u0022, A18, Rending)",
-                "cost": 75,
+                "cost": 60,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5809,7 +5809,7 @@
               {
                 "id": "E27jCOs",
                 "label": "Titan Laser Arm-Gun (18\u0022, A3, AP(4), Deadly(6))",
-                "cost": 95,
+                "cost": 80,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5976,7 +5976,7 @@
             "options": [
               {
                 "id": "CO5FnQII-H",
-                "label": "Eye Laser Gun (9\u0022, A2, AP(3), Anti-Cover, Assault)",
+                "label": "Eye Laser Gun (9\u0022, A2, AP(3), Ignores Cover, Assault)",
                 "cost": 55,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5989,7 +5989,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6167,7 +6167,7 @@
               {
                 "id": "cxVw9Ds",
                 "label": "Missile Salvo (18\u0022, A2, AP(2), Deadly(3), Unstoppable)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6383,7 +6383,7 @@
               },
               {
                 "id": "MIG4v0l_xV",
-                "label": "Jade Claws (A2, AP(4), Deadly(6), Anti-Regen)",
+                "label": "Jade Claws (A2, AP(4), Deadly(6), Ignores Regeneration)",
                 "cost": 45,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -6401,7 +6401,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -6829,7 +6829,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 110,
+        "basePointCost": 115,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.5748031,
@@ -7245,7 +7245,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(\u002B1) when attacking, or get \u002B1 to hit rolls when attacking."
+        "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(\u002B1) on their weapons, or get \u002B1 to hit rolls."
       },
       {
         "name": "Bounding",
@@ -7434,7 +7434,7 @@
         "description": "When this unit is fully destroyed, place as many Vengeance tokens on the unit that destroyed it as models with this rule in this unit at the beginning of the game. Friendly units get \u002BX to hit rolls when attacking that unit, where X is the number of tokens on it."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -7455,7 +7455,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Cover Aura",
+        "name": "Ignores Cover Aura",
         "passive": [
           {
             "hookID": "Lifecycle_OnUnitCreated",
@@ -7464,7 +7464,7 @@
             },
             "effect": {
               "kind": "aura",
-              "ruleName": "Anti-Cover when Shooting"
+              "ruleName": "Ignores Cover when Shooting"
             },
             "lifetime": "UntilEndOfGame",
             "seat": "Actor"
@@ -7474,10 +7474,10 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "This model and its unit get Anti-Cover on its weapons when shooting."
+        "description": "This model and its unit get Ignores Cover on its weapons when shooting."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -7616,7 +7616,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "AP(\u002B1) when attacking, for this activation."
+        "description": "AP(\u002B1) on their weapons, for this activation."
       },
       {
         "name": "Versatile Expert (Precision)",
@@ -7639,7 +7639,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "\u002B1 to hit rolls when attacking, for this activation."
+        "description": "\u002B1 to hit rolls, for this activation."
       },
       {
         "name": "Piercing Marksman",
@@ -7681,7 +7681,7 @@
         "description": "When shooting at enemies over 9\u0022 away, this model\u0027s weapons get AP(\u002B1)."
       },
       {
-        "name": "Anti-Cover when Shooting",
+        "name": "Ignores Cover when Shooting",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -7699,7 +7699,7 @@
         "scope": "Weapon",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "This model gets Anti-Cover on its weapons when shooting."
+        "description": "This model gets Ignores Cover on its weapons when shooting."
       }
     ],
     "spells": [
@@ -7905,11 +7905,11 @@
       ],
       "weapons": [
         {
-          "name": "Long Rifle",
+          "name": "Carbine",
           "quantity": 7,
-          "rangeInches": 30,
-          "attacks": 1,
-          "armorPenetration": 1,
+          "rangeInches": 18,
+          "attacks": 2,
+          "armorPenetration": 0,
           "specialRules": []
         },
         {
@@ -8030,11 +8030,11 @@
       ],
       "weapons": [
         {
-          "name": "Long Rifle",
+          "name": "Carbine",
           "quantity": 7,
-          "rangeInches": 30,
-          "attacks": 1,
-          "armorPenetration": 1,
+          "rangeInches": 18,
+          "attacks": 2,
+          "armorPenetration": 0,
           "specialRules": []
         },
         {
@@ -8440,7 +8440,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             }
           ]
         }
@@ -8540,11 +8540,11 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Reliable"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Reliable"
             },
             {
               "kind": "core",
@@ -8782,7 +8782,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(\u002B1) when attacking, or get \u002B1 to hit rolls when attacking."
+      "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(\u002B1) on their weapons, or get \u002B1 to hit rolls."
     },
     {
       "name": "Bounding",
@@ -8971,7 +8971,7 @@
       "description": "When this unit is fully destroyed, place as many Vengeance tokens on the unit that destroyed it as models with this rule in this unit at the beginning of the game. Friendly units get \u002BX to hit rolls when attacking that unit, where X is the number of tokens on it."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -8992,7 +8992,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Cover Aura",
+      "name": "Ignores Cover Aura",
       "passive": [
         {
           "hookID": "Lifecycle_OnUnitCreated",
@@ -9001,7 +9001,7 @@
           },
           "effect": {
             "kind": "aura",
-            "ruleName": "Anti-Cover when Shooting"
+            "ruleName": "Ignores Cover when Shooting"
           },
           "lifetime": "UntilEndOfGame",
           "seat": "Actor"
@@ -9011,10 +9011,10 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model and its unit get Anti-Cover on its weapons when shooting."
+      "description": "This model and its unit get Ignores Cover on its weapons when shooting."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -9153,7 +9153,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "AP(\u002B1) when attacking, for this activation."
+      "description": "AP(\u002B1) on their weapons, for this activation."
     },
     {
       "name": "Versatile Expert (Precision)",
@@ -9176,7 +9176,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to hit rolls when attacking, for this activation."
+      "description": "\u002B1 to hit rolls, for this activation."
     },
     {
       "name": "Piercing Marksman",
@@ -9218,7 +9218,7 @@
       "description": "When shooting at enemies over 9\u0022 away, this model\u0027s weapons get AP(\u002B1)."
     },
     {
-      "name": "Anti-Cover when Shooting",
+      "name": "Ignores Cover when Shooting",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -9236,7 +9236,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets Anti-Cover on its weapons when shooting."
+      "description": "This model gets Ignores Cover on its weapons when shooting."
     }
   ],
   "spells": [

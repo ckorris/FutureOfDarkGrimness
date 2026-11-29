@@ -92,7 +92,7 @@ in the shared tree; see section 6 for how they are run and checked.
 | 478 | "Closest valid target" family: R1, R7, their Enhanced complements; new Brutal Gunner pair, Precision Marksman pair deleted | 479 (same files) | O | landed 2026-11-28, awaiting GUI hand-verify (supplement changes reach play with #481; the engine mechanism is live; AI / Calculator inputs owed to #480) |
 | 480 | Tactician / Strategist / Combat Calculator / GUI forecast parity for both new conditions; bench | 478, 479 | O | landed 2026-11-28, awaiting GUI hand-verify (the shipped books get the readers with #481; shipped-pool bench outcome-identical, 3.6.1 scratch bench flat) |
 | 481 | Re-bake all 88 books from the 3.6.1 snapshots; spells; effect-set keywords for new weapons; re-pin shipped-data tests | 477-479 | S | landed 2026-11-29, awaiting GUI hand-verify (88 books, 528 spells, Dead 0; live section-shapes pass not run) |
-| 482 | Derived data: Random Army catalog, FdgLab pool, scenarios; `--reforge` version match | 481 | S | - |
+| 482 | Derived data: Random Army catalog, FdgLab pool, scenarios; `--reforge` version match | 481 | S | landed 2026-11-29 (40 lists recompiled from their own picks by id, 5 units repaired, 0 nearest fits; 5 lists out of bracket listed for Chris, not re-fitted; 28/28 scenarios + 6 saves; D6 notice built, switches on with #483; owner review: D2, D3, D5, D6, D7 + design fork) |
 | 483 | Version + docs: `CurrentStamp`, `RULES_VERSION` x2, app version, release notes, CLAUDE.md / EngineNotes / ResolverGuide citations | 481 | S | - |
 | 484 | Final verification and the GUI hand-verify list | all | O | - |
 

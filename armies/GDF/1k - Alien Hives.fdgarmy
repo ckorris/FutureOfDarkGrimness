@@ -9,14 +9,19 @@
         "modelCount": 1,
         "choices": [
           {
-            "sectionId": "lZTAfiWnX3",
-            "optionId": "_BcpX4qoUl",
-            "count": 1
-          },
-          {
             "sectionId": "IQd7evV",
             "optionId": "YYeZ_c0",
             "count": 2
+          },
+          {
+            "sectionId": "snUmp8Az8p",
+            "optionId": "swF0EgSJZ0",
+            "count": 1
+          },
+          {
+            "sectionId": "lZTAfiWnX3",
+            "optionId": "_BcpX4qoUl",
+            "count": 1
           }
         ],
         "id": "lord",
@@ -84,7 +89,7 @@
   "book": {
     "name": "Alien Hives",
     "faction": "Alien Hives",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "grimdark-future",
@@ -99,7 +104,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 435,
+        "basePointCost": 440,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -218,7 +223,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 245,
+        "basePointCost": 240,
         "base": {
           "shape": "Circle",
           "diameterInches": 2.3622048,
@@ -463,7 +468,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 125,
+        "basePointCost": 130,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.5748031,
@@ -590,7 +595,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 110,
+        "basePointCost": 115,
         "base": {
           "shape": "Circle",
           "diameterInches": 2.3622048,
@@ -813,25 +818,11 @@
         "weapons": [
           {
             "name": "Claws",
-            "quantity": 2,
+            "quantity": 4,
             "rangeInches": 0,
             "attacks": 3,
             "armorPenetration": 0,
             "specialRules": []
-          },
-          {
-            "name": "Great Smashing Club",
-            "quantity": 1,
-            "rangeInches": 0,
-            "attacks": 1,
-            "armorPenetration": 2,
-            "specialRules": [
-              {
-                "kind": "coreNumeric",
-                "name": "Blast",
-                "numericValue": 6
-              }
-            ]
           }
         ],
         "rules": [
@@ -858,17 +849,49 @@
         "sections": [
           {
             "id": "snUmp8Az8p",
-            "label": "Replace Great Smashing Club and 2x Claws",
+            "label": "Replace 4x Claws",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Great Smashing Club",
-              "2x Claws"
+              "4x Claws"
             ],
             "maxApplications": 0,
             "minPicks": 0,
             "maxPicks": 1,
             "options": [
+              {
+                "id": "swF0EgSJZ0",
+                "label": "2x Claws (A3), Great Smashing Club (A1, AP(2), Blast(6))",
+                "cost": 5,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Claws",
+                    "quantity": 2,
+                    "rangeInches": 0,
+                    "attacks": 3,
+                    "armorPenetration": 0,
+                    "specialRules": []
+                  },
+                  {
+                    "name": "Great Smashing Club",
+                    "quantity": 1,
+                    "rangeInches": 0,
+                    "attacks": 1,
+                    "armorPenetration": 2,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Blast",
+                        "numericValue": 6
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
               {
                 "id": "dNDGHs3u60",
                 "label": "Assault Bug-Spewer Cannon (12\u0022, A3, Blast(3), Assault), 2x Claws (A3)",
@@ -956,7 +979,7 @@
               {
                 "id": "6WrDyMW",
                 "label": "Ripper Cannon (30\u0022, A12, Fragment)",
-                "cost": 45,
+                "cost": 65,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -996,6 +1019,25 @@
                         "numericValue": 6
                       }
                     ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
+                "id": "vXiiHoDIM3",
+                "label": "Heavy Ravager Cannon (18\u0022, A12, AP(2))",
+                "cost": 65,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Heavy Ravager Cannon",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 12,
+                    "armorPenetration": 2,
+                    "specialRules": []
                   }
                 ],
                 "rulesGained": [],
@@ -1054,25 +1096,6 @@
                 "rulesGained": [],
                 "itemsGained": [],
                 "modelsGained": 0
-              },
-              {
-                "id": "vXiiHoDIM3",
-                "label": "Heavy Ravager Cannon (18\u0022, A12, AP(2))",
-                "cost": 75,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Heavy Ravager Cannon",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 12,
-                    "armorPenetration": 2,
-                    "specialRules": []
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
               }
             ]
           },
@@ -1119,7 +1142,7 @@
               {
                 "id": "0Jme_TWXse",
                 "label": "Assault Ripper Cannon (15\u0022, A9, Assault, Fragment)",
-                "cost": 45,
+                "cost": 60,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1270,7 +1293,7 @@
               },
               {
                 "id": "cSn2fbCfhU",
-                "label": "Great Piercing Spike (A1, AP(4), Deadly(6), Anti-Regen)",
+                "label": "Great Piercing Spike (A1, AP(4), Deadly(6), Ignores Regeneration)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1288,7 +1311,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -1838,7 +1861,7 @@
               {
                 "id": "4luf5CIzDk",
                 "label": "Heavy Ravager Gun (18\u0022, A6, AP(2))",
-                "cost": 30,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2356,27 +2379,6 @@
                 "modelsGained": 0
               },
               {
-                "id": "u8jMuwdY",
-                "label": "Bio-Tech Master (Increased Shooting Range Aura)",
-                "cost": 10,
-                "costUnpriced": false,
-                "weaponsGained": [],
-                "rulesGained": [],
-                "itemsGained": [
-                  {
-                    "name": "Bio-Tech Master",
-                    "quantity": 1,
-                    "rules": [
-                      {
-                        "kind": "core",
-                        "name": "Increased Shooting Range Aura"
-                      }
-                    ]
-                  }
-                ],
-                "modelsGained": 0
-              },
-              {
                 "id": "rTo3VK_wHQ",
                 "label": "Brood Leader (Rapid Charge Aura)",
                 "cost": 10,
@@ -2391,6 +2393,27 @@
                       {
                         "kind": "core",
                         "name": "Rapid Charge Aura"
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              },
+              {
+                "id": "u8jMuwdY",
+                "label": "Bio-Tech Master (Increased Shooting Range Aura)",
+                "cost": 15,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Bio-Tech Master",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Increased Shooting Range Aura"
                       }
                     ]
                   }
@@ -3162,7 +3185,7 @@
               },
               {
                 "id": "NH5GNAn3jt",
-                "label": "Flame-Shooter (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+                "label": "Flame-Shooter (6\u0022, A1, Ignores Cover, Reliable, Assault)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -3175,11 +3198,11 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Reliable"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Reliable"
                       },
                       {
                         "kind": "core",
@@ -3493,27 +3516,6 @@
             "maxPicks": 1,
             "options": [
               {
-                "id": "EhJeTRFs",
-                "label": "Bio-Tech Master (Increased Shooting Range Aura)",
-                "cost": 10,
-                "costUnpriced": false,
-                "weaponsGained": [],
-                "rulesGained": [],
-                "itemsGained": [
-                  {
-                    "name": "Bio-Tech Master",
-                    "quantity": 1,
-                    "rules": [
-                      {
-                        "kind": "core",
-                        "name": "Increased Shooting Range Aura"
-                      }
-                    ]
-                  }
-                ],
-                "modelsGained": 0
-              },
-              {
                 "id": "DhkQ-TiH",
                 "label": "Brood Leader (Rapid Charge Aura)",
                 "cost": 10,
@@ -3528,6 +3530,27 @@
                       {
                         "kind": "core",
                         "name": "Rapid Charge Aura"
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              },
+              {
+                "id": "EhJeTRFs",
+                "label": "Bio-Tech Master (Increased Shooting Range Aura)",
+                "cost": 15,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Bio-Tech Master",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Increased Shooting Range Aura"
                       }
                     ]
                   }
@@ -4069,7 +4092,7 @@
         "baseModelCount": 5,
         "minModels": 5,
         "maxModels": 5,
-        "basePointCost": 75,
+        "basePointCost": 70,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -4260,7 +4283,7 @@
               {
                 "id": "mlcBa2f",
                 "label": "Bio-Shredder (18\u0022, A3, Rending)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4345,7 +4368,7 @@
               {
                 "id": "woPqO1rQ",
                 "label": "Combat Mutations (Piercing Growth)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4995,7 +5018,7 @@
               {
                 "id": "brsCGzl8eR",
                 "label": "Ravager Gun (18\u0022, A4), Claws (A1)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5124,7 +5147,7 @@
               {
                 "id": "LLZ6Wyls1D",
                 "label": "Heavy Ravager Gun (18\u0022, A6, AP(2)), Claws (A1)",
-                "cost": 50,
+                "cost": 45,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6103,7 +6126,7 @@
               {
                 "id": "gjh1bptxKw",
                 "label": "Bio-Harpoon Gun (18\u0022, A1, AP(2), Deadly(3)), Claws (A1)",
-                "cost": 65,
+                "cost": 55,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6136,7 +6159,7 @@
               {
                 "id": "UiCjbp5xSQ",
                 "label": "Heavy Ravager Gun (18\u0022, A3, AP(2)), Claws (A1)",
-                "cost": 85,
+                "cost": 75,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6645,7 +6668,7 @@
               {
                 "id": "9embZSiHW9",
                 "label": "Neural Psy-Blast (18\u0022, A3, Unstoppable)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6669,7 +6692,7 @@
               {
                 "id": "H849d_6VkL",
                 "label": "Ripper Psy-Blast (18\u0022, A3, Fragment)",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7377,7 +7400,7 @@
               {
                 "id": "W6LlqTZ",
                 "label": "Shredder Gun Array (18\u0022, A6, Rending)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7616,7 +7639,7 @@
               {
                 "id": "7mtERjLEwo",
                 "label": "Ripper Bio-Mortar (24\u0022, A2, Blast(3), Indirect, Fragment)",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7682,7 +7705,7 @@
               {
                 "id": "DBLHGeKwOv",
                 "label": "Shredder Bio-Mortar (18\u0022, A2, AP(1), Blast(3), Indirect, Rending)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7715,7 +7738,7 @@
               {
                 "id": "w_HdT2q1fs",
                 "label": "Ravager Bio-Mortar (18\u0022, A6, AP(1), Indirect)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7739,7 +7762,7 @@
               {
                 "id": "RyPTuybbvz",
                 "label": "Plasma Bio-Mortar (18\u0022, A2, AP(3), Blast(3), Indirect)",
-                "cost": 30,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7847,7 +7870,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 150,
+        "basePointCost": 145,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -8054,7 +8077,7 @@
               {
                 "id": "PRFlVeylXx",
                 "label": "Neural Psy-Blast (18\u0022, A6, Unstoppable)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8650,7 +8673,7 @@
               {
                 "id": "t8sUGlLGP2",
                 "label": "Heavy Venom Blast (18\u0022, A2, AP(1), Blast(6), Bane)",
-                "cost": 30,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8950,7 +8973,7 @@
               {
                 "id": "JkeBJ_4",
                 "label": "Ripper Cannon (30\u0022, A12, Fragment)",
-                "cost": 55,
+                "cost": 70,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8999,7 +9022,7 @@
               {
                 "id": "AUF9FpQCdg",
                 "label": "Heavy Ravager Cannon (18\u0022, A12, AP(2))",
-                "cost": 80,
+                "cost": 70,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9242,7 +9265,7 @@
               {
                 "id": "2qa3jSMsNV",
                 "label": "Neural Psy-Blast (18\u0022, A12, Unstoppable)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9299,7 +9322,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 370,
+        "basePointCost": 365,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -9374,7 +9397,7 @@
               {
                 "id": "LdVK8HW74Z",
                 "label": "Swarm Brood (Spawn(Hive Swarms [3]))",
-                "cost": 5,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -9396,7 +9419,7 @@
               {
                 "id": "n4jLa",
                 "label": "Assault Brood (Spawn(Assault Grunts [10]))",
-                "cost": 20,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -9430,7 +9453,7 @@
               {
                 "id": "bJXeO5hqmz",
                 "label": "Ripper-Spine Shooter (9\u0022, A6, Assault, Fragment)",
-                "cost": 50,
+                "cost": 55,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9529,7 +9552,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 425,
+        "basePointCost": 420,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -9629,7 +9652,7 @@
               {
                 "id": "vdzed-2",
                 "label": "Heavy Perforator Cannon (30\u0022, A2, AP(4), Deadly(6))",
-                "cost": 70,
+                "cost": 75,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9990,7 +10013,7 @@
               {
                 "id": "7SS2AJzWWO",
                 "label": "Venom Burrower (Venom Spurt (9\u0022, A1, Blast(3), Assault, Bane), Toxin Whip-Limbs (A9, Bane), Toxin Whip-Tail (A3, Bane), Regeneration, Stealth Buff)",
-                "cost": 115,
+                "cost": 110,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10114,7 +10137,7 @@
               {
                 "id": "--1ICq2e_s",
                 "label": "Synapse Burrower (Neural Psy-Blast (18\u0022, A12, Unstoppable), Neural Tail (A3, Unstoppable), Caster(3), Spell Resistance)",
-                "cost": 140,
+                "cost": 130,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10436,7 +10459,7 @@
               {
                 "id": "8_Xtkhez5c",
                 "label": "Shredder Bio-Artillery (18\u0022, A3, AP(2), Blast(6), Indirect, Rending)",
-                "cost": 30,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10469,7 +10492,7 @@
               {
                 "id": "fX8c0oo",
                 "label": "Plasma Bio-Artillery (18\u0022, A3, AP(4), Blast(6), Indirect)",
-                "cost": 70,
+                "cost": 55,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10536,7 +10559,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 205,
+        "basePointCost": 195,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -10602,6 +10625,10 @@
             "kind": "coreNumeric",
             "name": "Tough",
             "numericValue": 6
+          },
+          {
+            "kind": "core",
+            "name": "Slow"
           }
         ],
         "items": [
@@ -10634,7 +10661,7 @@
               {
                 "id": "yixo3MDaRa",
                 "label": "Spore Mortar (18\u0022, A3, AP(1), Blast(3), Indirect, Shred)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -11248,7 +11275,7 @@
               },
               {
                 "id": "bGy1XCDOOD",
-                "label": "Heavy Piercing Tail (A1, AP(4), Deadly(6), Anti-Regen)",
+                "label": "Heavy Piercing Tail (A1, AP(4), Deadly(6), Ignores Regeneration)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -11266,7 +11293,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -11863,9 +11890,14 @@
             "condition": {
               "kind": "and",
               "left": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
               },
               "right": {
                 "kind": "mostModelsHaveThisRule"
@@ -11884,7 +11916,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If most models in this unit have this rule, they get \u002B1 to Morale Test rolls when shot/charged from over 9\u0022/6\u0022 away."
+        "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Morale Test rolls."
       },
       {
         "name": "Predator",
@@ -12468,7 +12500,7 @@
         "description": "Place one token on this model when it ignores a wound. Once per round, when it\u0027s this model\u0027s turn to strike in melee, roll as many dice as tokens on it before attacking, unless this unit is Fatigued. For each 4\u002B the target takes one wound."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -12489,7 +12521,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -12517,7 +12549,7 @@
             "hookID": "Shooting_OnSaveRollComplete",
             "condition": {
               "kind": "targetMostModelsDefenseInRange",
-              "minDefense": 5,
+              "minDefense": 4,
               "maxDefense": 6
             },
             "effect": {
@@ -12525,7 +12557,7 @@
               "roll": "Save",
               "condition": {
                 "kind": "onUnmodifiedValue",
-                "minValue": 5
+                "minValue": 4
               }
             },
             "lifetime": "ThisAttack",
@@ -12536,7 +12568,7 @@
         "scope": "Weapon",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "When attacking units where most models have Defense 5\u002B to Defense 6\u002B, the target must re-roll successful unmodified Defense results of 5-6."
+        "description": "When attacking units where most models have Defense 4\u002B to Defense 6\u002B, the target must re-roll successful unmodified Defense results of 4-6."
       },
       {
         "name": "Unwieldy",
@@ -12651,12 +12683,11 @@
               "right": {
                 "kind": "and",
                 "left": {
-                  "kind": "not",
-                  "inner": {
-                    "kind": "attackedFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
-                  }
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
                 },
                 "right": {
                   "kind": "mostModelsHaveThisRule"
@@ -12676,7 +12707,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If most models in this unit have Hive Bond, they always get \u002B1 to Morale Test rolls from Hive Bond (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+        "description": "If most models in this unit have Hive Bond, they always get \u002B1 to Morale Test rolls from Hive Bond (instead of only as long as they haven\u0027t activated and moved during their activation)."
       },
       {
         "name": "Enhanced Hive Bond Aura",
@@ -12896,7 +12927,7 @@
           ]
         }
       ],
-      "pointCost": 350
+      "pointCost": 355
     },
     {
       "name": "Assault Grunts",
@@ -13058,7 +13089,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 250
+      "pointCost": 240
     }
   ],
   "defaultRangedEffectSet": "bio-organic",
@@ -13144,9 +13175,14 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -13165,7 +13201,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, they get \u002B1 to Morale Test rolls when shot/charged from over 9\u0022/6\u0022 away."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Morale Test rolls."
     },
     {
       "name": "Predator",
@@ -13749,7 +13785,7 @@
       "description": "Place one token on this model when it ignores a wound. Once per round, when it\u0027s this model\u0027s turn to strike in melee, roll as many dice as tokens on it before attacking, unless this unit is Fatigued. For each 4\u002B the target takes one wound."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -13770,7 +13806,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -13798,7 +13834,7 @@
           "hookID": "Shooting_OnSaveRollComplete",
           "condition": {
             "kind": "targetMostModelsDefenseInRange",
-            "minDefense": 5,
+            "minDefense": 4,
             "maxDefense": 6
           },
           "effect": {
@@ -13806,7 +13842,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -13817,7 +13853,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When attacking units where most models have Defense 5\u002B to Defense 6\u002B, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "When attacking units where most models have Defense 4\u002B to Defense 6\u002B, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Unwieldy",
@@ -13932,12 +13968,11 @@
             "right": {
               "kind": "and",
               "left": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
-                }
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               },
               "right": {
                 "kind": "mostModelsHaveThisRule"
@@ -13957,7 +13992,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Hive Bond, they always get \u002B1 to Morale Test rolls from Hive Bond (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+      "description": "If most models in this unit have Hive Bond, they always get \u002B1 to Morale Test rolls from Hive Bond (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Hive Bond Aura",

@@ -123,7 +123,7 @@
   "book": {
     "name": "Titan Lords",
     "faction": "Titan Lords",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "grimdark-future",
@@ -201,7 +201,7 @@
             "options": [
               {
                 "id": "_2gaNuCE8p",
-                "label": "Gatling Cannon (30\u0022, A9, Anti-Cover, Surge), Titan Shield (Fortified)",
+                "label": "Gatling Cannon (30\u0022, A9, Ignores Cover, Surge), Titan Shield (Fortified)",
                 "cost": 115,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -214,7 +214,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -460,7 +460,7 @@
               },
               {
                 "id": "cDqOy5dhJM",
-                "label": "Assault Gatling Cannon (15\u0022, A3, Anti-Cover, Assault, Surge)",
+                "label": "Assault Gatling Cannon (15\u0022, A3, Ignores Cover, Assault, Surge)",
                 "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -473,7 +473,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -1188,7 +1188,7 @@
               {
                 "id": "f3qxF7Ge",
                 "label": "Psychic Lord (Caster(2))",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1325,7 +1325,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -1390,6 +1390,30 @@
             "maxPicks": 1,
             "options": [
               {
+                "id": "T3Nug",
+                "label": "Assault Autocannon (18\u0022, A6, AP(2), Assault)",
+                "cost": 40,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Assault Autocannon",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 6,
+                    "armorPenetration": 2,
+                    "specialRules": [
+                      {
+                        "kind": "core",
+                        "name": "Assault"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "L89A3",
                 "label": "Assault Fusion Blaster (12\u0022, A2, AP(4), Deadly(3), Assault)",
                 "cost": 45,
@@ -1407,30 +1431,6 @@
                         "name": "Deadly",
                         "numericValue": 3
                       },
-                      {
-                        "kind": "core",
-                        "name": "Assault"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "T3Nug",
-                "label": "Assault Autocannon (18\u0022, A6, AP(2), Assault)",
-                "cost": 45,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Assault Autocannon",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 6,
-                    "armorPenetration": 2,
-                    "specialRules": [
                       {
                         "kind": "core",
                         "name": "Assault"
@@ -1743,7 +1743,7 @@
               {
                 "id": "MUl6sK2M",
                 "label": "Psychic Lord (Caster(2))",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1880,7 +1880,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -2100,7 +2100,7 @@
               {
                 "id": "C6pPB0la",
                 "label": "Psychic Lord (Caster(2))",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2355,7 +2355,7 @@
               },
               {
                 "id": "eAYgQ9GE",
-                "label": "Heavy Titan Chainsaw (A1, AP(4), Deadly(6), Anti-Regen)",
+                "label": "Heavy Titan Chainsaw (A1, AP(4), Deadly(6), Ignores Regeneration)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2373,7 +2373,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -2457,7 +2457,7 @@
               {
                 "id": "pGt-qtTNYY",
                 "label": "Rapid GL-Cannon (18\u0022, A3, AP(1), Blast(3))",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2481,7 +2481,7 @@
               },
               {
                 "id": "p_ziifuH",
-                "label": "Assault Gatling Cannon (15\u0022, A6, Anti-Cover, Assault, Surge)",
+                "label": "Assault Gatling Cannon (15\u0022, A6, Ignores Cover, Assault, Surge)",
                 "cost": 60,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2494,7 +2494,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -2513,7 +2513,7 @@
               },
               {
                 "id": "hLJftzLRGA",
-                "label": "Gatling Cannon (30\u0022, A9, Anti-Cover, Surge)",
+                "label": "Gatling Cannon (30\u0022, A9, Ignores Cover, Surge)",
                 "cost": 85,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2526,11 +2526,35 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
                         "name": "Surge"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
+                "id": "SAJx8Q2G",
+                "label": "Assault Autocannon (18\u0022, A6, AP(2), Assault)",
+                "cost": 100,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Assault Autocannon",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 6,
+                    "armorPenetration": 2,
+                    "specialRules": [
+                      {
+                        "kind": "core",
+                        "name": "Assault"
                       }
                     ]
                   }
@@ -2557,30 +2581,6 @@
                         "name": "Deadly",
                         "numericValue": 3
                       },
-                      {
-                        "kind": "core",
-                        "name": "Assault"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "SAJx8Q2G",
-                "label": "Assault Autocannon (18\u0022, A6, AP(2), Assault)",
-                "cost": 105,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Assault Autocannon",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 6,
-                    "armorPenetration": 2,
-                    "specialRules": [
                       {
                         "kind": "core",
                         "name": "Assault"
@@ -3084,7 +3084,7 @@
             "options": [
               {
                 "id": "tYt-BAVG5Z",
-                "label": "Assault Gatling Cannon (15\u0022, A6, Anti-Cover, Assault, Surge), Assault Heavy Flamer (6\u0022, A1, AP(1), Blast(3), Reliable, Assault)",
+                "label": "Assault Gatling Cannon (15\u0022, A6, Ignores Cover, Assault, Surge), Assault Heavy Flamer (6\u0022, A1, AP(1), Blast(3), Reliable, Assault)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -3097,7 +3097,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -3190,17 +3190,17 @@
                 "modelsGained": 0
               },
               {
-                "id": "9sExORmoWs",
-                "label": "Assault Fusion Cannon (12\u0022, A3, AP(4), Deadly(3), Assault)",
-                "cost": 80,
+                "id": "DV_pwzazvF",
+                "label": "Assault Laser Cannon (18\u0022, A3, AP(3), Deadly(3), Assault)",
+                "cost": 75,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Assault Fusion Cannon",
+                    "name": "Assault Laser Cannon",
                     "quantity": 1,
-                    "rangeInches": 12,
+                    "rangeInches": 18,
                     "attacks": 3,
-                    "armorPenetration": 4,
+                    "armorPenetration": 3,
                     "specialRules": [
                       {
                         "kind": "coreNumeric",
@@ -3219,17 +3219,17 @@
                 "modelsGained": 0
               },
               {
-                "id": "DV_pwzazvF",
-                "label": "Assault Laser Cannon (18\u0022, A3, AP(3), Deadly(3), Assault)",
-                "cost": 85,
+                "id": "9sExORmoWs",
+                "label": "Assault Fusion Cannon (12\u0022, A3, AP(4), Deadly(3), Assault)",
+                "cost": 80,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Assault Laser Cannon",
+                    "name": "Assault Fusion Cannon",
                     "quantity": 1,
-                    "rangeInches": 18,
+                    "rangeInches": 12,
                     "attacks": 3,
-                    "armorPenetration": 3,
+                    "armorPenetration": 4,
                     "specialRules": [
                       {
                         "kind": "coreNumeric",
@@ -3662,7 +3662,7 @@
               {
                 "id": "KUTt5Rtg",
                 "label": "Psychic Lord (Caster(4))",
-                "cost": 70,
+                "cost": 65,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4216,7 +4216,7 @@
               {
                 "id": "sHXexV9T",
                 "label": "Psychic Lord (Caster(4))",
-                "cost": 70,
+                "cost": 65,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4307,7 +4307,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -4437,7 +4437,7 @@
               },
               {
                 "id": "-k0NFk_IIG",
-                "label": "Heavy Fusion Cannon (24\u0022, A2, AP(4), Deadly(6), Anti-Regen)",
+                "label": "Heavy Fusion Cannon (24\u0022, A2, AP(4), Deadly(6), Ignores Regeneration)",
                 "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4455,7 +4455,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -4748,7 +4748,7 @@
               {
                 "id": "5i_E3BVK",
                 "label": "Psychic Lord (Caster(4))",
-                "cost": 70,
+                "cost": 65,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4822,7 +4822,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 995,
+        "basePointCost": 980,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -4929,7 +4929,7 @@
               {
                 "id": "UgjZm",
                 "label": "Plasma Battle Cannon (30\u0022, A2, AP(3), Blast(6))",
-                "cost": 30,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4954,7 +4954,7 @@
               {
                 "id": "luvx-",
                 "label": "Heavy Laser Cannon (36\u0022, A2, AP(4), Deadly(6))",
-                "cost": 85,
+                "cost": 95,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5444,7 +5444,7 @@
         "description": "Counts as having Defense X\u002B."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -5465,7 +5465,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -5996,7 +5996,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -6207,7 +6207,7 @@
       "description": "Counts as having Defense X\u002B."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -6228,7 +6228,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

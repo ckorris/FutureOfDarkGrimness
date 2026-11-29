@@ -190,7 +190,7 @@
   "book": {
     "name": "Orc Marauders",
     "faction": "Orc Marauders",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "grimdark-future",
@@ -236,6 +236,10 @@
               {
                 "kind": "core",
                 "name": "Limited"
+              },
+              {
+                "kind": "core",
+                "name": "Reliable"
               }
             ]
           },
@@ -431,7 +435,7 @@
               {
                 "id": "Xur-R",
                 "label": "Carbine-Mod (18\u0022, A2)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -705,7 +709,7 @@
               {
                 "id": "5VPtp_vn",
                 "label": "Battle Chief (Enhanced Ferocious Aura)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -768,7 +772,7 @@
               {
                 "id": "zJJdm2HO",
                 "label": "Customizer (Ranged Shrouding Aura)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -789,7 +793,7 @@
               {
                 "id": "Cbbx9g2m",
                 "label": "Gun Master (Unpredictable Shooter Aura)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -819,7 +823,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 60,
+        "basePointCost": 65,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.5748031,
@@ -850,6 +854,10 @@
               {
                 "kind": "core",
                 "name": "Limited"
+              },
+              {
+                "kind": "core",
+                "name": "Reliable"
               }
             ]
           },
@@ -1107,7 +1115,7 @@
             "options": [
               {
                 "id": "UcsfvrLg",
-                "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault), Hand Weapon (A3)",
+                "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault), Hand Weapon (A3)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1120,11 +1128,11 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Reliable"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Reliable"
                       },
                       {
                         "kind": "core",
@@ -1289,33 +1297,9 @@
                 "modelsGained": 0
               },
               {
-                "id": "q7cO5sLS",
-                "label": "Wormhole Gun (18\u0022, A3, Rending)",
-                "cost": 15,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Wormhole Gun",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 3,
-                    "armorPenetration": 0,
-                    "specialRules": [
-                      {
-                        "kind": "core",
-                        "name": "Rending"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
                 "id": "CZvcpNYW",
                 "label": "Rocket Launcher (18\u0022, A1, AP(2), Deadly(3))",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1329,6 +1313,30 @@
                         "kind": "coreNumeric",
                         "name": "Deadly",
                         "numericValue": 3
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
+                "id": "q7cO5sLS",
+                "label": "Wormhole Gun (18\u0022, A3, Rending)",
+                "cost": 10,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Wormhole Gun",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 3,
+                    "armorPenetration": 0,
+                    "specialRules": [
+                      {
+                        "kind": "core",
+                        "name": "Rending"
                       }
                     ]
                   }
@@ -1407,7 +1415,7 @@
               {
                 "id": "D94waPx7",
                 "label": "Carbine-Mod (18\u0022, A2)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1656,7 +1664,7 @@
               {
                 "id": "ixK4JuDZ",
                 "label": "Battle Chief (Enhanced Ferocious Aura)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1698,7 +1706,7 @@
               {
                 "id": "qUh3Jya2",
                 "label": "Customizer (Ranged Shrouding Aura)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1719,7 +1727,7 @@
               {
                 "id": "sF34D10A",
                 "label": "Gun Master (Unpredictable Shooter Aura)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1938,7 +1946,7 @@
               {
                 "id": "bh85L99Ci0",
                 "label": "Shaman Staff (A2, Spell Amplifier)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2099,7 +2107,7 @@
               {
                 "id": "bW2P6fFk",
                 "label": "Battle Chief (Enhanced Ferocious Aura)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2141,7 +2149,7 @@
               {
                 "id": "47jGQJgT",
                 "label": "Customizer (Ranged Shrouding Aura)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2215,7 +2223,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 45,
+        "basePointCost": 50,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.2598425,
@@ -2246,6 +2254,10 @@
               {
                 "kind": "core",
                 "name": "Limited"
+              },
+              {
+                "kind": "core",
+                "name": "Reliable"
               }
             ]
           },
@@ -2328,7 +2340,7 @@
               {
                 "id": "O4NTiPTpz6",
                 "label": "Burst Rocket Pistol (9\u0022, A1, AP(2), Deadly(3), Assault), Strike (A1)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2365,7 +2377,7 @@
               {
                 "id": "_yhRS2Bhqs",
                 "label": "Shaman Staff (A2, Spell Amplifier)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2452,7 +2464,7 @@
               {
                 "id": "a0jCH",
                 "label": "Burst Shotgun (12\u0022, A4, AP(1))",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2471,7 +2483,7 @@
               {
                 "id": "w-W3kznRb8",
                 "label": "Rocket Launcher (18\u0022, A1, AP(2), Deadly(3))",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2496,7 +2508,7 @@
               {
                 "id": "CiP3WNyf9B",
                 "label": "Wormhole Gun (18\u0022, A3, Rending)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2520,7 +2532,7 @@
               {
                 "id": "XN_jVbYjyC",
                 "label": "Killer-Rocket Pod (18\u0022, A3, AP(1), Pierce)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2647,7 +2659,7 @@
               },
               {
                 "id": "cSRk15XA6R",
-                "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+                "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2660,11 +2672,11 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Reliable"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Reliable"
                       },
                       {
                         "kind": "core",
@@ -3094,7 +3106,7 @@
               {
                 "id": "16Vv0hM",
                 "label": "Customizer (Ranged Shrouding Aura)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -3115,7 +3127,7 @@
               {
                 "id": "rqOmYGd",
                 "label": "Gun Master (Unpredictable Shooter Aura)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -3301,7 +3313,7 @@
               {
                 "id": "vJ0WIH98Zo",
                 "label": "Carbine (18\u0022, A2), Strike (A1)",
-                "cost": 15,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3640,7 +3652,7 @@
               {
                 "id": "O1dy6AMz",
                 "label": "Lightning Gun (18\u0022, A3, Unstoppable)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3664,7 +3676,7 @@
               {
                 "id": "Fa8e83VO",
                 "label": "Plasma Rifle (24\u0022, A2, AP(2))",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4409,7 +4421,7 @@
               {
                 "id": "apAIg_S",
                 "label": "Carbine (18\u0022, A2), Strike (A1)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4449,8 +4461,8 @@
             "options": [
               {
                 "id": "QCcwpRKZaR",
-                "label": "Heavy Flamer-Mod (12\u0022, A1, AP(1), Blast(3), Limited)",
-                "cost": 5,
+                "label": "Heavy Flamer-Mod (12\u0022, A1, AP(1), Blast(3), Limited, Reliable)",
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4468,6 +4480,10 @@
                       {
                         "kind": "core",
                         "name": "Limited"
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Reliable"
                       }
                     ]
                   }
@@ -5203,7 +5219,7 @@
               {
                 "id": "lLY5V",
                 "label": "Killer-Rocket Pod (18\u0022, A3, AP(1), Pierce)",
-                "cost": 30,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5456,7 +5472,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 90,
+        "basePointCost": 85,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.2598425,
@@ -5533,7 +5549,7 @@
               {
                 "id": "UVh0WCB7Gs",
                 "label": "Sniper Carbine (18\u0022, A2, Reliable, Takedown)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5676,7 +5692,7 @@
               {
                 "id": "19gui0O",
                 "label": "Rocket Launcher (18\u0022, A1, AP(2), Deadly(3))",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5725,7 +5741,7 @@
               {
                 "id": "XD8Sr",
                 "label": "Killer-Rocket Pod (18\u0022, A3, AP(1), Pierce)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5794,7 +5810,7 @@
               {
                 "id": "hgPLCH0l",
                 "label": "Ruck-Drone (18\u0022, A1, AP(3), Deadly(3), Indirect, Limited)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5931,7 +5947,7 @@
               {
                 "id": "uFPAgXa",
                 "label": "Rocket Launcher (18\u0022, A1, AP(2), Deadly(3))",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6000,7 +6016,7 @@
               {
                 "id": "pTRnV",
                 "label": "Killer-Rocket Pod (18\u0022, A3, AP(1), Pierce)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6069,7 +6085,7 @@
               {
                 "id": "hgPLCH0l",
                 "label": "Ruck-Drone (18\u0022, A1, AP(3), Deadly(3), Indirect, Limited)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6142,6 +6158,10 @@
               {
                 "kind": "core",
                 "name": "Limited"
+              },
+              {
+                "kind": "core",
+                "name": "Reliable"
               }
             ]
           },
@@ -6188,7 +6208,7 @@
               {
                 "id": "2yFW0Z7S4c",
                 "label": "Assault Ultra-Carbine (12\u0022, A1, Assault), Hand Weapon (A3)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6303,7 +6323,7 @@
               {
                 "id": "GSqaiWdxfF",
                 "label": "Carbine-Mod (18\u0022, A2)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7072,7 +7092,7 @@
               {
                 "id": "iFcBzsJYCl",
                 "label": "Rocket Launcher (18\u0022, A1, AP(2), Deadly(3)), Strike (A1)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7150,7 +7170,7 @@
               {
                 "id": "JShzZdSrJv",
                 "label": "Killer-Rocket Pod (18\u0022, A3, AP(1), Pierce), Strike (A1)",
-                "cost": 45,
+                "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7434,8 +7454,8 @@
             "options": [
               {
                 "id": "PdOuYFXB",
-                "label": "Heavy Flamer-Mod (12\u0022, A1, AP(1), Blast(3), Limited)",
-                "cost": 5,
+                "label": "Heavy Flamer-Mod (12\u0022, A1, AP(1), Blast(3), Limited, Reliable)",
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7453,6 +7473,10 @@
                       {
                         "kind": "core",
                         "name": "Limited"
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Reliable"
                       }
                     ]
                   }
@@ -7827,7 +7851,7 @@
               {
                 "id": "ujP0G",
                 "label": "Rocket Launcher (18\u0022, A2, AP(2), Deadly(3))",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7871,7 +7895,7 @@
               {
                 "id": "3qVKm",
                 "label": "Killer-Rocket Pod (18\u0022, A6, AP(1), Pierce)",
-                "cost": 40,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8163,7 +8187,7 @@
               {
                 "id": "2po_N51N1W",
                 "label": "Rocket Launcher (18\u0022, A1, AP(2), Deadly(3))",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8360,7 +8384,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 215,
+        "basePointCost": 210,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -8451,7 +8475,7 @@
               {
                 "id": "VrKMSEa1Lk",
                 "label": "Boost-Gun (30\u0022, A2, AP(1), Blast(3)), Blast-GL (24\u0022, A1, Blast(3))",
-                "cost": 5,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8522,7 +8546,7 @@
               {
                 "id": "QGq9C_O",
                 "label": "Ruck-Drone Launcher (18\u0022, A2, AP(3), Deadly(3), Indirect), Truck-Killer RPG (18\u0022, A1, AP(2), Deadly(3))",
-                "cost": 60,
+                "cost": 55,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8707,26 +8731,26 @@
         },
         "weapons": [
           {
-            "name": "Grunt-Blaster Cannon",
-            "quantity": 1,
-            "rangeInches": 30,
-            "attacks": 3,
-            "armorPenetration": 1,
-            "specialRules": [
-              {
-                "kind": "coreNumeric",
-                "name": "Blast",
-                "numericValue": 3
-              }
-            ]
-          },
-          {
             "name": "Turret Heavy Machinegun",
             "quantity": 1,
             "rangeInches": 30,
             "attacks": 3,
             "armorPenetration": 1,
             "specialRules": []
+          },
+          {
+            "name": "Repeater Rocket Launcher",
+            "quantity": 1,
+            "rangeInches": 18,
+            "attacks": 3,
+            "armorPenetration": 2,
+            "specialRules": [
+              {
+                "kind": "coreNumeric",
+                "name": "Deadly",
+                "numericValue": 3
+              }
+            ]
           },
           {
             "name": "Pintle Burst Carbine",
@@ -8774,11 +8798,11 @@
         "sections": [
           {
             "id": "cXZBtZV",
-            "label": "Replace Grunt-Blaster Cannon",
+            "label": "Replace Repeater Rocket Launcher",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Grunt-Blaster Cannon"
+              "Repeater Rocket Launcher"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -8786,20 +8810,20 @@
             "options": [
               {
                 "id": "xZ6v6",
-                "label": "Repeater Rocket Launcher (18\u0022, A3, AP(2), Deadly(3))",
+                "label": "Grunt-Blaster Cannon (30\u0022, A3, AP(1), Blast(3))",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Repeater Rocket Launcher",
+                    "name": "Grunt-Blaster Cannon",
                     "quantity": 1,
-                    "rangeInches": 18,
+                    "rangeInches": 30,
                     "attacks": 3,
-                    "armorPenetration": 2,
+                    "armorPenetration": 1,
                     "specialRules": [
                       {
                         "kind": "coreNumeric",
-                        "name": "Deadly",
+                        "name": "Blast",
                         "numericValue": 3
                       }
                     ]
@@ -8812,7 +8836,7 @@
               {
                 "id": "MQPVu",
                 "label": "Repeater Killer-Rocket Pod (18\u0022, A9, AP(1), Pierce)",
-                "cost": 45,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9432,7 +9456,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 885,
+        "basePointCost": 870,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -9539,7 +9563,7 @@
               {
                 "id": "140F40Mb",
                 "label": "Super-Heavy Cannon (30\u0022, A3, AP(2), Blast(6))",
-                "cost": 5,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9564,7 +9588,7 @@
               {
                 "id": "b0EjO9HZ",
                 "label": "Repeater Killer-Rocket Pod (18\u0022, A18, AP(1), Pierce)",
-                "cost": 100,
+                "cost": 90,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9935,7 +9959,7 @@
               {
                 "id": "q2Yd0OInAB",
                 "label": "Heavy Rocket Launcher (18\u0022, A1, AP(3), Deadly(6))",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10029,7 +10053,7 @@
               {
                 "id": "DL1UxtgCrX",
                 "label": "Killer-Rocket Pod (18\u0022, A6, AP(1), Pierce)",
-                "cost": 55,
+                "cost": 45,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10252,7 +10276,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 620,
+        "basePointCost": 615,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -10329,9 +10353,51 @@
             "maxPicks": 1,
             "options": [
               {
+                "id": "rOCzDtwOy9",
+                "label": "Gatling Cannon (30\u0022, A12, Ignores Cover, Surge), Rocket Launcher Array (18\u0022, A2, AP(2), Deadly(3))",
+                "cost": 15,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Gatling Cannon",
+                    "quantity": 1,
+                    "rangeInches": 30,
+                    "attacks": 12,
+                    "armorPenetration": 0,
+                    "specialRules": [
+                      {
+                        "kind": "core",
+                        "name": "Ignores Cover"
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Surge"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Rocket Launcher Array",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 2,
+                    "armorPenetration": 2,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "GqPDP2pGgl",
                 "label": "Heavy Machinegun Array (30\u0022, A6, AP(1)), Heavy Plasma Cannon (30\u0022, A2, AP(3), Blast(6))",
-                "cost": 15,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10363,8 +10429,8 @@
               },
               {
                 "id": "fni8bkPZ4b",
-                "label": "Assault Heavy Plasma Cannon (15\u0022, A1, AP(3), Blast(6), Assault), Assault Rocket Launcher Array (9\u0022, A2, AP(2), Deadly(3), Assault), Heavy Walker Saw (A1, AP(4), Deadly(6), Anti-Regen)",
-                "cost": 15,
+                "label": "Assault Heavy Plasma Cannon (15\u0022, A1, AP(3), Blast(6), Assault), Assault Rocket Launcher Array (9\u0022, A2, AP(2), Deadly(3), Assault), Heavy Walker Saw (A1, AP(4), Deadly(6), Ignores Regeneration)",
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10417,49 +10483,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "rOCzDtwOy9",
-                "label": "Gatling Cannon (30\u0022, A12, Anti-Cover, Surge), Rocket Launcher Array (18\u0022, A2, AP(2), Deadly(3))",
-                "cost": 15,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Gatling Cannon",
-                    "quantity": 1,
-                    "rangeInches": 30,
-                    "attacks": 12,
-                    "armorPenetration": 0,
-                    "specialRules": [
-                      {
-                        "kind": "core",
-                        "name": "Anti-Cover"
-                      },
-                      {
-                        "kind": "core",
-                        "name": "Surge"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Rocket Launcher Array",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 2,
-                    "armorPenetration": 2,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 3
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -10470,8 +10494,8 @@
               },
               {
                 "id": "gfRFVzYyfp",
-                "label": "Gatling Cannon (30\u0022, A12, Anti-Cover, Surge), Heavy Machinegun Array (30\u0022, A6, AP(1))",
-                "cost": 25,
+                "label": "Gatling Cannon (30\u0022, A12, Ignores Cover, Surge), Heavy Machinegun Array (30\u0022, A6, AP(1))",
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10483,7 +10507,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -10520,7 +10544,7 @@
             "options": [
               {
                 "id": "x5tkGq-VDT",
-                "label": "Assault Gatling Cannon (15\u0022, A6, Anti-Cover, Assault, Surge)",
+                "label": "Assault Gatling Cannon (15\u0022, A6, Ignores Cover, Assault, Surge)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -10533,7 +10557,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -10808,7 +10832,7 @@
               },
               {
                 "kind": "core",
-                "name": "Anti-Regen"
+                "name": "Ignores Regeneration"
               }
             ]
           },
@@ -10940,7 +10964,7 @@
               },
               {
                 "id": "pD4PC4O7Mi",
-                "label": "Assault Gatling Cannon (15\u0022, A3, Anti-Cover, Assault, Surge), Assault Heavy Tank-Buster Cannon (15\u0022, A1, AP(3), Deadly(6), Assault)",
+                "label": "Assault Gatling Cannon (15\u0022, A3, Ignores Cover, Assault, Surge), Assault Heavy Tank-Buster Cannon (15\u0022, A1, AP(3), Deadly(6), Assault)",
                 "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -10953,7 +10977,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -10990,7 +11014,7 @@
               },
               {
                 "id": "2XbqwYkM1A",
-                "label": "Gatling Cannon (30\u0022, A6, Anti-Cover, Surge), Heavy Tank-Buster Cannon (30\u0022, A1, AP(4), Deadly(6))",
+                "label": "Gatling Cannon (30\u0022, A6, Ignores Cover, Surge), Heavy Tank-Buster Cannon (30\u0022, A1, AP(4), Deadly(6))",
                 "cost": 80,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -11003,7 +11027,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -11379,7 +11403,7 @@
               },
               {
                 "id": "-4JP-Tpnfn",
-                "label": "Sponson Assault Harpoon Cannons (9\u0022, A2, AP(4), Deadly(6), Anti-Regen, Assault)",
+                "label": "Sponson Assault Harpoon Cannons (9\u0022, A2, AP(4), Deadly(6), Assault, Ignores Regeneration)",
                 "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -11397,11 +11421,11 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Assault"
                       },
                       {
                         "kind": "core",
-                        "name": "Assault"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -11412,8 +11436,8 @@
               },
               {
                 "id": "YnJZ7Tc8Bn",
-                "label": "Sponson Harpoon Cannons (18\u0022, A3, AP(4), Deadly(6), Anti-Regen)",
-                "cost": 65,
+                "label": "Sponson Harpoon Cannons (18\u0022, A3, AP(4), Deadly(6), Ignores Regeneration)",
+                "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -11430,7 +11454,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -11910,7 +11934,7 @@
             "options": [
               {
                 "id": "aytkDnb4VF",
-                "label": "Sponson Assault Harpoon Cannons (9\u0022, A2, AP(4), Deadly(6), Anti-Regen, Assault)",
+                "label": "Sponson Assault Harpoon Cannons (9\u0022, A2, AP(4), Deadly(6), Assault, Ignores Regeneration)",
                 "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -11928,11 +11952,11 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Assault"
                       },
                       {
                         "kind": "core",
-                        "name": "Assault"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -11957,8 +11981,8 @@
             "options": [
               {
                 "id": "syv8t1K81s",
-                "label": "Sponson Harpoon Cannons (18\u0022, A1, AP(4), Deadly(6), Anti-Regen)",
-                "cost": 10,
+                "label": "Sponson Harpoon Cannons (18\u0022, A1, AP(4), Deadly(6), Ignores Regeneration)",
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -11975,7 +11999,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -12763,9 +12787,7 @@
             "condition": {
               "kind": "and",
               "left": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               },
               "right": {
                 "kind": "unmodifiedRollEquals",
@@ -12785,7 +12807,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "When this model shoots/charges enemies over 9\u0022/6\u0022 away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
+        "description": "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
       },
       {
         "name": "Bad Shot",
@@ -13046,7 +13068,7 @@
         "description": "Enemy units using Ambush must be set up over 12\u0022 away from this model\u0027s unit."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -13067,7 +13089,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -13206,9 +13228,7 @@
                   "left": {
                     "kind": "not",
                     "inner": {
-                      "kind": "attackingFromOver",
-                      "shootInches": 9,
-                      "chargeInches": 6
+                      "kind": "attackingClosestValidTarget"
                     }
                   },
                   "right": {
@@ -13234,7 +13254,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If this model has Ferocious, the target always takes hits on unmodified hit results of 6 from Ferocious (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+        "description": "If this model has Ferocious, the target always takes hits on unmodified hit results of 6 from Ferocious (instead of only when shooting/charging the closest valid target)."
       },
       {
         "name": "Enhanced Ferocious Aura",
@@ -13562,7 +13582,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 100
+      "pointCost": 105
     },
     {
       "name": "Orc Warriors",
@@ -13675,7 +13695,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 245
+      "pointCost": 235
     },
     {
       "name": "Assault Buggy",
@@ -13759,7 +13779,7 @@
           ]
         }
       ],
-      "pointCost": 285
+      "pointCost": 275
     },
     {
       "name": "Jump Pack Orcs",
@@ -14026,7 +14046,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 200
+      "pointCost": 205
     },
     {
       "name": "Orc Bikers",
@@ -14201,9 +14221,7 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackingFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "attackingClosestValidTarget"
             },
             "right": {
               "kind": "unmodifiedRollEquals",
@@ -14223,7 +14241,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this model shoots/charges enemies over 9\u0022/6\u0022 away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
+      "description": "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
     },
     {
       "name": "Bad Shot",
@@ -14484,7 +14502,7 @@
       "description": "Enemy units using Ambush must be set up over 12\u0022 away from this model\u0027s unit."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -14505,7 +14523,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -14644,9 +14662,7 @@
                 "left": {
                   "kind": "not",
                   "inner": {
-                    "kind": "attackingFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
+                    "kind": "attackingClosestValidTarget"
                   }
                 },
                 "right": {
@@ -14672,7 +14688,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If this model has Ferocious, the target always takes hits on unmodified hit results of 6 from Ferocious (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+      "description": "If this model has Ferocious, the target always takes hits on unmodified hit results of 6 from Ferocious (instead of only when shooting/charging the closest valid target)."
     },
     {
       "name": "Enhanced Ferocious Aura",

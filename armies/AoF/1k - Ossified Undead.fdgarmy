@@ -136,7 +136,7 @@
   "book": {
     "name": "Ossified Undead",
     "faction": "Ossified Undead",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "age-of-fantasy",
@@ -1141,7 +1141,7 @@
               {
                 "id": "MIy4z8HtRa",
                 "label": "Rapid Bone Bow (18\u0022, A3, AP(1), Shatter)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1721,7 +1721,7 @@
               {
                 "id": "Ovtv7ZzUwV",
                 "label": "Soul Master Staff (A2, Spell Amplifier)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2322,7 +2322,7 @@
         "sections": [
           {
             "id": "7N23TI0",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -2824,7 +2824,7 @@
         "sections": [
           {
             "id": "7N23TI0",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -2927,7 +2927,7 @@
               {
                 "id": "LacyZMLAv8",
                 "label": "Bone Bow (18\u0022, A1, AP(1), Shatter)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3291,7 +3291,7 @@
         "sections": [
           {
             "id": "7N23TI0",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -4056,7 +4056,7 @@
               {
                 "id": "cHrg06lTUL",
                 "label": "Bone Bow Crew (18\u0022, A6, AP(1), Shatter)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4089,7 +4089,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 95,
+        "basePointCost": 90,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -4145,6 +4145,10 @@
           {
             "kind": "core",
             "name": "Cumbersome"
+          },
+          {
+            "kind": "core",
+            "name": "Slow"
           }
         ],
         "items": [],
@@ -4571,7 +4575,7 @@
         "scope": "Weapon",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "This model gets AP(\u002B1) when attacking."
+        "description": "This model gets AP(\u002B1) on its weapons when attacking."
       },
       {
         "name": "Armor",
@@ -4981,7 +4985,7 @@
           ]
         }
       ],
-      "pointCost": 85
+      "pointCost": 80
     },
     {
       "name": "Guardians",
@@ -5643,7 +5647,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",

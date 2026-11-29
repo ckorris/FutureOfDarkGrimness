@@ -150,7 +150,7 @@
   "book": {
     "name": "Human Empire",
     "faction": "Human Empire",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "age-of-fantasy",
@@ -348,7 +348,7 @@
             "options": [
               {
                 "id": "P3owZdk0",
-                "label": "Rapid Firepowder Rifle (18\u0022, A3, Anti-Cover, Fracture), Strike (A1)",
+                "label": "Rapid Firepowder Rifle (18\u0022, A3, Ignores Cover, Fracture), Strike (A1)",
                 "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -361,7 +361,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -422,7 +422,7 @@
               },
               {
                 "id": "XxmQhiFW",
-                "label": "Dual Firepowder Pistols (9\u0022, A4, Anti-Cover, Assault, Fracture)",
+                "label": "Dual Firepowder Pistols (9\u0022, A4, Ignores Cover, Assault, Fracture)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -435,7 +435,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -630,7 +630,7 @@
             "options": [
               {
                 "id": "rdOJKw9QYh",
-                "label": "Firepowder Pistol (9\u0022, A1, Anti-Cover, Assault, Fracture)",
+                "label": "Firepowder Pistol (9\u0022, A1, Ignores Cover, Assault, Fracture)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -643,7 +643,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -1461,7 +1461,7 @@
               },
               {
                 "id": "SLVxob-kUg",
-                "label": "Dual Gatling Pistols (9\u0022, A4, Anti-Cover, Assault, Surge)",
+                "label": "Dual Gatling Pistols (9\u0022, A4, Ignores Cover, Assault, Surge)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1474,7 +1474,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -1637,7 +1637,7 @@
             "options": [
               {
                 "id": "npmjZMPG2z",
-                "label": "Firepowder Pistol (9\u0022, A1, Anti-Cover, Assault, Fracture)",
+                "label": "Firepowder Pistol (9\u0022, A1, Ignores Cover, Assault, Fracture)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1650,7 +1650,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -1764,7 +1764,7 @@
               },
               {
                 "id": "gg4kG8y",
-                "label": "Rapid Firepowder Rifle (18\u0022, A3, Anti-Cover, Fracture)",
+                "label": "Rapid Firepowder Rifle (18\u0022, A3, Ignores Cover, Fracture)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1777,7 +1777,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -1816,7 +1816,7 @@
               },
               {
                 "id": "zzPObkZ",
-                "label": "Gatling Rifle (18\u0022, A3, Anti-Cover, Surge)",
+                "label": "Gatling Rifle (18\u0022, A3, Ignores Cover, Surge)",
                 "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1829,7 +1829,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -2266,7 +2266,7 @@
         "baseModelCount": 5,
         "minModels": 5,
         "maxModels": 5,
-        "basePointCost": 130,
+        "basePointCost": 125,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -2346,7 +2346,7 @@
         "sections": [
           {
             "id": "rYmmZcl",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -2547,7 +2547,7 @@
         "sections": [
           {
             "id": "rYmmZcl",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -2751,7 +2751,7 @@
             "options": [
               {
                 "id": "N3ouc",
-                "label": "Firepowder Pistol (9\u0022, A1, Anti-Cover, Assault, Fracture), Dagger (A1)",
+                "label": "Firepowder Pistol (9\u0022, A1, Ignores Cover, Assault, Fracture), Dagger (A1)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2764,7 +2764,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -2823,7 +2823,7 @@
               },
               {
                 "id": "U_VElBhLf2",
-                "label": "Dual Firepowder Pistols (9\u0022, A2, Anti-Cover, Assault, Fracture)",
+                "label": "Dual Firepowder Pistols (9\u0022, A2, Ignores Cover, Assault, Fracture)",
                 "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2836,7 +2836,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -2922,7 +2922,7 @@
         "sections": [
           {
             "id": "rYmmZcl",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -3308,7 +3308,7 @@
         "sections": [
           {
             "id": "rYmmZcl",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -3377,7 +3377,7 @@
             "options": [
               {
                 "id": "HXJMGjTq6z",
-                "label": "Firepowder Rifle (18\u0022, A1, Anti-Cover, Fracture)",
+                "label": "Firepowder Rifle (18\u0022, A1, Ignores Cover, Fracture)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -3390,7 +3390,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -3406,7 +3406,7 @@
               {
                 "id": "zs8QzBe",
                 "label": "Crossbow (18\u0022, A1, Rending)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3468,7 +3468,7 @@
               },
               {
                 "id": "joGq0UW-7T",
-                "label": "Dual Firepowder Pistols (9\u0022, A2, Anti-Cover, Assault, Fracture)",
+                "label": "Dual Firepowder Pistols (9\u0022, A2, Ignores Cover, Assault, Fracture)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -3481,7 +3481,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -3537,7 +3537,7 @@
               },
               {
                 "id": "S7oNEl7",
-                "label": "Gatling Rifle (18\u0022, A3, Anti-Cover, Surge), Strike (A1)",
+                "label": "Gatling Rifle (18\u0022, A3, Ignores Cover, Surge), Strike (A1)",
                 "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -3550,7 +3550,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -3774,7 +3774,7 @@
         "baseModelCount": 5,
         "minModels": 5,
         "maxModels": 5,
-        "basePointCost": 75,
+        "basePointCost": 70,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -3817,7 +3817,7 @@
         "sections": [
           {
             "id": "rYmmZcl",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -3887,7 +3887,7 @@
             "options": [
               {
                 "id": "Bc7IVtMusn",
-                "label": "Firepowder Rifle (18\u0022, A1, Anti-Cover, Fracture), Strike (A1)",
+                "label": "Firepowder Rifle (18\u0022, A1, Ignores Cover, Fracture), Strike (A1)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -3900,7 +3900,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -3923,7 +3923,7 @@
               },
               {
                 "id": "N__P9y05EG",
-                "label": "Dual Firepowder Pistols (9\u0022, A2, Anti-Cover, Assault, Fracture)",
+                "label": "Dual Firepowder Pistols (9\u0022, A2, Ignores Cover, Assault, Fracture)",
                 "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -3936,7 +3936,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -3994,7 +3994,7 @@
             "options": [
               {
                 "id": "i4jv9h5",
-                "label": "Gatling Rifle (18\u0022, A3, Anti-Cover, Surge), Strike (A1)",
+                "label": "Gatling Rifle (18\u0022, A3, Ignores Cover, Surge), Strike (A1)",
                 "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4007,7 +4007,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4030,7 +4030,7 @@
               },
               {
                 "id": "X4CwY8j",
-                "label": "Dual Gatling Pistols (9\u0022, A4, Anti-Cover, Assault, Surge)",
+                "label": "Dual Gatling Pistols (9\u0022, A4, Ignores Cover, Assault, Surge)",
                 "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4043,7 +4043,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4147,7 +4147,7 @@
         "sections": [
           {
             "id": "rYmmZcl",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -4324,7 +4324,7 @@
         "sections": [
           {
             "id": "rYmmZcl",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -4564,7 +4564,7 @@
         "sections": [
           {
             "id": "rYmmZcl",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -4793,7 +4793,7 @@
               {
                 "id": "fPceV",
                 "label": "Crossbow Crew (18\u0022, A6, Rending)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4928,8 +4928,8 @@
             "options": [
               {
                 "id": "jBMj_HlheY",
-                "label": "Summon Blizzard (18\u0022, A6, Anti-Cover, Surge)",
-                "cost": 20,
+                "label": "Summon Blizzard (18\u0022, A6, Ignores Cover, Surge)",
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4941,7 +4941,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5189,7 +5189,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 245,
+        "basePointCost": 240,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -5258,7 +5258,7 @@
               {
                 "id": "B7DGJIt4C9",
                 "label": "Heavy Tank Cannon (18\u0022, A3, AP(3), Deadly(3))",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5433,9 +5433,38 @@
                 "modelsGained": 0
               },
               {
+                "id": "vwNhfgCFlA",
+                "label": "Great Flame Cannon (18\u0022, A3, AP(2), Blast(6), Reliable)",
+                "cost": 25,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Great Flame Cannon",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 3,
+                    "armorPenetration": 2,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Blast",
+                        "numericValue": 6
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Reliable"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "5BsLJYOS-X",
                 "label": "Cannon (30\u0022, A4, AP(1), Blast(3)), Hull Siege Heavy Cannon (18\u0022, A2, AP(3), Deadly(3), Indirect)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5467,35 +5496,6 @@
                       {
                         "kind": "core",
                         "name": "Indirect"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "vwNhfgCFlA",
-                "label": "Great Flame Cannon (18\u0022, A3, AP(2), Blast(6), Reliable)",
-                "cost": 40,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Great Flame Cannon",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 3,
-                    "armorPenetration": 2,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Blast",
-                        "numericValue": 6
-                      },
-                      {
-                        "kind": "core",
-                        "name": "Reliable"
                       }
                     ]
                   }
@@ -5546,7 +5546,7 @@
               {
                 "id": "eioSEgcLxL",
                 "label": "Flame Cannon (18\u0022, A4, AP(1), Blast(3), Reliable)",
-                "cost": 30,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5611,7 +5611,7 @@
             "options": [
               {
                 "id": "k1CeJLk4nv",
-                "label": "Firepowder Volley Gun Crew (9\u0022, A3, Anti-Cover, Assault, Fracture)",
+                "label": "Firepowder Volley Gun Crew (9\u0022, A3, Ignores Cover, Assault, Fracture)",
                 "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5624,7 +5624,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5643,7 +5643,7 @@
               },
               {
                 "id": "bPA7kBYLM0",
-                "label": "Volley Gun Crew (9\u0022, A3, Anti-Cover, Assault, Surge)",
+                "label": "Volley Gun Crew (9\u0022, A3, Ignores Cover, Assault, Surge)",
                 "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5656,7 +5656,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5797,7 +5797,7 @@
             "options": [
               {
                 "id": "Hjq5TUtpGh",
-                "label": "Heavy Titan Strike (A2, AP(4), Deadly(6), Anti-Regen)",
+                "label": "Heavy Titan Strike (A2, AP(4), Deadly(6), Ignores Regeneration)",
                 "cost": 45,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5815,7 +5815,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -6159,7 +6159,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6236,7 +6236,7 @@
               },
               {
                 "id": "nSQnR90cTl",
-                "label": "Volley Gun (18\u0022, A6, Anti-Cover, Surge)",
+                "label": "Volley Gun (18\u0022, A6, Ignores Cover, Surge)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -6249,7 +6249,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6292,31 +6292,6 @@
                 "modelsGained": 0
               },
               {
-                "id": "AAAkQIV",
-                "label": "Heavy Cannon (30\u0022, A2, AP(3), Deadly(3))",
-                "cost": 30,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Heavy Cannon",
-                    "quantity": 1,
-                    "rangeInches": 30,
-                    "attacks": 2,
-                    "armorPenetration": 3,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 3
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
                 "id": "0Ktfo",
                 "label": "Heavy Mortar (30\u0022, A2, AP(1), Blast(3), Indirect)",
                 "cost": 30,
@@ -6343,6 +6318,221 @@
                 ],
                 "rulesGained": [],
                 "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
+                "id": "AAAkQIV",
+                "label": "Heavy Cannon (30\u0022, A2, AP(3), Deadly(3))",
+                "cost": 35,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Heavy Cannon",
+                    "quantity": 1,
+                    "rangeInches": 30,
+                    "attacks": 2,
+                    "armorPenetration": 3,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m8u9-aO",
+        "name": "Zashya",
+        "quality": 5,
+        "defense": 5,
+        "baseModelCount": 1,
+        "minModels": 1,
+        "maxModels": 1,
+        "basePointCost": 45,
+        "base": {
+          "shape": "Circle",
+          "diameterInches": 0.984252,
+          "widthInches": 0.984252,
+          "heightInches": 1.968504
+        },
+        "weapons": [
+          {
+            "name": "Silver Sword",
+            "quantity": 1,
+            "rangeInches": 0,
+            "attacks": 3,
+            "armorPenetration": 1,
+            "specialRules": [
+              {
+                "kind": "core",
+                "name": "Rending"
+              }
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "kind": "core",
+            "name": "Hold the Line"
+          },
+          {
+            "kind": "coreNumeric",
+            "name": "Tough",
+            "numericValue": 3
+          },
+          {
+            "kind": "core",
+            "name": "Unique Hero"
+          },
+          {
+            "kind": "core",
+            "name": "Good Fighter"
+          }
+        ],
+        "items": [],
+        "sections": [
+          {
+            "id": "GBQOS5ZfSu",
+            "label": "Upgrade with",
+            "variant": "Upgrade",
+            "affects": "One",
+            "targets": [],
+            "maxApplications": 0,
+            "minPicks": 0,
+            "maxPicks": 1,
+            "options": [
+              {
+                "id": "p9ttGKsJdW",
+                "label": "Painted Duchess (Fear(2))",
+                "cost": 20,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Painted Duchess",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Fear",
+                        "numericValue": 2
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "XqzJLd0",
+        "name": "Ivranik",
+        "quality": 4,
+        "defense": 4,
+        "baseModelCount": 1,
+        "minModels": 1,
+        "maxModels": 1,
+        "basePointCost": 65,
+        "base": {
+          "shape": "Circle",
+          "diameterInches": 0.984252,
+          "widthInches": 0.984252,
+          "heightInches": 1.968504
+        },
+        "weapons": [
+          {
+            "name": "Purifier Pistols",
+            "quantity": 1,
+            "rangeInches": 9,
+            "attacks": 1,
+            "armorPenetration": 1,
+            "specialRules": [
+              {
+                "kind": "core",
+                "name": "Assault"
+              }
+            ]
+          },
+          {
+            "name": "Bitter Blade",
+            "quantity": 1,
+            "rangeInches": 0,
+            "attacks": 3,
+            "armorPenetration": 1,
+            "specialRules": []
+          }
+        ],
+        "rules": [
+          {
+            "kind": "core",
+            "name": "Hold the Line"
+          },
+          {
+            "kind": "coreNumeric",
+            "name": "Tough",
+            "numericValue": 3
+          },
+          {
+            "kind": "core",
+            "name": "Unique Hero"
+          }
+        ],
+        "items": [
+          {
+            "name": "Undead Hunter",
+            "quantity": 1,
+            "rules": [
+              {
+                "kind": "core",
+                "name": "Versatile Warrior"
+              }
+            ]
+          }
+        ],
+        "sections": [
+          {
+            "id": "GJW37pVGUn",
+            "label": "Replace Undead Hunter",
+            "variant": "Replace",
+            "affects": "One",
+            "targets": [
+              "Undead Hunter"
+            ],
+            "maxApplications": 0,
+            "minPicks": 0,
+            "maxPicks": 1,
+            "options": [
+              {
+                "id": "pnX4BXmSxU",
+                "label": "Undead Hunter - Leader (Versatile Warrior Aura)",
+                "cost": 45,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Undead Hunter - Leader",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Versatile Warrior Aura"
+                      }
+                    ]
+                  }
+                ],
                 "modelsGained": 0
               }
             ]
@@ -6504,9 +6694,14 @@
             "condition": {
               "kind": "and",
               "left": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
               },
               "right": {
                 "kind": "mostModelsHaveThisRule"
@@ -6525,7 +6720,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If most models in this unit have this rule, they get \u002B1 to Morale Test rolls when shot/charged from over 9\u0022/6\u0022 away."
+        "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Morale Test rolls."
       },
       {
         "name": "Rapid Rush Buff",
@@ -6634,6 +6829,90 @@
         "engineArgumentCount": 0,
         "valence": "Positive",
         "description": "Once per activation, before attacking, pick one friendly unit within 12\u0022, which gets \u002B1 to hit rolls in melee once (next time the effect would apply)."
+      },
+      {
+        "name": "Versatile Warrior",
+        "passive": [],
+        "activated": [
+          {
+            "triggerHook": "Activation_OnActivationStart",
+            "cost": {
+              "kind": "oncePerActivation"
+            },
+            "targetSelector": {
+              "rangeInches": 0,
+              "minCount": 1,
+              "maxCount": 1,
+              "targetAffinity": "Self",
+              "requireLineOfSight": false,
+              "requiredToken": null,
+              "singleModel": false,
+              "requiredRule": null,
+              "maxCountFromArgument": false
+            },
+            "effect": {
+              "kind": "addRule",
+              "ruleName": "Versatile Warrior (Piercing)",
+              "scope": "ThisActivation"
+            },
+            "availableWhen": {
+              "kind": "always"
+            },
+            "label": "AP(\u002B1)"
+          },
+          {
+            "triggerHook": "Activation_OnActivationStart",
+            "cost": {
+              "kind": "oncePerActivation"
+            },
+            "targetSelector": {
+              "rangeInches": 0,
+              "minCount": 1,
+              "maxCount": 1,
+              "targetAffinity": "Self",
+              "requireLineOfSight": false,
+              "requiredToken": null,
+              "singleModel": false,
+              "requiredRule": null,
+              "maxCountFromArgument": false
+            },
+            "effect": {
+              "kind": "addRule",
+              "ruleName": "Versatile Warrior (Precision)",
+              "scope": "ThisActivation"
+            },
+            "availableWhen": {
+              "kind": "always"
+            },
+            "label": "\u002B1 to hit"
+          }
+        ],
+        "scope": "Unit",
+        "engineArgumentCount": 0,
+        "valence": "Positive",
+        "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(\u002B1) on their weapons or get \u002B1 to hit rolls."
+      },
+      {
+        "name": "Versatile Warrior Aura",
+        "passive": [
+          {
+            "hookID": "Lifecycle_OnUnitCreated",
+            "condition": {
+              "kind": "always"
+            },
+            "effect": {
+              "kind": "aura",
+              "ruleName": "Versatile Warrior"
+            },
+            "lifetime": "UntilEndOfGame",
+            "seat": "Actor"
+          }
+        ],
+        "activated": [],
+        "scope": "Unit",
+        "engineArgumentCount": 0,
+        "valence": "Positive",
+        "description": "This model and its unit get Versatile Warrior."
       },
       {
         "name": "Bounding",
@@ -6760,7 +7039,7 @@
         "scope": "Weapon",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "This model gets AP(\u002B1) when attacking."
+        "description": "This model gets AP(\u002B1) on its weapons when attacking."
       },
       {
         "name": "Armor",
@@ -6851,7 +7130,7 @@
         "description": "At the end of this unit\u0027s activation, another friendly unit within 12\u0022 that hasn\u0027t activated yet may be activated immediately. May not be used if this unit was activated via Coordinate."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -6872,7 +7151,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -6952,12 +7231,11 @@
               "right": {
                 "kind": "and",
                 "left": {
-                  "kind": "not",
-                  "inner": {
-                    "kind": "attackedFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
-                  }
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
                 },
                 "right": {
                   "kind": "mostModelsHaveThisRule"
@@ -6977,7 +7255,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If most models in this unit have Hold the Line, they always get \u002B1 to Morale Test rolls from Hold the Line (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+        "description": "If most models in this unit have Hold the Line, they always get \u002B1 to Morale Test rolls from Hold the Line (instead of only as long as they haven\u0027t activated and moved during their activation)."
       },
       {
         "name": "Enhanced Hold the Line Buff",
@@ -7053,6 +7331,29 @@
         "description": "Once per activation, before attacking, pick one friendly unit within 12\u0022, which gets \u002B1 to Defense rolls once (next time the effect would apply)."
       },
       {
+        "name": "Good Fighter",
+        "passive": [
+          {
+            "hookID": "Shooting_OnHitRollModifier",
+            "condition": {
+              "kind": "isMelee"
+            },
+            "effect": {
+              "kind": "rollModifier",
+              "rollKind": "Hit",
+              "delta": 1
+            },
+            "lifetime": "ThisAttack",
+            "seat": "Actor"
+          }
+        ],
+        "activated": [],
+        "scope": "Unit",
+        "engineArgumentCount": 0,
+        "valence": "Positive",
+        "description": "This model gets \u002B1 to hit rolls in melee."
+      },
+      {
         "name": "Precision Fighting",
         "passive": [
           {
@@ -7123,6 +7424,52 @@
         "engineArgumentCount": 0,
         "valence": "Positive",
         "description": "This model gets \u002B1 to hit rolls in melee."
+      },
+      {
+        "name": "Versatile Warrior (Piercing)",
+        "passive": [
+          {
+            "hookID": "Shooting_OnHitRollComplete",
+            "condition": {
+              "kind": "attackingClosestValidTarget"
+            },
+            "effect": {
+              "kind": "rollModifier",
+              "rollKind": "Save",
+              "delta": -1
+            },
+            "lifetime": "ThisAttack",
+            "seat": "Actor"
+          }
+        ],
+        "activated": [],
+        "scope": "Unit",
+        "engineArgumentCount": 0,
+        "valence": "Positive",
+        "description": "AP(\u002B1) when shooting/charging the closest valid target, for this activation."
+      },
+      {
+        "name": "Versatile Warrior (Precision)",
+        "passive": [
+          {
+            "hookID": "Shooting_OnHitRollModifier",
+            "condition": {
+              "kind": "attackingClosestValidTarget"
+            },
+            "effect": {
+              "kind": "rollModifier",
+              "rollKind": "Hit",
+              "delta": 1
+            },
+            "lifetime": "ThisAttack",
+            "seat": "Actor"
+          }
+        ],
+        "activated": [],
+        "scope": "Unit",
+        "engineArgumentCount": 0,
+        "valence": "Positive",
+        "description": "\u002B1 to hit rolls when shooting/charging the closest valid target, for this activation."
       }
     ],
     "spells": [
@@ -7459,7 +7806,7 @@
           ]
         }
       ],
-      "pointCost": 280
+      "pointCost": 270
     },
     {
       "name": "Mage Council",
@@ -7504,7 +7851,7 @@
           ]
         }
       ],
-      "pointCost": 130
+      "pointCost": 125
     },
     {
       "name": "Champion",
@@ -7676,7 +8023,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -7716,7 +8063,7 @@
           ]
         }
       ],
-      "pointCost": 95
+      "pointCost": 90
     }
   ],
   "defaultRangedEffectSet": "ballistic-slug",
@@ -7875,9 +8222,14 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -7896,7 +8248,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, they get \u002B1 to Morale Test rolls when shot/charged from over 9\u0022/6\u0022 away."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Morale Test rolls."
     },
     {
       "name": "Rapid Rush Buff",
@@ -8005,6 +8357,90 @@
       "engineArgumentCount": 0,
       "valence": "Positive",
       "description": "Once per activation, before attacking, pick one friendly unit within 12\u0022, which gets \u002B1 to hit rolls in melee once (next time the effect would apply)."
+    },
+    {
+      "name": "Versatile Warrior",
+      "passive": [],
+      "activated": [
+        {
+          "triggerHook": "Activation_OnActivationStart",
+          "cost": {
+            "kind": "oncePerActivation"
+          },
+          "targetSelector": {
+            "rangeInches": 0,
+            "minCount": 1,
+            "maxCount": 1,
+            "targetAffinity": "Self",
+            "requireLineOfSight": false,
+            "requiredToken": null,
+            "singleModel": false,
+            "requiredRule": null,
+            "maxCountFromArgument": false
+          },
+          "effect": {
+            "kind": "addRule",
+            "ruleName": "Versatile Warrior (Piercing)",
+            "scope": "ThisActivation"
+          },
+          "availableWhen": {
+            "kind": "always"
+          },
+          "label": "AP(\u002B1)"
+        },
+        {
+          "triggerHook": "Activation_OnActivationStart",
+          "cost": {
+            "kind": "oncePerActivation"
+          },
+          "targetSelector": {
+            "rangeInches": 0,
+            "minCount": 1,
+            "maxCount": 1,
+            "targetAffinity": "Self",
+            "requireLineOfSight": false,
+            "requiredToken": null,
+            "singleModel": false,
+            "requiredRule": null,
+            "maxCountFromArgument": false
+          },
+          "effect": {
+            "kind": "addRule",
+            "ruleName": "Versatile Warrior (Precision)",
+            "scope": "ThisActivation"
+          },
+          "availableWhen": {
+            "kind": "always"
+          },
+          "label": "\u002B1 to hit"
+        }
+      ],
+      "scope": "Unit",
+      "engineArgumentCount": 0,
+      "valence": "Positive",
+      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(\u002B1) on their weapons or get \u002B1 to hit rolls."
+    },
+    {
+      "name": "Versatile Warrior Aura",
+      "passive": [
+        {
+          "hookID": "Lifecycle_OnUnitCreated",
+          "condition": {
+            "kind": "always"
+          },
+          "effect": {
+            "kind": "aura",
+            "ruleName": "Versatile Warrior"
+          },
+          "lifetime": "UntilEndOfGame",
+          "seat": "Actor"
+        }
+      ],
+      "activated": [],
+      "scope": "Unit",
+      "engineArgumentCount": 0,
+      "valence": "Positive",
+      "description": "This model and its unit get Versatile Warrior."
     },
     {
       "name": "Bounding",
@@ -8131,7 +8567,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -8222,7 +8658,7 @@
       "description": "At the end of this unit\u0027s activation, another friendly unit within 12\u0022 that hasn\u0027t activated yet may be activated immediately. May not be used if this unit was activated via Coordinate."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -8243,7 +8679,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -8323,12 +8759,11 @@
             "right": {
               "kind": "and",
               "left": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
-                }
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               },
               "right": {
                 "kind": "mostModelsHaveThisRule"
@@ -8348,7 +8783,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Hold the Line, they always get \u002B1 to Morale Test rolls from Hold the Line (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+      "description": "If most models in this unit have Hold the Line, they always get \u002B1 to Morale Test rolls from Hold the Line (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Hold the Line Buff",
@@ -8424,6 +8859,29 @@
       "description": "Once per activation, before attacking, pick one friendly unit within 12\u0022, which gets \u002B1 to Defense rolls once (next time the effect would apply)."
     },
     {
+      "name": "Good Fighter",
+      "passive": [
+        {
+          "hookID": "Shooting_OnHitRollModifier",
+          "condition": {
+            "kind": "isMelee"
+          },
+          "effect": {
+            "kind": "rollModifier",
+            "rollKind": "Hit",
+            "delta": 1
+          },
+          "lifetime": "ThisAttack",
+          "seat": "Actor"
+        }
+      ],
+      "activated": [],
+      "scope": "Unit",
+      "engineArgumentCount": 0,
+      "valence": "Positive",
+      "description": "This model gets \u002B1 to hit rolls in melee."
+    },
+    {
       "name": "Precision Fighting",
       "passive": [
         {
@@ -8494,6 +8952,52 @@
       "engineArgumentCount": 0,
       "valence": "Positive",
       "description": "This model gets \u002B1 to hit rolls in melee."
+    },
+    {
+      "name": "Versatile Warrior (Piercing)",
+      "passive": [
+        {
+          "hookID": "Shooting_OnHitRollComplete",
+          "condition": {
+            "kind": "attackingClosestValidTarget"
+          },
+          "effect": {
+            "kind": "rollModifier",
+            "rollKind": "Save",
+            "delta": -1
+          },
+          "lifetime": "ThisAttack",
+          "seat": "Actor"
+        }
+      ],
+      "activated": [],
+      "scope": "Unit",
+      "engineArgumentCount": 0,
+      "valence": "Positive",
+      "description": "AP(\u002B1) when shooting/charging the closest valid target, for this activation."
+    },
+    {
+      "name": "Versatile Warrior (Precision)",
+      "passive": [
+        {
+          "hookID": "Shooting_OnHitRollModifier",
+          "condition": {
+            "kind": "attackingClosestValidTarget"
+          },
+          "effect": {
+            "kind": "rollModifier",
+            "rollKind": "Hit",
+            "delta": 1
+          },
+          "lifetime": "ThisAttack",
+          "seat": "Actor"
+        }
+      ],
+      "activated": [],
+      "scope": "Unit",
+      "engineArgumentCount": 0,
+      "valence": "Positive",
+      "description": "\u002B1 to hit rolls when shooting/charging the closest valid target, for this activation."
     }
   ],
   "spells": [

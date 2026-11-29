@@ -148,7 +148,7 @@
   "book": {
     "name": "Human Defense Force",
     "faction": "Human Defense Force",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "grimdark-future",
@@ -417,7 +417,7 @@
               {
                 "id": "wwR2Bp8Q",
                 "label": "Camouflage Netting (Stealth)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -522,7 +522,7 @@
               },
               {
                 "id": "-WLy3z7o",
-                "label": "Gatling Cannon (30\u0022, A9, Anti-Cover, Surge)",
+                "label": "Gatling Cannon (30\u0022, A9, Ignores Cover, Surge)",
                 "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -535,7 +535,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -551,7 +551,7 @@
               {
                 "id": "IDwccb8w",
                 "label": "Siege Cannon (18\u0022, A3, AP(3), Blast(3), Indirect)",
-                "cost": 45,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -604,7 +604,7 @@
               },
               {
                 "id": "xKTeXr_e",
-                "label": "Wrecker-Cannon (36\u0022, A9, AP(1), Anti-Cover, Fracture)",
+                "label": "Wrecker-Cannon (36\u0022, A9, AP(1), Ignores Cover, Fracture)",
                 "cost": 65,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -617,7 +617,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -845,7 +845,7 @@
               {
                 "id": "6rVpgmqx",
                 "label": "Forward Observer (Entrenched Buff)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1101,7 +1101,7 @@
               {
                 "id": "COG4usuajD",
                 "label": "Psy-Hacker Gear (A2, Spell Amplifier)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1335,7 +1335,7 @@
               {
                 "id": "HQnhm5pW",
                 "label": "Forward Observer (Entrenched Buff)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1398,7 +1398,7 @@
               {
                 "id": "NhwUpvaS",
                 "label": "Psy-Hacker (Caster(2))",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1886,7 +1886,7 @@
               {
                 "id": "C7spwQhB2W",
                 "label": "Camo Gear (Stealth)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2033,7 +2033,7 @@
               {
                 "id": "8reDsp0",
                 "label": "Forward Observer (Entrenched Buff)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2094,6 +2094,28 @@
                 "modelsGained": 0
               },
               {
+                "id": "OZdBEjq",
+                "label": "Psy-Hacker (Caster(2))",
+                "cost": 30,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Psy-Hacker",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Caster",
+                        "numericValue": 2
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              },
+              {
                 "id": "EUJTz",
                 "label": "Enforcer (No Retreat Buff)",
                 "cost": 35,
@@ -2108,28 +2130,6 @@
                       {
                         "kind": "core",
                         "name": "No Retreat Buff"
-                      }
-                    ]
-                  }
-                ],
-                "modelsGained": 0
-              },
-              {
-                "id": "OZdBEjq",
-                "label": "Psy-Hacker (Caster(2))",
-                "cost": 35,
-                "costUnpriced": false,
-                "weaponsGained": [],
-                "rulesGained": [],
-                "itemsGained": [
-                  {
-                    "name": "Psy-Hacker",
-                    "quantity": 1,
-                    "rules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Caster",
-                        "numericValue": 2
                       }
                     ]
                   }
@@ -2753,7 +2753,7 @@
               },
               {
                 "id": "Ey5BN",
-                "label": "Weapon Team (Wrecker-Cannon (36\u0022, A3, AP(1), Anti-Cover, Fracture), Tough(3))",
+                "label": "Weapon Team (Wrecker-Cannon (36\u0022, A3, AP(1), Ignores Cover, Fracture), Tough(3))",
                 "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -2766,7 +2766,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -2797,7 +2797,7 @@
                         "specialRules": [
                           {
                             "kind": "core",
-                            "name": "Anti-Cover"
+                            "name": "Ignores Cover"
                           },
                           {
                             "kind": "core",
@@ -3078,7 +3078,7 @@
           },
           {
             "id": "znb1L",
-            "label": "Upgrade up to two models with one",
+            "label": "Upgrade up to two models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -4072,7 +4072,7 @@
               },
               {
                 "id": "RHUzUST5",
-                "label": "Weapon Team (Wrecker-Cannon (36\u0022, A3, AP(1), Anti-Cover, Fracture), Tough(3))",
+                "label": "Weapon Team (Wrecker-Cannon (36\u0022, A3, AP(1), Ignores Cover, Fracture), Tough(3))",
                 "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4085,7 +4085,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4116,7 +4116,7 @@
                         "specialRules": [
                           {
                             "kind": "core",
-                            "name": "Anti-Cover"
+                            "name": "Ignores Cover"
                           },
                           {
                             "kind": "core",
@@ -4259,7 +4259,7 @@
               {
                 "id": "CHdI0lWy4B",
                 "label": "Camo Gear (Stealth)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4500,7 +4500,7 @@
           },
           {
             "id": "znb1L",
-            "label": "Upgrade up to two models with one",
+            "label": "Upgrade up to two models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -4635,7 +4635,7 @@
               {
                 "id": "1G5UDrom1V",
                 "label": "Carbine (18\u0022, A2)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4788,7 +4788,7 @@
               {
                 "id": "jFuBRNiFqC",
                 "label": "Shredder Drum-Rifle (18\u0022, A3, Rending)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4836,7 +4836,7 @@
               },
               {
                 "id": "krP2W",
-                "label": "Storm Machinegun (30\u0022, A3, Anti-Cover, Surge)",
+                "label": "Storm Machinegun (30\u0022, A3, Ignores Cover, Surge)",
                 "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4849,7 +4849,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5069,7 +5069,7 @@
           },
           {
             "id": "znb1L",
-            "label": "Upgrade up to two models with one",
+            "label": "Upgrade up to two models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -5381,7 +5381,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 75,
+        "basePointCost": 70,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -5398,7 +5398,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -5450,7 +5450,7 @@
               {
                 "id": "8JinTTXe1k",
                 "label": "Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
-                "cost": 20,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5597,7 +5597,7 @@
               },
               {
                 "id": "ArjAYJv",
-                "label": "Wrecker-Cannon (36\u0022, A3, AP(1), Anti-Cover, Fracture)",
+                "label": "Wrecker-Cannon (36\u0022, A3, AP(1), Ignores Cover, Fracture)",
                 "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5610,7 +5610,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5795,8 +5795,8 @@
               },
               {
                 "id": "hQUlmwnqKO",
-                "label": "Gatling Gun (18\u0022, A3, Anti-Cover, Surge), Strike (A1)",
-                "cost": 15,
+                "label": "Gatling Gun (18\u0022, A3, Ignores Cover, Surge), Strike (A1)",
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5808,7 +5808,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6031,7 +6031,7 @@
               },
               {
                 "id": "Raa1LMO",
-                "label": "Wrecker-Cannon (36\u0022, A6, AP(1), Anti-Cover, Fracture)",
+                "label": "Wrecker-Cannon (36\u0022, A6, AP(1), Ignores Cover, Fracture)",
                 "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -6044,7 +6044,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6325,7 +6325,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -6437,8 +6437,8 @@
               },
               {
                 "id": "1tMIGot1YZ",
-                "label": "Siege Battle Cannon (18\u0022, A2, AP(1), Blast(3)), Sponson Assault Storm Machineguns (15\u0022, A3, Anti-Cover, Assault, Surge)",
-                "cost": 20,
+                "label": "Siege Battle Cannon (18\u0022, A2, AP(1), Blast(3)), Sponson Assault Storm Machineguns (15\u0022, A3, Ignores Cover, Assault, Surge)",
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6464,7 +6464,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6497,7 +6497,7 @@
             "options": [
               {
                 "id": "EcRyyKGhEI",
-                "label": "Sponson Assault Wrecker-Cannons (18\u0022, A3, AP(1), Anti-Cover, Assault, Fracture)",
+                "label": "Sponson Assault Wrecker-Cannons (18\u0022, A3, AP(1), Ignores Cover, Assault, Fracture)",
                 "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -6510,7 +6510,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6567,8 +6567,8 @@
             "options": [
               {
                 "id": "SyYYrpMDWA",
-                "label": "Gatling Gun (18\u0022, A6, Anti-Cover, Surge)",
-                "cost": 15,
+                "label": "Gatling Gun (18\u0022, A6, Ignores Cover, Surge)",
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6580,7 +6580,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -7199,8 +7199,8 @@
               },
               {
                 "id": "1CmZC7NYOR",
-                "label": "Gatling Gun (18\u0022, A6, Anti-Cover, Surge)",
-                "cost": 20,
+                "label": "Gatling Gun (18\u0022, A6, Ignores Cover, Surge)",
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7212,11 +7212,36 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
                         "name": "Surge"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
+                "id": "Nmfw3uzchz",
+                "label": "Light Laser Cannon (18\u0022, A2, AP(3), Deadly(3))",
+                "cost": 25,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Light Laser Cannon",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 2,
+                    "armorPenetration": 3,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
                       }
                     ]
                   }
@@ -7255,34 +7280,9 @@
                 "modelsGained": 0
               },
               {
-                "id": "Nmfw3uzchz",
-                "label": "Light Laser Cannon (18\u0022, A2, AP(3), Deadly(3))",
-                "cost": 30,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Light Laser Cannon",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 2,
-                    "armorPenetration": 3,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 3
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
                 "id": "bB-NpKQ",
                 "label": "Fusion Cannon (24\u0022, A2, AP(4), Deadly(3))",
-                "cost": 45,
+                "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7431,7 +7431,7 @@
               {
                 "id": "itnJc0SF",
                 "label": "Camouflage Netting (Stealth)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -7667,7 +7667,7 @@
               },
               {
                 "id": "G21NqqaKkA",
-                "label": "Assault Gatling Gun (9\u0022, A6, Anti-Cover, Assault, Surge)",
+                "label": "Assault Gatling Gun (9\u0022, A6, Ignores Cover, Assault, Surge)",
                 "cost": 45,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -7680,7 +7680,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -7993,7 +7993,7 @@
               },
               {
                 "id": "Lojas",
-                "label": "Wrecker-Cannon (36\u0022, A12, AP(1), Anti-Cover, Fracture)",
+                "label": "Wrecker-Cannon (36\u0022, A12, AP(1), Ignores Cover, Fracture)",
                 "cost": 85,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8006,7 +8006,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -8395,7 +8395,7 @@
               },
               {
                 "id": "-WLy3z7o",
-                "label": "Gatling Cannon (30\u0022, A9, Anti-Cover, Surge)",
+                "label": "Gatling Cannon (30\u0022, A9, Ignores Cover, Surge)",
                 "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8408,7 +8408,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -8424,7 +8424,7 @@
               {
                 "id": "IDwccb8w",
                 "label": "Siege Cannon (18\u0022, A3, AP(3), Blast(3), Indirect)",
-                "cost": 45,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8477,7 +8477,7 @@
               },
               {
                 "id": "xKTeXr_e",
-                "label": "Wrecker-Cannon (36\u0022, A9, AP(1), Anti-Cover, Fracture)",
+                "label": "Wrecker-Cannon (36\u0022, A9, AP(1), Ignores Cover, Fracture)",
                 "cost": 65,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8490,7 +8490,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -8804,7 +8804,7 @@
             "options": [
               {
                 "id": "70e2x_v",
-                "label": "Wrecker-Cannon (36\u0022, A3, AP(1), Anti-Cover, Fracture), Heavy Anti-Tank Cannon (30\u0022, A1, AP(4), Deadly(6))",
+                "label": "Wrecker-Cannon (36\u0022, A3, AP(1), Ignores Cover, Fracture), Heavy Anti-Tank Cannon (30\u0022, A1, AP(4), Deadly(6))",
                 "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8817,7 +8817,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -8893,7 +8893,7 @@
             "options": [
               {
                 "id": "VJGh7T2_At",
-                "label": "Gatling Gun (18\u0022, A3, Anti-Cover, Surge)",
+                "label": "Gatling Gun (18\u0022, A3, Ignores Cover, Surge)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8906,7 +8906,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -9222,7 +9222,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 230,
+        "basePointCost": 225,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -9773,7 +9773,7 @@
               },
               {
                 "id": "YLWQnPLy",
-                "label": "Wrecker-Cannon (36\u0022, A18, AP(1), Anti-Cover, Fracture)",
+                "label": "Wrecker-Cannon (36\u0022, A18, AP(1), Ignores Cover, Fracture)",
                 "cost": 125,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -9786,7 +9786,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -9928,7 +9928,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 770,
+        "basePointCost": 765,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -10036,7 +10036,7 @@
             "options": [
               {
                 "id": "_vs6B4m",
-                "label": "Wrecker-Cannon (36\u0022, A3, AP(1), Anti-Cover, Fracture), Blight Battle Cannon (30\u0022, A2, AP(2), Blast(6)), Siege Mortar (18\u0022, A1, AP(1), Blast(3), Indirect)",
+                "label": "Wrecker-Cannon (36\u0022, A3, AP(1), Ignores Cover, Fracture), Blight Battle Cannon (30\u0022, A2, AP(2), Blast(6)), Siege Mortar (18\u0022, A1, AP(1), Blast(3), Indirect)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -10049,7 +10049,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -10172,8 +10172,8 @@
               },
               {
                 "id": "wNwxw",
-                "label": "Ruin Laser Cannon (24\u0022, A3, AP(4), Deadly(6), Anti-Regen)",
-                "cost": 35,
+                "label": "Ruin Laser Cannon (24\u0022, A3, AP(4), Deadly(6), Ignores Regeneration)",
+                "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10190,7 +10190,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -10201,7 +10201,7 @@
               },
               {
                 "id": "6jzJM",
-                "label": "Baron Gatling Cannon (30\u0022, A18, Anti-Cover, Surge)",
+                "label": "Baron Gatling Cannon (30\u0022, A18, Ignores Cover, Surge)",
                 "cost": 55,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -10214,7 +10214,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -10230,7 +10230,7 @@
               {
                 "id": "Wql41",
                 "label": "Umbral Anti-Tank Cannon (30\u0022, A3, AP(4), Deadly(6))",
-                "cost": 60,
+                "cost": 65,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10284,7 +10284,7 @@
               {
                 "id": "vH_5O",
                 "label": "Tempest Artillery Cannon (30\u0022, A3, AP(4), Deadly(6), Indirect)",
-                "cost": 180,
+                "cost": 185,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10583,7 +10583,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 205,
+        "basePointCost": 200,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -10646,7 +10646,7 @@
               {
                 "id": "ARFlC5MMxV",
                 "label": "Strafing Laser Cannons (18\u0022, A2, AP(3), Deadly(3))",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -10710,18 +10710,40 @@
                 "rulesGained": [],
                 "itemsGained": [],
                 "modelsGained": 0
+              },
+              {
+                "id": "kuqkf8ySiV",
+                "label": "Cargo Space (Transport(11))",
+                "cost": 55,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Cargo Space",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Transport",
+                        "numericValue": 11
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
               }
             ]
           },
           {
             "id": "bB9Y4SsD",
-            "label": "Upgrade with any",
+            "label": "Upgrade with",
             "variant": "Upgrade",
             "affects": "One",
             "targets": [],
             "maxApplications": 0,
             "minPicks": 0,
-            "maxPicks": 2,
+            "maxPicks": 1,
             "options": [
               {
                 "id": "LxGJe1gJ",
@@ -10746,28 +10768,6 @@
                 "rulesGained": [],
                 "itemsGained": [],
                 "modelsGained": 0
-              },
-              {
-                "id": "HTbZCLvaLp",
-                "label": "Cargo Space (Transport(6))",
-                "cost": 35,
-                "costUnpriced": false,
-                "weaponsGained": [],
-                "rulesGained": [],
-                "itemsGained": [
-                  {
-                    "name": "Cargo Space",
-                    "quantity": 1,
-                    "rules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Transport",
-                        "numericValue": 6
-                      }
-                    ]
-                  }
-                ],
-                "modelsGained": 0
               }
             ]
           }
@@ -10781,7 +10781,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 325,
+        "basePointCost": 320,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -10850,7 +10850,7 @@
               {
                 "id": "vN2jHN-",
                 "label": "Strafing Laser Cannons (18\u0022, A2, AP(3), Deadly(3))",
-                "cost": 30,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -11071,9 +11071,14 @@
             "condition": {
               "kind": "and",
               "left": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
               },
               "right": {
                 "kind": "mostModelsHaveThisRule"
@@ -11092,7 +11097,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If most models in this unit have this rule, they get \u002B1 to Morale Test rolls when shot/charged from over 9\u0022/6\u0022 away."
+        "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Morale Test rolls."
       },
       {
         "name": "Rapid Advance Buff",
@@ -11400,7 +11405,7 @@
         "description": "At the end of this unit\u0027s activation, another friendly unit within 12\u0022 that hasn\u0027t activated yet may be activated immediately. May not be used if this unit was activated via Coordinate."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -11421,7 +11426,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -11501,12 +11506,11 @@
               "right": {
                 "kind": "and",
                 "left": {
-                  "kind": "not",
-                  "inner": {
-                    "kind": "attackedFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
-                  }
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
                 },
                 "right": {
                   "kind": "mostModelsHaveThisRule"
@@ -11526,7 +11530,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If most models in this unit have Hold the Line, they always get \u002B1 to Morale Test rolls from Hold the Line (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+        "description": "If most models in this unit have Hold the Line, they always get \u002B1 to Morale Test rolls from Hold the Line (instead of only as long as they haven\u0027t activated and moved during their activation)."
       },
       {
         "name": "Enhanced Hold the Line Aura",
@@ -11828,7 +11832,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 90
+      "pointCost": 85
     },
     {
       "name": "Infantry Squad",
@@ -12174,7 +12178,7 @@
           ]
         }
       ],
-      "pointCost": 255
+      "pointCost": 260
     },
     {
       "name": "Light Walker",
@@ -12376,9 +12380,14 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -12397,7 +12406,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, they get \u002B1 to Morale Test rolls when shot/charged from over 9\u0022/6\u0022 away."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Morale Test rolls."
     },
     {
       "name": "Rapid Advance Buff",
@@ -12705,7 +12714,7 @@
       "description": "At the end of this unit\u0027s activation, another friendly unit within 12\u0022 that hasn\u0027t activated yet may be activated immediately. May not be used if this unit was activated via Coordinate."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -12726,7 +12735,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -12806,12 +12815,11 @@
             "right": {
               "kind": "and",
               "left": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
-                }
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               },
               "right": {
                 "kind": "mostModelsHaveThisRule"
@@ -12831,7 +12839,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Hold the Line, they always get \u002B1 to Morale Test rolls from Hold the Line (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+      "description": "If most models in this unit have Hold the Line, they always get \u002B1 to Morale Test rolls from Hold the Line (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Hold the Line Aura",

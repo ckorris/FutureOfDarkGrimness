@@ -234,7 +234,7 @@
   "book": {
     "name": "Dwarf Guilds",
     "faction": "Dwarf Guilds",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "grimdark-future",
@@ -443,8 +443,8 @@
               },
               {
                 "id": "dkNfRPR8g4",
-                "label": "Burst Cyclic Rifle (18\u0022, A6, Anti-Cover, Surge), Hand Weapon (A2)",
-                "cost": 35,
+                "label": "Burst Cyclic Rifle (18\u0022, A6, Ignores Cover, Surge), Hand Weapon (A2)",
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -456,7 +456,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -493,7 +493,7 @@
             "options": [
               {
                 "id": "HRpdE0Fspr",
-                "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+                "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
                 "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -506,7 +506,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -724,16 +724,16 @@
             "options": [
               {
                 "id": "irGgJey6qa",
-                "label": "Disposable Exo-GL (12\u0022, A3, Limited, Assault)",
-                "cost": 5,
+                "label": "Disposable Exo-GL (15\u0022, A3, AP(1), Limited, Assault)",
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
                     "name": "Disposable Exo-GL",
                     "quantity": 1,
-                    "rangeInches": 12,
+                    "rangeInches": 15,
                     "attacks": 3,
-                    "armorPenetration": 0,
+                    "armorPenetration": 1,
                     "specialRules": [
                       {
                         "kind": "core",
@@ -807,7 +807,7 @@
               {
                 "id": "EsB6q",
                 "label": "Forge Master (Increased Shooting Range Aura)",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -849,7 +849,7 @@
               {
                 "id": "u0HDt",
                 "label": "Rune Master (Caster(2))",
-                "cost": 25,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -993,7 +993,7 @@
               {
                 "id": "j9YihAeHZf",
                 "label": "Rune Staff (A2, Spell Amplifier)",
-                "cost": 5,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -1169,7 +1169,7 @@
               },
               {
                 "id": "4gDNfHK",
-                "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+                "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -1182,11 +1182,11 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Reliable"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Reliable"
                       },
                       {
                         "kind": "core",
@@ -1804,7 +1804,7 @@
               {
                 "id": "B_mMMb9d",
                 "label": "Forge Master (Increased Shooting Range Aura)",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1846,7 +1846,7 @@
               {
                 "id": "UDT4U-sy",
                 "label": "Rune Master (Caster(2))",
-                "cost": 25,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2705,19 +2705,19 @@
             "options": [
               {
                 "id": "l6rCeN6",
-                "label": "Spectrum Scanner (Anti-Cover when Shooting Aura)",
+                "label": "Ore-Scanner (Ignores Cover when Shooting Aura)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
                 "itemsGained": [
                   {
-                    "name": "Spectrum Scanner",
+                    "name": "Ore-Scanner",
                     "quantity": 1,
                     "rules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover when Shooting Aura"
+                        "name": "Ignores Cover when Shooting Aura"
                       }
                     ]
                   }
@@ -3174,7 +3174,7 @@
               {
                 "id": "-7Quv",
                 "label": "Heat-Rifle Platform (18\u0022, A1, AP(2), Deadly(3), Scourge)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4306,7 +4306,7 @@
         "baseModelCount": 5,
         "minModels": 5,
         "maxModels": 5,
-        "basePointCost": 115,
+        "basePointCost": 110,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -4429,7 +4429,7 @@
               },
               {
                 "id": "lM64E",
-                "label": "Mining Beam-Cannon (18\u0022, A3, Anti-Cover, Surge)",
+                "label": "Mining Beam-Cannon (18\u0022, A3, Ignores Cover, Surge)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -4442,7 +4442,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -4519,19 +4519,19 @@
             "options": [
               {
                 "id": "zPA6C",
-                "label": "Spectrum Scanner (Anti-Cover when Shooting Aura)",
-                "cost": 10,
+                "label": "Ore-Scanner (Ignores Cover when Shooting Aura)",
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
                 "itemsGained": [
                   {
-                    "name": "Spectrum Scanner",
+                    "name": "Ore-Scanner",
                     "quantity": 1,
                     "rules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover when Shooting Aura"
+                        "name": "Ignores Cover when Shooting Aura"
                       }
                     ]
                   }
@@ -4745,7 +4745,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 85,
+        "basePointCost": 80,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -4762,11 +4762,11 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Reliable"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Reliable"
               },
               {
                 "kind": "core",
@@ -4822,7 +4822,7 @@
               {
                 "id": "nT2UcfgoX-",
                 "label": "Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
-                "cost": 15,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4887,7 +4887,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 150,
+        "basePointCost": 145,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.5748031,
@@ -4904,7 +4904,7 @@
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Anti-Cover"
+                "name": "Ignores Cover"
               },
               {
                 "kind": "core",
@@ -4939,21 +4939,21 @@
         "items": [],
         "sections": [
           {
-            "id": "5hmktw7Rw8",
-            "label": "Replace all Mining Beam-Cannons",
+            "id": "aF-YAi8Dh0",
+            "label": "Replace any Mining Beam-Cannon",
             "variant": "Replace",
-            "affects": "All",
+            "affects": "Any",
             "targets": [
-              "Mining Beam-Cannons"
+              "Mining Beam-Cannon"
             ],
             "maxApplications": 0,
             "minPicks": 0,
             "maxPicks": 1,
             "options": [
               {
-                "id": "tqPppBdDpf",
-                "label": "Heavy Machinegun (30\u0022, A3, AP(1)), Spectrum Scanner (Anti-Cover when Shooting)",
-                "cost": 20,
+                "id": "MUh4f6jt7q",
+                "label": "Heavy Machinegun (30\u0022, A3, AP(1))",
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4966,38 +4966,13 @@
                   }
                 ],
                 "rulesGained": [],
-                "itemsGained": [
-                  {
-                    "name": "Spectrum Scanner",
-                    "quantity": 1,
-                    "rules": [
-                      {
-                        "kind": "core",
-                        "name": "Anti-Cover when Shooting"
-                      }
-                    ]
-                  }
-                ],
+                "itemsGained": [],
                 "modelsGained": 0
-              }
-            ]
-          },
-          {
-            "id": "Z9UvMI2SY_",
-            "label": "Replace any Heavy Machinegun",
-            "variant": "Replace",
-            "affects": "Any",
-            "targets": [
-              "Heavy Machinegun"
-            ],
-            "maxApplications": 0,
-            "minPicks": 0,
-            "maxPicks": 1,
-            "options": [
+              },
               {
-                "id": "bQtggagttX",
+                "id": "HtEZRKjS0i",
                 "label": "Ore-Shredder Cannon (30\u0022, A3, Rending)",
-                "cost": 5,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5019,9 +4994,9 @@
                 "modelsGained": 0
               },
               {
-                "id": "zy0OUBF1WC",
+                "id": "YW4w8lzbZV",
                 "label": "Missile Launcher (30\u0022, A1, AP(2), Deadly(3), Unstoppable)",
-                "cost": 5,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5048,9 +5023,9 @@
                 "modelsGained": 0
               },
               {
-                "id": "wWX_2cqTAy",
+                "id": "ys6_PLY7hM",
                 "label": "Mortar (30\u0022, A1, AP(1), Blast(3), Indirect)",
-                "cost": 5,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5077,9 +5052,9 @@
                 "modelsGained": 0
               },
               {
-                "id": "vdfGvMwOUw",
+                "id": "z6ujRYZPqx",
                 "label": "Autocannon (36\u0022, A3, AP(2))",
-                "cost": 15,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5093,6 +5068,170 @@
                 ],
                 "rulesGained": [],
                 "itemsGained": [],
+                "modelsGained": 0
+              }
+            ]
+          },
+          {
+            "id": "5hmktw7Rw8",
+            "label": "Replace all Mining Beam-Cannons",
+            "variant": "Replace",
+            "affects": "All",
+            "targets": [
+              "Mining Beam-Cannons"
+            ],
+            "maxApplications": 0,
+            "minPicks": 0,
+            "maxPicks": 1,
+            "options": [
+              {
+                "id": "tqPppBdDpf",
+                "label": "Heavy Machinegun (30\u0022, A3, AP(1)), Ore-Scanner (Ignores Cover when Shooting)",
+                "cost": 25,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Heavy Machinegun",
+                    "quantity": 1,
+                    "rangeInches": 30,
+                    "attacks": 3,
+                    "armorPenetration": 1,
+                    "specialRules": []
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Ore-Scanner",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Ignores Cover when Shooting"
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              }
+            ]
+          },
+          {
+            "id": "Z9UvMI2SY_",
+            "label": "Replace any Heavy Machinegun and Ore-Scanner",
+            "variant": "Replace",
+            "affects": "Any",
+            "targets": [
+              "Heavy Machinegun",
+              "Ore-Scanner"
+            ],
+            "maxApplications": 0,
+            "minPicks": 0,
+            "maxPicks": 1,
+            "options": [
+              {
+                "id": "bQtggagttX",
+                "label": "Ore-Shredder Cannon (30\u0022, A3, Rending), Ore-Scanner (Ignores Cover when Shooting)",
+                "cost": 5,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Ore-Shredder Cannon",
+                    "quantity": 1,
+                    "rangeInches": 30,
+                    "attacks": 3,
+                    "armorPenetration": 0,
+                    "specialRules": [
+                      {
+                        "kind": "core",
+                        "name": "Rending"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Ore-Scanner",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Ignores Cover when Shooting"
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              },
+              {
+                "id": "zy0OUBF1WC",
+                "label": "Missile Launcher (30\u0022, A1, AP(2), Deadly(3), Unstoppable), Ore-Scanner (Ignores Cover when Shooting)",
+                "cost": 5,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Missile Launcher",
+                    "quantity": 1,
+                    "rangeInches": 30,
+                    "attacks": 1,
+                    "armorPenetration": 2,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
+                      },
+                      {
+                        "kind": "core",
+                        "name": "Unstoppable"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Ore-Scanner",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Ignores Cover when Shooting"
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              },
+              {
+                "id": "vdfGvMwOUw",
+                "label": "Autocannon (36\u0022, A3, AP(2)), Ore-Scanner (Ignores Cover when Shooting)",
+                "cost": 15,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Autocannon",
+                    "quantity": 1,
+                    "rangeInches": 36,
+                    "attacks": 3,
+                    "armorPenetration": 2,
+                    "specialRules": []
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Ore-Scanner",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Ignores Cover when Shooting"
+                      }
+                    ]
+                  }
+                ],
                 "modelsGained": 0
               }
             ]
@@ -5167,7 +5306,7 @@
             "options": [
               {
                 "id": "w2PoWkKp96",
-                "label": "Assault Cyclic Rifle (9\u0022, A1, Anti-Cover, Assault, Surge), Hand Weapon (A3)",
+                "label": "Assault Cyclic Rifle (9\u0022, A1, Ignores Cover, Assault, Surge), Hand Weapon (A3)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -5180,7 +5319,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5207,8 +5346,8 @@
               },
               {
                 "id": "KbaXqbLWxi",
-                "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1)",
-                "cost": 45,
+                "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1)",
+                "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5220,7 +5359,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5459,7 +5598,7 @@
               {
                 "id": "AAEHy",
                 "label": "Heat-Railcannon (18\u0022, A2, AP(2), Deadly(3), Scourge)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5486,9 +5625,28 @@
                 "modelsGained": 0
               },
               {
+                "id": "pwUvjMb",
+                "label": "Heavy Machinegun (30\u0022, A6, AP(1))",
+                "cost": 50,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Heavy Machinegun",
+                    "quantity": 1,
+                    "rangeInches": 30,
+                    "attacks": 6,
+                    "armorPenetration": 1,
+                    "specialRules": []
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "iFzFL",
                 "label": "Plasma Cannon (30\u0022, A2, AP(2), Blast(3))",
-                "cost": 50,
+                "cost": 55,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5504,25 +5662,6 @@
                         "numericValue": 3
                       }
                     ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "pwUvjMb",
-                "label": "Heavy Machinegun (30\u0022, A6, AP(1))",
-                "cost": 50,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Heavy Machinegun",
-                    "quantity": 1,
-                    "rangeInches": 30,
-                    "attacks": 6,
-                    "armorPenetration": 1,
-                    "specialRules": []
                   }
                 ],
                 "rulesGained": [],
@@ -5602,7 +5741,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 215,
+        "basePointCost": 210,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.5748031,
@@ -5674,7 +5813,7 @@
               {
                 "id": "tHVOLHJaTb",
                 "label": "Burst Pistol (12\u0022, A3, Assault), Magma Sword (A1, Rending)",
-                "cost": 25,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -5711,7 +5850,7 @@
               {
                 "id": "oDHazkMo2k",
                 "label": "Burst Pistol (12\u0022, A3, Assault), Shock Fist (A1, AP(2))",
-                "cost": 35,
+                "cost": 40,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -6124,7 +6263,7 @@
             "options": [
               {
                 "id": "UhJ2n7J",
-                "label": "Mining Beam-Cannon (18\u0022, A3, Anti-Cover, Surge)",
+                "label": "Mining Beam-Cannon (18\u0022, A3, Ignores Cover, Surge)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -6137,7 +6276,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -6343,19 +6482,19 @@
             "options": [
               {
                 "id": "8LmqQ",
-                "label": "Spectrum Scanner (Anti-Cover when Shooting)",
+                "label": "Ore-Scanner (Ignores Cover when Shooting)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
                 "itemsGained": [
                   {
-                    "name": "Spectrum Scanner",
+                    "name": "Ore-Scanner",
                     "quantity": 1,
                     "rules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover when Shooting"
+                        "name": "Ignores Cover when Shooting"
                       }
                     ]
                   }
@@ -6766,6 +6905,31 @@
             "maxPicks": 1,
             "options": [
               {
+                "id": "ZuB3sc-LkT",
+                "label": "Dual Linked Heavy Fusion Rifles (18\u0022, A2, AP(4), Deadly(3))",
+                "cost": 5,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Dual Linked Heavy Fusion Rifles",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 2,
+                    "armorPenetration": 4,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "ydS6q38XHo",
                 "label": "Dual Heavy Heat-Railcannon (30\u0022, A2, AP(2), Deadly(3), Scourge)",
                 "cost": 10,
@@ -6786,31 +6950,6 @@
                       {
                         "kind": "core",
                         "name": "Scourge"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "ZuB3sc-LkT",
-                "label": "Dual Linked Heavy Fusion Rifles (18\u0022, A2, AP(4), Deadly(3))",
-                "cost": 10,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Dual Linked Heavy Fusion Rifles",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 2,
-                    "armorPenetration": 4,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 3
                       }
                     ]
                   }
@@ -7156,7 +7295,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 345,
+        "basePointCost": 335,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -7510,7 +7649,7 @@
               {
                 "id": "ahkuL2wc",
                 "label": "Flamer Cannon (18\u0022, A2, AP(1), Blast(3), Reliable)",
-                "cost": 15,
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7537,6 +7676,31 @@
                 "modelsGained": 0
               },
               {
+                "id": "LwlDJaVW",
+                "label": "Dual Linked Heavy Fusion Rifles (18\u0022, A2, AP(4), Deadly(3))",
+                "cost": 15,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Dual Linked Heavy Fusion Rifles",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 2,
+                    "armorPenetration": 4,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "iXhLeVZJ",
                 "label": "Dual Heavy AA-Cannons (30\u0022, A4, AP(3), Unstoppable)",
                 "cost": 20,
@@ -7552,31 +7716,6 @@
                       {
                         "kind": "core",
                         "name": "Unstoppable"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "LwlDJaVW",
-                "label": "Dual Linked Heavy Fusion Rifles (18\u0022, A2, AP(4), Deadly(3))",
-                "cost": 20,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Dual Linked Heavy Fusion Rifles",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 2,
-                    "armorPenetration": 4,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 3
                       }
                     ]
                   }
@@ -7887,7 +8026,7 @@
               {
                 "id": "mO3KJmAY",
                 "label": "Flamer Cannon (18\u0022, A3, AP(1), Blast(3), Reliable)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -7914,6 +8053,31 @@
                 "modelsGained": 0
               },
               {
+                "id": "xezMLNha",
+                "label": "Dual Linked Heavy Fusion Rifles (18\u0022, A3, AP(4), Deadly(3))",
+                "cost": 25,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Dual Linked Heavy Fusion Rifles",
+                    "quantity": 1,
+                    "rangeInches": 18,
+                    "attacks": 3,
+                    "armorPenetration": 4,
+                    "specialRules": [
+                      {
+                        "kind": "coreNumeric",
+                        "name": "Deadly",
+                        "numericValue": 3
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "zooqtTAn",
                 "label": "Dual Heavy AA-Cannons (30\u0022, A6, AP(3), Unstoppable)",
                 "cost": 30,
@@ -7929,31 +8093,6 @@
                       {
                         "kind": "core",
                         "name": "Unstoppable"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
-                "id": "xezMLNha",
-                "label": "Dual Linked Heavy Fusion Rifles (18\u0022, A3, AP(4), Deadly(3))",
-                "cost": 30,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Dual Linked Heavy Fusion Rifles",
-                    "quantity": 1,
-                    "rangeInches": 18,
-                    "attacks": 3,
-                    "armorPenetration": 4,
-                    "specialRules": [
-                      {
-                        "kind": "coreNumeric",
-                        "name": "Deadly",
-                        "numericValue": 3
                       }
                     ]
                   }
@@ -8253,7 +8392,7 @@
               {
                 "id": "9g9H0PK",
                 "label": "Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
-                "cost": 60,
+                "cost": 55,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8310,8 +8449,8 @@
             "options": [
               {
                 "id": "G0r3R",
-                "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge)",
-                "cost": 15,
+                "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge)",
+                "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -8323,7 +8462,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -8373,7 +8512,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 110,
+        "basePointCost": 100,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -8382,15 +8521,15 @@
         },
         "weapons": [
           {
-            "name": "Linked Heavy Hail-Gun",
+            "name": "Linked AA-Machinegun",
             "quantity": 1,
-            "rangeInches": 24,
+            "rangeInches": 18,
             "attacks": 6,
-            "armorPenetration": 0,
+            "armorPenetration": 1,
             "specialRules": [
               {
                 "kind": "core",
-                "name": "Indirect"
+                "name": "Unstoppable"
               }
             ]
           },
@@ -8420,17 +8559,21 @@
           {
             "kind": "core",
             "name": "Cumbersome"
+          },
+          {
+            "kind": "core",
+            "name": "Slow"
           }
         ],
         "items": [],
         "sections": [
           {
             "id": "HsbxlYQ",
-            "label": "Replace Linked Heavy Hail-Gun",
+            "label": "Replace Linked AA-Machinegun",
             "variant": "Replace",
             "affects": "One",
             "targets": [
-              "Linked Heavy Hail-Gun"
+              "Linked AA-Machinegun"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -8438,20 +8581,20 @@
             "options": [
               {
                 "id": "PSWNRxEJbp",
-                "label": "Linked AA-Machinegun (18\u0022, A6, AP(1), Unstoppable)",
+                "label": "Linked Heavy Hail-Gun (24\u0022, A6, Indirect)",
                 "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
-                    "name": "Linked AA-Machinegun",
+                    "name": "Linked Heavy Hail-Gun",
                     "quantity": 1,
-                    "rangeInches": 18,
+                    "rangeInches": 24,
                     "attacks": 6,
-                    "armorPenetration": 1,
+                    "armorPenetration": 0,
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Unstoppable"
+                        "name": "Indirect"
                       }
                     ]
                   }
@@ -8627,7 +8770,7 @@
             "options": [
               {
                 "id": "xU7_j",
-                "label": "Heavy Mining Beam-Cannon (30\u0022, A6, Anti-Cover, Surge)",
+                "label": "Heavy Mining Beam-Cannon (30\u0022, A6, Ignores Cover, Surge)",
                 "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8640,7 +8783,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -8698,7 +8841,7 @@
             "options": [
               {
                 "id": "aBR1M",
-                "label": "Sponson Light Mining Beam-Cannons (18\u0022, A4, Anti-Cover, Surge)",
+                "label": "Sponson Light Mining Beam-Cannons (18\u0022, A4, Ignores Cover, Surge)",
                 "cost": 10,
                 "costUnpriced": false,
                 "weaponsGained": [
@@ -8711,7 +8854,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -8741,7 +8884,7 @@
               {
                 "id": "UQvmc",
                 "label": "Swarm Mortar (18\u0022, A3, AP(1), Indirect)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9139,7 +9282,7 @@
               {
                 "id": "w3sWnJUFc2",
                 "label": "Heavy Battle Cannon (30\u0022, A3, AP(2), Blast(6)), Linked AA-Machinegun (18\u0022, A6, AP(1), Unstoppable)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9177,7 +9320,7 @@
               {
                 "id": "dCW4L-who5",
                 "label": "Heavy Battle Cannon (30\u0022, A3, AP(2), Blast(6)), Linked AA-Fusion Rifle (18\u0022, A2, AP(2), Deadly(3), Unstoppable)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9233,8 +9376,8 @@
             "options": [
               {
                 "id": "-PafYlkGd8",
-                "label": "Dual Super-Heavy Fusion Rifles (18\u0022, A3, AP(4), Deadly(6), Anti-Regen)",
-                "cost": 20,
+                "label": "Dual Super-Heavy Fusion Rifles (18\u0022, A3, AP(4), Deadly(6), Ignores Regeneration)",
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9251,7 +9394,7 @@
                       },
                       {
                         "kind": "core",
-                        "name": "Anti-Regen"
+                        "name": "Ignores Regeneration"
                       }
                     ]
                   }
@@ -9263,7 +9406,7 @@
               {
                 "id": "Z27Li8m4Gh",
                 "label": "Heavy Flamer Cannon (18\u0022, A3, AP(2), Blast(6), Reliable)",
-                "cost": 40,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -9664,9 +9807,14 @@
             "condition": {
               "kind": "and",
               "left": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
               },
               "right": {
                 "kind": "mostModelsHaveThisRule"
@@ -9685,7 +9833,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If most models in this unit have this rule, they get \u002B1 to Defense rolls when shot/charged from over 9\u0022/6\u0022 away."
+        "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Defense rolls."
       },
       {
         "name": "Swift",
@@ -9868,7 +10016,7 @@
         "description": "Once per activation, before attacking, pick one enemy model within 18\u0022 in line of sight, which moves -2\u0022 when using Advance actions and -4\u0022 when using Rush/Charge actions once (next time the effect would apply)."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -9889,7 +10037,7 @@
         "description": "This weapon ignores Cover."
       },
       {
-        "name": "Anti-Cover when Shooting",
+        "name": "Ignores Cover when Shooting",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -9907,10 +10055,10 @@
         "scope": "Weapon",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "This model gets Anti-Cover on its weapons when shooting."
+        "description": "This model gets Ignores Cover on its weapons when shooting."
       },
       {
-        "name": "Anti-Cover when Shooting Aura",
+        "name": "Ignores Cover when Shooting Aura",
         "passive": [
           {
             "hookID": "Lifecycle_OnUnitCreated",
@@ -9919,7 +10067,7 @@
             },
             "effect": {
               "kind": "aura",
-              "ruleName": "Anti-Cover when Shooting"
+              "ruleName": "Ignores Cover when Shooting"
             },
             "lifetime": "UntilEndOfGame",
             "seat": "Actor"
@@ -9929,10 +10077,10 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "This model and its unit get Anti-Cover on its weapons when shooting."
+        "description": "This model and its unit get Ignores Cover on its weapons when shooting."
       },
       {
-        "name": "Anti-Regen",
+        "name": "Ignores Regeneration",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollComplete",
@@ -10032,12 +10180,11 @@
               "right": {
                 "kind": "and",
                 "left": {
-                  "kind": "not",
-                  "inner": {
-                    "kind": "attackedFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
-                  }
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
                 },
                 "right": {
                   "kind": "mostModelsHaveThisRule"
@@ -10057,7 +10204,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If most models in this unit have Sturdy, they always get \u002B1 to Defense rolls from Sturdy (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+        "description": "If most models in this unit have Sturdy, they always get \u002B1 to Defense rolls from Sturdy (instead of only as long as they haven\u0027t activated and moved during their activation)."
       },
       {
         "name": "Enhanced Sturdy Aura",
@@ -10619,7 +10766,7 @@
           "specialRules": []
         }
       ],
-      "pointCost": 80
+      "pointCost": 85
     },
     {
       "name": "Dwarf Warriors",
@@ -10818,6 +10965,10 @@
         {
           "kind": "core",
           "name": "Cumbersome"
+        },
+        {
+          "kind": "core",
+          "name": "Slow"
         }
       ],
       "weapons": [
@@ -10850,7 +11001,7 @@
           ]
         }
       ],
-      "pointCost": 150
+      "pointCost": 140
     },
     {
       "name": "Iron Veterans",
@@ -10918,7 +11069,7 @@
           ]
         }
       ],
-      "pointCost": 130
+      "pointCost": 125
     }
   ],
   "defaultRangedEffectSet": "ballistic-slug",
@@ -11043,9 +11194,14 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -11064,7 +11220,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, they get \u002B1 to Defense rolls when shot/charged from over 9\u0022/6\u0022 away."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Defense rolls."
     },
     {
       "name": "Swift",
@@ -11247,7 +11403,7 @@
       "description": "Once per activation, before attacking, pick one enemy model within 18\u0022 in line of sight, which moves -2\u0022 when using Advance actions and -4\u0022 when using Rush/Charge actions once (next time the effect would apply)."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -11268,7 +11424,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Cover when Shooting",
+      "name": "Ignores Cover when Shooting",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -11286,10 +11442,10 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets Anti-Cover on its weapons when shooting."
+      "description": "This model gets Ignores Cover on its weapons when shooting."
     },
     {
-      "name": "Anti-Cover when Shooting Aura",
+      "name": "Ignores Cover when Shooting Aura",
       "passive": [
         {
           "hookID": "Lifecycle_OnUnitCreated",
@@ -11298,7 +11454,7 @@
           },
           "effect": {
             "kind": "aura",
-            "ruleName": "Anti-Cover when Shooting"
+            "ruleName": "Ignores Cover when Shooting"
           },
           "lifetime": "UntilEndOfGame",
           "seat": "Actor"
@@ -11308,10 +11464,10 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model and its unit get Anti-Cover on its weapons when shooting."
+      "description": "This model and its unit get Ignores Cover on its weapons when shooting."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -11411,12 +11567,11 @@
             "right": {
               "kind": "and",
               "left": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
-                }
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               },
               "right": {
                 "kind": "mostModelsHaveThisRule"
@@ -11436,7 +11591,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Sturdy, they always get \u002B1 to Defense rolls from Sturdy (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+      "description": "If most models in this unit have Sturdy, they always get \u002B1 to Defense rolls from Sturdy (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Sturdy Aura",

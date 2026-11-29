@@ -1000,6 +1000,8 @@ public static class ArmyReforge
             yield return "   OUT OF BRACKET - reported, not re-fitted (#482 D7): adjust the selections by hand and re-run";
         foreach (string issue in r.Issues)
             yield return $"   {issue}" + (r.SavedIssues.Count == 0 && !r.Recompiled ? ""
-                : r.SavedIssues.Contains(issue) ? " (the saved list already had it)" : " (NEW with this book)");
+                : r.SavedIssues.Contains(issue) ? " (the saved list already had it)"
+                : r.SavedIssues.Select(IssueKind).Contains(IssueKind(issue)) ? " (the saved list had it, with other numbers)"
+                : " (NEW with this book)");
     }
 }

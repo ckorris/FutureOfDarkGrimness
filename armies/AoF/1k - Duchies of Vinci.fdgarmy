@@ -122,7 +122,7 @@
   "book": {
     "name": "Duchies of Vinci",
     "faction": "Duchies of Vinci",
-    "version": "OPR v3.6.0",
+    "version": "OPR v3.6.1",
     "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
     "license": "CC-BY-SA 4.0",
     "gameSystem": "age-of-fantasy",
@@ -493,7 +493,7 @@
               {
                 "id": "JjxvKLovak",
                 "label": "Rapid Slayerbolt Crossbow (18\u0022, A3, Puncture)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -854,27 +854,6 @@
                 "modelsGained": 0
               },
               {
-                "id": "zxYQmtn2",
-                "label": "Munitioner (Ranged Slayer Aura)",
-                "cost": 10,
-                "costUnpriced": false,
-                "weaponsGained": [],
-                "rulesGained": [],
-                "itemsGained": [
-                  {
-                    "name": "Munitioner",
-                    "quantity": 1,
-                    "rules": [
-                      {
-                        "kind": "core",
-                        "name": "Ranged Slayer Aura"
-                      }
-                    ]
-                  }
-                ],
-                "modelsGained": 0
-              },
-              {
                 "id": "AyhbPMCJ",
                 "label": "War Master (Unstoppable in Melee Aura)",
                 "cost": 15,
@@ -911,6 +890,27 @@
                         "kind": "coreNumeric",
                         "name": "Takedown Strike",
                         "numericValue": 1
+                      }
+                    ]
+                  }
+                ],
+                "modelsGained": 0
+              },
+              {
+                "id": "zxYQmtn2",
+                "label": "Munitioner (Ranged Slayer Aura)",
+                "cost": 20,
+                "costUnpriced": false,
+                "weaponsGained": [],
+                "rulesGained": [],
+                "itemsGained": [
+                  {
+                    "name": "Munitioner",
+                    "quantity": 1,
+                    "rules": [
+                      {
+                        "kind": "core",
+                        "name": "Ranged Slayer Aura"
                       }
                     ]
                   }
@@ -1533,7 +1533,7 @@
               {
                 "id": "2BMtz5tR",
                 "label": "Munitioner (Ranged Slayer Aura)",
-                "cost": 10,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -1660,7 +1660,7 @@
         "sections": [
           {
             "id": "QmLjsVI",
-            "label": "Upgrade up to three models with one",
+            "label": "Upgrade up to three models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -1784,7 +1784,7 @@
           },
           {
             "id": "f6nDqHZG",
-            "label": "Upgrade up to two models with one",
+            "label": "Upgrade up to two models with one each",
             "variant": "Upgrade",
             "affects": "Any",
             "targets": [],
@@ -1819,7 +1819,7 @@
               {
                 "id": "OkRavSB7",
                 "label": "Markerflare Drone (Precision Spotter)",
-                "cost": 15,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -2392,7 +2392,7 @@
               {
                 "id": "9UfLYIVfBV",
                 "label": "Rapid Flamebolt Crossbow (18\u0022, A3, Bane), Strike (A1)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2424,7 +2424,7 @@
               {
                 "id": "91pTkUzsep",
                 "label": "Rapid Shortbow (18\u0022, A4), Strike (A1)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2451,7 +2451,7 @@
               {
                 "id": "4Ckneb63kr",
                 "label": "Rapid Slayerbolt Crossbow (18\u0022, A3, Puncture), Strike (A1)",
-                "cost": 40,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2483,7 +2483,7 @@
               {
                 "id": "7tcEvPgE-X",
                 "label": "Rapid Crossbow (18\u0022, A3, Rending), Strike (A1)",
-                "cost": 45,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2524,7 +2524,7 @@
         "baseModelCount": 3,
         "minModels": 3,
         "maxModels": 3,
-        "basePointCost": 200,
+        "basePointCost": 195,
         "base": {
           "shape": "Circle",
           "diameterInches": 1.5748031,
@@ -2587,7 +2587,7 @@
               {
                 "id": "XAsw9GcBOh",
                 "label": "Handbow (9\u0022, A1, Rending, Assault), Lance (A3, Thrust)",
-                "cost": 15,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2640,30 +2640,6 @@
             "maxPicks": 1,
             "options": [
               {
-                "id": "jEQFb11bZL",
-                "label": "Rapid Shotbow (12\u0022, A4, Rending)",
-                "cost": 15,
-                "costUnpriced": false,
-                "weaponsGained": [
-                  {
-                    "name": "Rapid Shotbow",
-                    "quantity": 1,
-                    "rangeInches": 12,
-                    "attacks": 4,
-                    "armorPenetration": 0,
-                    "specialRules": [
-                      {
-                        "kind": "core",
-                        "name": "Rending"
-                      }
-                    ]
-                  }
-                ],
-                "rulesGained": [],
-                "itemsGained": [],
-                "modelsGained": 0
-              },
-              {
                 "id": "Gk3hpUl6",
                 "label": "Rapid Crossbow (18\u0022, A3, Rending)",
                 "cost": 15,
@@ -2688,9 +2664,33 @@
                 "modelsGained": 0
               },
               {
+                "id": "jEQFb11bZL",
+                "label": "Rapid Shotbow (12\u0022, A4, Rending)",
+                "cost": 20,
+                "costUnpriced": false,
+                "weaponsGained": [
+                  {
+                    "name": "Rapid Shotbow",
+                    "quantity": 1,
+                    "rangeInches": 12,
+                    "attacks": 4,
+                    "armorPenetration": 0,
+                    "specialRules": [
+                      {
+                        "kind": "core",
+                        "name": "Rending"
+                      }
+                    ]
+                  }
+                ],
+                "rulesGained": [],
+                "itemsGained": [],
+                "modelsGained": 0
+              },
+              {
                 "id": "GDq4xybB",
                 "label": "Rapid Slayerbolt Crossbow (18\u0022, A3, Puncture)",
-                "cost": 25,
+                "cost": 20,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -2714,7 +2714,7 @@
               {
                 "id": "w1U3tshDbx",
                 "label": "Rapid Handbow (9\u0022, A3, Rending, Assault)",
-                "cost": 45,
+                "cost": 50,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3052,7 +3052,7 @@
               {
                 "id": "jK7BMGWd",
                 "label": "Markerflare Drone (Precision Spotter)",
-                "cost": 15,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -3082,7 +3082,7 @@
         "baseModelCount": 5,
         "minModels": 5,
         "maxModels": 5,
-        "basePointCost": 75,
+        "basePointCost": 70,
         "base": {
           "shape": "Circle",
           "diameterInches": 0.984252,
@@ -3183,7 +3183,7 @@
               {
                 "id": "cFImeuP",
                 "label": "Shotbow (12\u0022, A2, Rending)",
-                "cost": 30,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3247,7 +3247,7 @@
               {
                 "id": "BnYvo3d3",
                 "label": "Markerflare Drone (Precision Spotter)",
-                "cost": 15,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -3420,7 +3420,7 @@
               {
                 "id": "ReUZytIlEf",
                 "label": "Markerflare Drone (Precision Spotter)",
-                "cost": 15,
+                "cost": 25,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -3512,7 +3512,7 @@
               {
                 "id": "5JmQuTyZdr",
                 "label": "Flamebolt Crossbow (18\u0022, A1, Bane), Strike (A1)",
-                "cost": 10,
+                "cost": 5,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3544,7 +3544,7 @@
               {
                 "id": "hMLo1_FnpO",
                 "label": "Crossbow (18\u0022, A1, Rending), Strike (A1)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3576,7 +3576,7 @@
               {
                 "id": "OCo7RWJS3Z",
                 "label": "Slayerbolt Crossbow (18\u0022, A1, Puncture), Strike (A1)",
-                "cost": 20,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -3817,7 +3817,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 170,
+        "basePointCost": 165,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -3993,7 +3993,7 @@
               {
                 "id": "SISDGkBT",
                 "label": "Spotting Scope (Increased Shooting Range Mark)",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4023,7 +4023,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 170,
+        "basePointCost": 165,
         "base": {
           "shape": "Circle",
           "diameterInches": 2.3622048,
@@ -4150,7 +4150,7 @@
               {
                 "id": "LvSX44juxy",
                 "label": "Spotting Scope (Increased Shooting Range Mark)",
-                "cost": 10,
+                "cost": 15,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -4466,7 +4466,7 @@
         "baseModelCount": 1,
         "minModels": 1,
         "maxModels": 1,
-        "basePointCost": 765,
+        "basePointCost": 760,
         "base": {
           "shape": "Rectangle",
           "diameterInches": 1.1023622,
@@ -4657,7 +4657,7 @@
               {
                 "id": "BNXWm",
                 "label": "Milfilumi Turtle Titan (Heavy Mortar (30\u0022, A2, AP(1), Blast(3), Indirect), Shoulder-Cannons (18\u0022, A2, AP(3), Deadly(3), Indirect))",
-                "cost": 90,
+                "cost": 85,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4857,8 +4857,8 @@
             "options": [
               {
                 "id": "IVaWL",
-                "label": "Ribauldequin (18\u0022, A6, Anti-Cover, Surge)",
-                "cost": 5,
+                "label": "Ribauldequin (18\u0022, A6, Ignores Cover, Surge)",
+                "cost": 0,
                 "costUnpriced": false,
                 "weaponsGained": [
                   {
@@ -4870,7 +4870,7 @@
                     "specialRules": [
                       {
                         "kind": "core",
-                        "name": "Anti-Cover"
+                        "name": "Ignores Cover"
                       },
                       {
                         "kind": "core",
@@ -5495,7 +5495,7 @@
               {
                 "id": "-oK193jzbJ",
                 "label": "Experimental Tinctures - Leader (Unpredictable Shooter Aura)",
-                "cost": 35,
+                "cost": 30,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -5591,7 +5591,7 @@
               {
                 "id": "Pz_n_4qgaO",
                 "label": "Mindstone Detector (Piercing Spotter)",
-                "cost": 20,
+                "cost": 35,
                 "costUnpriced": false,
                 "weaponsGained": [],
                 "rulesGained": [],
@@ -5880,7 +5880,7 @@
         "scope": "Weapon",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "This model gets AP(\u002B1) when attacking."
+        "description": "This model gets AP(\u002B1) on its weapons when attacking."
       },
       {
         "name": "Armor",
@@ -6093,7 +6093,7 @@
         "description": "Once per game, when it\u0027s this model\u0027s turn to strike in melee, it may make X attacks at Quality 2\u002B with AP(2), Deadly(3), and Takedown."
       },
       {
-        "name": "Anti-Cover",
+        "name": "Ignores Cover",
         "passive": [
           {
             "hookID": "Shooting_OnSaveRollModifier",
@@ -6265,7 +6265,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\u0022/6\u0022 away, all models with this rule in it either get AP(\u002B1) or get \u002B1 to hit rolls."
+        "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(\u002B1) on their weapons or get \u002B1 to hit rolls."
       },
       {
         "name": "Enhanced Vinci Tech",
@@ -6283,9 +6283,7 @@
                 "left": {
                   "kind": "not",
                   "inner": {
-                    "kind": "attackingFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
+                    "kind": "attackingClosestValidTarget"
                   }
                 },
                 "right": {
@@ -6312,9 +6310,7 @@
               "right": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               }
             },
@@ -6331,7 +6327,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "If this model has Versatile Attack, it always gets either AP(\u002B1) or \u002B1 to hit rolls from Versatile Attack (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+        "description": "If this model has Vinci Tech, it always gets either AP(\u002B1) or \u002B1 to hit rolls from Vinci Tech (instead of only when shooting/charging the closest valid target)."
       },
       {
         "name": "Enhanced Vinci Tech Aura",
@@ -6409,9 +6405,7 @@
           {
             "hookID": "Shooting_OnHitRollComplete",
             "condition": {
-              "kind": "attackingFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "attackingClosestValidTarget"
             },
             "effect": {
               "kind": "rollModifier",
@@ -6426,7 +6420,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "AP(\u002B1) when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+        "description": "AP(\u002B1) when shooting/charging the closest valid target, for this activation."
       },
       {
         "name": "Vinci Tech (Precision)",
@@ -6434,9 +6428,7 @@
           {
             "hookID": "Shooting_OnHitRollModifier",
             "condition": {
-              "kind": "attackingFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "attackingClosestValidTarget"
             },
             "effect": {
               "kind": "rollModifier",
@@ -6451,7 +6443,7 @@
         "scope": "Unit",
         "engineArgumentCount": 0,
         "valence": "Positive",
-        "description": "\u002B1 to hit rolls when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+        "description": "\u002B1 to hit rolls when shooting/charging the closest valid target, for this activation."
       }
     ],
     "spells": [
@@ -6636,7 +6628,7 @@
           ]
         }
       ],
-      "pointCost": 65
+      "pointCost": 75
     },
     {
       "name": "Automa Guard",
@@ -6824,7 +6816,7 @@
           ]
         }
       ],
-      "pointCost": 185
+      "pointCost": 180
     },
     {
       "name": "Militia",
@@ -7216,7 +7208,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -7429,7 +7421,7 @@
       "description": "Once per game, when it\u0027s this model\u0027s turn to strike in melee, it may make X attacks at Quality 2\u002B with AP(2), Deadly(3), and Takedown."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -7601,7 +7593,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\u0022/6\u0022 away, all models with this rule in it either get AP(\u002B1) or get \u002B1 to hit rolls."
+      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(\u002B1) on their weapons or get \u002B1 to hit rolls."
     },
     {
       "name": "Enhanced Vinci Tech",
@@ -7619,9 +7611,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               },
               "right": {
@@ -7648,9 +7638,7 @@
             "right": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             }
           },
@@ -7667,7 +7655,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If this model has Versatile Attack, it always gets either AP(\u002B1) or \u002B1 to hit rolls from Versatile Attack (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+      "description": "If this model has Vinci Tech, it always gets either AP(\u002B1) or \u002B1 to hit rolls from Vinci Tech (instead of only when shooting/charging the closest valid target)."
     },
     {
       "name": "Enhanced Vinci Tech Aura",
@@ -7745,9 +7733,7 @@
         {
           "hookID": "Shooting_OnHitRollComplete",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -7762,7 +7748,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "AP(\u002B1) when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "AP(\u002B1) when shooting/charging the closest valid target, for this activation."
     },
     {
       "name": "Vinci Tech (Precision)",
@@ -7770,9 +7756,7 @@
         {
           "hookID": "Shooting_OnHitRollModifier",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -7787,7 +7771,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to hit rolls when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "\u002B1 to hit rolls when shooting/charging the closest valid target, for this activation."
     }
   ],
   "spells": [
