@@ -61,18 +61,19 @@ public class WeaponRules36ShippedDataTests
         yield return Case("Fracture", "For each unmodified result of 6 to hit, those hits get AP(+2).",
             new HookEntry(EHookID.Shooting_OnHitRollComplete, new Condition.UnmodifiedRollEquals(6),
                 new Effect.PerHitSaveModifier(6, -2), ELifetime.ThisAttack));
+        // #477: Fragment / Obliterate / Reap carry the OPR 3.6.1 text (re-roll 4-6; Fragment's band 4+ to 6+).
         yield return Case("Fragment",
-            "When attacking units where most models have Defense 5+ to Defense 6+, the target must re-roll " +
-            "successful unmodified Defense results of 5-6.",
-            Reroll(new Condition.TargetMostModelsDefenseInRange(5, 6), 5));
+            "When attacking units where most models have Defense 4+ to Defense 6+, the target must re-roll " +
+            "successful unmodified Defense results of 4-6.",
+            Reroll(new Condition.TargetMostModelsDefenseInRange(4, 6), 4));
         yield return Case("Puncture",
             "Ignores Regeneration, and when attacking units where most models have Defense 2+ to Defense 3+, this " +
             "weapon gets AP(+2).",
             IgnoreRegeneration, Ap(new Condition.TargetMostModelsDefenseInRange(2, 3), 2));
         yield return Case("Obliterate",
             "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target " +
-            "must re-roll successful unmodified Defense results of 5-6.",
-            IgnoreRegeneration, Reroll(new Condition.TargetMajorityHasTough(3), 5));
+            "must re-roll successful unmodified Defense results of 4-6.",
+            IgnoreRegeneration, Reroll(new Condition.TargetMajorityHasTough(3), 4));
         yield return Case("Decimate",
             "When attacking units with more than half of their total size or Tough value (for single-model units), " +
             "the target must re-roll unmodified Defense results of 6.",
@@ -92,8 +93,8 @@ public class WeaponRules36ShippedDataTests
             Ap(new Condition.TargetShakenOrFatigued(), 2));
         yield return Case("Reap",
             "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense " +
-            "results of 5-6.",
-            Reroll(new Condition.TargetShakenOrFatigued(), 5));
+            "results of 4-6.",
+            Reroll(new Condition.TargetShakenOrFatigued(), 4));
         yield return Case("Scourge",
             "For each unmodified result of 1 to block hits, enemies count as having taken 2 extra wounds when " +
             "checking who won melee, or if shooting wounds would trigger Morale Tests.",

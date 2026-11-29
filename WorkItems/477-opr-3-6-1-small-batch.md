@@ -34,6 +34,22 @@ Done = every behaviour change has an integration test with a control; descriptio
 
 ## Notes
 
+- 2026-11-28: **Slice B (Fragment / Obliterate / Reap) landed** - engine `03ff54b8`.
+  - `GdfRuleSupplement.json`: Fragment's gate `targetMostModelsDefenseInRange` 5..6 -> 4..6 and all three re-rolls
+    `onUnmodifiedValue` 5 -> 4; descriptions are the 3.6.1 sentences. No copies elsewhere (AoF supplement inherits the
+    GDF names - `TheAofSupplement_InheritsTheseNames_RatherThanRedefiningThem` still holds; nothing in the catalog).
+    `AssignWoundsStage` / `CombatMath` read the threshold from the op, so no code changed (two comments updated).
+  - Tests: `WeaponRules36Definitions` re-cut; `WeaponRules36SaveRuleIntegrationTests` Fragment block rewritten for 3.6.1:
+    Defense 4 re-rolls the saved 4, 5, 6 (2.5); Defense 5 re-rolls the saved 5, 6 at 5+; Defense 3 (the new edge) re-rolls
+    nothing; a saved unmodified 3 (Defense 4 unit saving on 3+) stands while a saved 4 is re-rolled; against Defense 6 the
+    failed 4 and 5 are not re-rolled. Obliterate and Reap cases now carry a saved 4 (or 3 and 4) so 4-6 vs 5-6 is
+    visible. `WeaponRules36ConditionTests`' Fragment band -> 4..6. App `WeaponRules36ShippedDataTests` re-pinned.
+  - Verify: engine 4712 -> 4714 passed, app 4229, build 0 errors, validate OK 401, shipped coverage Dead 0, smoke exit 0.
+  - **Reaches play with the re-bake, not before.** Every shipped `.fdgbook` embeds its own copy of the supplement
+    definitions it references (`BookRuleSupplement.Apply` at import), and play, the glossary and `--rule-coverage` read
+    those copies. Alien Hives, AoF Ogres and AoF Vampiric Undead still embed the 3.6.0 Fragment (5-6) until #481
+    re-bakes them (or an `--apply-rules` pass, the #380 precedent); this item does not touch the books, per the brief.
+    Immobile is a catalog (core) rule and is live now.
 - 2026-11-28: **Slice A (Immobile) landed** - engine `a7e88cee`.
   - Mechanism: a second Immobile entry, `Effect.CannotBeMoved` at `Lifecycle_OnCapabilityQuery` ->
     `RuleOperation.ForbidBeingMoved` (a `CapabilityOperation`), read by one query,
