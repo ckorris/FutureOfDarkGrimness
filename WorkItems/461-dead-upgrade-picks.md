@@ -24,6 +24,12 @@ A pick that compiles to nothing is never silent. Two facets:
 "Done" = facet 1 tested on both shapes + the audit's (a) list at zero or each entry explained.
 
 ## Notes
+- 2026-11-28 (later): owner asked for the Pathfinder Bikers correction. `OprDataCorrections` (engine, new) +
+  the four Brothers books re-imported from the 2026-10-30 snapshots: the diff is the label and one target per
+  book, nothing else. `--dead-upgrades`: Dead 12 -> 0; stripped pairs 2630 -> 2642 (the chain's three sections now
+  die with "Replace all Heavy Rifles and Strikes", the same way every other Brother Bikers unit's do).
+  `scripts/bake-books.sh` step 3b expects Dead 0. Tests: engine `OprDataCorrectionsTests` (3), app
+  `DeadUpgradePicksShippedDataTests` re-pinned (none dead; the four books carry the corrected section).
 
 - 2026-11-28: built, both facets.
   - **Most of facet 1's plumbing already existed.** #438 D3 (2026-11-01, the same day this was filed) made the
@@ -80,9 +86,15 @@ A pick that compiles to nothing is never silent. Two facets:
   just never on the same loadout - so reachability compiles whole loadouts instead.
 - **When the search is too big it answers "reachable".** Past 4096 candidate loadouts `Reach` returns
   WithOtherPicks: a wrong Error is worse than a missed one. No bundled unit comes near the limit.
-- **The Pathfinder Bikers data is left as OPR publishes it.** The sergeant swap almost certainly means "Heavy
-  Pistol and Hand Weapon" (what the unit holds after "Replace all Heavy Rifles and Strikes"), but rewriting it is
-  a guess at OPR's intent and would make our book disagree with Army Forge. Owner's call if wanted.
+- **The Pathfinder Bikers data is corrected at import (owner, 2026-11-28; reverses "left as OPR publishes it").**
+  Engine `OprDataCorrections`, applied by `OprBookImporter` so a re-bake keeps it, and it only fires while the
+  section still reads as published. The bikers' sergeant swap becomes "Replace one Heavy Rifle and Strike".
+  **Not the "Heavy Pistol and Hand Weapon" first proposed to the owner:** the section (`KdpDRSHe`) turned out to be
+  the foot Pathfinders' package (base Heavy Rifle + Hand Weapon, where it works) hung on the bikers, who carry a
+  bought Heavy Rifle with a Strike; and 10 other units (Havoc Bikers, Havoc Brothers, Storm Troopers, the
+  Disciples' copies) word the identical swap - same gains, same 5 pts - as "Replace one Heavy Rifle and Strike",
+  while every "Heavy Pistol and Hand Weapon -> Sgt." swap of those gains in the corpus costs 0. The foot unit's
+  copy is untouched. Our four books now disagree with Army Forge on this one section, on purpose.
 - **The HDF Combat Bikers case is arguably ours, not the player's:** in Army Forge one model can take the
   Anti-Tank Lance while the rest take the Replace All. That is #324's deferred multi-target all-swap yield (88
   corpus pairs); until it is built the Warning says the pick did nothing.
@@ -91,5 +103,5 @@ A pick that compiles to nothing is never silent. Two facets:
 
 Closed 2026-11-28. A Replace pick that compiles to nothing is an issue line on its unit (Error if it can never
 land there, Warning otherwise); `--dead-upgrades` audits the books through the compiler and the corpus is pinned
-at the 12 explained Pathfinder Bikers sections; the "-ies" plural defect the audit found (AoF Banshees) is fixed.
+at zero dead sections (the 12 it found, the Pathfinder Bikers sergeant chain, are corrected at import - see Decisions); the "-ies" plural defect the audit found (AoF Banshees) is fixed.
 Deferred, unchanged: #324's multi-target all-swap yield, which would turn some of the Warnings into picks that land.

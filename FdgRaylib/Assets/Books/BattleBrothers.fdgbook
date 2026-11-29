@@ -6763,12 +6763,12 @@
         },
         {
           "id": "KdpDRSHe",
-          "label": "Replace one Heavy Rifle and Hand Weapon",
+          "label": "Replace one Heavy Rifle and Strike",
           "variant": "Replace",
           "affects": "One",
           "targets": [
             "Heavy Rifle",
-            "Hand Weapon"
+            "Strike"
           ],
           "maxApplications": 0,
           "minPicks": 0,

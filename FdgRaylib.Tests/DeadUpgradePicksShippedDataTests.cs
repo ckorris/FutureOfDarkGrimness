@@ -26,34 +26,36 @@ public class DeadUpgradePicksShippedDataTests
     private static BookFile Load(string path) =>
         JsonSerializer.Deserialize<BookFile>(File.ReadAllText(path), RuleJson.Options)!;
 
-    // The whole known population: the Pathfinder Bikers sergeant chain in the four Brothers books that carry the
-    // unit. OPR's own 3.6.0 data (checked against the 2026-10-30 Army Forge snapshot of Battle Brothers, not an
-    // importer slip): "Replace one Heavy Rifle and Hand Weapon -> Sgt. Heavy Pistol, Sgt. Hand Weapon", on a
-    // unit where every option that buys a Heavy Rifle turns the Hand Weapon into a Strike and the one swap that
-    // brings the Hand Weapon back ("Replace all Heavy Rifles and Strikes") takes the Heavy Rifle with it. The
-    // two "Replace Sgt. ..." sections hang off it. The validator makes a pick there an Error; the data stays as
-    // OPR publishes it. A new entry here is an importer or matcher defect until shown otherwise.
-    private static readonly string[] KnownDead =
-    {
-        "Battle Brothers / Pathfinder Bikers",
-        "Blood Brothers / Blood Pathfinder Bikers",
-        "Dark Brothers / Dark Pathfinder Bikers",
-        "Wolf Brothers / Wolf Pathfinder Bikers",
-    };
-
-    private static readonly string[] SergeantChain =
-    {
-        "Replace one Heavy Rifle and Hand Weapon", "Replace Sgt. Heavy Pistol", "Replace Sgt. Hand Weapon",
-    };
-
+    // None. The one population the audit found - the Pathfinder Bikers sergeant chain in Battle, Blood, Dark and
+    // Wolf Brothers, which OPR's 3.6.0 data targets at a "Heavy Rifle and Hand Weapon" pair no biker loadout holds -
+    // is corrected at import to "Heavy Rifle and Strike" (the engine's OprDataCorrections says why). An entry
+    // here is an importer or matcher defect, or OPR data that needs the same argument, until shown otherwise.
     [Test]
-    public void TheOnlySectionsNoLoadoutCanSatisfy_AreThePathfinderBikersSergeantChain()
+    public void NoSection_InAnyBook_IsOneNoLoadoutCanSatisfy()
     {
         List<string> dead = AllPaths().SelectMany(p => DeadUpgradePicks.NeverApplicable(Load(p)))
-            .Select(d => $"{d.Book} / {d.Unit}: {d.SectionLabel}").ToList();
+            .Select(d => d.ToString()).ToList();
 
-        string[] expected = KnownDead.SelectMany(unit => SergeantChain.Select(s => $"{unit}: {s}")).ToArray();
-        Assert.That(dead, Is.EquivalentTo(expected), string.Join("\n  ", dead));
+        Assert.That(dead, Is.Empty, string.Join("\n  ", dead));
+    }
+
+    // The correction is in the shipped books, not just the importer: the sergeant swap lands on a biker loadout
+    // that holds a Heavy Rifle, and the foot Pathfinders - same OPR package - keep the published wording.
+    [Test]
+    public void ThePathfinderBikersSergeantSwap_IsTheCorrectedOne_InAllFourBooks()
+    {
+        foreach (string name in new[] { "BattleBrothers", "BloodBrothers", "DarkBrothers", "WolfBrothers" })
+        {
+            BookFile book = Load(AllPaths().Single(p => Path.GetFileNameWithoutExtension(p) == name));
+            UpgradeSection bikers = book.Units.Single(u => u.Name.EndsWith("Pathfinder Bikers"))
+                .Sections.Single(s => s.Id == "KdpDRSHe");
+            Assert.That(bikers.Targets, Is.EqualTo(new[] { "Heavy Rifle", "Strike" }), name);
+            Assert.That(bikers.Label, Is.EqualTo("Replace one Heavy Rifle and Strike"), name);
+
+            UpgradeSection foot = book.Units.Single(u => u.Name.EndsWith("Pathfinders"))
+                .Sections.Single(s => s.Label == "Replace one Heavy Rifle and Hand Weapon");
+            Assert.That(foot.Targets, Is.EqualTo(new[] { "Heavy Rifle", "Hand Weapon" }), name);
+        }
     }
 
     // The conditional kind is legal data - the validator's Warning tells the player - so this is a canary on
@@ -64,7 +66,7 @@ public class DeadUpgradePicksShippedDataTests
         List<StrippedReplaceSection> stripped =
             AllPaths().SelectMany(p => DeadUpgradePicks.StrippedByAnotherPick(Load(p))).ToList();
 
-        Assert.That(stripped, Has.Count.EqualTo(2630), "census drift - re-run --dead-upgrades --stripped");
+        Assert.That(stripped, Has.Count.EqualTo(2642), "census drift - re-run --dead-upgrades --stripped");
         Assert.That(stripped.Select(s => s.ToString()), Has.Some.EqualTo(
             "Human Defense Force / Combat Bikers: 'Replace one Battle Rifle and Strike' applies nothing once " +
             "'Replace all Battle Rifles and Strikes -> Pistol (12\", A1, Assault), Heavy Lance (A1, Shred)' is taken"));

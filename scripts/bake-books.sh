@@ -115,9 +115,10 @@ echo "  Spell re-stamp complete: ${#written[@]} book(s) checked, $stamped spell(
 
 echo "== 3. --rule-coverage $OUT"
 "$BIN" --rule-coverage "$OUT" | tail -4
-# #461: Replace sections no loadout can satisfy. 12 are known (the Pathfinder Bikers sergeant chain in four
-# Brothers books, OPR's own data); anything else is an importer or matcher defect to look at before shipping.
-echo "== 3b. --dead-upgrades $OUT (expect Dead 12)"
+# #461: Replace sections no loadout can satisfy. None are expected: the one known population (the Pathfinder Bikers
+# sergeant chain in four Brothers books) is corrected at import - look for the "Corrected OPR data:" lines in step
+# 1. Anything listed here is an importer or matcher defect, or OPR data needing the same treatment.
+echo "== 3b. --dead-upgrades $OUT (expect Dead 0)"
 "$BIN" --dead-upgrades "$OUT" | tail -1
 stale=0
 for b in "$OUT"/*.fdgbook; do
