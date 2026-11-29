@@ -435,13 +435,16 @@ public class GdfSweep36ShippedDataTests
     }
 
     // Versatile Defense (OWNER REVIEW, D3): 3.6 picks the effect per attack - a new defender decision this sweep does
-    // not build. Interim: the 3.5 deploy/activation pick, its helpers on the 3.6 9"/6" gate (#432 D8's advice).
+    // not build. Interim: the 3.5 deploy/activation pick; its helpers were on the 3.6.0 9"/6" gate (#432 D8), now on the
+    // 3.6.1 unmoved gate (#479).
     [TestCase("Versatile Defense (Guard)")]
     [TestCase("Versatile Defense (Evasion)")]
-    public void VersatileDefense_Interim_HelpersReadTheNineSixGate(string helper)
+    public void VersatileDefense_Interim_HelpersReadTheUnmovedGate(string helper)
     {
+        // #479 (OPR 3.6.1): "as long as they haven't activated and moved during their activation this round" - the
+        // 9"/6" gate is gone; the pick itself is still this interim.
         Assert.That(Shipped(helper).Passive.Single().Condition, Is.EqualTo(
-            new Condition.And(new Condition.AttackedFromOver(9f, 6f), MostModels)));
+            new Condition.And(new Condition.Not(new Condition.TokenPresent(TokenType.MovedThisRound)), MostModels)));
     }
 
     // --- spell-phrase aliases ----------------------------------------------------------------------------------

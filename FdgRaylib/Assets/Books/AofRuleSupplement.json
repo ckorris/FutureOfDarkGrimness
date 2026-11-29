@@ -47,12 +47,23 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "isNotSpell"
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -67,7 +78,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a spell, then it is ignored on a 2+. If the wound was not from a spell, and the unit was shot/charged from over 9\"/6\" away, then it is ignored on a 6+ instead."
+    "description": "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a spell, then it is ignored on a 2+. If the wound was not from a spell, and the models haven't activated and moved during their activation this round, then it is ignored on a 6+ instead."
   },
   {
     "name": "Empyrean Spirit",
@@ -78,11 +89,24 @@
           "kind": "and",
           "left": {
             "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "shootInches": 0,
+            "chargeInches": 0
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -98,7 +122,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\"/6\" away get -1 to hit rolls."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation round, enemy units shooting/charging them get -1 to hit rolls."
   },
   {
     "name": "Ossified",
@@ -828,7 +852,20 @@
       {
         "hookID": "Shooting_OnRangeCheck",
         "condition": {
-          "kind": "mostModelsHaveThisRule"
+          "kind": "and",
+          "left": {
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
+          },
+          "right": {
+            "kind": "mostModelsHaveThisRule"
+          }
         },
         "effect": {
           "kind": "rangeModifier",
@@ -844,7 +881,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When a unit where most models have this rule is targeted by an enemy unit for shooting/charging, that enemy unit gets -4\"/-2\" range to a min. of 6\"."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, when they are targeted by an enemy unit for shooting/charging, the enemy unit gets -4\"/-2\" range to a min. of 6\"."
   },
   {
     "name": "Melee Evasion Buff",
@@ -1525,7 +1562,17 @@
             "ruleName": "Wild Veil"
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -1542,7 +1589,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Wild Veil, enemy units shooting/charging it get -8\"/-4\" range to a min. of 6\" from Wild Veil (instead of only -4\"/-2\")."
+    "description": "If most models in this unit have Wild Veil, enemy units shooting/charging it always get -4\"/-2\" range when targeting it from Wild Veil (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Royal Legion",
@@ -1772,11 +1819,21 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+              "kind": "or",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "attackedFromOver",
+                  "shootInches": 0,
+                  "chargeInches": 0
+                }
+              },
+              "right": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               }
             },
             "right": {
@@ -1797,7 +1854,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Empyrean Spirit, enemies attacking them always get -1 to hit rolls from Empyrean Spirit (instead of only when shooting/charging from over 9\"/6\" away)."
+    "description": "If most models in this unit have Empyrean Spirit, enemies attacking them always get -1 to hit rolls from Empyrean Spirit (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Angelic Blessing",
@@ -1820,12 +1877,11 @@
                 "chargeInches": 0
               },
               "right": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
-                }
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               }
             },
             "right": {
@@ -1845,7 +1901,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Angelic Blessing, they always ignore shooting/charging wounds on rolls of 6+ from Angelic Blessing (instead of only when shot/charged from over 9\"/6\" away)."
+    "description": "If most models in this unit have Angelic Blessing, they always ignore shooting/charging wounds on rolls of 6+ from Angelic Blessing (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Lucky",

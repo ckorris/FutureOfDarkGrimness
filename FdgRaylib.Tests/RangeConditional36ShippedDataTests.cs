@@ -22,6 +22,10 @@ namespace FdgRaylib.Tests;
 // the 9"/6" pair in each rule's data - with the 3.6.0 book text verbatim, that the 3.5 Boost family is gone (and a list
 // still naming one loads with the "not implemented" diagnostic), and drives a few shipped rules through the real
 // evaluator and queries (the guard BoostRuleCompositionTests used to give the Boost family).
+// #479 (OPR 3.6.1): the defensive, morale and range-debuff halves dropped "from over 9"/6" away" for "as long as they
+// haven't activated and moved during their activation this round" - Not(TokenPresent(MovedThisRound)); their shapes and
+// texts here are the 3.6.1 ones (engine twin: NotMoved361Definitions / NotMoved361RuleIntegrationTests). The offensive
+// half keeps its 3.6.0 shape and text until #478.
 [TestFixture]
 public class RangeConditional36ShippedDataTests
 {
@@ -36,8 +40,10 @@ public class RangeConditional36ShippedDataTests
     private const string Aof = "AofRuleSupplement.json";
 
     private static readonly Condition Attacking = new Condition.AttackingFromOver(9f, 6f);
-    private static readonly Condition Attacked = new Condition.AttackedFromOver(9f, 6f);
     private static readonly Condition MostModels = new Condition.MostModelsHaveThisRule();
+    // #479: the 3.6.1 gate, and "shooting/charging" (any distance) for the -1 to hit family.
+    private static readonly Condition NotMoved = new Condition.Not(new Condition.TokenPresent(TokenType.MovedThisRound));
+    private static readonly Condition ShotOrCharged = new Condition.AttackedFromOver(0f, 0f);
 
     private const string ExtraHitText =
         "When this model shoots/charges enemies over 9\"/6\" away, unmodified result of 6 to hit deal 1 extra hit " +
@@ -49,22 +55,25 @@ public class RangeConditional36ShippedDataTests
     private const string PickText =
         "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies " +
         "over 9\"/6\" away, all models with this rule in it either get AP(+1) or get +1 to hit rolls.";
+    // #479: the 3.6.1 texts. OPR's "-1 to hit rolls ." is normalised (#436 D-whitespace); the -1 family keeps OPR's
+    // "during their activation round" (its siblings print "activation this round" - same meaning).
     private const string MinusHitText =
-        "If most models in this unit have this rule, enemy units shooting/charging them from over 9\"/6\" away get -1 " +
-        "to hit rolls."; // #436 D-whitespace: OPR prints "rolls ." - the stray space is normalised
+        "If most models in this unit have this rule, as long as they haven't activated and moved during their " +
+        "activation round, enemy units shooting/charging them get -1 to hit rolls.";
     private const string PlusDefenseText =
-        "If most models in this unit have this rule, they get +1 to Defense rolls when shot/charged from over 9\"/6\" " +
-        "away.";
+        "If most models in this unit have this rule, as long as they haven't activated and moved during their " +
+        "activation this round, they get +1 to Defense rolls.";
     private const string WardText =
         "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a " +
-        "spell, then it is ignored on a 2+. If the wound was not from a spell, and the unit was shot/charged from over " +
-        "9\"/6\" away, then it is ignored on a 6+ instead.";
+        "spell, then it is ignored on a 2+. If the wound was not from a spell, and the models haven't activated and " +
+        "moved during their activation this round, then it is ignored on a 6+ instead.";
     private const string ShroudText =
-        "When a unit where most models have this rule is targeted by an enemy unit for shooting/charging, that enemy " +
-        "unit gets -4\"/-2\" range to a min. of 6\".";
+        "If most models in this unit have this rule, as long as they haven't activated and moved during their " +
+        "activation this round, when they are targeted by an enemy unit for shooting/charging, the enemy unit gets " +
+        "-4\"/-2\" range to a min. of 6\".";
     private const string MoraleText =
-        "If most models in this unit have this rule, they get +1 to Morale Test rolls when shot/charged from over " +
-        "9\"/6\" away.";
+        "If most models in this unit have this rule, as long as they haven't activated and moved during their " +
+        "activation this round, they get +1 to Morale Test rolls.";
     private const string ReachText = "This model gets +4\"/+2\" range when shooting/charging.";
     private const string MoveText = "Moves +1\" when using Advance, and +2\" when using Rush/Charge.";
 
@@ -92,15 +101,18 @@ public class RangeConditional36ShippedDataTests
             ELifetime.ThisAttack),
     };
 
+    // --- #479: the 3.6.1 shapes -----------------------------------------------------------------------------------
+
     private static HookEntry[] MinusHit() => new[]
     {
-        new HookEntry(EHookID.Shooting_OnHitRollModifier, new Condition.And(Attacked, MostModels),
+        new HookEntry(EHookID.Shooting_OnHitRollModifier,
+            new Condition.And(ShotOrCharged, new Condition.And(NotMoved, MostModels)),
             new Effect.RollModifier(ERollKind.Hit, -1), ELifetime.ThisAttack, ERuleSeat.Subject),
     };
 
     private static HookEntry[] PlusDefense() => new[]
     {
-        new HookEntry(EHookID.Shooting_OnHitRollComplete, new Condition.And(Attacked, MostModels),
+        new HookEntry(EHookID.Shooting_OnHitRollComplete, new Condition.And(NotMoved, MostModels),
             new Effect.RollModifier(ERollKind.Save, 1), ELifetime.ThisAttack, ERuleSeat.Subject),
     };
 
@@ -108,19 +120,20 @@ public class RangeConditional36ShippedDataTests
     {
         new HookEntry(EHookID.Shooting_OnSaveRollComplete, new Condition.And(new Condition.IsSpell(), MostModels),
             new Effect.IgnoreWoundOnRoll(2), ELifetime.ThisAttack, ERuleSeat.Subject),
-        new HookEntry(EHookID.Shooting_OnSaveRollComplete, new Condition.And(Attacked, MostModels),
+        new HookEntry(EHookID.Shooting_OnSaveRollComplete,
+            new Condition.And(new Condition.IsNotSpell(), new Condition.And(NotMoved, MostModels)),
             new Effect.IgnoreWoundOnRoll(6), ELifetime.ThisAttack, ERuleSeat.Subject),
     };
 
     private static HookEntry[] Shroud() => new[]
     {
-        new HookEntry(EHookID.Shooting_OnRangeCheck, MostModels, new Effect.RangeModifier(-4, 6, -2),
-            ELifetime.ThisActivation, ERuleSeat.Subject),
+        new HookEntry(EHookID.Shooting_OnRangeCheck, new Condition.And(NotMoved, MostModels),
+            new Effect.RangeModifier(-4, 6, -2), ELifetime.ThisActivation, ERuleSeat.Subject),
     };
 
     private static HookEntry[] Morale() => new[]
     {
-        new HookEntry(EHookID.Morale_OnPreMoraleTest, new Condition.And(Attacked, MostModels),
+        new HookEntry(EHookID.Morale_OnPreMoraleTest, new Condition.And(NotMoved, MostModels),
             new Effect.RollModifier(ERollKind.Morale, 1), ELifetime.ThisActivation),
     };
 
@@ -139,7 +152,7 @@ public class RangeConditional36ShippedDataTests
         new(EHookID.Movement_OnMoveActionDeclared, new Condition.ActionTypeIs(action),
             new Effect.MovementBonus(action, inches, 0f), ELifetime.ThisActivation);
 
-    // file, name, the 3.6.0 book text, scope, the expected passive entries.
+    // file, name, the book text (3.6.0 for the offensive half until #478, 3.6.1 for #479's), scope, the passive entries.
     private static IEnumerable<TestCaseData> PassiveRules()
     {
         foreach (string name in new[] { "Devout", "Ferocious", "Brutal" })
@@ -184,7 +197,7 @@ public class RangeConditional36ShippedDataTests
         Assert.That(rule.Scope, Is.EqualTo(scope));
         Assert.That(rule.EngineArgumentCount, Is.EqualTo(0), "the 9\"/6\" pair is the condition's data, not an argument");
         Assert.That(rule.Valence, Is.EqualTo(EValence.Positive));
-        Assert.That(rule.Description, Is.EqualTo(text), "the 3.6.0 book text, verbatim");
+        Assert.That(rule.Description, Is.EqualTo(text), "the book text, verbatim");
     }
 
     [TestCase(Gdf, "Versatile Warrior")]
@@ -335,8 +348,11 @@ public class RangeConditional36ShippedDataTests
         }
     }
 
+    private static void StampMoved(UnitData unit) =>
+        unit.Tokens.AddToken(FDG.Rules.Tokens.TokenDefinitionCatalog.Create(TokenType.MovedThisRound));
+
     [Test]
-    public void ShippedChangebound_ReachesTheHitRoll_OnlyFromOverRange()
+    public void ShippedChangebound_ReachesTheHitRoll_OnlyWhileUnmoved()
     {
         // The hook matters: a Hit delta emitted after the dice are rolled would net zero at every distance.
         var world = new World();
@@ -352,15 +368,53 @@ public class RangeConditional36ShippedDataTests
         }
 
         Assert.That(NetHit(new HitRollModifierContext(attacker, daemons, 10f)), Is.EqualTo(-1));
-        Assert.That(NetHit(new HitRollModifierContext(attacker, daemons, 8f)), Is.EqualTo(0));
+        Assert.That(NetHit(new HitRollModifierContext(attacker, daemons, 3f)), Is.EqualTo(-1), "no distance gate");
         Assert.That(NetHit(new HitRollModifierContext(attacker, daemons, 0.5f, IsMelee: true, IsCharging: true,
-            ChargeOriginDistanceInches: 7f)), Is.EqualTo(-1));
-        Assert.That(NetHit(new HitRollModifierContext(attacker, daemons, 0.5f, IsMelee: true, IsCharging: true,
-            ChargeOriginDistanceInches: 5f)), Is.EqualTo(0));
+            ChargeOriginDistanceInches: 2f)), Is.EqualTo(-1), "a charge from any distance");
+        Assert.That(NetHit(new HitRollModifierContext(attacker, daemons, 0.5f, IsMelee: true)), Is.EqualTo(0),
+            "a strike-back is neither shooting nor charging");
+        StampMoved(daemons);
+        Assert.That(NetHit(new HitRollModifierContext(attacker, daemons, 10f)), Is.EqualTo(0), "moved: nothing");
+    }
+
+    // #479: a 3.6.0 copy of Changebound - exactly what every bundled .fdgbook embeds until the #481 re-bake, and what a
+    // 3.6.0 .fdgarmy keeps for good - still parses and still evaluates on the 9"/6" gate (attackedFromOver stays in the
+    // engine; plan section 3, #478 note).
+    private const string Legacy360Changebound = """
+        [ { "name": "Changebound",
+            "passive": [ { "hookID": "Shooting_OnHitRollModifier",
+              "condition": { "kind": "and",
+                "left": { "kind": "attackedFromOver", "shootInches": 9, "chargeInches": 6 },
+                "right": { "kind": "mostModelsHaveThisRule" } },
+              "effect": { "kind": "rollModifier", "rollKind": "Hit", "delta": -1 },
+              "lifetime": "ThisAttack", "seat": "Subject" } ],
+            "activated": [], "scope": "Unit", "engineArgumentCount": 0, "valence": "Positive",
+            "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\"/6\" away get -1 to hit rolls." } ]
+        """;
+
+    [Test]
+    public void ALegacy360EmbeddedCopy_StillLoadsAndEvaluates_OnTheNineSixGate()
+    {
+        var world = new World();
+        UnitData attacker = world.Unit();
+        UnitData daemons = world.Unit(BookRuleSupplement.LoadDefinitions(Legacy360Changebound).Single());
+
+        int NetHit(float distance)
+        {
+            var sink = new RollModifierSink();
+            sink.ApplyFrom(world.Evaluator.EvaluateAll(new HitRollModifierContext(attacker, daemons, distance),
+                RuleParticipant.Actor(attacker), RuleParticipant.Subject(daemons, models: HeroStatRules.LivingModels(daemons))));
+            return sink.Net(ERollKind.Hit);
+        }
+
+        Assert.That(NetHit(10f), Is.EqualTo(-1));
+        Assert.That(NetHit(8f), Is.EqualTo(0), "the 3.6.0 copy keeps its own 3.6.0 behaviour");
+        StampMoved(daemons);
+        Assert.That(NetHit(10f), Is.EqualTo(-1), "and knows nothing of the 3.6.1 moved gate");
     }
 
     [Test]
-    public void ShippedHiveBond_AddsOneToTheMoraleTest_OnlyWhenShotFromOverRange()
+    public void ShippedHiveBond_AddsOneToEveryMoraleTest_OnlyWhileUnmoved()
     {
         var world = new World();
         UnitData swarm = world.Unit(Shipped(Gdf, "Hive Bond"));
@@ -373,8 +427,11 @@ public class RangeConditional36ShippedDataTests
         }
 
         Assert.That(NetMorale(new PreMoraleTestContext(swarm, ShotFromInches: 10f)), Is.EqualTo(1));
-        Assert.That(NetMorale(new PreMoraleTestContext(swarm, ShotFromInches: 8f)), Is.EqualTo(0));
-        Assert.That(NetMorale(new PreMoraleTestContext(swarm)), Is.EqualTo(0), "a test no attack triggered");
+        Assert.That(NetMorale(new PreMoraleTestContext(swarm, ShotFromInches: 3f)), Is.EqualTo(1));
+        Assert.That(NetMorale(new PreMoraleTestContext(swarm)), Is.EqualTo(1),
+            "a test no attack triggered (a spell's, Mind Control's) - 3.6.1 has no qualifier");
+        StampMoved(swarm);
+        Assert.That(NetMorale(new PreMoraleTestContext(swarm, ShotFromInches: 10f)), Is.EqualTo(0));
     }
 
     [Test]
@@ -393,5 +450,11 @@ public class RangeConditional36ShippedDataTests
             Is.EqualTo(10f));
         Assert.That(RangeRuleQueries.EffectiveRange(elves, rifle, shooter, world.Evaluator), Is.EqualTo(28f));
         Assert.That(RangeRuleQueries.OwnChargeRangeDelta(elves, world.Evaluator), Is.EqualTo(2f));
+
+        // #479: "as long as they haven't activated and moved" - a moved Darkborn unit is shot at full range.
+        StampMoved(darkborn);
+        Assert.That(RangeRuleQueries.EffectiveRange(shooter, rifle, darkborn, world.Evaluator), Is.EqualTo(24f));
+        Assert.That(MovementRuleQueries.EffectiveChargeDistanceAgainst(shooter, darkborn, 12f, world.Evaluator),
+            Is.EqualTo(12f));
     }
 }

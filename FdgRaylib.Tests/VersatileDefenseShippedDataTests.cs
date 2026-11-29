@@ -22,7 +22,10 @@ namespace FdgRaylib.Tests;
 // which lifetime the grant carries.
 //
 // The two effects are Sturdy's and Changebound's bodies verbatim, so a regression here is most likely a
-// wrong hook (a Hit delta emitted after the dice are rolled nets zero) or a dropped distance gate.
+// wrong hook (a Hit delta emitted after the dice are rolled nets zero) or a dropped gate. #479 (OPR 3.6.1): the gate is
+// "as long as they haven't activated and moved during their activation this round" (Not(TokenPresent(MovedThisRound))),
+// no longer "shot/charged from over 9"/6"". The pick is still the #434 D3 interim (deploy / activation start, until the
+// next activation) - the per-attack pick stays deferred pending Chris's sign-off.
 [TestFixture]
 public class VersatileDefenseShippedDataTests
 {
@@ -31,9 +34,12 @@ public class VersatileDefenseShippedDataTests
     private const string GuardHelper = "Versatile Defense (Guard)";
     private const string EvasionHelper = "Versatile Defense (Evasion)";
 
-    // Far enough to satisfy the ">9 inches" gate; near enough to fail it.
+    // 3.6.1 reads only whether the unit moved - both distances behave alike.
     private const float Far = 24f;
     private const float Near = 3f;
+
+    private static void StampMoved(IUnit unit) =>
+        unit.Tokens.AddToken(TokenDefinitionCatalog.Create(TokenType.MovedThisRound));
 
     private static IReadOnlyList<SpecialRuleDefinition> Supplement() =>
         BookRuleSupplement.LoadDefinitions(File.ReadAllText(
@@ -106,25 +112,29 @@ public class VersatileDefenseShippedDataTests
     }
 
     [Test]
-    public void Guard_NetsPlusOneDefense_OnlyBeyondNineInches()
+    public void Guard_NetsPlusOneDefense_OnlyWhileUnmoved()
     {
         var harness = new Harness(GuardHelper);
         IUnit defender = harness.BuildUnit("P1", GuardHelper);
         IUnit attacker = harness.BuildUnit("P2");
 
         Assert.That(harness.NetSave(attacker, defender, Far), Is.EqualTo(1));
-        Assert.That(harness.NetSave(attacker, defender, Near), Is.EqualTo(0),
-            "'when shot or charged from over 9 inches away'.");
+        Assert.That(harness.NetSave(attacker, defender, Near), Is.EqualTo(1), "3.6.1: no distance gate");
+        StampMoved(defender);
+        Assert.That(harness.NetSave(attacker, defender, Far), Is.EqualTo(0),
+            "'as long as they haven't activated and moved during their activation this round'.");
     }
 
     [Test]
-    public void Evasion_NetsMinusOneToEnemyHitRolls_OnlyBeyondNineInches()
+    public void Evasion_NetsMinusOneToEnemyHitRolls_OnlyWhileUnmoved()
     {
         var harness = new Harness(EvasionHelper);
         IUnit defender = harness.BuildUnit("P1", EvasionHelper);
         IUnit attacker = harness.BuildUnit("P2");
 
         Assert.That(harness.NetHit(attacker, defender, Far), Is.EqualTo(-1));
+        Assert.That(harness.NetHit(attacker, defender, Near), Is.EqualTo(-1));
+        StampMoved(defender);
         Assert.That(harness.NetHit(attacker, defender, Near), Is.EqualTo(0));
     }
 

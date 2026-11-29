@@ -19,6 +19,10 @@ namespace FdgRaylib.Tests;
 // entry, every entry gated on the bearer having X (Option B: the additive delta, the base never edited) - with the
 // 3.6.0 book text verbatim, that every gate names a rule that is actually defined, that the whole family is present,
 // and drives a few shipped pairs through the real evaluator (the no-stack guard the Boost family used to have).
+// #479 (OPR 3.6.1): the defensive / morale / range complements (Enhanced Changebound, Guarded, Knightborn, Hive Bond,
+// Darkborn families) are now complements of the "haven't activated and moved" gate, with the 3.6.1 texts; Enhanced
+// Darkborn's effect changed from a second stacked -4"/-2" to the moved arm of the same -4"/-2" (engine twin:
+// NotMoved361Definitions). The offensive complements keep their 3.6.0 shape and text until #478.
 [TestFixture]
 public class Enhanced36ShippedDataTests
 {
@@ -41,8 +45,8 @@ public class Enhanced36ShippedDataTests
 
     private static Condition Has(string x) => new Condition.UnitHasRule(x);
     private static readonly Condition MostModels = new Condition.MostModelsHaveThisRule();
-    private static readonly Condition Attacked = new Condition.AttackedFromOver(9f, 6f);
     private static readonly Condition Attacking = new Condition.AttackingFromOver(9f, 6f);
+    private static readonly Condition Moved = new Condition.TokenPresent(TokenType.MovedThisRound);
     private static readonly Condition ShotOrCharged = new Condition.AttackedFromOver(0f, 0f);
     private static Condition Not(Condition c) => new Condition.Not(c);
     private static Condition And(Condition l, Condition r) => new Condition.And(l, r);
@@ -56,9 +60,10 @@ public class Enhanced36ShippedDataTests
         new(EHookID.Movement_OnMoveActionDeclared, And(new Condition.ActionTypeIs(action), Has(x)),
             new Effect.MovementBonus(action, inches, 0f), ELifetime.ThisActivation);
 
+    // #479: the moved arm of the base's -4"/-2" (3.6.1), no longer a second stacked delta.
     private static HookEntry[] Shrink(string x) => new[]
     {
-        new HookEntry(EHookID.Shooting_OnRangeCheck, And(Has(x), MostModels), new Effect.RangeModifier(-4, 6, -2),
+        new HookEntry(EHookID.Shooting_OnRangeCheck, And(Has(x), And(Moved, MostModels)), new Effect.RangeModifier(-4, 6, -2),
             ELifetime.ThisActivation, ERuleSeat.Subject),
     };
 
@@ -101,27 +106,31 @@ public class Enhanced36ShippedDataTests
 
     private static readonly Condition NotSpell = new Condition.IsNotSpell();
 
+    // #479: complements of the 3.6.1 base gates. Changebound's base is "shot or charged, and unmoved", so its
+    // "enemies attacking them always" arm is "not shot/charged (a strike-back), or moved"; the others' bases are just
+    // "unmoved", so theirs is the moved arm. Knightborn keeps "shooting/charging wounds" (#433 D4).
     private static HookEntry[] MinusHit(string x) => new[]
     {
-        new HookEntry(EHookID.Shooting_OnHitRollModifier, And(Has(x), And(Not(Attacked), MostModels)),
+        new HookEntry(EHookID.Shooting_OnHitRollModifier,
+            And(Has(x), And(new Condition.Or(Not(ShotOrCharged), Moved), MostModels)),
             new Effect.RollModifier(ERollKind.Hit, -1), ELifetime.ThisAttack, ERuleSeat.Subject),
     };
 
     private static HookEntry[] PlusDefense(string x) => new[]
     {
-        new HookEntry(EHookID.Shooting_OnHitRollComplete, And(Has(x), And(Not(Attacked), MostModels)),
+        new HookEntry(EHookID.Shooting_OnHitRollComplete, And(Has(x), And(Moved, MostModels)),
             new Effect.RollModifier(ERollKind.Save, 1), ELifetime.ThisAttack, ERuleSeat.Subject),
     };
 
     private static HookEntry[] Ward(string x) => new[]
     {
-        new HookEntry(EHookID.Shooting_OnSaveRollComplete, And(Has(x), And(And(ShotOrCharged, Not(Attacked)), MostModels)),
+        new HookEntry(EHookID.Shooting_OnSaveRollComplete, And(Has(x), And(And(ShotOrCharged, Moved), MostModels)),
             new Effect.IgnoreWoundOnRoll(6), ELifetime.ThisAttack, ERuleSeat.Subject),
     };
 
     private static HookEntry[] Morale(string x) => new[]
     {
-        new HookEntry(EHookID.Morale_OnPreMoraleTest, And(Has(x), And(Not(Attacked), MostModels)),
+        new HookEntry(EHookID.Morale_OnPreMoraleTest, And(Has(x), And(Moved, MostModels)),
             new Effect.RollModifier(ERollKind.Morale, 1), ELifetime.ThisActivation),
     };
 
@@ -171,13 +180,13 @@ public class Enhanced36ShippedDataTests
             new Effect.RepositionAtActivation(new DiceExpression.D3(), 0, Move: true), ELifetime.ThisActivation),
     };
 
-    // --- the 3.6.0 texts: OPR templates them per family, so one template per shape ---------------------------------------
+    // --- the book texts (3.6.0; 3.6.1 for #479's families): OPR templates them per family, so one per shape ---------------
 
     private const string MoveText =
         "If this model has {X}, it moves +2\" on Advance and +4\" on Rush/Charge from {X} (instead of only +1\" and +2\").";
     private const string ShrinkText =
-        "If most models in this unit have {X}, enemy units shooting/charging it get -8\"/-4\" range to a min. of 6\" from " +
-        "{X} (instead of only -4\"/-2\").";
+        "If most models in this unit have {X}, enemy units shooting/charging it always get -4\"/-2\" range when targeting " +
+        "it from {X} (instead of only as long as they haven't activated and moved during their activation).";
     private const string ReachText =
         "If this model has {X}, it gets +8\"/+4\" range when shooting/charging from {X} (instead of only +4\"/+2\").";
     private const string ApMinusTwoText =
@@ -194,16 +203,16 @@ public class Enhanced36ShippedDataTests
     private const string TwoD3Text = "If this model has {X}, it may move by up to 2D3\" from {X} (instead of only D3\").";
     private const string MinusHitText =
         "If most models in this unit have {X}, enemies attacking them always get -1 to hit rolls from {X} (instead of " +
-        "only when shooting/charging from over 9\"/6\" away).";
+        "only as long as they haven't activated and moved during their activation).";
     private const string PlusDefenseText =
-        "If most models in this unit have {X}, they always get +1 to Defense rolls from {X} (instead of only when " +
-        "shot/charged from over 9\"/6\" away).";
+        "If most models in this unit have {X}, they always get +1 to Defense rolls from {X} (instead of only as long as " +
+        "they haven't activated and moved during their activation).";
     private const string WardText =
         "If most models in this unit have {X}, they always ignore shooting/charging wounds on rolls of 6+ from {X} " +
-        "(instead of only when shot/charged from over 9\"/6\" away).";
+        "(instead of only as long as they haven't activated and moved during their activation).";
     private const string MoraleText =
-        "If most models in this unit have {X}, they always get +1 to Morale Test rolls from {X} (instead of only when " +
-        "shot/charged from over 9\"/6\" away).";
+        "If most models in this unit have {X}, they always get +1 to Morale Test rolls from {X} (instead of only as long " +
+        "as they haven't activated and moved during their activation).";
     private const string ExtraHitText =
         "If this model has {X}, the target always takes hits on unmodified hit results of 6 from {X} (instead of only " +
         "when shooting/charging enemies over 9\"/6\" away).";
@@ -225,7 +234,7 @@ public class Enhanced36ShippedDataTests
 
     private static string Text(string template, string x) => template.Replace("{X}", x);
 
-    // file, Enhanced name, base X, the 3.6.0 text, the expected passive entries.
+    // file, Enhanced name, base X, the book text, the expected passive entries.
     private static IEnumerable<TestCaseData> PassiveRules()
     {
         // B1: sums.
@@ -410,7 +419,7 @@ public class Enhanced36ShippedDataTests
         Assert.That(rule.Scope, Is.EqualTo(ERuleScope.Unit));
         Assert.That(rule.EngineArgumentCount, Is.EqualTo(0));
         Assert.That(rule.Valence, Is.EqualTo(EValence.Positive));
-        Assert.That(rule.Description, Is.EqualTo(text), "the 3.6.0 book text, verbatim");
+        Assert.That(rule.Description, Is.EqualTo(text), "the book text, verbatim");
         Assert.That(rule.Passive.Select(e => e.Condition).All(c => Gates(c, x)), Is.True,
             $"every entry is inert without {x}: the gate is a conjunct of each condition");
     }
@@ -481,20 +490,31 @@ public class Enhanced36ShippedDataTests
         }
     }
 
-    [Test]
-    public void ShippedDarkbornAndEnhancedDarkborn_ShrinkByEight_Once()
+    private static void StampMoved(UnitData unit) =>
+        unit.Tokens.AddToken(FDG.Rules.Tokens.TokenDefinitionCatalog.Create(TokenType.MovedThisRound));
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void ShippedDarkbornAndEnhancedDarkborn_AlwaysShrinkByFour_NeverByEight(bool moved)
     {
+        // #479: 3.6.1 "always get -4"/-2" ... (instead of only as long as they haven't moved)" - the 3.6.0 -8"/-4"
+        // (a second stacked delta) cannot occur any more, moved or not.
         var world = new World();
         UnitData shooter = world.Unit();
         UnitData darkborn = world.Unit(Shipped(Gdf, "Darkborn"), Shipped(Gdf, "Enhanced Darkborn"));
         UnitData pretender = world.Unit(Shipped(Gdf, "Enhanced Darkborn"));
+        if (moved)
+        {
+            StampMoved(darkborn);
+            StampMoved(pretender);
+        }
 
         Assert.That(RangeRuleQueries.EffectiveRange(shooter, new Weapon("Rifle", 24f, 1, 0), darkborn, world.Evaluator),
-            Is.EqualTo(16f), "24 - 4 - 4: the delta once, never the Enhanced total added to the base");
-        Assert.That(RangeRuleQueries.EffectiveRange(shooter, new Weapon("Carbine", 12f, 1, 0), darkborn, world.Evaluator),
+            Is.EqualTo(20f), "24 - 4, once, from whichever arm is live");
+        Assert.That(RangeRuleQueries.EffectiveRange(shooter, new Weapon("Carbine", 9f, 1, 0), darkborn, world.Evaluator),
             Is.EqualTo(6f), "the 6\" floor");
         Assert.That(MovementRuleQueries.EffectiveChargeDistanceAgainst(shooter, darkborn, 12f, world.Evaluator),
-            Is.EqualTo(8f));
+            Is.EqualTo(10f));
         Assert.That(RangeRuleQueries.EffectiveRange(shooter, new Weapon("Rifle", 24f, 1, 0), pretender, world.Evaluator),
             Is.EqualTo(24f), "Enhanced Darkborn without Darkborn is inert");
     }
@@ -533,7 +553,7 @@ public class Enhanced36ShippedDataTests
     }
 
     [Test]
-    public void ShippedChangeboundAndEnhancedChangebound_MinusOneToHit_AtEveryDistance_Once()
+    public void ShippedChangeboundAndEnhancedChangebound_MinusOneToHit_OnEveryAttack_MovedOrNot_Once()
     {
         var world = new World();
         UnitData attacker = world.Unit();
@@ -548,10 +568,14 @@ public class Enhanced36ShippedDataTests
             return sink.Net(ERollKind.Hit);
         }
 
-        Assert.That(NetHit(daemons, new HitRollModifierContext(attacker, daemons, 10f)), Is.EqualTo(-1), "the base arm");
-        Assert.That(NetHit(daemons, new HitRollModifierContext(attacker, daemons, 8f)), Is.EqualTo(-1), "the Enhanced arm");
+        Assert.That(NetHit(daemons, new HitRollModifierContext(attacker, daemons, 8f)), Is.EqualTo(-1), "the base arm");
+        Assert.That(NetHit(daemons, new HitRollModifierContext(attacker, daemons, 0.5f, IsMelee: true)), Is.EqualTo(-1),
+            "a strike-back: the Enhanced arm");
         Assert.That(NetHit(daemons, new HitRollModifierContext(attacker, daemons, 0.5f, IsMelee: true, IsCharging: true,
-            ChargeOriginDistanceInches: 7f)), Is.EqualTo(-1));
+            ChargeOriginDistanceInches: 5f)), Is.EqualTo(-1));
+        StampMoved(daemons);
+        Assert.That(NetHit(daemons, new HitRollModifierContext(attacker, daemons, 8f)), Is.EqualTo(-1),
+            "moved: the Enhanced arm, once");
         Assert.That(NetHit(daemons, new HitRollModifierContext(attacker, daemons, 0.5f, IsMelee: true, IsCharging: true,
             ChargeOriginDistanceInches: 5f)), Is.EqualTo(-1));
         Assert.That(NetHit(pretender, new HitRollModifierContext(attacker, pretender, 8f)), Is.EqualTo(0), "inert alone");

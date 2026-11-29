@@ -202,9 +202,14 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
           },
           "right": {
             "kind": "mostModelsHaveThisRule"
@@ -223,7 +228,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, they get +1 to Morale Test rolls when shot/charged from over 9\"/6\" away."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, they get +1 to Morale Test rolls."
   },
   {
     "name": "Destructive",
@@ -622,11 +627,24 @@
           "kind": "and",
           "left": {
             "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "shootInches": 0,
+            "chargeInches": 0
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -642,7 +660,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\"/6\" away get -1 to hit rolls."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation round, enemy units shooting/charging them get -1 to hit rolls."
   },
   {
     "name": "Primeborn",
@@ -674,9 +692,14 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
           },
           "right": {
             "kind": "mostModelsHaveThisRule"
@@ -695,7 +718,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, they get +1 to Defense rolls when shot/charged from over 9\"/6\" away."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, they get +1 to Defense rolls."
   },
   {
     "name": "Guardian",
@@ -728,11 +751,24 @@
           "kind": "and",
           "left": {
             "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "shootInches": 0,
+            "chargeInches": 0
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -748,7 +784,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\"/6\" away get -1 to hit rolls."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation round, enemy units shooting/charging them get -1 to hit rolls."
   },
   {
     "name": "Plaguebound",
@@ -798,12 +834,23 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "isNotSpell"
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -818,7 +865,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a spell, then it is ignored on a 2+. If the wound was not from a spell, and the unit was shot/charged from over 9\"/6\" away, then it is ignored on a 6+ instead."
+    "description": "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a spell, then it is ignored on a 2+. If the wound was not from a spell, and the models haven't activated and moved during their activation this round, then it is ignored on a 6+ instead."
   },
   {
     "name": "Warding",
@@ -846,12 +893,23 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "isNotSpell"
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -866,7 +924,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a spell, then it is ignored on a 2+. If the wound was not from a spell, and the unit was shot/charged from over 9\"/6\" away, then it is ignored on a 6+ instead."
+    "description": "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a spell, then it is ignored on a 2+. If the wound was not from a spell, and the models haven't activated and moved during their activation this round, then it is ignored on a 6+ instead."
   },
   {
     "name": "Spell Resistance",
@@ -2184,9 +2242,14 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
           },
           "right": {
             "kind": "mostModelsHaveThisRule"
@@ -2205,7 +2268,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, they get +1 to Morale Test rolls when shot/charged from over 9\"/6\" away."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, they get +1 to Morale Test rolls."
   },
   {
     "name": "Valiant",
@@ -2215,9 +2278,14 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
           },
           "right": {
             "kind": "mostModelsHaveThisRule"
@@ -2236,7 +2304,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, they get +1 to Morale Test rolls when shot/charged from over 9\"/6\" away."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, they get +1 to Morale Test rolls."
   },
   {
     "name": "Bravery Aura",
@@ -3157,9 +3225,14 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
           },
           "right": {
             "kind": "mostModelsHaveThisRule"
@@ -3178,7 +3251,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, they get +1 to Defense rolls when shot/charged from over 9\"/6\" away."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, they get +1 to Defense rolls."
   },
   {
     "name": "Guarded Buff",
@@ -3729,9 +3802,14 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
           },
           "right": {
             "kind": "mostModelsHaveThisRule"
@@ -3750,7 +3828,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "+1 to Defense rolls when shot/charged from over 9\"/6\" away."
+    "description": "+1 to Defense rolls, as long as they haven't activated and moved during their activation this round."
   },
   {
     "name": "Versatile Defense (Evasion)",
@@ -3760,9 +3838,14 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
           },
           "right": {
             "kind": "mostModelsHaveThisRule"
@@ -3781,7 +3864,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "Enemy units shooting/charging it from over 9\"/6\" away get -1 to hit rolls."
+    "description": "Enemy units attacking it get -1 to hit rolls, as long as they haven't activated and moved during their activation this round."
   },
   {
     "name": "Versatile Defense",
@@ -3891,7 +3974,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When a unit where most models have this rule is shot/charged from over 9\"/6\" away, pick one effect: the unit either gets +1 to Defense rolls, or enemy units get -1 to hit rolls against it. Note that you may pick a different effect each time the unit is attacked."
+    "description": "When a unit where most models have this rule is attacked, as long as they haven't activated and moved during their activation this round, pick one effect: the unit either gets +1 to Defense rolls, or enemy units get -1 to hit rolls against it. Note that you may pick a different effect each time the unit is attacked."
   },
   {
     "name": "Versatile Defense Aura",
@@ -5718,11 +5801,24 @@
           "kind": "and",
           "left": {
             "kind": "attackedFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "shootInches": 0,
+            "chargeInches": 0
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -5738,7 +5834,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\"/6\" away get -1 to hit rolls."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation round, enemy units shooting/charging them get -1 to hit rolls."
   },
   {
     "name": "Screened Aura",
@@ -7442,7 +7538,20 @@
       {
         "hookID": "Shooting_OnRangeCheck",
         "condition": {
-          "kind": "mostModelsHaveThisRule"
+          "kind": "and",
+          "left": {
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
+          },
+          "right": {
+            "kind": "mostModelsHaveThisRule"
+          }
         },
         "effect": {
           "kind": "rangeModifier",
@@ -7458,7 +7567,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When a unit where most models have this rule is targeted by an enemy unit for shooting/charging, that enemy unit gets -4\"/-2\" range to a min. of 6\"."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, when they are targeted by an enemy unit for shooting/charging, the enemy unit gets -4\"/-2\" range to a min. of 6\"."
   },
   {
     "name": "Shadowborn",
@@ -7466,7 +7575,20 @@
       {
         "hookID": "Shooting_OnRangeCheck",
         "condition": {
-          "kind": "mostModelsHaveThisRule"
+          "kind": "and",
+          "left": {
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
+          },
+          "right": {
+            "kind": "mostModelsHaveThisRule"
+          }
         },
         "effect": {
           "kind": "rangeModifier",
@@ -7482,7 +7604,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When a unit where most models have this rule is targeted by an enemy unit for shooting/charging, that enemy unit gets -4\"/-2\" range to a min. of 6\"."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, when they are targeted by an enemy unit for shooting/charging, the enemy unit gets -4\"/-2\" range to a min. of 6\"."
   },
   {
     "name": "Shrouded",
@@ -7490,7 +7612,20 @@
       {
         "hookID": "Shooting_OnRangeCheck",
         "condition": {
-          "kind": "mostModelsHaveThisRule"
+          "kind": "and",
+          "left": {
+            "kind": "not",
+            "inner": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            }
+          },
+          "right": {
+            "kind": "mostModelsHaveThisRule"
+          }
         },
         "effect": {
           "kind": "rangeModifier",
@@ -7506,7 +7641,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When a unit where most models have this rule is targeted by an enemy unit for shooting/charging, that enemy unit gets -4\"/-2\" range to a min. of 6\"."
+    "description": "If most models in this unit have this rule, as long as they haven't activated and moved during their activation this round, when they are targeted by an enemy unit for shooting/charging, the enemy unit gets -4\"/-2\" range to a min. of 6\"."
   },
   {
     "name": "Assault",
@@ -7769,7 +7904,17 @@
             "ruleName": "Darkborn"
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -7786,7 +7931,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Darkborn, enemy units shooting/charging it get -8\"/-4\" range to a min. of 6\" from Darkborn (instead of only -4\"/-2\")."
+    "description": "If most models in this unit have Darkborn, enemy units shooting/charging it always get -4\"/-2\" range when targeting it from Darkborn (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Shadowborn",
@@ -7800,7 +7945,17 @@
             "ruleName": "Shadowborn"
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -7817,7 +7972,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Shadowborn, enemy units shooting/charging it get -8\"/-4\" range to a min. of 6\" from Shadowborn (instead of only -4\"/-2\")."
+    "description": "If most models in this unit have Shadowborn, enemy units shooting/charging it always get -4\"/-2\" range when targeting it from Shadowborn (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Shrouded",
@@ -7831,7 +7986,17 @@
             "ruleName": "Shrouded"
           },
           "right": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           }
         },
         "effect": {
@@ -7848,7 +8013,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Shrouded, enemy units shooting/charging it get -8\"/-4\" range to a min. of 6\" from Shrouded (instead of only -4\"/-2\")."
+    "description": "If most models in this unit have Shrouded, enemy units shooting/charging it always get -4\"/-2\" range when targeting it from Shrouded (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Highborn",
@@ -8431,11 +8596,21 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+              "kind": "or",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "attackedFromOver",
+                  "shootInches": 0,
+                  "chargeInches": 0
+                }
+              },
+              "right": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               }
             },
             "right": {
@@ -8456,7 +8631,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Changebound, enemies attacking them always get -1 to hit rolls from Changebound (instead of only when shooting/charging from over 9\"/6\" away)."
+    "description": "If most models in this unit have Changebound, enemies attacking them always get -1 to hit rolls from Changebound (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Machine-Fog",
@@ -8472,11 +8647,21 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+              "kind": "or",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "attackedFromOver",
+                  "shootInches": 0,
+                  "chargeInches": 0
+                }
+              },
+              "right": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               }
             },
             "right": {
@@ -8497,7 +8682,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Machine-Fog, enemies attacking them always get -1 to hit rolls from Machine-Fog (instead of only when shooting/charging from over 9\"/6\" away)."
+    "description": "If most models in this unit have Machine-Fog, enemies attacking them always get -1 to hit rolls from Machine-Fog (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Screened",
@@ -8513,11 +8698,21 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+              "kind": "or",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "attackedFromOver",
+                  "shootInches": 0,
+                  "chargeInches": 0
+                }
+              },
+              "right": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               }
             },
             "right": {
@@ -8538,7 +8733,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Screened, enemies attacking them always get -1 to hit rolls from Screened (instead of only when shooting/charging from over 9\"/6\" away)."
+    "description": "If most models in this unit have Screened, enemies attacking them always get -1 to hit rolls from Screened (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Guarded",
@@ -8554,12 +8749,11 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
-              }
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -8579,7 +8773,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Guarded, they always get +1 to Defense rolls from Guarded (instead of only when shot/charged from over 9\"/6\" away)."
+    "description": "If most models in this unit have Guarded, they always get +1 to Defense rolls from Guarded (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Sturdy",
@@ -8595,12 +8789,11 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
-              }
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -8620,7 +8813,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Sturdy, they always get +1 to Defense rolls from Sturdy (instead of only when shot/charged from over 9\"/6\" away)."
+    "description": "If most models in this unit have Sturdy, they always get +1 to Defense rolls from Sturdy (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Knightborn",
@@ -8643,12 +8836,11 @@
                 "chargeInches": 0
               },
               "right": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
-                }
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               }
             },
             "right": {
@@ -8668,7 +8860,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Knightborn, they always ignore shooting/charging wounds on rolls of 6+ from Knightborn (instead of only when shot/charged from over 9\"/6\" away)."
+    "description": "If most models in this unit have Knightborn, they always ignore shooting/charging wounds on rolls of 6+ from Knightborn (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Warding",
@@ -8691,12 +8883,11 @@
                 "chargeInches": 0
               },
               "right": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
-                }
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
               }
             },
             "right": {
@@ -8716,7 +8907,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Warding, they always ignore shooting/charging wounds on rolls of 6+ from Warding (instead of only when shot/charged from over 9\"/6\" away)."
+    "description": "If most models in this unit have Warding, they always ignore shooting/charging wounds on rolls of 6+ from Warding (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Hive Bond",
@@ -8732,12 +8923,11 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
-              }
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -8757,7 +8947,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Hive Bond, they always get +1 to Morale Test rolls from Hive Bond (instead of only when shot/charged from over 9\"/6\" away)."
+    "description": "If most models in this unit have Hive Bond, they always get +1 to Morale Test rolls from Hive Bond (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Hold the Line",
@@ -8773,12 +8963,11 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
-              }
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -8798,7 +8987,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Hold the Line, they always get +1 to Morale Test rolls from Hold the Line (instead of only when shot/charged from over 9\"/6\" away)."
+    "description": "If most models in this unit have Hold the Line, they always get +1 to Morale Test rolls from Hold the Line (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Valiant",
@@ -8814,12 +9003,11 @@
           "right": {
             "kind": "and",
             "left": {
-              "kind": "not",
-              "inner": {
-                "kind": "attackedFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
-              }
+              "kind": "tokenPresent",
+              "tType": {
+                "id": "MovedThisRound"
+              },
+              "minCount": 1
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -8839,7 +9027,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If most models in this unit have Valiant, they always get +1 to Morale Test rolls from Valiant (instead of only when shot/charged from over 9\"/6\" away)."
+    "description": "If most models in this unit have Valiant, they always get +1 to Morale Test rolls from Valiant (instead of only as long as they haven't activated and moved during their activation)."
   },
   {
     "name": "Enhanced Devout",

@@ -21,15 +21,21 @@ namespace FdgRaylib.Tests;
 // checks structure, the second proves an entry CAN fire, neither checks what a player nets nor that a
 // Hit delta lands on the modifier hook (a delta emitted at Shooting_OnHitRollComplete, after the dice are
 // rolled, nets zero).
+// #479 (OPR 3.6.1): the gate is now "as long as they haven't activated and moved during their activation round" -
+// Not(TokenPresent(MovedThisRound)) - beside the "shooting/charging" qualifier (any distance); the 9" cases became
+// moved / unmoved cases.
 [TestFixture]
 public class ScreenedShippedDataTests
 {
     private const string RuleName = "Screened";
     private const string AuraName = "Screened Aura";
 
-    // Far enough to satisfy the ">9 inches" gate; near enough to fail it.
+    // 3.6.0 read the distance; 3.6.1 reads only whether the unit moved - both distances behave alike.
     private const float Far = 24f;
     private const float Near = 3f;
+
+    private static void StampMoved(IUnit unit) =>
+        unit.Tokens.AddToken(FDG.Rules.Tokens.TokenDefinitionCatalog.Create(TokenType.MovedThisRound));
 
     private static IReadOnlyList<SpecialRuleDefinition> Supplement() =>
         BookRuleSupplement.LoadDefinitions(File.ReadAllText(
@@ -39,7 +45,7 @@ public class ScreenedShippedDataTests
         Supplement().Single(r => r.Name == name);
 
     [Test]
-    public void Screened_NetsMinusOneToEnemyHitRolls_OnlyBeyondNineInches()
+    public void Screened_NetsMinusOneToEnemyHitRolls_OnlyWhileUnmoved()
     {
         var harness = new Harness(RuleName);
         IUnit defender = harness.BuildUnit("P1", RuleName);
@@ -47,26 +53,28 @@ public class ScreenedShippedDataTests
 
         Assert.That(harness.NetHit(attacker, defender, Far), Is.EqualTo(-1),
             "Screened must reach the hit roll - it sits at the modifier hook, before the dice.");
-        Assert.That(harness.NetHit(attacker, defender, Near), Is.EqualTo(0),
-            "'when shot or charged from over 9 inches away'.");
+        Assert.That(harness.NetHit(attacker, defender, Near), Is.EqualTo(-1), "3.6.1: no distance gate");
+        StampMoved(defender);
+        Assert.That(harness.NetHit(attacker, defender, Far), Is.EqualTo(0),
+            "'as long as they haven't activated and moved during their activation round'.");
     }
 
     [Test]
-    public void Screened_FiresForALongCharge_NotJustForShooting()
+    public void Screened_FiresForACharge_NotJustForShooting()
     {
         var harness = new Harness(RuleName);
         IUnit defender = harness.BuildUnit("P1", RuleName);
         IUnit attacker = harness.BuildUnit("P2");
 
-        // A charge declared from 20 inches, resolving in base contact - the arm that a live-distance gate
-        // could never pass (melee resolves within 3 inches). Reads the charge launch distance.
+        // A charge declared from 20 inches, resolving in base contact: "enemy units shooting/charging them" - the
+        // charge launch distance is what tells a charge from a strike-back (#479 D2).
         var charged = new HitRollModifierContext(attacker, defender, DistanceInches: 0.5f,
             AttackerMoved: true, IsMelee: true, IsCharging: true, ChargeOriginDistanceInches: 20f);
         var sink = new RollModifierSink();
         sink.ApplyFrom(harness.Evaluate(defender, ERuleSeat.Subject, charged));
 
         Assert.That(sink.Net(ERollKind.Hit), Is.EqualTo(-1),
-            "'shot OR charged from over 9 inches away' must fire for a long charge.");
+            "'shooting/charging them' must fire for a charge.");
     }
 
     [Test]
@@ -84,15 +92,16 @@ public class ScreenedShippedDataTests
     public void TheEffect_ReachesTheUnit_WhenConferredThroughTheAura()
     {
         // End to end over shipped data: the aura confers Screened, and the conferred rule reads back into a
-        // live -1 to enemy hit rolls beyond 9 inches.
+        // live -1 to enemy hit rolls while the unit has not moved.
         var harness = new Harness(AuraName, RuleName);
         IUnit defender = harness.BuildUnit("P1", AuraName);
         IUnit attacker = harness.BuildUnit("P2");
 
         harness.Apply(harness.Evaluate(defender, ERuleSeat.Actor, new UnitCreatedContext(defender)));
 
-        Assert.That(harness.NetHit(attacker, defender, Far), Is.EqualTo(-1),
+        Assert.That(harness.NetHit(attacker, defender, Near), Is.EqualTo(-1),
             "aura -> conferred rule -> a modifier the hit stage actually reads.");
+        StampMoved(defender);
         Assert.That(harness.NetHit(attacker, defender, Near), Is.EqualTo(0));
     }
 
