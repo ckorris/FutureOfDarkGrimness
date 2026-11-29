@@ -289,4 +289,46 @@ public class GuiChooseRangedAttackResolverTests
 
     private static ChooseRangedAttackRequest.AttackForecast Forecast(int firing, int potential) =>
         new(HitRollNeeded: 4, SaveRollNeeded: 4, AttacksFiring: firing, AttacksPotential: potential);
+
+    // #478 correction (0d): the Details line speaks of "the closest valid target" only for an OFFERED row of a unit whose
+    // rules read it. A row locked by Deadly-first / Limited / the split-fire limit has no judgement (the engine marks
+    // offered rows only), so it must not read "Not the closest valid target".
+    [Test]
+    public void TheClosestTargetDetailLine_IsTruthful_ForOfferedLockedAndUnreadRows()
+    {
+        var store = GameDataStore.GameDataStoreBuilder.GetDefault();
+        DataBinding<UnitData> Unit(string name)
+        {
+            var model = new ModelData(0.5f, new List<Weapon>(), new Position(1, 1), store);
+            var unit = new UnitData(new PlayerID(System.Guid.NewGuid()), name, quality: 4, defense: 4,
+                modelBindings: new List<DataBinding<ModelData>> { store.GetDataBinding<ModelData>(store.Create(model)) });
+            return store.GetDataBinding<UnitData>(store.Create(unit));
+        }
+        DataBinding<UnitData> shooter = Unit("Shooter");
+        var shooters = new HashSet<DataBinding<ModelData>>(shooter.GetValue().ModelBindings);
+        var none = new HashSet<DataBinding<ModelData>>();
+        var closest = new ChooseRangedAttackRequest.WeaponTargetStats(Unit("Near"), shooters, none,
+            IsClosestValidTarget: true);
+        var farther = new ChooseRangedAttackRequest.WeaponTargetStats(Unit("Far"), shooters, none);
+        var locked = new ChooseRangedAttackRequest.WeaponTargetStats(Unit("Locked"), shooters, none,
+            UnselectableReason: "Must fire Deadly(3) weapons first.");
+        var unreachable = new ChooseRangedAttackRequest.WeaponTargetStats(Unit("Away"), none, shooters);
+        ChooseRangedAttackRequest Request(string? readers) => new(new PlayerID(System.Guid.NewGuid()), "Shoot", shooter,
+            new List<ChooseRangedAttackRequest.WeaponOption>(), closestTargetReaders: readers);
+
+        ChooseRangedAttackRequest brutal = Request("Brutal");
+        Assert.Multiple(() =>
+        {
+            Assert.That(GuiChooseRangedAttackResolver.ClosestTargetDetailLine(brutal, closest),
+                Is.EqualTo("Closest valid target for this weapon (Brutal)"));
+            Assert.That(GuiChooseRangedAttackResolver.ClosestTargetDetailLine(brutal, farther),
+                Is.EqualTo("Not the closest valid target for this weapon (Brutal)"));
+            Assert.That(GuiChooseRangedAttackResolver.ClosestTargetDetailLine(brutal, locked), Is.Null,
+                "a locked row is not judged at all");
+            Assert.That(GuiChooseRangedAttackResolver.ClosestTargetDetailLine(brutal, unreachable), Is.Null,
+                "nor is a row no model can shoot");
+            Assert.That(GuiChooseRangedAttackResolver.ClosestTargetDetailLine(Request(null), closest), Is.Null,
+                "no reader rule: say nothing");
+        });
+    }
 }

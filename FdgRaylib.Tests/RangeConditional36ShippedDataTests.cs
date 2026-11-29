@@ -476,6 +476,45 @@ public class RangeConditional36ShippedDataTests
         });
     }
 
+    // #478 correction (0c): the SHIPPED Targeting Visor and Buccaneer through the real evaluator - 3.6.1 took away their
+    // "+1 to hit when shooting at enemies over 9"" and gave them Brutal Gunner's extra hit at the closest valid target
+    // (shooting only). Replaces the engine twin's TargetingVisor_No361PlusOneToHit, which ran a copy authored without
+    // the +1 and so could not fail.
+    [TestCase(Gdf, "Targeting Visor")]
+    [TestCase(Aof, "Buccaneer")]
+    public void ShippedTargetingVisorAndBuccaneer_NoPlusOneOverNine_ExtraHitAtTheClosest(string file, string name)
+    {
+        var world = new World();
+        UnitData target = world.Unit();
+        UnitData gunners = world.Unit(Shipped(file, name));
+
+        int NetHit(float distance)
+        {
+            var sink = new RollModifierSink();
+            sink.ApplyFrom(world.Evaluator.EvaluateAll(new HitRollModifierContext(gunners, target, distance),
+                RuleParticipant.Actor(gunners), RuleParticipant.Subject(target)));
+            return sink.Net(ERollKind.Hit);
+        }
+
+        float Extra(bool closest, bool melee = false)
+        {
+            var sink = new HitInjectionSink();
+            sink.ApplyFrom(world.Evaluator.EvaluateAll(
+                new HitRollCompleteContext(gunners, target, new DiceResults(new float[] { 0, 0, 0, 0, 0, 1 }),
+                    melee ? 0.5f : 12f, IsMelee: melee, IsCharging: melee, ClosestValidTarget: closest),
+                RuleParticipant.Actor(gunners), RuleParticipant.Subject(target)));
+            return sink.TotalExtraHits;
+        }
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(NetHit(12f), Is.EqualTo(0), "no +1 to hit over 9\" any more");
+            Assert.That(Extra(closest: true), Is.EqualTo(1f), "an extra hit on a 6 at the closest valid target");
+            Assert.That(Extra(closest: false), Is.EqualTo(0f));
+            Assert.That(Extra(closest: true, melee: true), Is.EqualTo(0f), "shooting only");
+        });
+    }
+
     // #478: a 3.6.0 copy of Brutal - what every bundled .fdgbook embeds until the #481 re-bake and a 3.6.0 .fdgarmy keeps
     // for good - still parses and evaluates on its 9" gate, and ignores the 3.6.1 closest-target fact.
     private const string Legacy360Brutal = """

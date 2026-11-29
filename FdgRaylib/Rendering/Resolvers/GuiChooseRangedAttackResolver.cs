@@ -508,13 +508,12 @@ public class GuiChooseRangedAttackResolver
             }
             // #478: OPR 3.6.1 "shoots/charges the closest valid target" - the engine's decision for THIS weapon, named
             // with the rules that read it (the base rules apply only to it, their Enhanced complements to the rest).
-            if (request.ClosestTargetReaders != null)
+            string? closestLine = ClosestTargetDetailLine(request, ts);
+            if (closestLine != null)
             {
                 ImGui.PushStyleColor(ImGuiCol.Text, ts.IsClosestValidTarget
                     ? new Vector4(0.45f, 0.80f, 0.45f, 1f) : new Vector4(0.70f, 0.70f, 0.70f, 1f));
-                ImGui.TextWrapped(ts.IsClosestValidTarget
-                    ? $"Closest valid target for this weapon ({request.ClosestTargetReaders})"
-                    : $"Not the closest valid target for this weapon ({request.ClosestTargetReaders})");
+                ImGui.TextWrapped(closestLine);
                 ImGui.PopStyleColor();
             }
         }
@@ -846,6 +845,21 @@ public class GuiChooseRangedAttackResolver
     /// #345: "7/10" when part of the volley cannot fire, empty when all of it can. Used on the target row
     /// and the canvas badge, where there is only room for the ratio itself. Internal for tests.
     /// </summary>
+    /// <summary>
+    /// #478 (0d correction): the Details line about "the closest valid target" for one row, or null when there is nothing
+    /// true to say - no rule of the attacker reads the fact, or the row is not offered right now (locked by Deadly-first,
+    /// a spent Limited weapon, the split-fire limit, out of range ...). A locked row has no closest-target judgement at all
+    /// (the engine marks only offered rows), so calling it "not the closest" would be wrong; its own reason line says why.
+    /// </summary>
+    internal static string? ClosestTargetDetailLine(ChooseRangedAttackRequest request, WeaponTargetStats row)
+    {
+        if (request.ClosestTargetReaders == null) return null;
+        if (!ClosestValidTarget.IsOffered(row)) return null;
+        return row.IsClosestValidTarget
+            ? $"Closest valid target for this weapon ({request.ClosestTargetReaders})"
+            : $"Not the closest valid target for this weapon ({request.ClosestTargetReaders})";
+    }
+
     internal static string ShortAttacksRatio(ChooseRangedAttackRequest.AttackForecast? forecast) =>
         forecast == null || forecast.AttacksPotential <= 0
             || forecast.AttacksFiring >= forecast.AttacksPotential

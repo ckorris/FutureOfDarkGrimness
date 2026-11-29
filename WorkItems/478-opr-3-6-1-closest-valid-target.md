@@ -1,7 +1,7 @@
 # 478 — OPR 3.6.1 "closest valid target" family: offensive army-wide rules, their Enhanced complements, Targeting Visor / Buccaneer rework (Brutal Gunner)
 
-**Status**: awaiting GUI hand-verify (landed 2026-11-28; checklist at the bottom). Owner review asked on D2, D4, D6, D8, D11
-and D20 (marked **(flag)**).
+**Status**: awaiting GUI hand-verify (landed 2026-11-28, corrected the same day; checklist at the bottom). Owner review asked on
+D2, D4, D6, D8, D11, D20 and D24 (marked **(flag)**), and on the three "Ruling consequences".
 **Related**: #476 (umbrella), plan `docs/opr-3.6.1-upgrade-plan.md` (section 1.2 R1 / R5 / R7, section 3 "#478", D3), #432
 (3.6.0 range-conditional family, `IHasShootChargeDistance`), #433 (Enhanced, Option B), #474 (shot memo,
 `DistanceThresholdProbe`), #479 (the defensive half; its review corrections opened this session), #480 (AI / Calculator /
@@ -90,9 +90,52 @@ changed list.
 
 ## Notes
 
+- 2026-11-28: **Corrections after an independent review** (done at the start of #480; engine and superproject commits
+  `478:` that carry this note). Each finding was checked in the code first; all were real.
+  - (0a) **The charge's reach was computed AFTER the move.** `IsClosestChargeTarget` built a fresh
+    `MovementActionContext` when the first swing was consumed, i.e. after `ExecuteMoveStage` had spent the move's one-shot
+    (NextTrigger) grants (Fast / Quick / Shock Speed Effect / Rapid Advance ...), and read only the unit scalar. Charge 12"
+    + a one-shot +4": real reach 19"; a rival 16" away was dropped as "not chargeable" and a defender 17" away judged
+    closest. Fixed the #290 way: `MovementStage` records the charge budget the move was declared with
+    (`IUnitActionContext.ChargeBudgetAtMove`, a new `ChargeBudget` record: unit scalar + each living model's own, from the
+    move context) and the judgement reads it (the live budget only when the unit has not moved, so nothing was spent);
+    `UnitActionContext` also snapshots each own model's distance to each enemy at activation start, so "could have
+    charged" is asked per model on its own budget (a joined Fast hero) - D2 corrected below. Failing first through the
+    real `MovementStage` + `ChooseMeleeDefenderStage` (`ClosestTarget361CorrectionTests.Charge_AOneShotFastGrant_*`, the
+    per-model `Charge_AJoinedFastHero_*`); negative controls by hand (recording switched off, per-model budget read as
+    the unit scalar) fail them.
+  - (0b) **The shooting extra attack carried no mark.** `ResolveRangedExtraAttackStage` (Takedown Shot: "when this model
+    shoots ... against the target") runs between the weapon / target choice and `FireStage`; its metadata now carries the
+    chosen row's mark (`ICombatActionContext.IsQueuedShotAtClosestValidTarget`). Melee windows unchanged (D11). D24.
+  - (0c) **Test gaps closed** (`ClosestTarget361CorrectionTests`, 17, all through real stages): `StrikeBackStage` itself
+    (plain vs Enhanced), a real Counter swap through `DetermineStrikeOrderStage` then `StrikeBackStage`, One At A Time
+    re-marking after the nearest unit dies, the split-fire limit / Quick Shot / Instinctive / resolve-first gates deciding
+    the valid set, `TacticianRangedAttackResolver` choosing by the row mark through the real stage. The tautological
+    `TargetingVisor_No361PlusOneToHit_AnExtraHitInstead` (its twin was authored without the +1) is deleted in favour of
+    an app test that runs the SHIPPED Targeting Visor and Buccaneer through the evaluator
+    (`ShippedTargetingVisorAndBuccaneer_NoPlusOneOverNine_ExtraHitAtTheClosest`). The "off the table" case now uses the
+    real `InReserve` / `EmbarkedIn` tokens (two cases; negative control: dropping the on-table check fails both). The
+    shot-memo pin (`TheTacticianShotMemo_KeysOnTheClosestTargetInput`, reflection only) is replaced in #480, where the
+    planner first passes a non-default value - a test that would fail on a stale memo needs that (#480 file).
+  - (0d) **Nits.** `ConditionReadership` now names only what can apply: an Enhanced rule whose base the unit does not hold
+    is inert and unnamed; an unpicked Versatile option is unnamed until the pick's RuleGrant token exists
+    (`includeUnpickedOptions` asks for what a pick COULD make relevant - the Calculator's question). The GUI Details line
+    speaks of closeness only for an OFFERED row (`GuiChooseRangedAttackResolver.ClosestTargetDetailLine`; a Deadly-locked
+    / spent-Limited / split-fire-limited row is not judged at all). The charge line is logged when the defender is chosen
+    (`ChooseMeleeDefenderStage` -> `ICombatActionContext.DecideChargeAtClosestValidTarget`, cached, so every swing reads
+    the same answer), before the Impact hits.
+  - (0e) Three ruling consequences recorded below for the owner, behaviour unchanged.
+  - **This file was wrong twice** (0d): the 2026-11-28 "Landed" note said all 41 tests run "through the real stages" - the
+    charge and strike-back cases built `CombatActionContext` by hand (they still do; the new suite adds the real-stage
+    ones); and D16 "nothing new is serialized" is true for SAVES only - the request DTO gained two wire / replay fields
+    (`ChooseRangedAttackRequest.ClosestTargetReaders`, `WeaponTargetStats.IsClosestValidTarget`), optional, so old
+    replays deserialize. Both corrected in place below.
+  - Verify: engine 4897 -> 4915 passed (1 skipped), app 4244 -> 4247; see the #480 file for the full run.
 - 2026-11-28: **Landed** (engine `a146ec65`; superproject commit with this file).
-  - **Tests.** Engine: new `ClosestTarget361RuleIntegrationTests` (41, all through the real `ChooseRangedAttackStage` /
-    `UnitActionContext` snapshot / `CombatActionContext` / hit and save stages: each shape closest vs farther, a tie, a nearer
+  - **Tests.** Engine: new `ClosestTarget361RuleIntegrationTests` (41, through the real `ChooseRangedAttackStage` /
+    `UnitActionContext` snapshot / `CombatActionContext` / hit and save stages - corrected 2026-11-28: the charge and
+    strike-back cases build `CombatActionContext` by hand and move the charger by setting positions; the real-stage
+    charge, strike-back and Counter cases are in `ClosestTarget361CorrectionTests`: each shape closest vs farther, a tie, a nearer
     enemy out of range after Ranged Shrouding, one out of line of sight behind a wall, two weapons (rifle vs Indirect mortar)
     judged on their own valid sets, charging closest vs farther measured pre-move, a nearer Aircraft, a nearer enemy out of
     charge reach through Melee Shrouding and its control, a nearer enemy off the table, a defender missing from the snapshot, a
@@ -146,14 +189,17 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
   targeting facts (`IHasShootChargeTarget`: #479's `IsShootingOrCharging` and this `IsClosestValidTarget`), one condition kind,
   `attackingClosestValidTarget`. It reads a boolean, not a distance, so `DistanceThresholdProbe` has nothing to note - the memo
   keys on it instead (D17).
-- **D2 (flag) "Could legally charge", judged before the move:** an enemy that is in the activation-start snapshot (an opponent
-  alive when the activation began, measured from the transport for an embarked charger), still alive and on the table, not an
-  Aircraft ("can't be charged"), and within the charger's charge move against THAT enemy - its own budget
-  (`MovementActionContext.MaxChargeDistance`: movement and range rules, Difficult, Cumbersome) plus the enemy's charge-range
-  debuffs (`MovementRuleQueries.EffectiveChargeDistanceAgainst`: Melee Shrouding, Darkborn) - plus the 3" melee range a charge
-  must end in. Line of sight is not asked (OPR charges do not need it); impassable terrain on the way is not modelled (a nearer
-  enemy behind a wall still counts). The actual defender always counts. Enemies embarked in a transport or in reserve are off
-  the table and do not count (their transport does).
+- **D2 (flag) "Could legally charge", judged before the move** (corrected 2026-11-28, 0a): an enemy that is in the
+  activation-start snapshot (an opponent alive when the activation began, measured from the transport for an embarked
+  charger), still alive and on the table (by its tokens: reserve / embarked / off-table), not an Aircraft ("can't be
+  charged"), and within reach of SOME model of the charger: that model's activation-start distance to the enemy is at most
+  its own charge budget AS DECLARED FOR THE MOVE (`IUnitActionContext.ChargeBudgetAtMove`, recorded by `MovementStage` from
+  the move context before `ExecuteMoveStage` spends one-shot grants; the live budget when the unit has not moved) less the
+  enemy's charge-range debuffs (`MovementRuleQueries.EffectiveChargeDistanceAgainst`: Melee Shrouding, Darkborn), plus the
+  3" melee range a charge must end in. (First built as the UNIT scalar budget recomputed after the move - too short after
+  a one-shot movement grant, and blind to a joined Fast hero.) An embarked charger has no per-model distances, so the unit
+  distance and its largest model budget stand in. Line of sight is not asked (OPR charges do not need it); impassable
+  terrain on the way is not modelled (a nearer enemy behind a wall still counts). The actual defender always counts.
 - **D3 Shooting's valid set is exactly what the chooser offers, per weapon,** after every gate: range after range rules, line
   of sight per model, the split-fire target limit, Limited spent, resolve-first (Deadly / Takedown must fire first), the Quick
   Shot mark, Instinctive. A weapon that is locked out right now has no closest target right now; when it is later offered it is
@@ -182,7 +228,8 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
   declared, then resolved).
 - **D11 (flag) What is not "shoots/charges":** strike-backs; a charge after a Counter role swap (the charger's swings are no
   longer charging - pre-existing #432 behaviour); Impact and Ravage hits (synthetic melee, not charging - pre-existing #432 D2);
-  ability hits (Breath Attack, Surprise Attack, strafing, Crossing Strike, `ResolveExtraAttackStage`) - all carry no mark, so the
+  ability hits (Breath Attack, Surprise Attack, strafing, Crossing Strike, the melee `ResolveExtraAttackStage` windows - the
+  shooting window carries the chosen row's mark since correction 0b, D24) - all carry no mark, so the
   base never applies and the Enhanced arm does; spell damage - neither. Ability hits keep counting as "shooting" for
   `isShootingOrCharging`, as they did for #432's distances.
 - **D12 Bloodthirsty follow-up batches keep the parent swing's mark** (same attack, same target).
@@ -194,7 +241,8 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
   both choosers mark the closest row per weapon (cheap - the row model already had per-row facts); the forecast prices the mark.
   Canvas-level highlighting is left to #480.
 - **D16 Storage and resume:** the mark lives in memory (the request rows, the pending-attack queue, the metadata); nothing new
-  is serialized. A save taken between target choice and resolution resumes from the start of that activation (#052), which
+  is serialized in a SAVE (corrected 2026-11-28: the request DTO did gain two optional wire / replay fields,
+  `ChooseRangedAttackRequest.ClosestTargetReaders` and `WeaponTargetStats.IsClosestValidTarget`). A save taken between target choice and resolution resumes from the start of that activation (#052), which
   re-offers the choice and re-decides the mark from the restored board; replays record the request (with its marks) and the
   reply, and `--verify` rebuilds state from deltas, so it is unaffected. No replay format bump: old request JSON simply lacks
   the new fields (they default).
@@ -209,6 +257,41 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
   (Instinctive's own "+1 to hit rolls for that attack" is already in its supplement definition and unchanged in 3.6.1.) The
   flag is the 2D-vs-3D question of D4: on stacked terrain Instinctive and this mark could name different "closest" units, and
   then the compelled shot would not get the closest-target bonus.
+
+- **D24 (flag) (correction 0b) The shooting extra attack carries the chosen row's mark.** Takedown Shot ("when this model
+  shoots ... it may make one attack ... against the target") is a shot at the target the player just chose, so it is
+  "this model shoots the closest valid target" exactly when that row was. Read from the queued shot aimed at the defender
+  (the next to fire, else the latest), not re-measured: the synthetic profile has no range, so it has no valid set of its
+  own. The melee windows (Takedown Strike for the charger and the striker-back) keep D11 - an ability's hits, no mark, so
+  the Enhanced arm applies. Alternative: no mark for any ability attack (D11 as first written).
+- **D25 (correction 0d) "Read by ..." names only rules that can apply now.** An inert Enhanced rule (its base absent) and
+  an unpicked Versatile option are left out of the log, the request and the CLI / GUI rows; a pick is named once made.
+  `includeUnpickedOptions` exists for the Calculator (#480), which offers an input a pick could make relevant.
+- **D26 (correction 0d) The charge's verdict is decided and logged when the defender is chosen**, not at the first swing,
+  so the log line precedes the Impact hits; still one value per defender (cached), so every swing - and the defender
+  chooser's mark (#480) - reads the same answer.
+
+## Ruling consequences for the owner to confirm
+
+Recorded 2026-11-28 (correction 0e); behaviour NOT changed - each follows from a ruling already made.
+
+1. **Teleport / activation-start free moves.** For a charge, both "nearer" and "within reach" are measured from the
+   activation-start snapshot (plan D3: "measured before the charge move from the activation-start snapshot"). A unit that
+   Teleports or makes a free activation-start move (Bounding, Wolfborn ...) before charging is therefore judged from where
+   it STARTED: a rival near the start point can beat a defender adjacent to the landing point, and an enemy the unit could
+   only reach from the landing point does not count as chargeable. The alternative is to re-snapshot after a
+   reposition (then "before the charge move" means "before the charge's own move", not "at activation start").
+2. **"Valid" = what the chooser offers.** A Rushed unit with a Quick Shot permission may shoot only the marked enemy, and a
+   unit at the split-fire limit only the units it already shot - so that enemy becomes "the closest valid target" (and
+   gets Brutal / Havocbound ...) even with nearer enemies on the table. Pinned
+   (`AQuickShotMarkedFarEnemy_IsTheClosestValidTarget_ForARushedUnit`,
+   `TheSplitFireLimit_MakesTheNearestEngagedUnit_TheClosestValidTarget`). The alternative reading ("closest enemy the
+   weapon could shoot ignoring action restrictions") would deny the bonus in both cases.
+3. **A Countered / Unwieldy-swapped charger loses the base bonus for good.** The role swap clears the charging flag
+   (pre-existing, see #485 D3), so the charger's swings come through the strike-back path and never count as "charging the
+   closest valid target"; its Enhanced arm ("always") applies instead. Pinned
+   (`CounterSwap_TheCharger_LosesTheClosestTargetBonus`). The alternative keeps the charge's verdict on the charger's
+   swings after a swap.
 
 ## Live now vs after #481
 
