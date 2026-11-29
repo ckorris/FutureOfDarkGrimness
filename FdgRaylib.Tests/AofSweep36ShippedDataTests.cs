@@ -45,8 +45,9 @@ public class AofSweep36ShippedDataTests
 
     private static IEnumerable<TestCaseData> Texts()
     {
-        // AoF Core Rules v3.6.0, Command Groups (D2: the PDF's wording).
-        yield return Case("Sergeant", "This model gets AP(+1) when attacking.");
+        // AoF Core Rules v3.6.0, Command Groups (D2: the PDF's wording). #477: Sergeant is the AoF Core Rules v3.6.1
+        // wording ("on its weapons"), an AoF-only redefinition - the GDF books print the old sentence.
+        yield return Case("Sergeant", "This model gets AP(+1) on its weapons when attacking.");
         yield return Case("Banner", "This model and its unit get +1 to Morale Test rolls triggered by shooting or melee.");
         yield return Case("Musician", "This model and its unit move +1\" when using move actions.");
         // AoF 3.6.0 books.
@@ -280,8 +281,10 @@ public class AofSweep36ShippedDataTests
         // 3.6 prints Difficult Terrain Debuff, Fortified Growth and Melee Slayer word for word in both games, so the AoF
         // copies left (the GDF file's #434 versions serve AoF books too). A future AoF-only divergence of a shared name
         // is the #375 C9 mechanism and belongs here as a named exception.
+        // #477: Sergeant is that named exception - AoF Core Rules v3.6.1 reworded it ("This model gets AP(+1) on its
+        // weapons when attacking."), the GDF books did not; same body, so only the text diverges.
         HashSet<string> gdf = Gdf().Select(r => r.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        Assert.That(Aof().Select(r => r.Name).Where(gdf.Contains), Is.Empty);
+        Assert.That(Aof().Select(r => r.Name).Where(gdf.Contains), Is.EquivalentTo(new[] { "Sergeant" }));
 
         foreach (string name in new[] { "Difficult Terrain Debuff", "Fortified Growth", "Melee Slayer" })
             Assert.That(Shipped(name).Passive, Is.EqualTo(Gdf().Single(r => r.Name == name).Passive), name);
@@ -290,14 +293,30 @@ public class AofSweep36ShippedDataTests
     [Test]
     public void TheCommandGroup_IsOneDefinitionForBothSystems()
     {
-        // Sergeant / Banner / Musician print the same 3.6 text in both games' references, so the GDF file's copy serves
-        // AoF too (AoF merges GDF first) - an AoF copy would only shadow it.
-        foreach (string name in new[] { "Sergeant", "Banner", "Musician" })
+        // Banner / Musician print the same 3.6 text in both games' references, so the GDF file's copy serves AoF too
+        // (AoF merges GDF first) - an AoF copy would only shadow it. #477: Sergeant left the group - OPR 3.6.1 reworded
+        // it in the AoF core rules only, so the AoF file carries the same body under the AoF text (pinned below).
+        foreach (string name in new[] { "Banner", "Musician" })
         {
             Assert.That(Aof().Select(r => r.Name), Has.None.EqualTo(name), name);
             SpecialRuleDefinition gdf = Gdf().Single(r => r.Name == name);
             Assert.That(Shipped(name).Passive, Is.EqualTo(gdf.Passive), name);
             Assert.That(Shipped(name).Description, Is.EqualTo(gdf.Description), name);
         }
+    }
+
+    [Test]
+    public void Sergeant_TheAofCopy_IsTheGdfBody_UnderTheAof361Text()
+    {
+        // #477: AoF Core Rules v3.6.1 "This model gets AP(+1) on its weapons when attacking." The GDF supplement keeps the
+        // GDF books' "This model gets AP(+1) when attacking." - same meaning, so the bodies must stay identical.
+        SpecialRuleDefinition gdf = Gdf().Single(r => r.Name == "Sergeant");
+        SpecialRuleDefinition aof = AofShipped("Sergeant");
+        Assert.That(aof.Passive, Is.EqualTo(gdf.Passive));
+        Assert.That((aof.Scope, aof.Valence, aof.EngineArgumentCount), Is.EqualTo((gdf.Scope, gdf.Valence, gdf.EngineArgumentCount)));
+        Assert.That(aof.Activated, Is.Empty);
+        Assert.That(Shipped("Sergeant").Description, Is.EqualTo("This model gets AP(+1) on its weapons when attacking."),
+            "an AoF book bakes against GDF + AoF, later wins");
+        Assert.That(gdf.Description, Is.EqualTo("This model gets AP(+1) when attacking."));
     }
 }

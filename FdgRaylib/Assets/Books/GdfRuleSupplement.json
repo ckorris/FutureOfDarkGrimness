@@ -3613,7 +3613,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(+1) when attacking, or get +1 to hit rolls when attacking."
+    "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(+1) on their weapons, or get +1 to hit rolls."
   },
   {
     "name": "Versatile Expert (Piercing)",
@@ -3636,7 +3636,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "AP(+1) when attacking, for this activation."
+    "description": "AP(+1) on their weapons, for this activation."
   },
   {
     "name": "Versatile Expert (Precision)",
@@ -3659,7 +3659,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "+1 to hit rolls when attacking, for this activation."
+    "description": "+1 to hit rolls, for this activation."
   },
   {
     "name": "Watchborn",
@@ -6443,7 +6443,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "Once per activation, before attacking, pick one enemy unit within 18\" in line of sight, which must take a Morale Test. If failed you may move it by up to 6\" in a straight line in any direction. Units may only be moved once per round in this way."
+    "description": "Once per activation, before attacking, pick one enemy unit within 18\" in line of sight, which must take a Morale Test. If failed you may move it by up to 6\" in a straight line in any direction. Each unit may only be moved once per round in this way."
   },
   {
     "name": "Fatigue Debuff",

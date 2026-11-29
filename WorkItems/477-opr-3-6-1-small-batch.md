@@ -1,9 +1,12 @@
 # 477 — OPR 3.6.1 small batch: Immobile, Fragment / Obliterate / Reap, Ignores Cover / Regeneration renames, description parity
 
-**Status**: in-progress
+**Status**: awaiting GUI hand-verify (all four slices landed 2026-11-28; checklist at the bottom). Owner review asked on
+D3, D5, D14 and D15.
 **Related**: #476 (umbrella), plan `docs/opr-3.6.1-upgrade-plan.md` (section 1 H1/H2/R8/R9/R10, section 3 "#477", D5),
 #427 (3.6.0 Immobile/Strider), #431 (3.6.0 weapon rules), #434 (Mind Control once per round), #436 (3.6.0 text parity),
-#481 (re-bake - removes the temporary allowances below)
+#439 (spell grammar), #481 (re-bake - makes the supplement changes below reach play).
+Engine `a7e88cee` (A), `03ff54b8` (B), `b476ddb0` (C), `0c4ac7a9` (D); superproject `e6e25c1`, `88a208c`, `91ddf69`
+and the D commit that carries this line.
 **Branch**: `feature/opr-3.6.1` in both repos.
 
 ## Goal
@@ -34,6 +37,32 @@ Done = every behaviour change has an integration test with a control; descriptio
 
 ## Notes
 
+- 2026-11-28: **Slice D (description parity) landed** - engine `0c4ac7a9`. Texts taken from the 3.6.1 book snapshots'
+  `specialRules` (identical across GDF and AoF) and, for Sergeant, the AoF core PDF:
+  - Unpredictable / Unpredictable Fighter / Unpredictable Shooter (catalog): "{When attacking | When in melee | When
+    shooting}, roll one die and apply one effect to all models with this rule: on a 1-3 they get AP(+1) on their
+    weapons, and on a 4-6 they get +1 to hit rolls instead." Behaviour already matched: a spell's attack carries
+    `EUnpredictableBranch.None` (the branch is rolled only in `CombatActionContext`), so the AP arm never reached spells.
+  - Versatile Expert (GDF supplement): "When this unit is activated, pick one effect: until the end of the activation all
+    models with this rule in this unit either get AP(+1) on their weapons, or get +1 to hit rolls." Behaviour already
+    matched (the AP helper is `isNotSpell`-gated; a hit-roll bonus only meets weapon attacks). The two engine-authored
+    helper texts follow (D13).
+  - Mind Control (GDF supplement): "Once per activation, before attacking, pick one enemy unit within 18" in line of
+    sight, which must take a Morale Test. If failed you may move it by up to 6" in a straight line in any direction. Each
+    unit may only be moved once per round in this way." Behaviour unchanged: #434's key was always per target unit (D16).
+  - Sergeant (AoF): "This model gets AP(+1) on its weapons when attacking." (AoF Core Rules v3.6.1; the 3.6.1 GDF AND
+    AoF book snapshots still print "This model gets AP(+1) when attacking."). An AoF-only redefinition with the GDF body
+    (D14); `AofSweep36ShippedDataTests` names it as the one exception to "the AoF file shadows no GDF definition" and
+    gained `Sergeant_TheAofCopy_IsTheGdfBody_UnderTheAof361Text`; Banner / Musician stay shared.
+  - **Found and fixed (importer):** Deep Hypnosis and Seductive Invocation say "Each unit may only be moved once per
+    round in this way." in 3.6.1. `OprBookImporter.OncePerRoundMoveClause` matched only the 3.6.0 "Units may only ...",
+    so the re-bake would have imported both spells WITHOUT the once-per-round limit, silently (the scratch import showed
+    `oncePerRoundKey: null` for both). It now accepts either wording (D15); the scratch re-import keys both by spell
+    name. `OprBookImporterTests.Import36_SpellGrammar_...` gained Deep Hypnosis in the 3.6.1 wording (18 -> 19 spells).
+  - Verify: engine 4714 passed / 1 skipped, app 4234 -> 4236, build 0 errors, `--validate-rules` (both) "OK: 401
+    definitions, no problems." (the AoF file alone still reports its 4 pre-existing cross-file grants, 74 -> 75
+    definitions), shipped coverage Total 30864 / Dead 0, scratch coverage Total 30900 / Dead 0, smoke exit 0 with
+    `Game result:` and `Replay saved to:`.
 - 2026-11-28: **Slice C (renames) landed** - engine `b476ddb0`.
   - `GdfRuleSupplement.json`: the five definitions renamed in place (Anti-Cover -> Ignores Cover, Anti-Regen -> Ignores
     Regeneration, Anti-Cover when Shooting -> Ignores Cover when Shooting, Anti-Cover Aura -> Ignores Cover Aura,
@@ -142,18 +171,63 @@ Reviewed by exception. The ones I am least sure of are marked **(flag)**.
   now logged as refused.
 - **D9 Log wording**: "<unit> is <rule> (may not move or be moved) - <outcome>." worded once in
   `CapabilityRuleQueries.DescribeRefusedMove`; the rule name is the alias-aware one.
+- **D10 The books were not touched, so B, C and D reach play with #481.** Every shipped `.fdgbook` embeds the
+  supplement definitions it references and play reads those; re-embedding now (`--apply-rules`, the #380 precedent)
+  would be the brief's forbidden book edit and is #481's re-bake anyway. Immobile (a catalog rule) is live now.
+- **D11 No temporary allowances.** The brief expected shipped-data tests to go red on the renames; none did, because
+  `BookRuleCensusTests`, `--rule-coverage` and play all resolve a book against its own embedded copies, which still
+  carry the 3.6.0 names. Nothing was weakened; "#481 must remove" is empty.
+- **D12 The two importer fixtures were renamed too.** `OprListImporterTests.ListJson36` and
+  `OprBookImporterTests.HighElfExcerpt36` are trimmed 3.6.0 captures; their "Anti-Cover" became "Ignores Cover" (same
+  rule id, a comment says so) so no live test literal names a deleted rule. The tests pin Assault-as-one-entry and
+  cost handling, which the rename does not touch. Leaving them verbatim was the alternative.
+- **D13 The Versatile Expert helper texts follow the new wording** ("AP(+1) on their weapons, for this activation.",
+  "+1 to hit rolls, for this activation."). They are engine-authored helper descriptions, not OPR text.
+- **D14 (flag) Sergeant: an AoF-only redefinition rather than rewording the shared one.** Only the AoF core PDF changed;
+  GDF has no core Sergeant and its books keep the old sentence. Core text outranks book text (3.6.0 plan ground rule 5),
+  and `AofSweep36ShippedDataTests` already named "a future AoF-only divergence of a shared name" as the #375 C9 mechanism,
+  so the AoF file carries the same body under the AoF text and a test pins the bodies equal. Alternative: reword the
+  single shared definition (GDF then reads AoF's wording, meaning identical) - one line to revert to if preferred.
+- **D15 (flag) The importer accepts both once-per-round wordings.** A tolerant parse of one sentence (like the
+  `(?: on (?:its|their) weapons)?` the grammar already has), not a version switch: re-importing a 3.6.0 snapshot for a
+  diff stays correct. If 3.6.0 text should stop parsing, drop `units|` from the regex.
+- **D16 Mind Control needed no behaviour change.** "Each unit may only be moved once per round in this way" is what
+  #434 built (a per-target stamp keyed on the rule); only the text moved.
 
 ## Deferred
 
-- Nothing from slice A.
+- Nothing in #477's scope was deferred. Out of scope by the brief: the "closest valid target" / "haven't moved" families,
+  Targeting Visor / Buccaneer / Brutal Gunner (#478 / #479), the re-bake (#481), version stamps (#483).
+
+## Gaps found, not fixed (pre-existing, not #477)
+
+- **"in a straight line in any direction"** (Mind Control, Deep Hypnosis, Seductive Invocation - unchanged text since
+  3.6.0): the forced move is a free path of up to 6" through `GameOperationServices.MoveUnit`; nothing constrains it to a
+  straight line. Not a 3.6.1 change, so not touched; worth its own item if Chris wants it enforced.
+- The solo-rules AI's first-castable spell policy can waste a forced-move spell on a Drop Pod (D8); the Tactician no
+  longer does.
+
+## #481 must remove
+
+- Nothing. No temporary allowance was added (D11). For #481 to know: after the re-bake every book embeds the 3.6.1
+  definitions; then `--rule-coverage` must still read Dead 0 and no `Anti-Cover` / `Anti-Regen` may remain in any book
+  (the 3.6.0 armies under `armies/` and `FdgLab/armies/` embed their own copies and are #482's).
+
+## Final test counts
+
+Engine 4696 -> 4714 passed (1 skipped throughout); app 4229 -> 4236 passed.
 
 ## GUI hand-verify (owner)
 
+Only Immobile is visible before the #481 re-bake (D10); the rest is a post-#481 glance.
+
 - [ ] Cast Mind Control (or Seductive Invocation / Deep Hypnosis) at a Drop Pod: the Morale Test is shown, a failed
-  test produces "... is Immobile (may not move or be moved) - it is not moved." and no move overlay opens.
+  test logs "... is Immobile (may not move or be moved) - it is not moved." and no move overlay opens.
 - [ ] Charge a Drop Pod: no pile-in, the melee resolves, the pod does not consolidate if it wins.
 - [ ] A Drop Pod still deploys normally and arrives from Ambush.
 - [ ] Rule hover / glossary shows the 3.6.1 Immobile sentence.
+- [ ] After #481: a Fragment / Obliterate / Reap weapon's save re-rolls take the 4s; the glossary shows Ignores Cover /
+  Ignores Regeneration and the 3.6.1 Unpredictable / Versatile Expert / Mind Control / AoF Sergeant texts.
 
 ## Outcome
 
