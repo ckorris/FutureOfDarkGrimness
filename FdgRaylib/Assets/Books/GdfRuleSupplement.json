@@ -7079,7 +7079,7 @@
     "description": "Ravage(+1) from Ravage Aura: once per round, when it's this model's turn to strike in melee, roll 1 more die before attacking, unless this unit is Fatigued. For each 6+ the target takes one wound."
   },
   {
-    "name": "Anti-Cover",
+    "name": "Ignores Cover",
     "passive": [
       {
         "hookID": "Shooting_OnSaveRollModifier",
@@ -7096,7 +7096,7 @@
     "description": "This weapon ignores Cover."
   },
   {
-    "name": "Anti-Cover when Shooting",
+    "name": "Ignores Cover when Shooting",
     "passive": [
       {
         "hookID": "Shooting_OnSaveRollModifier",
@@ -7110,15 +7110,15 @@
     "scope": "Weapon",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "This model gets Anti-Cover on its weapons when shooting."
+    "description": "This model gets Ignores Cover on its weapons when shooting."
   },
   {
-    "name": "Anti-Cover Aura",
+    "name": "Ignores Cover Aura",
     "passive": [
       {
         "hookID": "Lifecycle_OnUnitCreated",
         "condition": { "kind": "always" },
-        "effect": { "kind": "aura", "ruleName": "Anti-Cover when Shooting" },
+        "effect": { "kind": "aura", "ruleName": "Ignores Cover when Shooting" },
         "lifetime": "UntilEndOfGame",
         "seat": "Actor"
       }
@@ -7127,15 +7127,15 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "This model and its unit get Anti-Cover on its weapons when shooting."
+    "description": "This model and its unit get Ignores Cover on its weapons when shooting."
   },
   {
-    "name": "Anti-Cover when Shooting Aura",
+    "name": "Ignores Cover when Shooting Aura",
     "passive": [
       {
         "hookID": "Lifecycle_OnUnitCreated",
         "condition": { "kind": "always" },
-        "effect": { "kind": "aura", "ruleName": "Anti-Cover when Shooting" },
+        "effect": { "kind": "aura", "ruleName": "Ignores Cover when Shooting" },
         "lifetime": "UntilEndOfGame",
         "seat": "Actor"
       }
@@ -7144,10 +7144,10 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "This model and its unit get Anti-Cover on its weapons when shooting."
+    "description": "This model and its unit get Ignores Cover on its weapons when shooting."
   },
   {
-    "name": "Anti-Regen",
+    "name": "Ignores Regeneration",
     "passive": [
       {
         "hookID": "Shooting_OnSaveRollComplete",

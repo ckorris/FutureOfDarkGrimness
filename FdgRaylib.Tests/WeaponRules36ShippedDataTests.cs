@@ -43,10 +43,11 @@ public class WeaponRules36ShippedDataTests
     // name, the 3.6.0 book text, the expected passive entries.
     private static IEnumerable<TestCaseData> WeaponRules()
     {
-        yield return Case("Anti-Cover", "This weapon ignores Cover.", IgnoreCover);
-        yield return Case("Anti-Cover when Shooting", "This model gets Anti-Cover on its weapons when shooting.",
+        // #477: OPR 3.6.1 renamed Anti-Cover / Anti-Cover when Shooting / Anti-Regen; the texts only follow the name.
+        yield return Case("Ignores Cover", "This weapon ignores Cover.", IgnoreCover);
+        yield return Case("Ignores Cover when Shooting", "This model gets Ignores Cover on its weapons when shooting.",
             IgnoreCover);
-        yield return Case("Anti-Regen", "This weapon ignores Regeneration.", IgnoreRegeneration);
+        yield return Case("Ignores Regeneration", "This weapon ignores Regeneration.", IgnoreRegeneration);
         yield return Case("Smash",
             "When attacking units over half of this weapon's range away, the target must re-roll unmodified Defense " +
             "results of 6.",
@@ -149,19 +150,32 @@ public class WeaponRules36ShippedDataTests
             "'This weapon may only be used in this way' - the weapon is out of the ordinary attack pools");
     }
 
-    [TestCase("Anti-Cover Aura")]
-    [TestCase("Anti-Cover when Shooting Aura")]
-    public void TheAntiCoverAuras_GrantAntiCoverWhenShooting(string name)
+    [TestCase("Ignores Cover Aura")]
+    [TestCase("Ignores Cover when Shooting Aura")]
+    public void TheIgnoresCoverAuras_GrantIgnoresCoverWhenShooting(string name)
     {
         SpecialRuleDefinition aura = Gdf(name);
 
         HookEntry entry = aura.Passive.Single();
         Assert.That(aura.Scope, Is.EqualTo(ERuleScope.Unit));
         Assert.That(entry.HookID, Is.EqualTo(EHookID.Lifecycle_OnUnitCreated));
-        Assert.That(entry.Effect, Is.EqualTo(new Effect.Aura("Anti-Cover when Shooting")));
-        Assert.That(aura.Description, Is.EqualTo("This model and its unit get Anti-Cover on its weapons when shooting."));
-        Assert.That(Load("GdfRuleSupplement.json").Any(r => r.Name == "Anti-Cover when Shooting"), Is.True,
+        Assert.That(entry.Effect, Is.EqualTo(new Effect.Aura("Ignores Cover when Shooting")));
+        Assert.That(aura.Description, Is.EqualTo("This model and its unit get Ignores Cover on its weapons when shooting."));
+        Assert.That(Load("GdfRuleSupplement.json").Any(r => r.Name == "Ignores Cover when Shooting"), Is.True,
             "the granted rule exists under that exact name");
+    }
+
+    // #477: the 3.6.0 names are deleted, not aliased - a 3.6.0 army embeds its own copies (#440), and the bundled books
+    // carry theirs until the #481 re-bake.
+    [TestCase("Anti-Cover")]
+    [TestCase("Anti-Cover when Shooting")]
+    [TestCase("Anti-Cover Aura")]
+    [TestCase("Anti-Cover when Shooting Aura")]
+    [TestCase("Anti-Regen")]
+    public void TheThreeSixZeroNames_AreGoneFromBothSupplements(string oldName)
+    {
+        Assert.That(Load("GdfRuleSupplement.json").Concat(Load("AofRuleSupplement.json")).Any(r => r.Name == oldName),
+            Is.False);
     }
 
     [Test]
@@ -177,7 +191,7 @@ public class WeaponRules36ShippedDataTests
     {
         string[] names =
         {
-            "Anti-Cover", "Anti-Regen", "Smash", "Pierce", "Fracture", "Fragment", "Puncture", "Obliterate",
+            "Ignores Cover", "Ignores Regeneration", "Smash", "Pierce", "Fracture", "Fragment", "Puncture", "Obliterate",
             "Decimate", "Destructive", "Disintegrate", "Demolish", "Purge", "Reap", "Scourge", "Unwieldy",
             "Imprecise", "Crossing Strike",
         };

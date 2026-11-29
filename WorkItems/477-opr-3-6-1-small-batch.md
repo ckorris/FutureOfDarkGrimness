@@ -34,6 +34,27 @@ Done = every behaviour change has an integration test with a control; descriptio
 
 ## Notes
 
+- 2026-11-28: **Slice C (renames) landed** - engine `b476ddb0`.
+  - `GdfRuleSupplement.json`: the five definitions renamed in place (Anti-Cover -> Ignores Cover, Anti-Regen -> Ignores
+    Regeneration, Anti-Cover when Shooting -> Ignores Cover when Shooting, Anti-Cover Aura -> Ignores Cover Aura,
+    Anti-Cover when Shooting Aura -> Ignores Cover when Shooting Aura); both auras' inner grant now names "Ignores Cover
+    when Shooting"; the three variant texts say "Ignores Cover". Old names deleted, no aliases. The AoF supplement and
+    the catalog never defined any of them.
+  - Collision check: no definition named "Ignores Cover", "Ignores Regeneration" or any 3.5 variant ("... in Melee",
+    "... Aura", "... when Shooting") survives anywhere - #436 deleted them, and the catalog only uses the words inside
+    descriptions (Blast, Rending, Bane, Unstoppable; supplement Demolish, Puncture, Obliterate, Disintegrate), which now
+    name real rules again.
+  - Tests: `WeaponRules36Definitions` (`IgnoresCover`, `IgnoresRegeneration`), `WeaponRules36ApRuleIntegrationTests`,
+    `WeaponRules36SaveRuleIntegrationTests`, the two importer fixtures (`OprListImporterTests`, `OprBookImporterTests` -
+    D12), app `WeaponRules36ShippedDataTests` (renamed cases + aura test, and a new
+    `TheThreeSixZeroNames_AreGoneFromBothSupplements` x5). `CoverCheckStage` comment.
+  - Verify: engine 4714, app 4229 -> 4234, build 0 errors, validate OK 401, smoke exit 0.
+  - **Coverage, shipped: Total 30864, Dead 0 - not the Dead Anti-Cover / Anti-Regen references the brief predicted.**
+    `--rule-coverage` (and play, and `BookRuleCensusTests`) resolve a book's references against the definitions that
+    book EMBEDS, and every shipped book still embeds its 3.6.0 Anti-Cover / Anti-Regen copies, so they still resolve.
+    Consequently no shipped-data test went red and **no temporary allowance was needed** (see "#481 must remove").
+  - **Coverage, scratch (all 90 3.6.1 snapshots imported outside the repo, 88 books written): Total 30900, Dead 0**
+    (was 953 across the 5 renamed names). No Brutal Gunner or other #478 / #479 name shows up.
 - 2026-11-28: **Slice B (Fragment / Obliterate / Reap) landed** - engine `03ff54b8`.
   - `GdfRuleSupplement.json`: Fragment's gate `targetMostModelsDefenseInRange` 5..6 -> 4..6 and all three re-rolls
     `onUnmodifiedValue` 5 -> 4; descriptions are the 3.6.1 sentences. No copies elsewhere (AoF supplement inherits the
