@@ -34,7 +34,7 @@ public static class MeleeDefenderText
                 : option)
             .ToList();
         return new ChooseMeleeDefenderRequest(request.TargetPlayerID, request.TaskID, request.Instructions, valid,
-            request.InvalidOptions, request.ClosestValidTargets, request.ClosestTargetReaders);
+            request.InvalidOptions, request.ClosestValidTargets, request.ClosestTargetReaders, request.DisplayName);
     }
 
     /// <summary>

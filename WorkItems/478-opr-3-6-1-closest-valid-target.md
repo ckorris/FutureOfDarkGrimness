@@ -1,6 +1,7 @@
 # 478 — OPR 3.6.1 "closest valid target" family: offensive army-wide rules, their Enhanced complements, Targeting Visor / Buccaneer rework (Brutal Gunner)
 
-**Status**: awaiting GUI hand-verify (landed 2026-11-28, corrected the same day; checklist at the bottom). Owner review asked on
+**Status**: awaiting GUI hand-verify (landed 2026-11-28, corrected the same day and again 2026-11-29; checklist at the
+bottom). Owner review asked on
 D2, D4, D6, D8, D11, D20 and D24 (marked **(flag)**), and on the three "Ruling consequences".
 **Related**: #476 (umbrella), plan `docs/opr-3.6.1-upgrade-plan.md` (section 1.2 R1 / R5 / R7, section 3 "#478", D3), #432
 (3.6.0 range-conditional family, `IHasShootChargeDistance`), #433 (Enhanced, Option B), #474 (shot memo,
@@ -72,7 +73,8 @@ changed list.
   swings): the defender is the closest valid target when no OTHER enemy the unit could legally charge stood nearer (by more than
   the tolerance) in `UnitActionContext`'s activation-start snapshot - see D2. Bloodthirsty follow-up batches keep the mark.
 - **Visibility.** `ConditionReadership.ClosestTargetReaders` (Rules/Dispatch; TokenReadership's walk generalised to any leaf,
-  any polarity, through grants) names the attacker's rules that read the fact. When there is one: the log says, at aim time,
+  any polarity, through grants) names the attacker's rules that read the fact - since 2026-11-29 for the attack kind
+  asked (D27: a shooting-only Gunner is no reader of a charge). When there is one: the log says, at aim time,
   "Carbine at Havoc Destroyer Champion: the closest valid target (read by Targeting Visor)." / "Carbine at Battle Suit Elite:
   not the closest valid target - Grunt Leader is nearer (read by Ferocious).", and at the charge "Havoc Destroyer Champion
   charges the closest valid target, Grunt Leader (read by Havocbound)." / "Cultist Champion charges Grunt Leader, not the
@@ -90,6 +92,31 @@ changed list.
 
 ## Notes
 
+- 2026-11-29: **Second review round (findings 1 and 4 of the #480 review are this item's; landed with the #480
+  corrections - engine `2b42f5e4` and the superproject `480:` commit, see the #480 file).**
+  - (1) **Shooting-only rules were named as charge readers** (real, confirmed by failing tests first). Brutal Gunner,
+    Targeting Visor and Buccaneer (`and(not(isMelee), attackingClosestValidTarget, ...)`) and their Enhanced
+    complements (`not(and(not(isMelee), closest))`, always true in melee) were named by
+    `ConditionReadership.ClosestTargetReaders`, which ignored the attack kind, so a Gunner-only charger got marks on the
+    defender chooser, "(read by Brutal Gunner)" in the charge log, "- closest" in the charge preview and the Calculator's
+    tick in the melee pane - for a rule that cannot apply. Fixed: `ClosestTargetReaders(unit, resolver, melee)` (required
+    argument) folds the kind into each condition (`ConditionReadership.UnderKind`: `isMelee` -> the kind, `isCharging` ->
+    false on a shot, constant propagation through and / or / not) and names a rule only when the closest-target leaf
+    survives - general, not a shape match. The charge sites (`ChooseMeleeDefenderStage`, `MovementStage`'s charge
+    preview, `CombatActionContext`'s charge line) pass melee, `ChooseRangedAttackStage` passes ranged (so a melee-only
+    reader is not named on a shot - none ships), the Calculator its pane's kind; the AI's work gate
+    (`ClosestTargetEstimate.Reads`) asks for either. D27 below. Tests (real stages): a Gunner-only, a Gunner + Enhanced
+    Gunner and a Gunner + Brutal charger through `ChooseMeleeDefenderStage` (nothing / nothing / "Brutal" alone, with the
+    marks and the log line); the same through `MovementStage`'s charge preview; a shooter with a melee-only reader through
+    `ChooseRangedAttackStage`; the Calculator's tick per pane; `UnderKind` and the readership per kind as units; app: the
+    RE-BAKED DAO Union / Sky-City Dwarves books' own Targeting Visor / Buccaneer pairs read the fact for a shot and not
+    for a charge. Negative control: the stage call sites asking for either kind fail all seven real-stage cases. Traced:
+    DAO Union (scratch 3.6.1 army) vs Orc Marauders, seeds 1-6, exit 0, replays PASS: shots still log "(read by
+    Targeting Visor)"; the DAO charges' defender prompts carry no mark and log no charge line.
+  - (4) **Doc vs code** (real): D25 and the `Readers` comment said the Combat Calculator asks with
+    `includeUnpickedOptions: true`; it asks what applies now by design (#480 D13) and no production caller passes true.
+    Corrected the comment, D25 and the test message rather than deleting the parameter (it is a tested capability a
+    future pick input needs; deleting it is the cleaner diff only until that input is built) - D28.
 - 2026-11-28: **Corrections after an independent review** (done at the start of #480; engine and superproject commits
   `478:` that carry this note). Each finding was checked in the code first; all were real.
   - (0a) **The charge's reach was computed AFTER the move.** `IsClosestChargeTarget` built a fresh
@@ -266,10 +293,21 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
   the Enhanced arm applies. Alternative: no mark for any ability attack (D11 as first written).
 - **D25 (correction 0d) "Read by ..." names only rules that can apply now.** An inert Enhanced rule (its base absent) and
   an unpicked Versatile option are left out of the log, the request and the CLI / GUI rows; a pick is named once made.
-  `includeUnpickedOptions` exists for the Calculator (#480), which offers an input a pick could make relevant.
+  (Corrected 2026-11-29: this said `includeUnpickedOptions` was for the Calculator. It is not - the Calculator asks what
+  applies now, #480 D13; no production caller passes true. The parameter is kept for a future pick input, D28.)
 - **D26 (correction 0d) The charge's verdict is decided and logged when the defender is chosen**, not at the first swing,
   so the log line precedes the Impact hits; still one value per defender (cached), so every swing - and the defender
   chooser's mark (#480) - reads the same answer.
+
+- **D27 (2026-11-29, #480 review finding 1) "Read by ..." is asked per attack kind.** A rule is a reader of a charge only
+  if its condition still depends on the fact once `isMelee` is known true, of a shot once it is known false (and
+  `isCharging` false). Folded by constant propagation, so any shape works (a nested `and`, an `or`, the Enhanced
+  complement's `not(and(...))`), not only the Gunner's top-level `and`. Every leaf other than `isMelee` / `isCharging`
+  stays opaque (conservative: such a rule is still named). Alternative: a special-cased match on
+  `and(not(isMelee), ...)` - cheaper to read, blind to the Enhanced complement's shape.
+- **D28 (2026-11-29, finding 4) `includeUnpickedOptions` kept, its comment corrected** (see D25). Alternative: delete the
+  parameter and its test (no production caller) - smaller code, but a future "what could a pick make relevant" input
+  (a Calculator Versatile pick) would have to rebuild the option walk.
 
 ## Ruling consequences for the owner to confirm
 
@@ -361,4 +399,8 @@ With a 3.6.1 scratch-import army (e.g. `scratchpad/478/armies/OrcMarauders.fdgar
 - [ ] Charge a farther enemy with a Ferocious unit: the log names the nearer one and no extra hits are scored; charge the nearest
   and they are.
 - [ ] A unit with no closest-target rule shows no "closest" text anywhere.
+- [ ] (2026-11-29) A DAO Union unit whose only closest-target rule is Targeting Visor (shipped 3.6.1 book): its SHOOT
+  panel marks the closest row; CHARGING with it shows no ", closest" on the defender picker, no "Charging the closest
+  valid target" line on the confirm card, no "- closest" in the movement overlay and no "(read by Targeting Visor)"
+  charge line in the log.
 - [ ] (Networked) the marks show on the client's shoot panel too.

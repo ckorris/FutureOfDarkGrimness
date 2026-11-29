@@ -515,6 +515,28 @@ public class RangeConditional36ShippedDataTests
         });
     }
 
+    // #480 review (finding 1): the RE-BAKED books' own embedded Targeting Visor / Buccaneer pairs - what an army compiled
+    // from them carries - read the closest-target fact for a shot and not for a charge (shooting only; the Enhanced
+    // complement is always true in melee), so the defender chooser, the charge preview and the charge log say nothing
+    // about closeness for them.
+    [TestCase("DAOUnion.fdgbook", "Targeting Visor")]
+    [TestCase("AoF-SkyCityDwarves.fdgbook", "Buccaneer")]
+    public void TheBakedGunnerPairs_ReadTheFactForAShot_NotForACharge(string book, string name)
+    {
+        var file = System.Text.Json.JsonSerializer.Deserialize<BookFile>(
+            File.ReadAllText(Path.Combine(BooksDirectory, book)), FDG.Rules.Serialization.RuleJson.Options)!;
+        SpecialRuleDefinition baseRule = file.RuleDefinitions.Single(r => r.Name == name);
+        SpecialRuleDefinition enhanced = file.RuleDefinitions.Single(r => r.Name == "Enhanced " + name);
+        UnitData unit = new World().Unit(baseRule, enhanced);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(ConditionReadership.ClosestTargetReaders(unit, resolver: null, melee: false),
+                Is.EqualTo(new[] { name, "Enhanced " + name }));
+            Assert.That(ConditionReadership.ClosestTargetReaders(unit, resolver: null, melee: true), Is.Empty);
+        });
+    }
+
     // #478: a 3.6.0 copy of Brutal - what every bundled .fdgbook embeds until the #481 re-bake and a 3.6.0 .fdgarmy keeps
     // for good - still parses and evaluates on its 9" gate, and ignores the 3.6.1 closest-target fact.
     private const string Legacy360Brutal = """

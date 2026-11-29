@@ -81,7 +81,9 @@ public class GuiChooseMeleeDefenderResolver : GuiCancellableUnitSelectionResolve
         ImGui.PopStyleColor();
 
         float btnW = dw - pad * 2;
-        float btnY = noteY + lineH * (closestNote != null ? 4.6f : 2.4f);
+        // #480 review: below whatever the note block wrapped to (a long closest-target line can take three or four rows
+        // in a narrow panel), never closer than the old fixed step.
+        float btnY = MathF.Max(noteY + lineH * 2.4f, ImGui.GetCursorPosY() + lineH * 0.8f);
         ImGui.SetCursorPos(new Vector2(pad, btnY));
         if (ResolverButtons.Primary("Charge!", new Vector2(btnW, rowH)))
         {
