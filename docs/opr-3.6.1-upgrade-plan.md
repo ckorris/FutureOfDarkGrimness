@@ -87,7 +87,7 @@ in the shared tree; see section 6 for how they are run and checked.
 | # | Title | Depends on | Model | Status |
 |---|-------|------------|-------|-----------|
 | 476 | Umbrella: this plan, branch, number reservation, master merges, release | - | - | open |
-| 477 | Small batch: Immobile "may not be moved"; Fragment / Obliterate / Reap 4-6; the five Ignores Cover / Regeneration renames; description parity (R10, Sergeant) | - | O | - |
+| 477 | Small batch: Immobile "may not be moved"; Fragment / Obliterate / Reap 4-6; the five Ignores Cover / Regeneration renames; description parity (R10, Sergeant) | - | O | in progress: Immobile landed |
 | 479 | "Haven't moved" family: R2, R3, R4, their Enhanced complements, Enhanced Darkborn rework (R6) | - | O | - |
 | 478 | "Closest valid target" family: R1, R7, their Enhanced complements; new Brutal Gunner pair, Precision Marksman pair deleted | 479 (same files) | O | - |
 | 480 | Tactician / Strategist / Combat Calculator / GUI forecast parity for both new conditions; bench | 478, 479 | O | - |
