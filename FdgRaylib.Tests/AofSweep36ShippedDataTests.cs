@@ -291,8 +291,11 @@ public class AofSweep36ShippedDataTests
     }
 
     [Test]
-    public void TheCommandGroup_IsOneDefinitionForBothSystems()
+    public void TheCommandGroup_IsOneDefinitionForBothSystems_ExceptSergeant()
     {
+        // #477: Sergeant is deliberately NOT in this loop any more - it has its own AoF copy (same body, AoF 3.6.1 text),
+        // pinned by Sergeant_TheAofCopy_IsTheGdfBody_UnderTheAof361Text below.
+        Assert.That(Aof().Select(r => r.Name), Has.One.EqualTo("Sergeant"), "the one command-group rule the AoF file redefines");
         // Banner / Musician print the same 3.6 text in both games' references, so the GDF file's copy serves AoF too
         // (AoF merges GDF first) - an AoF copy would only shadow it. #477: Sergeant left the group - OPR 3.6.1 reworded
         // it in the AoF core rules only, so the AoF file carries the same body under the AoF text (pinned below).
@@ -314,6 +317,7 @@ public class AofSweep36ShippedDataTests
         SpecialRuleDefinition aof = AofShipped("Sergeant");
         Assert.That(aof.Passive, Is.EqualTo(gdf.Passive));
         Assert.That((aof.Scope, aof.Valence, aof.EngineArgumentCount), Is.EqualTo((gdf.Scope, gdf.Valence, gdf.EngineArgumentCount)));
+        Assert.That(aof.Activated, Is.EqualTo(gdf.Activated));
         Assert.That(aof.Activated, Is.Empty);
         Assert.That(Shipped("Sergeant").Description, Is.EqualTo("This model gets AP(+1) on its weapons when attacking."),
             "an AoF book bakes against GDF + AoF, later wins");
