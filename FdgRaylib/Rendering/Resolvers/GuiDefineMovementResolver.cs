@@ -281,6 +281,16 @@ public class GuiDefineMovementResolver
     private static readonly uint CohesionLineCol = ImGui.ColorConvertFloat4ToU32(new Vector4(1.00f, 0.55f, 0.55f, 0.90f));
     private static readonly uint OverlapFill     = ImGui.ColorConvertFloat4ToU32(new Vector4(1.00f, 0.25f, 0.25f, 0.55f));
     private static readonly uint ChargeTextCol   = ImGui.ColorConvertFloat4ToU32(new Vector4(1.00f, 0.92f, 0.30f, 1f));
+    /// <summary>
+    /// #480 (OPR 3.6.1 "charges the closest valid target"): the per-enemy "N can charge" line, with " - closest" when a
+    /// charge at that enemy would be at the closest valid target (the engine's mark on the move request, for a mover whose
+    /// rules read it - never re-measured here).
+    /// </summary>
+    internal static string ChargeCountLabel(DefineMovementPathRequest request, IUnit enemy, int chargers) =>
+        request.ClosestChargeTargets != null && request.ClosestChargeTargets.Contains(enemy.ID)
+            ? $"{chargers} can charge - closest"
+            : $"{chargers} can charge";
+
     private static readonly uint ChargeLineCol   = ImGui.ColorConvertFloat4ToU32(new Vector4(1.00f, 0.85f, 0.20f, 0.95f));
     private static readonly uint DangerBadgeFill    = ImGui.ColorConvertFloat4ToU32(new Vector4(0.85f, 0.15f, 0.15f, 0.90f));
     private static readonly uint DangerBadgeOutline = ImGui.ColorConvertFloat4ToU32(new Vector4(0.30f, 0.02f, 0.02f, 1f));
@@ -2777,7 +2787,7 @@ public class GuiDefineMovementResolver
             // Build combined display lines (charge line first, then shooting weapons).
             var lines = new List<(string text, uint color)>();
             if (chargers > 0)
-                lines.Add(($"{chargers} can charge", ChargeTextCol));
+                lines.Add((ChargeCountLabel(request, enemyUnit, chargers), ChargeTextCol));
             foreach (var kv in weaponCounts.OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key))
                 lines.Add(($"{kv.Value}x {kv.Key}", enemyTextCol));
 

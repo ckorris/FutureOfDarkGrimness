@@ -70,6 +70,14 @@ public class CombatCalculatorScreen : IAppScreen
     internal const string DefenderMovedTooltip =
         "A rule on the defender reads whether it moved this round (Artillery: -1 to hit it from over 12\" only " +
         "while it has not moved). Tick to price the shot after the defender moved.";
+    // #480 (OPR 3.6.1): offered only while a rule on the ATTACKER reads "the closest valid target"
+    // (CombatReport.ClosestTargetMatters), for a shot or a charge, or while it is unticked (its default is ticked), so a
+    // swap to a plain attacker never strands a hidden untick.
+    internal const string ClosestTargetLabel = "Target is the closest valid target";
+    internal const string ClosestTargetTooltip =
+        "A rule on the attacker only works when it shoots or charges the closest valid target (OPR 3.6.1: Brutal, " +
+        "Havocbound, Versatile Warrior, Brutal Gunner ...). In play the game decides it from the table. Untick to price " +
+        "an attack at a farther target. Read by: ";
     internal const string ChargeFromTooltip =
         "How far apart the units stood, base to base, when the charge was declared. Rules such as Ferocious " +
         "or a Changebound defender's -1 to hit read it. Leave at 0 to ignore it.";
@@ -964,7 +972,27 @@ public class CombatCalculatorScreen : IAppScreen
         if (ImGui.Checkbox(MovedLabel, ref moved)) _situation = _situation with { AttackerMoved = moved };
 
         DrawDefenderMovedIfOffered();
+        DrawClosestTargetIfOffered();
     }
+
+    /// <summary>#480: the attacker-side "closest valid target" tick, on its own line, only when <see cref="OffersClosestTarget"/>.</summary>
+    private void DrawClosestTargetIfOffered()
+    {
+        if (!OffersClosestTarget(_report, _situation)) return;
+        bool closest = _situation.TargetIsClosestValidTarget;
+        if (ImGui.Checkbox(ClosestTargetLabel, ref closest))
+            _situation = _situation with { TargetIsClosestValidTarget = closest };
+        if (ImGui.IsItemHovered()) UiText.Tooltip(ClosestTargetTooltip + (_report?.ClosestTargetReaders ?? "-") + ".");
+    }
+
+    /// <summary>
+    /// #480: whether the "Target is the closest valid target" input is shown - for a shot, or a charge (a non-charging
+    /// swing is never "charging the closest"), when the last report says a rule on the attacker reads the fact, or while
+    /// the tick is cleared (its default is set) so it can always be put back. Never for no report.
+    /// </summary>
+    internal static bool OffersClosestTarget(CombatReport? report, CombatSituation situation) =>
+        (situation.Mode == ECombatMode.Shooting || situation.AttackerCharging)
+        && (!situation.TargetIsClosestValidTarget || report is { ClosestTargetMatters: true });
 
     /// <summary>#459 D4: the defender-side moved tick, on its own line, only when <see cref="OffersDefenderMoved"/>.</summary>
     private void DrawDefenderMovedIfOffered()
@@ -1145,6 +1173,7 @@ public class CombatCalculatorScreen : IAppScreen
             _situation = _situation with { AttackerFatigued = fatigued };
 
         DrawDefenderMovedIfOffered();
+        DrawClosestTargetIfOffered();
 
         // #442 (#432): only a charge has a launch distance.
         if (!_situation.AttackerCharging) return;

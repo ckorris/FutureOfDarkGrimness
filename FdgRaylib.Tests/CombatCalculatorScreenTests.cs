@@ -634,6 +634,30 @@ public class CombatCalculatorScreenTests
     }
 
     [Test]
+    public void TheClosestTargetInputIsOfferedOnlyWhenAnAttackerRuleReadsIt_ForAShotOrACharge()
+    {
+        // #480: a plain attacker never shows it; an attacker report naming a reader does, for a shot and for a charge but
+        // not for a swing that is not a charge; and an untick (the default is ticked) stays visible so it can be put back.
+        CombatReport plain = ReportOf(24f);
+        CombatReport reads = plain with { ClosestTargetReaders = "Brutal" };
+        var shooting = new CombatSituation();
+        var charging = new CombatSituation(Mode: ECombatMode.Melee, AttackerCharging: true);
+        var swinging = new CombatSituation(Mode: ECombatMode.Melee, AttackerCharging: false);
+        var unticked = new CombatSituation(TargetIsClosestValidTarget: false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(shooting.TargetIsClosestValidTarget, Is.True, "the default is the case a player most often faces");
+            Assert.That(CombatCalculatorScreen.OffersClosestTarget(null, shooting), Is.False, "no report");
+            Assert.That(CombatCalculatorScreen.OffersClosestTarget(plain, shooting), Is.False, "nothing reads it");
+            Assert.That(CombatCalculatorScreen.OffersClosestTarget(reads, shooting), Is.True, "a shot");
+            Assert.That(CombatCalculatorScreen.OffersClosestTarget(reads, charging), Is.True, "a charge");
+            Assert.That(CombatCalculatorScreen.OffersClosestTarget(reads, swinging), Is.False, "not a charge");
+            Assert.That(CombatCalculatorScreen.OffersClosestTarget(plain, unticked), Is.True, "unticked: stays restorable");
+        });
+    }
+
+    [Test]
     public void APlainDefenderFromTheBook_DoesNotFlagTheInput()
     {
         // The flag comes from the engine's readership walk over the compiled defender (the positive case, an Artillery
@@ -645,6 +669,7 @@ public class CombatCalculatorScreenTests
         CombatReport plain = CombatCalculator.Run(shooters.Compile(), targets.Compile(),
             new CombatSituation(DistanceInches: 18f));
         Assert.That(plain.DefenderMovedMatters, Is.False, "Warriors carry nothing that reads MovedThisRound");
+        Assert.That(plain.ClosestTargetMatters, Is.False, "nor anything that reads the closest valid target (#480)");
     }
 
     [Test]
@@ -683,6 +708,8 @@ public class CombatCalculatorScreenTests
             CombatCalculatorScreen.ChargeFromTooltip,
             CombatCalculatorScreen.DefenderMovedLabel,
             CombatCalculatorScreen.DefenderMovedTooltip,
+            CombatCalculatorScreen.ClosestTargetLabel,
+            CombatCalculatorScreen.ClosestTargetTooltip,
         };
 
         // The engine's own notes and warnings are shown verbatim, so they are held to the same rule.

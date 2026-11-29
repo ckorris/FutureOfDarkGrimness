@@ -18,8 +18,10 @@ namespace FdgRaylib.Rendering.Resolvers;
 public class GuiChooseMeleeDefenderResolver : GuiCancellableUnitSelectionResolver,
     IStageResolver<ChooseMeleeDefenderRequest, CancellableResult<DataBinding<UnitData>>>
 {
+    // #480: the option a charge at would be at the closest valid target reads ", closest" (MeleeDefenderText) - a
+    // relabelled copy of the request, so the reply and the TaskID are the original's.
     public Task<CancellableResult<DataBinding<UnitData>>> Resolve(ChooseMeleeDefenderRequest request)
-        => base.Resolve(request);
+        => base.Resolve(MeleeDefenderText.Annotated(request, MeleeDefenderText.GuiMark));
 
     public override void Draw(int screenW, int screenH)
     {
@@ -63,7 +65,7 @@ public class GuiChooseMeleeDefenderResolver : GuiCancellableUnitSelectionResolve
 
         ImGui.SetCursorPos(new Vector2(pad, pad));
         ImGui.PushTextWrapPos(dw - pad);
-        ImGui.TextUnformatted($"Charge {sole.Name}?");
+        ImGui.TextUnformatted($"Charge {StripMark(sole.Name)}?");
         ImGui.PopTextWrapPos();
 
         float noteY = pad + lineH * 1.6f;
@@ -71,11 +73,15 @@ public class GuiChooseMeleeDefenderResolver : GuiCancellableUnitSelectionResolve
         ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(0.60f, 0.60f, 0.66f, 1f));
         ImGui.PushTextWrapPos(dw - pad);
         ImGui.TextUnformatted("Only one enemy unit is in range.");
+        // #480 (OPR 3.6.1): whether this charge is at the closest valid target, for a charger whose rules read it.
+        string? closestNote = request is ChooseMeleeDefenderRequest melee
+            ? MeleeDefenderText.ConfirmNote(melee, sole.Option) : null;
+        if (closestNote != null) ImGui.TextUnformatted(closestNote);
         ImGui.PopTextWrapPos();
         ImGui.PopStyleColor();
 
         float btnW = dw - pad * 2;
-        float btnY = noteY + lineH * 2.4f;
+        float btnY = noteY + lineH * (closestNote != null ? 4.6f : 2.4f);
         ImGui.SetCursorPos(new Vector2(pad, btnY));
         if (ResolverButtons.Primary("Charge!", new Vector2(btnW, rowH)))
         {
@@ -101,4 +107,9 @@ public class GuiChooseMeleeDefenderResolver : GuiCancellableUnitSelectionResolve
         // Mirror the base Draw: hover state only lives for the frame GetHoverLabel set it.
         _hoveredValidRef = null;
     }
+
+    // The confirm card says the mark in its own line; the title keeps the plain name.
+    private static string StripMark(string name) =>
+        name.EndsWith(MeleeDefenderText.GuiMark, StringComparison.Ordinal)
+            ? name[..^MeleeDefenderText.GuiMark.Length] : name;
 }

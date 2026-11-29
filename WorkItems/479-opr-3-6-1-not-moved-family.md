@@ -286,6 +286,9 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
 
 ## Notes for #480
 
+(Delivered 2026-11-28 - the `assumed` parameters now have callers and a moving candidate is priced as moved; see
+`WorkItems/480-opr-3-6-1-ai-calculator-parity.md` "What was wired".)
+
 - (2026-11-28, D23) The `assumed` parameters on `TacticalAnalysis.ChargeDistanceAgainst`,
   `MovementRuleQueries.EffectiveChargeDistanceAgainst` and `TacticalAnalysis.MoralePassChance` have no production caller
   yet: wiring them (items 2 and 3 below) is #480's, and until then catalog Melee Shrouding is priced as if a moving

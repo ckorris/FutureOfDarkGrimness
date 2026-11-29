@@ -329,6 +329,15 @@ public class GuiChooseRangedAttackResolverTests
                 "nor is a row no model can shoot");
             Assert.That(GuiChooseRangedAttackResolver.ClosestTargetDetailLine(Request(null), closest), Is.Null,
                 "no reader rule: say nothing");
+            // #480: the table hover over the target says it too, on the same terms.
+            Assert.That(GuiChooseRangedAttackResolver.CanvasHoverLabel(brutal, closest),
+                Is.EqualTo("Click to select  (1 model in range) - closest valid target"));
+            Assert.That(GuiChooseRangedAttackResolver.CanvasHoverLabel(brutal, farther),
+                Is.EqualTo("Click to select  (1 model in range)"));
+            Assert.That(GuiChooseRangedAttackResolver.CanvasHoverLabel(Request(null), closest),
+                Is.EqualTo("Click to select  (1 model in range)"));
+            Assert.That(GuiChooseRangedAttackResolver.CanvasHoverLabel(brutal, locked),
+                Is.EqualTo("Must fire Deadly(3) weapons first."));
         });
     }
 }

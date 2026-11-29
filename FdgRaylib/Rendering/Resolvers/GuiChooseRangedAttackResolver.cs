@@ -84,10 +84,21 @@ public class GuiChooseRangedAttackResolver
 
         _canvasHoveredOption = (_selectedWeaponIdx, tIdx);
         var ts = request.WeaponOptions[_selectedWeaponIdx].WeaponTargetStats[tIdx];
+        return CanvasHoverLabel(request, ts);
+    }
+
+    /// <summary>
+    /// The table hover label over a target of the selected weapon. #480: an offered row the engine marked as this
+    /// weapon's closest valid target adds " - closest valid target", for a unit whose rules read it (the row's own
+    /// ", closest" mark, said on the canvas too).
+    /// </summary>
+    internal static string CanvasHoverLabel(ChooseRangedAttackRequest request, WeaponTargetStats ts)
+    {
         if (ts.UnselectableReason != null) return ts.UnselectableReason;
         int canShoot = ts.modelsThatCanShoot.Count;
         if (canShoot == 0) return "Out of range";
-        return $"Click to select  ({canShoot} model{(canShoot != 1 ? "s" : "")} in range)";
+        string closest = request.ClosestTargetReaders != null && ts.IsClosestValidTarget ? " - closest valid target" : "";
+        return $"Click to select  ({canShoot} model{(canShoot != 1 ? "s" : "")} in range){closest}";
     }
 
     public void HandleClick(IUnit unit, IModel model)

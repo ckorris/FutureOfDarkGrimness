@@ -304,6 +304,9 @@ Recorded 2026-11-28 (correction 0e); behaviour NOT changed - each follows from a
 
 ## Owed to #480 (exact list)
 
+(Delivered 2026-11-28 - see `WorkItems/480-opr-3-6-1-ai-calculator-parity.md`; the GUI items as labels, richer canvas display left
+as that file's Design fork.)
+
 1. `TacticianPlanner`: compute `IsClosestTarget` per candidate - for our shots from each endpoint (which enemy each weapon would
    have as its closest valid target there, i.e. the stage's offered-row rule run on hypothetical positions) and for the enemy's
    incoming shots and charges at that endpoint (whether we would be THEIR closest valid target) - and pass it into every

@@ -37,9 +37,8 @@ public static class ResolverRegistryFactory
             .RegisterResolver(new SelectionResolver<RectangularZone>())
             .RegisterResolver(cancelSelectUnitCli)
             // #191 A4-3's split: the melee-defender pick renders through the same stdin flow.
-            .RegisterResolver(new DerivedRequestAdapter<ChooseMeleeDefenderRequest,
-                CancellableSelectionRequest<UnitData>, CancellableResult<FDG.Data.DataBinding<UnitData>>>(
-                cancelSelectUnitCli))
+            // #480: plus the closest-valid-target mark on the option a charge at would be at it.
+            .RegisterResolver(new ChooseMeleeDefenderResolver(cancelSelectUnitCli))
             .RegisterResolver(new PlaceObjectsResolver<ModelData>(tableState))
             .RegisterResolver(new PlaceOneTerrainResolver(tableState));
     }
