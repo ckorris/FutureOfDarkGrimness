@@ -1,7 +1,7 @@
 {
   "name": "Beastmen",
   "faction": "Beastmen",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -1029,7 +1029,7 @@
         },
         {
           "id": "5rASiU8",
-          "label": "Upgrade with",
+          "label": "Upgrade with one",
           "variant": "Upgrade",
           "affects": "One",
           "targets": [],
@@ -1730,7 +1730,7 @@
             {
               "id": "E1IfwYpj",
               "label": "Shaman (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1752,7 +1752,7 @@
             {
               "id": "Abaix8LS",
               "label": "Master Shaman (Caster(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2277,7 +2277,7 @@
             {
               "id": "6TzCQaCUNe",
               "label": "Raider Cloak (Stealth)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2449,7 +2449,7 @@
             {
               "id": "BIXCQ",
               "label": "Shaman (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2471,7 +2471,7 @@
             {
               "id": "rMC1o",
               "label": "Master Shaman (Caster(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2539,7 +2539,7 @@
       "sections": [
         {
           "id": "UCZ9uS2",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2733,7 +2733,7 @@
       "sections": [
         {
           "id": "UCZ9uS2",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3167,7 +3167,7 @@
       "sections": [
         {
           "id": "UCZ9uS2",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3356,7 +3356,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 95,
+      "basePointCost": 90,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3399,7 +3399,7 @@
       "sections": [
         {
           "id": "UCZ9uS2",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3469,7 +3469,7 @@
             {
               "id": "v_IYwFaj7d",
               "label": "Triple Shortbow (18\u0022, A4)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3601,7 +3601,7 @@
       "sections": [
         {
           "id": "UCZ9uS2",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3947,7 +3947,7 @@
       "sections": [
         {
           "id": "UCZ9uS2",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4722,7 +4722,7 @@
             {
               "id": "Nvi6L0n",
               "label": "Hurl Boulders (18\u0022, A2, AP(3), Deadly(6))",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4747,7 +4747,7 @@
             {
               "id": "fNRt_",
               "label": "Throw Rocks (18\u0022, A2, AP(2), Blast(6), Indirect)",
-              "cost": 40,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5188,7 +5188,7 @@
           "options": [
             {
               "id": "m1-yujoOzU",
-              "label": "Heavy Titan Strike (A3, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Titan Strike (A3, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 70,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5206,7 +5206,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -5569,7 +5569,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -5760,7 +5760,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Units may only be moved once per round in this way."
+      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Each unit may only be moved once per round in this way."
     },
     {
       "name": "Spell Drain",
@@ -5804,7 +5804,7 @@
       "description": "Once per activation, before attacking, pick one enemy model within 18\u0022 in line of sight, which must take a Morale Test. If failed, it loses 2 spell tokens."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

@@ -1,7 +1,7 @@
 {
   "name": "Chivalrous Kingdoms",
   "faction": "Chivalrous Kingdoms",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -498,7 +498,7 @@
           "options": [
             {
               "id": "PU-cM7eo3C",
-              "label": "Flame Torches (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flame Torches (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -511,11 +511,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1391,7 +1391,7 @@
           "options": [
             {
               "id": "0yAWrhE29l",
-              "label": "Flame Torches (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flame Torches (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1404,11 +1404,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1654,27 +1654,6 @@
               "modelsGained": 0
             },
             {
-              "id": "e0qAuX4k",
-              "label": "Monster Hunter (Ranged Slayer Aura)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Monster Hunter",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Ranged Slayer Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "oAIX2YsQ",
               "label": "Crusader (Enhanced Vale Oath Aura)",
               "cost": 15,
@@ -1689,6 +1668,27 @@
                     {
                       "kind": "core",
                       "name": "Enhanced Vale Oath Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
+              "id": "e0qAuX4k",
+              "label": "Monster Hunter (Ranged Slayer Aura)",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Monster Hunter",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Ranged Slayer Aura"
                     }
                   ]
                 }
@@ -1719,7 +1719,7 @@
             {
               "id": "q2aGyNtm",
               "label": "Enchanter (Caster(2))",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1899,7 +1899,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2068,7 +2068,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2239,7 +2239,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2456,7 +2456,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2618,7 +2618,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2763,7 +2763,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2857,7 +2857,7 @@
             {
               "id": "kPX8SCR4",
               "label": "Monster Hunting Spear (A1, AP(1), Obliterate)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2935,7 +2935,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3083,7 +3083,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3293,7 +3293,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3387,7 +3387,7 @@
             {
               "id": "5Yj4DI1kzU",
               "label": "Monster Hunting Spear (A1, AP(1), Obliterate)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3454,7 +3454,7 @@
             {
               "id": "IpsXquOKdL",
               "label": "Monster Hunting Mace (A2, AP(3), Obliterate)",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3537,7 +3537,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3626,7 +3626,7 @@
             {
               "id": "1LHrG1gFol",
               "label": "Monster Hunting Spear (A1, AP(1), Obliterate)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3801,7 +3801,7 @@
       "sections": [
         {
           "id": "5WR4hiA",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4475,7 +4475,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\u0022/6\u0022 away, all models with this rule in it either get AP(\u002B1) or get \u002B1 to hit rolls."
+      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(\u002B1) on their weapons or get \u002B1 to hit rolls."
     },
     {
       "name": "Banner",
@@ -4576,7 +4576,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -4732,7 +4732,7 @@
       "description": "Counts as having Impact(X) with hits that have AP(1)."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -4778,7 +4778,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -4789,7 +4789,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",
@@ -5028,9 +5028,7 @@
         {
           "hookID": "Shooting_OnHitRollComplete",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -5045,7 +5043,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "AP(\u002B1) when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "AP(\u002B1) when shooting/charging the closest valid target, for this activation."
     },
     {
       "name": "Versatile Warrior (Precision)",
@@ -5053,9 +5051,7 @@
         {
           "hookID": "Shooting_OnHitRollModifier",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -5070,7 +5066,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to hit rolls when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "\u002B1 to hit rolls when shooting/charging the closest valid target, for this activation."
     }
   ],
   "spells": [

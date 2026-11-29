@@ -1,7 +1,7 @@
 {
   "name": "Machine Cults",
   "faction": "Machine Cults",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -16,7 +16,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 140,
+      "basePointCost": 135,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -161,7 +161,7 @@
             {
               "id": "QsOFSE_a0y",
               "label": "Disintegrator (12\u0022, A2, AP(4), Deadly(3)), Hand Weapon (A2)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -194,7 +194,7 @@
             {
               "id": "_1nVO_WKV6",
               "label": "Vulkan Shredder (30\u0022, A6, Rending), Hand Weapon (A2)",
-              "cost": 30,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -606,7 +606,7 @@
             {
               "id": "VC9Z-lM",
               "label": "Psy-Hacker (Caster(2))",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -628,7 +628,7 @@
             {
               "id": "5ccN_w1",
               "label": "Deacon (Rending when Shooting Aura)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -691,7 +691,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 145,
+      "basePointCost": 140,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -793,7 +793,7 @@
             },
             {
               "id": "FmPnPoMbBI",
-              "label": "Dart-Blaster Gun (9\u0022, A3, Anti-Cover, Assault, Surge), Hand Weapon (A6)",
+              "label": "Dart-Blaster Gun (9\u0022, A3, Ignores Cover, Assault, Surge), Hand Weapon (A6)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -806,7 +806,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -915,7 +915,7 @@
             {
               "id": "VCucsNbYCh",
               "label": "Burst Volt-Carbine (18\u0022, A8)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -933,8 +933,8 @@
             },
             {
               "id": "br7fYAITmc",
-              "label": "Dart-Blaster Rifle (18\u0022, A6, Anti-Cover, Surge)",
-              "cost": 30,
+              "label": "Dart-Blaster Rifle (18\u0022, A6, Ignores Cover, Surge)",
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -946,7 +946,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1267,7 +1267,7 @@
             {
               "id": "9s2Wa1ky",
               "label": "Psy-Hacker (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1289,7 +1289,7 @@
             {
               "id": "sROOzUu3",
               "label": "Deacon (Rending when Shooting Aura)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1336,11 +1336,11 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Reliable"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Reliable"
             },
             {
               "kind": "core",
@@ -2028,7 +2028,7 @@
             {
               "id": "Uwg9QiMn",
               "label": "Psy-Hacker (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2050,7 +2050,7 @@
             {
               "id": "8Ds53YCZ",
               "label": "Deacon (Rending when Shooting Aura)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2113,7 +2113,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 105,
+      "basePointCost": 100,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2170,7 +2170,7 @@
             {
               "id": "AYpCI",
               "label": "Volt-Rifle (30\u0022, A1, AP(1))",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2251,7 +2251,7 @@
             {
               "id": "nTanhQn",
               "label": "Gamma Rifle (18\u0022, A3, Rending)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2686,7 +2686,7 @@
           "options": [
             {
               "id": "UM2C7Y47Jv",
-              "label": "Shock Caster (9\u0022, A1, Anti-Cover, Assault, Surge), Strike (A1)",
+              "label": "Shock Caster (9\u0022, A1, Ignores Cover, Assault, Surge), Strike (A1)",
               "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2699,7 +2699,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2726,7 +2726,7 @@
             },
             {
               "id": "GHBWIHw",
-              "label": "Dual Shock Casters (9\u0022, A2, Anti-Cover, Assault, Surge)",
+              "label": "Dual Shock Casters (9\u0022, A2, Ignores Cover, Assault, Surge)",
               "cost": 75,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2739,7 +2739,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2801,7 +2801,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 120,
+      "basePointCost": 115,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -2911,7 +2911,7 @@
             {
               "id": "KNyKKkvZap",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3215,7 +3215,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 225,
+      "basePointCost": 220,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -3465,8 +3465,8 @@
             },
             {
               "id": "XQok6",
-              "label": "Dart-Blaster Rifle (18\u0022, A3, Anti-Cover, Surge)",
-              "cost": 45,
+              "label": "Dart-Blaster Rifle (18\u0022, A3, Ignores Cover, Surge)",
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3478,7 +3478,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3563,7 +3563,7 @@
           "options": [
             {
               "id": "lWnT9cpaaN",
-              "label": "Sgt. Dart-Blaster Gun (9\u0022, A3, Anti-Cover, Assault, Surge), Sgt. Hand Weapon (A1)",
+              "label": "Sgt. Dart-Blaster Gun (9\u0022, A3, Ignores Cover, Assault, Surge), Sgt. Hand Weapon (A1)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3576,7 +3576,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3741,7 +3741,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 265,
+      "basePointCost": 255,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -3807,8 +3807,8 @@
           "options": [
             {
               "id": "G4xJj",
-              "label": "Dart-Blaster Gun (9\u0022, A3, Anti-Cover, Assault, Surge), Shock Baton (A1, AP(1), Surge)",
-              "cost": 40,
+              "label": "Dart-Blaster Gun (9\u0022, A3, Ignores Cover, Assault, Surge), Shock Baton (A1, AP(1), Surge)",
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3820,7 +3820,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3895,7 +3895,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 205,
+      "basePointCost": 200,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -3962,8 +3962,8 @@
           "options": [
             {
               "id": "RnJQJ",
-              "label": "Dual Chem-Pistols (12\u0022, A2, Assault, Demolish), Flame-Breath (6\u0022, A1, Reliable, Anti-Cover, Assault)",
-              "cost": 30,
+              "label": "Dual Chem-Pistols (12\u0022, A2, Assault, Demolish), Flame-Breath (6\u0022, A1, Ignores Cover, Reliable, Assault)",
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3992,11 +3992,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -4011,8 +4011,8 @@
             },
             {
               "id": "s3jBct66Nf",
-              "label": "Dual Revolvers (12\u0022, A2, AP(2), Assault), Flame-Breath (6\u0022, A1, Reliable, Anti-Cover, Assault)",
-              "cost": 55,
+              "label": "Dual Revolvers (12\u0022, A2, AP(2), Assault), Flame-Breath (6\u0022, A1, Ignores Cover, Reliable, Assault)",
+              "cost": 60,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4037,11 +4037,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -4236,7 +4236,7 @@
             },
             {
               "id": "8ya-k2Qw",
-              "label": "Dart-Blaster Gun (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Dart-Blaster Gun (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4249,7 +4249,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4490,20 +4490,24 @@
             },
             {
               "id": "CasYD081F_",
-              "label": "Light Chem-Flamer (9\u0022, A1, AP(1), Anti-Cover, Assault)",
+              "label": "Light Chem-Flamer (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
                   "name": "Light Chem-Flamer",
                   "quantity": 1,
-                  "rangeInches": 9,
+                  "rangeInches": 6,
                   "attacks": 1,
-                  "armorPenetration": 1,
+                  "armorPenetration": 0,
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -4757,7 +4761,7 @@
             {
               "id": "eT2ujtx5H5",
               "label": "Pintle Chem-Machinegun (18\u0022, A3, Assault, Demolish)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4982,7 +4986,7 @@
             {
               "id": "v6R3TLi",
               "label": "Ray-Sniper Carbine (18\u0022, A4, Reliable, Shred)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5892,7 +5896,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 370,
+      "basePointCost": 365,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6679,12 +6683,23 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "isShootingOrCharging"
             },
             "right": {
-              "kind": "mostModelsHaveThisRule"
+              "kind": "and",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
+              },
+              "right": {
+                "kind": "mostModelsHaveThisRule"
+              }
             }
           },
           "effect": {
@@ -6700,7 +6715,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\u0022/6\u0022 away get -1 to hit rolls."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation round, enemy units shooting/charging them get -1 to hit rolls."
     },
     {
       "name": "Rending when Shooting Aura",
@@ -6784,7 +6799,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\u0022/6\u0022 away, all models with this rule in it either get AP(\u002B1) or get \u002B1 to hit rolls."
+      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(\u002B1) on their weapons or get \u002B1 to hit rolls."
     },
     {
       "name": "Bounding",
@@ -6904,7 +6919,7 @@
       "description": "If a unit where most models have this rule has most of them within 1\u0022 of terrain, enemies get -1 to hit rolls when attacking them."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -7028,11 +7043,19 @@
             "right": {
               "kind": "and",
               "left": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                "kind": "or",
+                "left": {
+                  "kind": "not",
+                  "inner": {
+                    "kind": "isShootingOrCharging"
+                  }
+                },
+                "right": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
                 }
               },
               "right": {
@@ -7053,7 +7076,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Machine-Fog, enemies attacking them always get -1 to hit rolls from Machine-Fog (instead of only when shooting/charging from over 9\u0022/6\u0022 away)."
+      "description": "If most models in this unit have Machine-Fog, enemies attacking them always get -1 to hit rolls from Machine-Fog (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Machine-Fog Aura",
@@ -7143,9 +7166,7 @@
         {
           "hookID": "Shooting_OnHitRollComplete",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -7160,7 +7181,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "AP(\u002B1) when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "AP(\u002B1) when shooting/charging the closest valid target, for this activation."
     },
     {
       "name": "Versatile Warrior (Precision)",
@@ -7168,9 +7189,7 @@
         {
           "hookID": "Shooting_OnHitRollModifier",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -7185,7 +7204,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to hit rolls when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "\u002B1 to hit rolls when shooting/charging the closest valid target, for this activation."
     },
     {
       "name": "Piercing Debuff Effect",

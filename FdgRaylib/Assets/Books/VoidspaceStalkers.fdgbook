@@ -1,7 +1,7 @@
 {
   "name": "Voidspace Stalkers",
   "faction": "Voidspace Stalkers",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -16,7 +16,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 165,
+      "basePointCost": 155,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -80,7 +80,7 @@
             {
               "id": "9M6CQ0CG",
               "label": "Burst Autogun (18\u0022, A8), Strike (A2)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -247,6 +247,27 @@
               "modelsGained": 0
             },
             {
+              "id": "69Wxd4Yz",
+              "label": "Shadow Commissar (Enhanced Shadowborn Buff)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Shadow Commissar",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Shadowborn Buff"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "QhrP5pWF",
               "label": "Void Stalker (Thrust in Melee Buff)",
               "cost": 35,
@@ -287,27 +308,6 @@
                 }
               ],
               "modelsGained": 0
-            },
-            {
-              "id": "69Wxd4Yz",
-              "label": "Shadow Commissar (Enhanced Shadowborn Buff)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Shadow Commissar",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Shadowborn Buff"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
             }
           ]
         }
@@ -321,7 +321,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 80,
+      "basePointCost": 75,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -497,7 +497,7 @@
           "options": [
             {
               "id": "UVFK-gNy",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -510,11 +510,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -729,7 +729,7 @@
             {
               "id": "K_pJd",
               "label": "Great Flayer (Dodge, Fast, Impact(6), Tough(6))",
-              "cost": 145,
+              "cost": 140,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -764,7 +764,7 @@
             {
               "id": "5yk78",
               "label": "Flying Beast (Assault Trench Machineguns (15\u0022, A3, AP(1), Assault), Stomp (A4, AP(1)), Toxin Claws (A8, Bane), Armor(3), Fear(2), Flying, Tough(12))",
-              "cost": 400,
+              "cost": 385,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -902,6 +902,27 @@
               "modelsGained": 0
             },
             {
+              "id": "Y0YNO6Aj",
+              "label": "Shadow Commissar (Enhanced Shadowborn Buff)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Shadow Commissar",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Shadowborn Buff"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "-TA_WHoh",
               "label": "Void Stalker (Thrust in Melee Buff)",
               "cost": 35,
@@ -942,27 +963,6 @@
                 }
               ],
               "modelsGained": 0
-            },
-            {
-              "id": "Y0YNO6Aj",
-              "label": "Shadow Commissar (Enhanced Shadowborn Buff)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Shadow Commissar",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Shadowborn Buff"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
             }
           ]
         }
@@ -976,7 +976,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 75,
+      "basePointCost": 70,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -1052,7 +1052,7 @@
             {
               "id": "u6h33-fCgF",
               "label": "Psy-Hacker Gear (A2, Spell Amplifier)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1211,7 +1211,7 @@
             {
               "id": "sNLDhq1K",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1277,7 +1277,7 @@
             {
               "id": "S-ss40PV",
               "label": "Umbral Sergeant (Increased Shooting Range Buff)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1361,7 +1361,7 @@
             {
               "id": "c6J7PssVTj",
               "label": "Psy-Hacker (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1392,7 +1392,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 55,
+      "basePointCost": 50,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -1569,7 +1569,7 @@
             {
               "id": "MwZp_1SEvM",
               "label": "Trench Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1637,7 +1637,7 @@
             {
               "id": "S-ss40PV",
               "label": "Umbral Sergeant (Increased Shooting Range Buff)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1721,7 +1721,7 @@
             {
               "id": "c6J7PssVTj",
               "label": "Psy-Hacker (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1752,7 +1752,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 45,
+      "basePointCost": 40,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -1985,7 +1985,7 @@
             },
             {
               "id": "Dxn4MEIul4",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1998,11 +1998,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -2117,7 +2117,7 @@
             {
               "id": "F0VCK",
               "label": "Great Hound (Jagged Claws (A3, Shred), Strider, Tough(3))",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2203,6 +2203,27 @@
               "modelsGained": 0
             },
             {
+              "id": "Y0YNO6Aj",
+              "label": "Shadow Commissar (Enhanced Shadowborn Buff)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Shadow Commissar",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Shadowborn Buff"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "-TA_WHoh",
               "label": "Void Stalker (Thrust in Melee Buff)",
               "cost": 35,
@@ -2243,27 +2264,6 @@
                 }
               ],
               "modelsGained": 0
-            },
-            {
-              "id": "Y0YNO6Aj",
-              "label": "Shadow Commissar (Enhanced Shadowborn Buff)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Shadow Commissar",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Shadowborn Buff"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
             }
           ]
         }
@@ -2277,7 +2277,7 @@
       "baseModelCount": 10,
       "minModels": 10,
       "maxModels": 10,
-      "basePointCost": 145,
+      "basePointCost": 130,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2462,6 +2462,31 @@
               "modelsGained": 0
             },
             {
+              "id": "5RYWlzEJKl",
+              "label": "Rocket Launcher (18\u0022, A1, AP(2), Deadly(3))",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Rocket Launcher",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 1,
+                  "armorPenetration": 2,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
+                      "numericValue": 3
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "2Csq9ClY8i",
               "label": "Phosphor Machinegun (24\u0022, A3, Demolish)",
               "cost": 15,
@@ -2510,31 +2535,6 @@
               "modelsGained": 0
             },
             {
-              "id": "5RYWlzEJKl",
-              "label": "Rocket Launcher (18\u0022, A1, AP(2), Deadly(3))",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Rocket Launcher",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 1,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 3
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "iTatXdWePy",
               "label": "Trench Machinegun (30\u0022, A3, AP(1))",
               "cost": 15,
@@ -2557,7 +2557,7 @@
         },
         {
           "id": "_hZbmsWh",
-          "label": "Upgrade up to two models with one",
+          "label": "Upgrade up to two models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2587,6 +2587,27 @@
               "modelsGained": 0
             },
             {
+              "id": "tSuL6qJuFW",
+              "label": "Smoke Drone (Enhanced Shadowborn Aura)",
+              "cost": 40,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Smoke Drone",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Shadowborn Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "fSuZJ31x",
               "label": "Field Medic (Regeneration Aura)",
               "cost": 45,
@@ -2606,27 +2627,6 @@
                 }
               ],
               "modelsGained": 0
-            },
-            {
-              "id": "tSuL6qJuFW",
-              "label": "Smoke Drone (Enhanced Shadowborn Aura)",
-              "cost": 60,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Smoke Drone",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Shadowborn Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
             }
           ]
         }
@@ -2640,7 +2640,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 85,
+      "basePointCost": 80,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -2827,7 +2827,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 95,
+      "basePointCost": 85,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -2884,7 +2884,7 @@
             {
               "id": "Z94Xh0rPme",
               "label": "Autogun (18\u0022, A2), Strike (A1)",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3167,7 +3167,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 100,
+      "basePointCost": 90,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3374,7 +3374,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 100,
+      "basePointCost": 95,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3510,7 +3510,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 140,
+      "basePointCost": 135,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3677,7 +3677,7 @@
             {
               "id": "kxRe9P1rOw",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3767,7 +3767,7 @@
             {
               "id": "EC8tutbZ",
               "label": "Smoke Drone (Enhanced Shadowborn Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3797,7 +3797,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 215,
+      "basePointCost": 200,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -3852,7 +3852,7 @@
             {
               "id": "fIVmuX4JW2",
               "label": "Burst Autogun (18\u0022, A4), Strike (A1)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4052,7 +4052,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 135,
+      "basePointCost": 130,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4125,7 +4125,7 @@
             {
               "id": "5vmtmV6Fwp",
               "label": "Autogun (18\u0022, A2), Strike (A1)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4300,7 +4300,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 70,
+      "basePointCost": 65,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4461,7 +4461,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 120,
+      "basePointCost": 105,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -4649,7 +4649,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 180,
+      "basePointCost": 170,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -4731,7 +4731,7 @@
             {
               "id": "lFoDbziiGW",
               "label": "Venom Spitters (18\u0022, A3, Bane), Strike (A1)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4905,7 +4905,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 140,
+      "basePointCost": 130,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -5065,7 +5065,7 @@
             {
               "id": "iGcdR_Hp",
               "label": "Smoke Drone (Enhanced Shadowborn)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5095,7 +5095,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 160,
+      "basePointCost": 150,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5177,7 +5177,7 @@
             {
               "id": "S-7Tr",
               "label": "Venom Spitters (18\u0022, A6, Bane), Strike (A2)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5351,7 +5351,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 140,
+      "basePointCost": 135,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -5517,6 +5517,31 @@
               "modelsGained": 0
             },
             {
+              "id": "9d-HWdQJ",
+              "label": "Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Fusion Rifle",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 4,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
+                      "numericValue": 3
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "teALnzMS",
               "label": "Taser Cannon (30\u0022, A6, Rending)",
               "cost": 25,
@@ -5532,31 +5557,6 @@
                     {
                       "kind": "core",
                       "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "9d-HWdQJ",
-              "label": "Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
-              "cost": 30,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Fusion Rifle",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 4,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 3
                     }
                   ]
                 }
@@ -5609,7 +5609,7 @@
             {
               "id": "iGcdR_Hp",
               "label": "Smoke Drone (Enhanced Shadowborn)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5639,7 +5639,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 365,
+      "basePointCost": 350,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5738,38 +5738,9 @@
               "modelsGained": 0
             },
             {
-              "id": "IzE6yHmwIg",
-              "label": "Heavy Fusion Cannon (24\u0022, A2, AP(4), Deadly(6), Anti-Regen)",
-              "cost": 25,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Fusion Cannon",
-                  "quantity": 1,
-                  "rangeInches": 24,
-                  "attacks": 2,
-                  "armorPenetration": 4,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 6
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Anti-Regen"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "wKrKgyZRTV",
               "label": "Heavy Flamer Cannon (18\u0022, A2, AP(2), Blast(6), Reliable)",
-              "cost": 30,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5787,6 +5758,35 @@
                     {
                       "kind": "core",
                       "name": "Reliable"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "IzE6yHmwIg",
+              "label": "Heavy Fusion Cannon (24\u0022, A2, AP(4), Deadly(6), Ignores Regeneration)",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Fusion Cannon",
+                  "quantity": 1,
+                  "rangeInches": 24,
+                  "attacks": 2,
+                  "armorPenetration": 4,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
+                      "numericValue": 6
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -5922,7 +5922,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 340,
+      "basePointCost": 325,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6011,6 +6011,25 @@
               "modelsGained": 0
             },
             {
+              "id": "SPl85Yfghk",
+              "label": "Burst Autogun (18\u0022, A16)",
+              "cost": 50,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Burst Autogun",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 16,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "jLzM1wANtF",
               "label": "Heavy Stalker Mace (A3, AP(4), Deadly(3))",
               "cost": 55,
@@ -6029,25 +6048,6 @@
                       "numericValue": 3
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "SPl85Yfghk",
-              "label": "Burst Autogun (18\u0022, A16)",
-              "cost": 60,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Burst Autogun",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 16,
-                  "armorPenetration": 0,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -6099,7 +6099,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 425,
+      "basePointCost": 405,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6194,7 +6194,7 @@
             {
               "id": "KoVSVEvaKz",
               "label": "Venom Spitters (18\u0022, A12, Bane)",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6835,7 +6835,7 @@
       "description": "Enemy units using Ambush must be set up over 12\u0022 away from this model\u0027s unit."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -6856,7 +6856,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -6918,7 +6918,20 @@
         {
           "hookID": "Shooting_OnRangeCheck",
           "condition": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           },
           "effect": {
             "kind": "rangeModifier",
@@ -6934,7 +6947,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When a unit where most models have this rule is targeted by an enemy unit for shooting/charging, that enemy unit gets -4\u0022/-2\u0022 range to a min. of 6\u0022."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, when they are targeted by an enemy unit for shooting/charging, the enemy unit gets -4\u0022/-2\u0022 range to a min. of 6\u0022."
     },
     {
       "name": "Assault",
@@ -6969,7 +6982,17 @@
               "ruleName": "Shadowborn"
             },
             "right": {
-              "kind": "mostModelsHaveThisRule"
+              "kind": "and",
+              "left": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              },
+              "right": {
+                "kind": "mostModelsHaveThisRule"
+              }
             }
           },
           "effect": {
@@ -6986,7 +7009,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Shadowborn, enemy units shooting/charging it get -8\u0022/-4\u0022 range to a min. of 6\u0022 from Shadowborn (instead of only -4\u0022/-2\u0022)."
+      "description": "If most models in this unit have Shadowborn, enemy units shooting/charging it always get -4\u0022/-2\u0022 range when targeting it from Shadowborn (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Shadowborn Aura",

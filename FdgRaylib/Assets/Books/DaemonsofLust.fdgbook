@@ -1,7 +1,7 @@
 {
   "name": "Daemons of Lust",
   "faction": "Daemons of Lust",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -84,7 +84,7 @@
             {
               "id": "_-NAzkErnK",
               "label": "Daemon Loremaster Staff (A12, Spell Amplifier)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -107,7 +107,7 @@
             },
             {
               "id": "d5mgkCUjby",
-              "label": "Heavy Fist-Crossbow (9\u0022, A9, Anti-Cover, Assault, Surge), Heavy Daemon Hammer (A1, AP(2), Blast(6))",
+              "label": "Heavy Fist-Crossbow (9\u0022, A9, Ignores Cover, Assault, Surge), Heavy Daemon Hammer (A1, AP(2), Blast(6))",
               "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [
@@ -120,7 +120,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -153,8 +153,8 @@
             },
             {
               "id": "OrVu7u87qg",
-              "label": "Heavy Arm-Crossbow (18\u0022, A18, Anti-Cover, Surge)",
-              "cost": 135,
+              "label": "Heavy Arm-Crossbow (18\u0022, A18, Ignores Cover, Surge)",
+              "cost": 120,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -166,7 +166,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -196,7 +196,7 @@
             {
               "id": "dkMz1",
               "label": "Perfect Sword (A6, Obliterate)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -219,7 +219,7 @@
             },
             {
               "id": "bw6hhmX",
-              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -237,7 +237,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -336,7 +336,7 @@
           "options": [
             {
               "id": "YO83TXd9yD",
-              "label": "Storm of Lust (15\u0022, A6, Limited, Anti-Cover, Assault, Surge)",
+              "label": "Storm of Lust (15\u0022, A6, Ignores Cover, Limited, Assault, Surge)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -349,11 +349,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Limited"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Limited"
                     },
                     {
                       "kind": "core",
@@ -467,7 +467,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 345,
+      "basePointCost": 350,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -557,7 +557,7 @@
             },
             {
               "id": "Z_v363sEoY",
-              "label": "Heavy Fist-Crossbow (9\u0022, A6, Anti-Cover, Assault, Surge), Heavy Perfect Sword (A4, Obliterate)",
+              "label": "Heavy Fist-Crossbow (9\u0022, A6, Ignores Cover, Assault, Surge), Heavy Perfect Sword (A4, Obliterate)",
               "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
@@ -570,7 +570,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -602,8 +602,8 @@
             },
             {
               "id": "xA6sW0vHps",
-              "label": "Heavy Arm-Crossbow (18\u0022, A12, Anti-Cover, Surge)",
-              "cost": 70,
+              "label": "Heavy Arm-Crossbow (18\u0022, A12, Ignores Cover, Surge)",
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -615,7 +615,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -689,7 +689,7 @@
             {
               "id": "7wZlO34",
               "label": "Heavy Ritual Blade (A4, AP(1), Surge)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -712,8 +712,8 @@
             },
             {
               "id": "8GwxTfo",
-              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Anti-Regen)",
-              "cost": 25,
+              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -730,7 +730,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -808,7 +808,7 @@
             {
               "id": "_QtjNRAm",
               "label": "Curse of Lust (Quick Shot Mark)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -850,7 +850,7 @@
             {
               "id": "rVgkIlJi",
               "label": "Gift of Lust (Counter in Melee)",
-              "cost": 40,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -871,7 +871,7 @@
             {
               "id": "Vua-dUMO",
               "label": "Lore of Lust (Caster(4))",
-              "cost": 60,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -993,7 +993,7 @@
             },
             {
               "id": "IDnRPc6o-9",
-              "label": "Heavy Fist-Crossbow (9\u0022, A3, Anti-Cover, Assault, Surge), Daemon Hammer (A1, AP(1), Blast(3))",
+              "label": "Heavy Fist-Crossbow (9\u0022, A3, Ignores Cover, Assault, Surge), Daemon Hammer (A1, AP(1), Blast(3))",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1006,7 +1006,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1039,7 +1039,7 @@
             },
             {
               "id": "QKj1ZHCmu0",
-              "label": "Heavy Arm-Crossbow (18\u0022, A6, Anti-Cover, Surge)",
+              "label": "Heavy Arm-Crossbow (18\u0022, A6, Ignores Cover, Surge)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1052,7 +1052,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1536,7 +1536,7 @@
             },
             {
               "id": "29-twhyBe_",
-              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1554,7 +1554,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -1646,7 +1646,7 @@
             },
             {
               "id": "ip5xVPo8pn",
-              "label": "Fist-Crossbow (9\u0022, A1, Anti-Cover, Assault, Surge), Daemon Hammer (A1, AP(1), Blast(3))",
+              "label": "Fist-Crossbow (9\u0022, A1, Ignores Cover, Assault, Surge), Daemon Hammer (A1, AP(1), Blast(3))",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1659,7 +1659,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1692,8 +1692,8 @@
             },
             {
               "id": "Cohf9AfxHJ",
-              "label": "Heavy Arm-Crossbow (18\u0022, A3, Anti-Cover, Surge), Strike (A1)",
-              "cost": 15,
+              "label": "Heavy Arm-Crossbow (18\u0022, A3, Ignores Cover, Surge), Strike (A1)",
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1705,7 +1705,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2162,7 +2162,7 @@
             {
               "id": "tshmg",
               "label": "Icon of Lust (Unstoppable when Shooting Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2362,7 +2362,7 @@
             },
             {
               "id": "Ls4XG9FNs8",
-              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2380,7 +2380,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2448,7 +2448,7 @@
           "options": [
             {
               "id": "e1PPX_h5",
-              "label": "Fist-Crossbow (9\u0022, A1, Anti-Cover, Assault, Surge), Daemon Hammer (A1, AP(1), Blast(3))",
+              "label": "Fist-Crossbow (9\u0022, A1, Ignores Cover, Assault, Surge), Daemon Hammer (A1, AP(1), Blast(3))",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2461,7 +2461,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2494,7 +2494,7 @@
             },
             {
               "id": "megCkpTN",
-              "label": "Heavy Arm-Crossbow (18\u0022, A3, Anti-Cover, Surge), Strike (A1)",
+              "label": "Heavy Arm-Crossbow (18\u0022, A3, Ignores Cover, Surge), Strike (A1)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2507,7 +2507,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2670,7 +2670,7 @@
             {
               "id": "YXyMB",
               "label": "Icon of Lust (Unstoppable when Shooting Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2801,7 +2801,7 @@
           "options": [
             {
               "id": "ROW06azf65",
-              "label": "Song of Banishment (Storm of Lust (15\u0022, A3, Limited, Anti-Cover, Assault, Surge))",
+              "label": "Song of Banishment (Storm of Lust (15\u0022, A3, Ignores Cover, Limited, Assault, Surge))",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2814,11 +2814,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Limited"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Limited"
                     },
                     {
                       "kind": "core",
@@ -2847,11 +2847,11 @@
                       "specialRules": [
                         {
                           "kind": "core",
-                          "name": "Limited"
+                          "name": "Ignores Cover"
                         },
                         {
                           "kind": "core",
-                          "name": "Anti-Cover"
+                          "name": "Limited"
                         },
                         {
                           "kind": "core",
@@ -2968,7 +2968,7 @@
       "sections": [
         {
           "id": "KSZLB29",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3036,6 +3036,31 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "xIpSgizCEX",
+              "label": "Hand Weapon (A1, Parry(1))",
+              "cost": 0,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Hand Weapon",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 1,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Parry",
+                      "numericValue": 1
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "gunHtQKh3Y",
               "label": "Halberd (A1, Rending)",
               "cost": 5,
@@ -3060,34 +3085,9 @@
               "modelsGained": 0
             },
             {
-              "id": "xIpSgizCEX",
-              "label": "Hand Weapon (A1, Parry(1))",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Hand Weapon",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 1,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Parry",
-                      "numericValue": 1
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "89ygFs5",
               "label": "Spear (A1, Counter, Brace(1))",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3307,7 +3307,7 @@
             {
               "id": "RaLIdYj",
               "label": "Dual Armblades (A2)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3376,7 +3376,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -3423,7 +3423,7 @@
           "options": [
             {
               "id": "b5RTTnK4Gz",
-              "label": "Fist-Crossbow (9\u0022, A2, Anti-Cover, Surge)",
+              "label": "Fist-Crossbow (9\u0022, A2, Ignores Cover, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3436,7 +3436,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3461,7 +3461,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 95,
+      "basePointCost": 90,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3478,7 +3478,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -3505,7 +3505,7 @@
       "sections": [
         {
           "id": "KSZLB29",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3574,8 +3574,8 @@
           "options": [
             {
               "id": "fyWnyRxcil",
-              "label": "Fist-Crossbow (9\u0022, A2, Anti-Cover, Surge)",
-              "cost": 5,
+              "label": "Fist-Crossbow (9\u0022, A2, Ignores Cover, Surge)",
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3587,7 +3587,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3695,7 +3695,7 @@
       "sections": [
         {
           "id": "KSZLB29",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3935,7 +3935,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 160,
+      "basePointCost": 165,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -3993,7 +3993,7 @@
             {
               "id": "VDM8Tsfs91",
               "label": "Soul Claws (A3, AP(2))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4312,7 +4312,7 @@
             {
               "id": "O6GXgx8Uu3",
               "label": "Great Crossbow (18\u0022, A1, AP(3), Deadly(6), Unstoppable)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4340,8 +4340,8 @@
             },
             {
               "id": "cEHjWntTqb",
-              "label": "Arm-Crossbow Crew (18\u0022, A6, Anti-Cover, Surge)",
-              "cost": 15,
+              "label": "Arm-Crossbow Crew (18\u0022, A6, Ignores Cover, Surge)",
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4353,7 +4353,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4381,7 +4381,7 @@
             {
               "id": "wavabZCm",
               "label": "Curse of Lust (Quick Shot Mark)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4428,7 +4428,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -4481,8 +4481,8 @@
           "options": [
             {
               "id": "J0KTd170Jt",
-              "label": "Focused Reflection (18\u0022, A4, AP(1), Anti-Cover, Surge, Unstoppable)",
-              "cost": 20,
+              "label": "Focused Reflection (18\u0022, A4, AP(1), Ignores Cover, Surge, Unstoppable)",
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4494,7 +4494,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4526,7 +4526,7 @@
             {
               "id": "AXhBnOhDQM",
               "label": "Curse of Lust (Quick Shot Mark)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4577,7 +4577,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 500,
+      "basePointCost": 505,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4640,7 +4640,7 @@
             {
               "id": "3tmbFSw",
               "label": "Soul Sword (A6, AP(2))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4659,7 +4659,7 @@
             {
               "id": "5t1PC",
               "label": "2x Ritual Blade (A6, AP(1), Surge)",
-              "cost": 80,
+              "cost": 75,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4696,8 +4696,8 @@
           "options": [
             {
               "id": "fuYyU1QdR1",
-              "label": "Ritual Cannon (15\u0022, A9, Anti-Cover, Assault, Surge)",
-              "cost": 95,
+              "label": "Ritual Cannon (15\u0022, A9, Ignores Cover, Assault, Surge)",
+              "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4709,7 +4709,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4729,7 +4729,7 @@
             {
               "id": "BIgs9KA",
               "label": "Soul Cannon (15\u0022, A3, AP(2), Blast(3), Assault)",
-              "cost": 105,
+              "cost": 100,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4758,7 +4758,7 @@
             {
               "id": "_Dd_cb7c8y",
               "label": "Heavy Soul Cannon (15\u0022, A3, AP(2), Deadly(3), Assault)",
-              "cost": 115,
+              "cost": 110,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4799,7 +4799,7 @@
             {
               "id": "xDWEMYAv",
               "label": "Curse of Lust (Quick Shot Mark)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5242,7 +5242,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Units may only be moved once per round in this way."
+      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Each unit may only be moved once per round in this way."
     },
     {
       "name": "Quick Shot",
@@ -5301,7 +5301,7 @@
       "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which friendly units gets Quick Shot against once (next time the effect would apply)."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -5322,7 +5322,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -5369,7 +5369,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -5380,7 +5380,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",

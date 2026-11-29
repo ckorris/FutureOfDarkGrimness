@@ -1,7 +1,7 @@
 {
   "name": "Daemons of War",
   "faction": "Daemons of War",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -154,7 +154,7 @@
             {
               "id": "KIplr4iIeL",
               "label": "Heavy Long Whip (18\u0022, A18, Rending)",
-              "cost": 150,
+              "cost": 135,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -215,7 +215,7 @@
             },
             {
               "id": "fUmEf",
-              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -233,7 +233,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -591,7 +591,7 @@
             {
               "id": "fiYGxMz4EM",
               "label": "Heavy Long Whip (18\u0022, A12, Rending)",
-              "cost": 75,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -696,7 +696,7 @@
             },
             {
               "id": "HH8lcjE",
-              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -714,7 +714,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -997,6 +997,30 @@
               "modelsGained": 0
             },
             {
+              "id": "0QBXHNi8OZ",
+              "label": "Heavy Long Whip (18\u0022, A6, Rending)",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Long Whip",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 6,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "sPJIQwIH_k",
               "label": "Heavy War Whip (9\u0022, A3, Rending, Assault), Daemon Hammer (A1, AP(1), Blast(3))",
               "cost": 30,
@@ -1030,30 +1054,6 @@
                       "kind": "coreNumeric",
                       "name": "Blast",
                       "numericValue": 3
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "0QBXHNi8OZ",
-              "label": "Heavy Long Whip (18\u0022, A6, Rending)",
-              "cost": 30,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Long Whip",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 6,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
                     }
                   ]
                 }
@@ -1532,7 +1532,7 @@
             },
             {
               "id": "tA0Fp7oytx",
-              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1550,7 +1550,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2229,7 +2229,7 @@
             },
             {
               "id": "3VSWNBzvss",
-              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2247,7 +2247,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2382,7 +2382,7 @@
             {
               "id": "kkrmWzwL",
               "label": "Heavy Long Whip (18\u0022, A3, Rending), Strike (A1)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2972,7 +2972,7 @@
       "sections": [
         {
           "id": "PCrKoJL",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3256,7 +3256,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 95,
+      "basePointCost": 90,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3350,7 +3350,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 105,
+      "basePointCost": 100,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3390,7 +3390,7 @@
       "sections": [
         {
           "id": "PCrKoJL",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3736,7 +3736,7 @@
       "sections": [
         {
           "id": "PCrKoJL",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4162,7 +4162,7 @@
             {
               "id": "pZ46ycnLFd",
               "label": "Horn-Shot Cannon (18\u0022, A2, AP(2), Deadly(3), Unstoppable)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4711,9 +4711,7 @@
         {
           "hookID": "Shooting_OnSaveRollComplete",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "addExtraWound",
@@ -4728,7 +4726,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this model shoots/charges enemies over 9\u0022/6\u0022 away, unmodified results of 1 to block hits from weapons deal 1 extra wound."
+      "description": "When this model shoots/charges the closest valid target, unmodified results of 1 to block hits from weapons deal 1 extra wound."
     },
     {
       "name": "Piercing Fighter Aura",
@@ -5019,7 +5017,7 @@
       "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed, it becomes Fatigued."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -5100,9 +5098,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               },
               "right": {
@@ -5123,7 +5119,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If this model has Warbound, enemies always take wounds on unmodified results of 1 to block from Warbound (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+      "description": "If this model has Warbound, enemies always take wounds on unmodified results of 1 to block from Warbound (instead of only when shooting/charging the closest valid target)."
     },
     {
       "name": "Enhanced Warbound Aura",

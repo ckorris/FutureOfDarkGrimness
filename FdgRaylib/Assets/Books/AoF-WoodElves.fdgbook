@@ -1,7 +1,7 @@
 {
   "name": "Wood Elves",
   "faction": "Wood Elves",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -16,7 +16,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 270,
+      "basePointCost": 255,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -92,7 +92,7 @@
             {
               "id": "ennOeZJJUN",
               "label": "Spell Weaver Staff (A4, Spell Amplifier)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -181,7 +181,7 @@
             },
             {
               "id": "BVxKvqIz00",
-              "label": "Master Great Scythe (A2, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Great Scythe (A2, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -199,7 +199,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -401,6 +401,27 @@
               "modelsGained": 0
             },
             {
+              "id": "F70DA3oh",
+              "label": "Heartwood Defender (Enhanced Wild Veil)",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Heartwood Defender",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Wild Veil"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "shOvP1l8",
               "label": "Spell Weaver (Caster(2))",
               "cost": 35,
@@ -423,30 +444,9 @@
               "modelsGained": 0
             },
             {
-              "id": "F70DA3oh",
-              "label": "Heartwood Defender (Enhanced Wild Veil)",
-              "cost": 35,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Heartwood Defender",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Wild Veil"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "yPE7Zigt",
               "label": "Master Spell Weaver (Caster(3))",
-              "cost": 60,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -477,7 +477,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 75,
+      "basePointCost": 70,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -691,7 +691,7 @@
             },
             {
               "id": "BZ1OENtB",
-              "label": "Throwing Darts (9\u0022, A1, Anti-Cover, Assault, Surge), Hand Weapon (A3, Parry(3))",
+              "label": "Throwing Darts (9\u0022, A1, Ignores Cover, Assault, Surge), Hand Weapon (A3, Parry(3))",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -704,7 +704,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -738,7 +738,7 @@
             {
               "id": "OwUpqMa9",
               "label": "Spell Weaver Staff (A2, Spell Amplifier)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -928,7 +928,7 @@
             {
               "id": "pYzYC_cv",
               "label": "Hunting Harpoons (9\u0022, A1, AP(2), Deadly(3), Assault)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1092,7 +1092,7 @@
             {
               "id": "BxGiHN7",
               "label": "Great Stag (Fast, Impact(3), Tough(3))",
-              "cost": 95,
+              "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1123,7 +1123,7 @@
             {
               "id": "jTLA0Kq",
               "label": "Giant Owl (Sharp Claws (A3, Rending), Fast, Flying, Tough(3))",
-              "cost": 150,
+              "cost": 145,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1182,7 +1182,7 @@
             {
               "id": "q5e1V",
               "label": "Forest Dragon (Ancient Breath (9\u0022, A1, Blast(3), Assault, Shred), Stomp (A4, AP(1)), Toxin Claws (A8, Bane), Armor(3), Fear(2), Flying, Tough(12))",
-              "cost": 410,
+              "cost": 395,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1404,7 +1404,7 @@
             {
               "id": "fGgp-sBj9J",
               "label": "Wild Hunter (Unpredictable Shooter Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1425,7 +1425,7 @@
             {
               "id": "b9F6tx90",
               "label": "Master Spell Weaver (Caster(3))",
-              "cost": 60,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1456,7 +1456,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 60,
+      "basePointCost": 55,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -1585,7 +1585,7 @@
             },
             {
               "id": "RLK2UxKhy0",
-              "label": "Master Great Scythe (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Great Scythe (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1603,7 +1603,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -1688,33 +1688,9 @@
               "modelsGained": 0
             },
             {
-              "id": "GAICfMRU82",
-              "label": "Spell Weaver Staff (A2, Spell Amplifier)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Spell Weaver Staff",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 2,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Spell Amplifier"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "YFSf2TNjEX",
               "label": "Rapid Spite Shortbow (18\u0022, A3, Rending), Strike (A1)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1737,6 +1713,30 @@
                   "attacks": 1,
                   "armorPenetration": 0,
                   "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "GAICfMRU82",
+              "label": "Spell Weaver Staff (A2, Spell Amplifier)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Spell Weaver Staff",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 2,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Spell Amplifier"
+                    }
+                  ]
                 }
               ],
               "rulesGained": [],
@@ -1965,7 +1965,7 @@
             {
               "id": "UyTYCty2bV",
               "label": "Great Bug (Sharp Horn (A3, Shred), Flying, Tough(3))",
-              "cost": 70,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2072,6 +2072,27 @@
               "modelsGained": 0
             },
             {
+              "id": "vJluyyHV",
+              "label": "Heartwood Defender (Enhanced Wild Veil Aura)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Heartwood Defender",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Wild Veil Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "2p3khixr",
               "label": "Spell Weaver (Caster(2))",
               "cost": 35,
@@ -2096,7 +2117,7 @@
             {
               "id": "hpLLaA5k",
               "label": "Wild Hunter (Unpredictable Shooter Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2115,30 +2136,9 @@
               "modelsGained": 0
             },
             {
-              "id": "vJluyyHV",
-              "label": "Heartwood Defender (Enhanced Wild Veil Aura)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Heartwood Defender",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Wild Veil Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "oy-Gqc0vxs",
               "label": "Master Spell Weaver (Caster(3))",
-              "cost": 60,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2169,7 +2169,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 50,
+      "basePointCost": 45,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2268,7 +2268,7 @@
             },
             {
               "id": "Wagyweo1dm",
-              "label": "Master Branch Spike (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Branch Spike (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2286,31 +2286,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "37-0BQOmRV",
-              "label": "Master Branch Claws (A3, AP(2), Surge)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Master Branch Claws",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 3,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Surge"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2332,6 +2308,30 @@
                   "attacks": 3,
                   "armorPenetration": 4,
                   "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "37-0BQOmRV",
+              "label": "Master Branch Claws (A3, AP(2), Surge)",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Master Branch Claws",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 3,
+                  "armorPenetration": 2,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Surge"
+                    }
+                  ]
                 }
               ],
               "rulesGained": [],
@@ -2393,7 +2393,7 @@
             {
               "id": "QYTUGgN4jX",
               "label": "Forest Wraith Staff (A2, Spell Amplifier)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2573,6 +2573,27 @@
               "modelsGained": 0
             },
             {
+              "id": "B7tKZjCg",
+              "label": "Heartwood Defender (Enhanced Wild Veil Aura)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Heartwood Defender",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Wild Veil Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "sp1Z35uW",
               "label": "Forest Wraith (Caster(2))",
               "cost": 35,
@@ -2597,7 +2618,7 @@
             {
               "id": "jH-8i3JT",
               "label": "Wild Weaver (Unpredictable Shooter Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2616,30 +2637,9 @@
               "modelsGained": 0
             },
             {
-              "id": "B7tKZjCg",
-              "label": "Heartwood Defender (Enhanced Wild Veil Aura)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Heartwood Defender",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Wild Veil Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "Oq8li06l",
               "label": "Master Forest Wraith (Caster(3))",
-              "cost": 60,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2670,7 +2670,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 55,
+      "basePointCost": 50,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3276,7 +3276,7 @@
             {
               "id": "h5dYO",
               "label": "Great Stag (Armor(4), Fast, Impact(3), Tough(3))",
-              "cost": 85,
+              "cost": 80,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3312,7 +3312,7 @@
             {
               "id": "C-wV8",
               "label": "Giant Owl (Sharp Claws (A3, Rending), Armor(4), Fast, Flying, Tough(3))",
-              "cost": 125,
+              "cost": 120,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3376,7 +3376,7 @@
             {
               "id": "XtHHZ",
               "label": "Giant Beetle (Giant Horn (A3, AP(2), Deadly(3), Thrust), Stomp (A4, AP(1)), Armor(3), Fear(2), Tough(12))",
-              "cost": 335,
+              "cost": 320,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3558,6 +3558,27 @@
               "modelsGained": 0
             },
             {
+              "id": "9SKh3hwq",
+              "label": "Heartwood Defender (Enhanced Wild Veil Aura)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Heartwood Defender",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Wild Veil Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "s1WbIQ9H",
               "label": "Spell Weaver (Caster(2))",
               "cost": 35,
@@ -3580,30 +3601,9 @@
               "modelsGained": 0
             },
             {
-              "id": "9SKh3hwq",
-              "label": "Heartwood Defender (Enhanced Wild Veil Aura)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Heartwood Defender",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Wild Veil Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "nzIsHS7d",
               "label": "Master Spell Weaver (Caster(3))",
-              "cost": 60,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3634,7 +3634,7 @@
       "baseModelCount": 10,
       "minModels": 10,
       "maxModels": 10,
-      "basePointCost": 155,
+      "basePointCost": 140,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3671,7 +3671,7 @@
       "sections": [
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3803,7 +3803,7 @@
       "baseModelCount": 10,
       "minModels": 10,
       "maxModels": 10,
-      "basePointCost": 165,
+      "basePointCost": 150,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3987,7 +3987,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 90,
+      "basePointCost": 80,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -4027,7 +4027,7 @@
       "sections": [
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4116,7 +4116,7 @@
             {
               "id": "iWkU-B3",
               "label": "Spite Shortbow (18\u0022, A1, Rending), Claws (A1)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4280,7 +4280,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 110,
+      "basePointCost": 105,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -4320,7 +4320,7 @@
       "sections": [
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4494,7 +4494,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 140,
+      "basePointCost": 135,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -4533,7 +4533,7 @@
       "sections": [
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4602,7 +4602,7 @@
           "options": [
             {
               "id": "c4qpf5inz4",
-              "label": "Throwing Darts (9\u0022, A1, Anti-Cover, Assault, Surge), Strike (A1)",
+              "label": "Throwing Darts (9\u0022, A1, Ignores Cover, Assault, Surge), Strike (A1)",
               "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4615,7 +4615,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4685,7 +4685,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 190,
+      "basePointCost": 175,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -4867,7 +4867,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 190,
+      "basePointCost": 180,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -4997,7 +4997,7 @@
             {
               "id": "jfM_XkWLSy",
               "label": "Rapid Hunting Bow (18\u0022, A3, AP(1), Smash), Strike (A1)",
-              "cost": 70,
+              "cost": 60,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5038,7 +5038,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 110,
+      "basePointCost": 105,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -5211,7 +5211,7 @@
         },
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5276,7 +5276,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 125,
+      "basePointCost": 115,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -5360,7 +5360,7 @@
             {
               "id": "c-3ZtW6erv",
               "label": "Magic Bow (18\u0022, A1, Rending)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5384,7 +5384,7 @@
             {
               "id": "2YROBvd3WP",
               "label": "Hunting Bow (18\u0022, A1, AP(1), Smash)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5417,7 +5417,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 180,
+      "basePointCost": 175,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -5586,7 +5586,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 110,
+      "basePointCost": 105,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5723,7 +5723,7 @@
             {
               "id": "lAPMzCYaIu",
               "label": "Hunting Bow (18\u0022, A1, AP(1), Smash), Strike (A1)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5827,7 +5827,7 @@
         },
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5892,7 +5892,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 135,
+      "basePointCost": 130,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6016,7 +6016,7 @@
         },
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -6081,7 +6081,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 155,
+      "basePointCost": 145,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6130,7 +6130,7 @@
       "sections": [
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -6309,7 +6309,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 185,
+      "basePointCost": 175,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -6367,7 +6367,7 @@
       "sections": [
         {
           "id": "n_dfpbj",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -6528,7 +6528,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 115,
+      "basePointCost": 100,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -6648,7 +6648,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 225,
+      "basePointCost": 215,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6739,7 +6739,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 290,
+      "basePointCost": 280,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6843,7 +6843,7 @@
             {
               "id": "SFpVM",
               "label": "Rapid Shortbow (18\u0022, A4), Strike (A1)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6879,7 +6879,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 165,
+      "basePointCost": 160,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -7012,7 +7012,7 @@
             {
               "id": "qDuKYjnFW6",
               "label": "Hunting Lure (Quick Shot Mark)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -7063,7 +7063,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 295,
+      "basePointCost": 280,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -7162,6 +7162,55 @@
               "modelsGained": 0
             },
             {
+              "id": "X-6nrrdY20",
+              "label": "Heavy Ballista (18\u0022, A2, AP(4), Deadly(6))",
+              "cost": 35,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Ballista",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 4,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
+                      "numericValue": 6
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "xvA_wP693y",
+              "label": "Hunting Bow Crew (18\u0022, A12, AP(1), Smash)",
+              "cost": 35,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Hunting Bow Crew",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 12,
+                  "armorPenetration": 1,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Smash"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "7oKO-gW5HB",
               "label": "Javelin Crew (12\u0022, A3, Assault), Giant Horn (A3, AP(2), Deadly(3), Thrust)",
               "cost": 40,
@@ -7202,55 +7251,6 @@
               "rulesGained": [],
               "itemsGained": [],
               "modelsGained": 0
-            },
-            {
-              "id": "X-6nrrdY20",
-              "label": "Heavy Ballista (18\u0022, A2, AP(4), Deadly(6))",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Ballista",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 4,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 6
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "xvA_wP693y",
-              "label": "Hunting Bow Crew (18\u0022, A12, AP(1), Smash)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Hunting Bow Crew",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 12,
-                  "armorPenetration": 1,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Smash"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
             }
           ]
         },
@@ -7267,7 +7267,7 @@
             {
               "id": "Mi2A4K3Z0B",
               "label": "Hunting Lure (Quick Shot Mark)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -7310,7 +7310,7 @@
             {
               "id": "ylEJK02i_L",
               "label": "Beetle Nest (Spawn(Beetle Swarms [3]))",
-              "cost": 115,
+              "cost": 100,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -7341,7 +7341,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 330,
+      "basePointCost": 315,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -7568,7 +7568,7 @@
             {
               "id": "H5rlBoV",
               "label": "Master Treeman Ancient (Caster(3))",
-              "cost": 60,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -7632,7 +7632,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 565,
+      "basePointCost": 540,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -7697,7 +7697,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 535,
+      "basePointCost": 510,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -7814,7 +7814,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 935,
+      "basePointCost": 895,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -7978,7 +7978,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 65,
+      "basePointCost": 60,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -8055,7 +8055,7 @@
             {
               "id": "2TIj0-CMIl",
               "label": "Spell Weaver (Caster(2))",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -8293,7 +8293,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -8580,7 +8580,7 @@
       "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which friendly units gets Quick Shot against once (next time the effect would apply)."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -8601,7 +8601,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -8675,7 +8675,20 @@
         {
           "hookID": "Shooting_OnRangeCheck",
           "condition": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           },
           "effect": {
             "kind": "rangeModifier",
@@ -8691,7 +8704,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When a unit where most models have this rule is targeted by an enemy unit for shooting/charging, that enemy unit gets -4\u0022/-2\u0022 range to a min. of 6\u0022."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, when they are targeted by an enemy unit for shooting/charging, the enemy unit gets -4\u0022/-2\u0022 range to a min. of 6\u0022."
     },
     {
       "name": "Grounded Protection",
@@ -8734,7 +8747,17 @@
               "ruleName": "Wild Veil"
             },
             "right": {
-              "kind": "mostModelsHaveThisRule"
+              "kind": "and",
+              "left": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              },
+              "right": {
+                "kind": "mostModelsHaveThisRule"
+              }
             }
           },
           "effect": {
@@ -8751,7 +8774,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Wild Veil, enemy units shooting/charging it get -8\u0022/-4\u0022 range to a min. of 6\u0022 from Wild Veil (instead of only -4\u0022/-2\u0022)."
+      "description": "If most models in this unit have Wild Veil, enemy units shooting/charging it always get -4\u0022/-2\u0022 range when targeting it from Wild Veil (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Wild Veil Aura",

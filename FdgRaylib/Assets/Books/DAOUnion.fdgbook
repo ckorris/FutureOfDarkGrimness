@@ -1,7 +1,7 @@
 {
   "name": "DAO Union",
   "faction": "DAO Union",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -16,7 +16,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 110,
+      "basePointCost": 115,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -112,7 +112,7 @@
             {
               "id": "eZgscqM-9Z",
               "label": "Dual Suit-Hypersonics (18\u0022, A4, Precise, Puncture)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -138,30 +138,6 @@
               "modelsGained": 0
             },
             {
-              "id": "erJzDsvGBJ",
-              "label": "Dual Suit-Shredders (18\u0022, A6, Rending)",
-              "cost": 25,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Dual Suit-Shredders",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 6,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "UiD1y8W5",
               "label": "Dual Suit-Helixes (30\u0022, A2, AP(1), Blast(3))",
               "cost": 25,
@@ -178,6 +154,30 @@
                       "kind": "coreNumeric",
                       "name": "Blast",
                       "numericValue": 3
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "erJzDsvGBJ",
+              "label": "Dual Suit-Shredders (18\u0022, A6, Rending)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Dual Suit-Shredders",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 6,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
                     }
                   ]
                 }
@@ -248,33 +248,9 @@
               "modelsGained": 0
             },
             {
-              "id": "KimDKW1gdM",
-              "label": "Heavy Suit-Shredder Cannon (30\u0022, A6, Rending)",
-              "cost": 40,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Suit-Shredder Cannon",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 6,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "G8CuXie0vy",
               "label": "Dual Suit-Plasmas (18\u0022, A6, AP(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -311,6 +287,30 @@
                     {
                       "kind": "core",
                       "name": "Unstoppable"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "KimDKW1gdM",
+              "label": "Heavy Suit-Shredder Cannon (30\u0022, A6, Rending)",
+              "cost": 55,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Suit-Shredder Cannon",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 6,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
                     }
                   ]
                 }
@@ -456,34 +456,6 @@
               "modelsGained": 0
             },
             {
-              "id": "j-YYpbXkjV",
-              "label": "Dual Assault Suit-Shredders (9\u0022, A3, Rending, Assault)",
-              "cost": 25,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Dual Assault Suit-Shredders",
-                  "quantity": 1,
-                  "rangeInches": 9,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Assault"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "OhfDL9EJn7",
               "label": "Dual Assault Suit-Helixes (15\u0022, A1, AP(1), Blast(3), Assault)",
               "cost": 25,
@@ -500,6 +472,34 @@
                       "kind": "coreNumeric",
                       "name": "Blast",
                       "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Assault"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "j-YYpbXkjV",
+              "label": "Dual Assault Suit-Shredders (9\u0022, A3, Rending, Assault)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Dual Assault Suit-Shredders",
+                  "quantity": 1,
+                  "rangeInches": 9,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
                     },
                     {
                       "kind": "core",
@@ -770,7 +770,7 @@
             {
               "id": "tE_rHW29",
               "label": "Big Game Hunter (Ranged Slayer Aura)",
-              "cost": 10,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -975,7 +975,7 @@
             {
               "id": "uWPAf9m8Rh",
               "label": "Burst Shotgun (12\u0022, A4, AP(1)), Hand Weapon (A1)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1098,34 +1098,6 @@
               "modelsGained": 0
             },
             {
-              "id": "J_wAG-y7S-",
-              "label": "Burst Shredder Pistol (9\u0022, A3, Rending, Assault)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Burst Shredder Pistol",
-                  "quantity": 1,
-                  "rangeInches": 9,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Assault"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "106fh0gLhp",
               "label": "Burst Fusion Pistol (6\u0022, A1, AP(4), Deadly(3), Assault)",
               "cost": 10,
@@ -1142,6 +1114,34 @@
                       "kind": "coreNumeric",
                       "name": "Deadly",
                       "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Assault"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "J_wAG-y7S-",
+              "label": "Burst Shredder Pistol (9\u0022, A3, Rending, Assault)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Burst Shredder Pistol",
+                  "quantity": 1,
+                  "rangeInches": 9,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
                     },
                     {
                       "kind": "core",
@@ -1198,7 +1198,7 @@
             },
             {
               "id": "2lw5LiJxo1",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1211,11 +1211,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1518,7 +1518,7 @@
             {
               "id": "5XLEwfdKww",
               "label": "Big Game Hunter (Ranged Slayer Aura)",
-              "cost": 10,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1591,7 +1591,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 70,
+      "basePointCost": 75,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -1721,9 +1721,28 @@
               "modelsGained": 0
             },
             {
+              "id": "b97OfDze",
+              "label": "Plasma Rifle (24\u0022, A2, AP(2))",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Plasma Rifle",
+                  "quantity": 1,
+                  "rangeInches": 24,
+                  "attacks": 2,
+                  "armorPenetration": 2,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "xl-1VFRr",
               "label": "Shredder Rifle (18\u0022, A3, Rending)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1738,25 +1757,6 @@
                       "name": "Rending"
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "b97OfDze",
-              "label": "Plasma Rifle (24\u0022, A2, AP(2))",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Plasma Rifle",
-                  "quantity": 1,
-                  "rangeInches": 24,
-                  "attacks": 2,
-                  "armorPenetration": 2,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -2040,7 +2040,7 @@
             {
               "id": "cJemohDN",
               "label": "Shield Drone (Stealth Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2079,11 +2079,11 @@
       },
       "weapons": [
         {
-          "name": "Long Rifle",
+          "name": "Carbine",
           "quantity": 5,
-          "rangeInches": 30,
-          "attacks": 1,
-          "armorPenetration": 1,
+          "rangeInches": 18,
+          "attacks": 2,
+          "armorPenetration": 0,
           "specialRules": []
         },
         {
@@ -2165,7 +2165,7 @@
             {
               "id": "OTdmXg9",
               "label": "Spotter Drone (Precision Spotter)",
-              "cost": 15,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2186,7 +2186,7 @@
             {
               "id": "oWBWdfp",
               "label": "Shield Drone (Stealth Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2208,11 +2208,11 @@
         },
         {
           "id": "AF-khuL",
-          "label": "Replace all Long Rifles",
+          "label": "Replace all Carbines",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Long Rifles"
+            "Carbines"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -2220,16 +2220,16 @@
           "options": [
             {
               "id": "XpXQnmE",
-              "label": "Carbine (18\u0022, A2)",
+              "label": "Long Rifle (30\u0022, A1, AP(1))",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Carbine",
+                  "name": "Long Rifle",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 0,
+                  "rangeInches": 30,
+                  "attacks": 1,
+                  "armorPenetration": 1,
                   "specialRules": []
                 }
               ],
@@ -2241,11 +2241,11 @@
         },
         {
           "id": "kAs5aui",
-          "label": "Replace one Long Rifle",
+          "label": "Replace one Carbine",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Long Rifle"
+            "Carbine"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -2254,7 +2254,7 @@
             {
               "id": "XIpBsIK",
               "label": "Flamer (12\u0022, A1, Blast(3), Reliable)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2331,30 +2331,6 @@
                   ]
                 }
               ],
-              "modelsGained": 0
-            },
-            {
-              "id": "nl-iQuF",
-              "label": "Shredder Rifle (18\u0022, A3, Rending)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Shredder Rifle",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
               "modelsGained": 0
             },
             {
@@ -2457,9 +2433,33 @@
               "modelsGained": 0
             },
             {
+              "id": "nl-iQuF",
+              "label": "Shredder Rifle (18\u0022, A3, Rending)",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Shredder Rifle",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "AOmT3",
               "label": "Support Turret (Homing Missiles (30\u0022, A3, Indirect))",
-              "cost": 25,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2505,11 +2505,11 @@
         },
         {
           "id": "I_Gv56hI",
-          "label": "Replace one Long Rifle and Strike",
+          "label": "Replace one Carbine and Strike",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Long Rifle",
+            "Carbine",
             "Strike"
           ],
           "maxApplications": 0,
@@ -2518,16 +2518,16 @@
           "options": [
             {
               "id": "nnn77rTIPF",
-              "label": "Sgt. Long Rifle (30\u0022, A1, AP(1)), Sgt. Hand Weapon (A1)",
+              "label": "Sgt. Carbine (18\u0022, A2), Sgt. Hand Weapon (A1)",
               "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Sgt. Long Rifle",
+                  "name": "Sgt. Carbine",
                   "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 1,
-                  "armorPenetration": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 0,
                   "specialRules": []
                 },
                 {
@@ -2547,11 +2547,11 @@
         },
         {
           "id": "awrYu7ZV-T",
-          "label": "Replace Sgt. Long Rifle",
+          "label": "Replace Sgt. Carbine",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Sgt. Long Rifle"
+            "Sgt. Carbine"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -2559,16 +2559,16 @@
           "options": [
             {
               "id": "1CqMBERaER",
-              "label": "Carbine (18\u0022, A2)",
+              "label": "Long Rifle (30\u0022, A1, AP(1))",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Carbine",
+                  "name": "Long Rifle",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 0,
+                  "rangeInches": 30,
+                  "attacks": 1,
+                  "armorPenetration": 1,
                   "specialRules": []
                 }
               ],
@@ -2682,7 +2682,7 @@
             {
               "id": "y9mTYev_s8",
               "label": "Helix Tandem-Rifle (30\u0022, A1, AP(1), Blast(3))",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2744,7 +2744,7 @@
             {
               "id": "1F5f2Bi",
               "label": "Spotting Laser (Precision Spotter)",
-              "cost": 15,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2841,27 +2841,6 @@
               "modelsGained": 0
             },
             {
-              "id": "d8rfMvZg",
-              "label": "Accelerator Drone (Increased Shooting Range Aura)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Accelerator Drone",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Increased Shooting Range Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "sM7gW3RY",
               "label": "Recon Drone (Ambush Beacon)",
               "cost": 15,
@@ -2885,7 +2864,7 @@
             {
               "id": "ccSAzGkc",
               "label": "Shield Drone (Stealth Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2897,6 +2876,27 @@
                     {
                       "kind": "core",
                       "name": "Stealth Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
+              "id": "d8rfMvZg",
+              "label": "Accelerator Drone (Increased Shooting Range Aura)",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Accelerator Drone",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Increased Shooting Range Aura"
                     }
                   ]
                 }
@@ -2915,7 +2915,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 115,
+      "basePointCost": 120,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2977,7 +2977,7 @@
             {
               "id": "FLmbkdfr",
               "label": "Gauss Tandem-Rifle (36\u0022, A1, AP(3), Deadly(3))",
-              "cost": 75,
+              "cost": 80,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3014,7 +3014,7 @@
             {
               "id": "E2exbebm",
               "label": "Spotting Laser (Precision Spotter)",
-              "cost": 15,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3044,7 +3044,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 150,
+      "basePointCost": 155,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.968504,
@@ -3150,7 +3150,7 @@
             {
               "id": "OTdmXg9",
               "label": "Spotter Drone (Precision Spotter)",
-              "cost": 15,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3206,7 +3206,7 @@
             {
               "id": "9023ncnzDo",
               "label": "Plasma Sword (A3, Rending), Combat Shield (Armor(2))",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3313,7 +3313,7 @@
             {
               "id": "LTajVp1iTl",
               "label": "Dual Suit-Shredders (18\u0022, A3, Rending)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3472,7 +3472,7 @@
             },
             {
               "id": "EvzE1F_KY-",
-              "label": "Assault Suit-Flamer (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Assault Suit-Flamer (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3485,11 +3485,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -3522,38 +3522,6 @@
                     {
                       "kind": "core",
                       "name": "Assault"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "c6VdwWT",
-              "label": "Assault Suit-Hypersonics (9\u0022, A1, Assault, Precise, Puncture)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Assault Suit-Hypersonics",
-                  "quantity": 1,
-                  "rangeInches": 9,
-                  "attacks": 1,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Assault"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Precise"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Puncture"
                     }
                   ]
                 }
@@ -3630,6 +3598,38 @@
                     {
                       "kind": "core",
                       "name": "Assault"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "c6VdwWT",
+              "label": "Assault Suit-Hypersonics (9\u0022, A1, Assault, Precise, Puncture)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Assault Suit-Hypersonics",
+                  "quantity": 1,
+                  "rangeInches": 9,
+                  "attacks": 1,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Assault"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Precise"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Puncture"
                     }
                   ]
                 }
@@ -3760,7 +3760,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 160,
+      "basePointCost": 170,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3769,15 +3769,16 @@
       },
       "weapons": [
         {
-          "name": "Shredder Rifle",
+          "name": "Fusion Carbine",
           "quantity": 3,
-          "rangeInches": 18,
-          "attacks": 3,
-          "armorPenetration": 0,
+          "rangeInches": 12,
+          "attacks": 1,
+          "armorPenetration": 4,
           "specialRules": [
             {
-              "kind": "core",
-              "name": "Rending"
+              "kind": "coreNumeric",
+              "name": "Deadly",
+              "numericValue": 3
             }
           ]
         },
@@ -3808,11 +3809,11 @@
       "sections": [
         {
           "id": "lpDJiG3",
-          "label": "Replace any Shredder Rifle",
+          "label": "Replace any Fusion Carbine",
           "variant": "Replace",
           "affects": "Any",
           "targets": [
-            "Shredder Rifle"
+            "Fusion Carbine"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -3820,21 +3821,20 @@
           "options": [
             {
               "id": "1Xte7",
-              "label": "Fusion Carbine (12\u0022, A1, AP(4), Deadly(3))",
+              "label": "Shredder Rifle (18\u0022, A3, Rending)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Fusion Carbine",
+                  "name": "Shredder Rifle",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 1,
-                  "armorPenetration": 4,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
                   "specialRules": [
                     {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 3
+                      "kind": "core",
+                      "name": "Rending"
                     }
                   ]
                 }
@@ -3856,27 +3856,6 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "dsgV0Vj",
-              "label": "Spotting Laser (Precision Spotter)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Spotting Laser",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Precision Spotter"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "MAZH0P5",
               "label": "Recon Locator (Ambush Beacon)",
               "cost": 15,
@@ -3891,6 +3870,27 @@
                     {
                       "kind": "core",
                       "name": "Ambush Beacon"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
+              "id": "dsgV0Vj",
+              "label": "Spotting Laser (Precision Spotter)",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Spotting Laser",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Precision Spotter"
                     }
                   ]
                 }
@@ -4028,7 +4028,7 @@
             {
               "id": "YSU1Cgo",
               "label": "Drone Shredder-Guns (18\u0022, A1, Rending)",
-              "cost": 10,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4052,7 +4052,7 @@
             {
               "id": "QbV9nqy",
               "label": "Drone Guns (18\u0022, A2)",
-              "cost": 25,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4113,7 +4113,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 105,
+      "basePointCost": 110,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -4203,7 +4203,7 @@
             {
               "id": "iudw5XXkWB",
               "label": "Drone Gauss-Gun (18\u0022, A1, AP(3), Deadly(3))",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4246,22 +4246,12 @@
       },
       "weapons": [
         {
-          "name": "Hull Mortar Pods",
+          "name": "Hull Carbines",
           "quantity": 1,
-          "rangeInches": 24,
-          "attacks": 1,
+          "rangeInches": 18,
+          "attacks": 4,
           "armorPenetration": 0,
-          "specialRules": [
-            {
-              "kind": "coreNumeric",
-              "name": "Blast",
-              "numericValue": 3
-            },
-            {
-              "kind": "core",
-              "name": "Indirect"
-            }
-          ]
+          "specialRules": []
         },
         {
           "name": "Overrun",
@@ -4305,11 +4295,11 @@
       "sections": [
         {
           "id": "27-GjiIZ",
-          "label": "Replace Hull Mortar Pods",
+          "label": "Replace Hull Carbines",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Hull Mortar Pods"
+            "Hull Carbines"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -4317,17 +4307,27 @@
           "options": [
             {
               "id": "58Hq-EuX",
-              "label": "Hull Carbines (18\u0022, A4)",
-              "cost": 0,
+              "label": "Hull Mortar Pods (24\u0022, A1, Blast(3), Indirect)",
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Hull Carbines",
+                  "name": "Hull Mortar Pods",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 4,
+                  "rangeInches": 24,
+                  "attacks": 1,
                   "armorPenetration": 0,
-                  "specialRules": []
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Indirect"
+                    }
+                  ]
                 }
               ],
               "rulesGained": [],
@@ -4365,7 +4365,7 @@
             {
               "id": "IXlcyT99",
               "label": "Hull Shredder Rifles (18\u0022, A3, Rending)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4413,7 +4413,7 @@
             {
               "id": "EeHeyT_z",
               "label": "Hull Missile Salvos (30\u0022, A1, AP(2), Deadly(3), Unstoppable)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4572,30 +4572,6 @@
               "modelsGained": 0
             },
             {
-              "id": "5UjFLWlXdp",
-              "label": "Shredder Rifle (18\u0022, A3, Rending)",
-              "cost": 30,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Shredder Rifle",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "eFX93EZDyj",
               "label": "Extra Armor (Armor(2))",
               "cost": 30,
@@ -4615,6 +4591,30 @@
                   ]
                 }
               ],
+              "modelsGained": 0
+            },
+            {
+              "id": "5UjFLWlXdp",
+              "label": "Shredder Rifle (18\u0022, A3, Rending)",
+              "cost": 35,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Shredder Rifle",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
               "modelsGained": 0
             }
           ]
@@ -4638,30 +4638,16 @@
       },
       "weapons": [
         {
-          "name": "Helix Cannon",
+          "name": "Twin Homing HE-Missile Array",
           "quantity": 1,
-          "rangeInches": 30,
-          "attacks": 3,
-          "armorPenetration": 1,
+          "rangeInches": 18,
+          "attacks": 2,
+          "armorPenetration": 2,
           "specialRules": [
             {
               "kind": "coreNumeric",
               "name": "Blast",
-              "numericValue": 3
-            }
-          ]
-        },
-        {
-          "name": "Hull Mortar Pods",
-          "quantity": 1,
-          "rangeInches": 24,
-          "attacks": 1,
-          "armorPenetration": 0,
-          "specialRules": [
-            {
-              "kind": "coreNumeric",
-              "name": "Blast",
-              "numericValue": 3
+              "numericValue": 6
             },
             {
               "kind": "core",
@@ -4706,21 +4692,57 @@
       "sections": [
         {
           "id": "6MPP9k8zNW",
-          "label": "Replace Helix Cannon and Hull Mortar Pods",
+          "label": "Replace Twin Homing HE-Missile Array",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Helix Cannon",
-            "Hull Mortar Pods"
+            "Twin Homing HE-Missile Array"
           ],
           "maxApplications": 0,
           "minPicks": 0,
           "maxPicks": 1,
           "options": [
             {
+              "id": "0NFxVCQsrh",
+              "label": "Homing HE-Missile Array (18\u0022, A3, AP(1), Blast(3), Indirect), Hull Carbines (18\u0022, A4)",
+              "cost": 5,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Homing HE-Missile Array",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 1,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Indirect"
+                    }
+                  ]
+                },
+                {
+                  "name": "Hull Carbines",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 4,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "giy14Zacsf",
               "label": "Twin Heavy Helix Cannon (30\u0022, A2, AP(2), Blast(6))",
-              "cost": 0,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4733,60 +4755,6 @@
                     {
                       "kind": "coreNumeric",
                       "name": "Blast",
-                      "numericValue": 6
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "0NFxVCQsrh",
-              "label": "Twin Homing HE-Missile Array (18\u0022, A2, AP(2), Blast(6), Indirect)",
-              "cost": 0,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Twin Homing HE-Missile Array",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 6
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Indirect"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "GH6RGZy8FA",
-              "label": "Twin Heavy Gauss Coilgun (30\u0022, A2, AP(4), Deadly(6))",
-              "cost": 50,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Twin Heavy Gauss Coilgun",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 2,
-                  "armorPenetration": 4,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
                       "numericValue": 6
                     }
                   ]
@@ -4824,16 +4792,41 @@
               "rulesGained": [],
               "itemsGained": [],
               "modelsGained": 0
+            },
+            {
+              "id": "GH6RGZy8FA",
+              "label": "Twin Heavy Gauss Coilgun (30\u0022, A2, AP(4), Deadly(6))",
+              "cost": 65,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Twin Heavy Gauss Coilgun",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 2,
+                  "armorPenetration": 4,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
+                      "numericValue": 6
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
             }
           ]
         },
         {
           "id": "K22iCu0Su7",
-          "label": "Replace Helix Cannon",
+          "label": "Replace Homing HE-Missile Array",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Helix Cannon"
+            "Homing HE-Missile Array"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -4841,14 +4834,14 @@
           "options": [
             {
               "id": "m7ZvhSWKXl",
-              "label": "Homing HE-Missile Array (18\u0022, A3, AP(1), Blast(3), Indirect)",
+              "label": "Helix Cannon (30\u0022, A3, AP(1), Blast(3))",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Homing HE-Missile Array",
+                  "name": "Helix Cannon",
                   "quantity": 1,
-                  "rangeInches": 18,
+                  "rangeInches": 30,
                   "attacks": 3,
                   "armorPenetration": 1,
                   "specialRules": [
@@ -4856,10 +4849,6 @@
                       "kind": "coreNumeric",
                       "name": "Blast",
                       "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Indirect"
                     }
                   ]
                 }
@@ -4900,7 +4889,7 @@
             {
               "id": "DxaP3r1qYZ",
               "label": "Twin Gauss Coilgun (36\u0022, A3, AP(3), Deadly(3))",
-              "cost": 75,
+              "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4926,11 +4915,11 @@
         },
         {
           "id": "1UsBkngz",
-          "label": "Replace Hull Mortar Pods",
+          "label": "Replace Hull Carbines",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Hull Mortar Pods"
+            "Hull Carbines"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -4938,17 +4927,27 @@
           "options": [
             {
               "id": "PY6ZLMqK",
-              "label": "Hull Carbines (18\u0022, A4)",
-              "cost": 0,
+              "label": "Hull Mortar Pods (24\u0022, A1, Blast(3), Indirect)",
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Hull Carbines",
+                  "name": "Hull Mortar Pods",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 4,
+                  "rangeInches": 24,
+                  "attacks": 1,
                   "armorPenetration": 0,
-                  "specialRules": []
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Indirect"
+                    }
+                  ]
                 }
               ],
               "rulesGained": [],
@@ -4986,7 +4985,7 @@
             {
               "id": "a_i4vWpw",
               "label": "Hull Shredder Rifles (18\u0022, A3, Rending)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5034,7 +5033,7 @@
             {
               "id": "0L_fKC6U",
               "label": "Hull Missile Salvos (30\u0022, A1, AP(2), Deadly(3), Unstoppable)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5204,7 +5203,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 160,
+      "basePointCost": 165,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -5462,7 +5461,7 @@
             {
               "id": "CvVUuPLg1B",
               "label": "Weak Spot Locator (Piercing Shooting Mark)",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5492,7 +5491,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 255,
+      "basePointCost": 260,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5588,7 +5587,7 @@
             {
               "id": "J6-WttjuFN",
               "label": "Dual Missile Salvos (30\u0022, A3, AP(2), Deadly(3), Unstoppable)",
-              "cost": 45,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5617,7 +5616,7 @@
             {
               "id": "S1Xqm-P",
               "label": "Heavy Gauss Tandem-Rifle (36\u0022, A3, AP(3), Deadly(3))",
-              "cost": 90,
+              "cost": 95,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5654,7 +5653,7 @@
             {
               "id": "lCmmJ",
               "label": "Suit-Hull Hypersonic Missiles (9\u0022, A2, Assault, Precise, Puncture)",
-              "cost": 30,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5710,7 +5709,7 @@
             {
               "id": "mdiLQCl",
               "label": "Suit-Hull Homing Missiles (15\u0022, A3, Indirect, Assault)",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5738,7 +5737,7 @@
             {
               "id": "WMu5xOYoF0",
               "label": "Suit-Hull Missile Salvos (9\u0022, A1, AP(2), Deadly(3), Assault, Unstoppable)",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5771,7 +5770,7 @@
             {
               "id": "ThJsCVUSqe",
               "label": "Suit-Hull Fusion Carbines (6\u0022, A1, AP(4), Deadly(3), Assault)",
-              "cost": 40,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5935,7 +5934,7 @@
             {
               "id": "ITwKAFMFzR",
               "label": "Shield Drone (Stealth)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -6090,7 +6089,7 @@
             {
               "id": "3GiDfEV",
               "label": "Hull Shredder Rifles (18\u0022, A3, Rending)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6209,7 +6208,7 @@
             {
               "id": "dsSs1L0F_l",
               "label": "Weak Spot Locator (Piercing Shooting Mark)",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -6230,7 +6229,7 @@
             {
               "id": "uQoOePL",
               "label": "Stealth Drone (Evasive)",
-              "cost": 55,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -6260,7 +6259,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 550,
+      "basePointCost": 545,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6334,7 +6333,7 @@
             {
               "id": "t76YkBW",
               "label": "Twin Heavy Helix Cannon (30\u0022, A3, AP(2), Blast(6))",
-              "cost": 95,
+              "cost": 110,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6359,7 +6358,7 @@
             {
               "id": "1Icr2zX",
               "label": "Titan Shredder Rifle (18\u0022, A18, Rending)",
-              "cost": 100,
+              "cost": 125,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6395,7 +6394,7 @@
             {
               "id": "1feBCD1",
               "label": "Suit-Hull Hypersonic Missiles (9\u0022, A2, Assault, Precise, Puncture)",
-              "cost": 30,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6451,7 +6450,7 @@
             {
               "id": "Jz5TA",
               "label": "Suit-Hull Homing Missiles (15\u0022, A3, Indirect, Assault)",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6479,7 +6478,7 @@
             {
               "id": "7qOdZrHx40",
               "label": "Suit-Hull Missile Salvos (9\u0022, A1, AP(2), Deadly(3), Assault, Unstoppable)",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6512,7 +6511,7 @@
             {
               "id": "6KKBoLSCmW",
               "label": "Suit-Hull Long Rifles (15\u0022, A3, AP(1), Assault)",
-              "cost": 40,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6536,7 +6535,7 @@
             {
               "id": "pbwGE",
               "label": "Suit-Hull Fusion Carbines (6\u0022, A1, AP(4), Deadly(3), Assault)",
-              "cost": 40,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6574,7 +6573,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 775,
+      "basePointCost": 790,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6703,7 +6702,7 @@
             {
               "id": "02OSH",
               "label": "Suit-Hull Hypersonic Missiles (9\u0022, A2, Assault, Precise, Puncture)",
-              "cost": 30,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6735,7 +6734,7 @@
             {
               "id": "fkQAm",
               "label": "Suit-Hull Homing Missiles (15\u0022, A3, Indirect, Assault)",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6763,7 +6762,7 @@
             {
               "id": "M3BQKLghA_",
               "label": "Suit-Hull Missile Salvos (9\u0022, A1, AP(2), Deadly(3), Assault, Unstoppable)",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6841,7 +6840,7 @@
             {
               "id": "CId7eaC6_e",
               "label": "Suit-Hull Mortar Pods (12\u0022, A1, Blast(3), Indirect, Assault)",
-              "cost": 25,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6874,7 +6873,7 @@
             {
               "id": "9Vsnxes",
               "label": "Suit-Hull Shredder Rifles (9\u0022, A3, Rending, Assault)",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6911,7 +6910,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 200,
+      "basePointCost": 205,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -7115,7 +7114,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 225,
+      "basePointCost": 220,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -7275,7 +7274,7 @@
             {
               "id": "azM0b9rUPm",
               "label": "Fusion Bombs (A1, AP(4), Deadly(3), Crossing Strike)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7333,7 +7332,7 @@
       "name": "Targeting Visor",
       "passive": [
         {
-          "hookID": "Shooting_OnHitRollModifier",
+          "hookID": "Shooting_OnHitRollComplete",
           "condition": {
             "kind": "and",
             "left": {
@@ -7343,14 +7342,20 @@
               }
             },
             "right": {
-              "kind": "distanceGreaterThan",
-              "distanceInches": 9
+              "kind": "and",
+              "left": {
+                "kind": "attackingClosestValidTarget"
+              },
+              "right": {
+                "kind": "unmodifiedRollEquals",
+                "dieValue": 6
+              }
             }
           },
           "effect": {
-            "kind": "rollModifier",
-            "rollKind": "Hit",
-            "delta": 1
+            "kind": "addExtraHit",
+            "onRollValue": 6,
+            "count": 1
           },
           "lifetime": "ThisAttack",
           "seat": "Actor"
@@ -7360,7 +7365,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When shooting at enemies over 9\u0022 away, this model gets \u002B1 to hit rolls."
+      "description": "When this model shoots the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
     },
     {
       "name": "Piercing Shooting Mark",
@@ -7513,7 +7518,7 @@
       "description": "Friendly units using Ambush may ignore distance restrictions from enemies if they are deployed within 6\u0022 of this model."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -7629,7 +7634,7 @@
       "name": "Enhanced Targeting Visor",
       "passive": [
         {
-          "hookID": "Shooting_OnHitRollModifier",
+          "hookID": "Shooting_OnHitRollComplete",
           "condition": {
             "kind": "and",
             "left": {
@@ -7637,26 +7642,38 @@
               "ruleName": "Targeting Visor"
             },
             "right": {
-              "kind": "not",
-              "inner": {
+              "kind": "and",
+              "left": {
                 "kind": "and",
                 "left": {
                   "kind": "not",
                   "inner": {
-                    "kind": "isMelee"
+                    "kind": "and",
+                    "left": {
+                      "kind": "not",
+                      "inner": {
+                        "kind": "isMelee"
+                      }
+                    },
+                    "right": {
+                      "kind": "attackingClosestValidTarget"
+                    }
                   }
                 },
                 "right": {
-                  "kind": "distanceGreaterThan",
-                  "distanceInches": 9
+                  "kind": "isNotSpell"
                 }
+              },
+              "right": {
+                "kind": "unmodifiedRollEquals",
+                "dieValue": 6
               }
             }
           },
           "effect": {
-            "kind": "rollModifier",
-            "rollKind": "Hit",
-            "delta": 1
+            "kind": "addExtraHit",
+            "onRollValue": 6,
+            "count": 1
           },
           "lifetime": "ThisAttack",
           "seat": "Actor"
@@ -7666,7 +7683,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If this model has Targeting Visor, it always gets \u002B1 to hit rolls from Targeting Visor (instead of only when shooting over 9\u0022 away)."
+      "description": "If this model has Targeting Visor, the target always takes hits on unmodified hit results of 6 from Targeting Visor (instead of only when shooting the closest valid target)."
     },
     {
       "name": "Enhanced Targeting Visor Aura",

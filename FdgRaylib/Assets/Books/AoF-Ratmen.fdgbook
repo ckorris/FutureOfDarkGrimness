@@ -1,7 +1,7 @@
 {
   "name": "Ratmen",
   "faction": "Ratmen",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -1416,7 +1416,7 @@
             {
               "id": "lcXikKuf8S",
               "label": "Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1510,7 +1510,7 @@
             {
               "id": "4bXY-5MU",
               "label": "Engineer (Bane when Shooting Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1771,7 +1771,7 @@
       "sections": [
         {
           "id": "8WqtKtU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2272,7 +2272,7 @@
             },
             {
               "id": "9zzqwHLl",
-              "label": "Weapon Team (Gatling Gun (18\u0022, A3, Anti-Cover, Surge), Crew (A1), Tough(3))",
+              "label": "Weapon Team (Gatling Gun (18\u0022, A3, Ignores Cover, Surge), Crew (A1), Tough(3))",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2285,7 +2285,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2324,7 +2324,7 @@
                       "specialRules": [
                         {
                           "kind": "core",
-                          "name": "Anti-Cover"
+                          "name": "Ignores Cover"
                         },
                         {
                           "kind": "core",
@@ -2393,7 +2393,7 @@
       "sections": [
         {
           "id": "8WqtKtU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2696,7 +2696,7 @@
       "sections": [
         {
           "id": "8WqtKtU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3144,7 +3144,7 @@
             },
             {
               "id": "7BwTbIUukG",
-              "label": "Gatling Gun (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Gatling Gun (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3157,7 +3157,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3911,8 +3911,8 @@
             },
             {
               "id": "OOLm7TFiOP",
-              "label": "Gatling-Fists (18\u0022, A3, Anti-Cover, Surge), Strike (A1)",
-              "cost": 15,
+              "label": "Gatling-Fists (18\u0022, A3, Ignores Cover, Surge), Strike (A1)",
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3924,11 +3924,43 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
                       "name": "Surge"
+                    }
+                  ]
+                },
+                {
+                  "name": "Strike",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 1,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "TleE3Wz_lq",
+              "label": "Overtuned Gatling-Fists (18\u0022, A3, Hazardous), Strike (A1)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Overtuned Gatling-Fists",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Hazardous"
                     }
                   ]
                 },
@@ -3970,38 +4002,6 @@
                     {
                       "kind": "core",
                       "name": "Bane"
-                    }
-                  ]
-                },
-                {
-                  "name": "Strike",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 1,
-                  "armorPenetration": 0,
-                  "specialRules": []
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "TleE3Wz_lq",
-              "label": "Overtuned Gatling-Fists (18\u0022, A3, Hazardous), Strike (A1)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Overtuned Gatling-Fists",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Hazardous"
                     }
                   ]
                 },
@@ -4162,7 +4162,7 @@
             {
               "id": "kERQhXi",
               "label": "Great Bell (18\u0022, A9, Unstoppable), Crew Attacks (A3)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4383,7 +4383,7 @@
             },
             {
               "id": "H2NPD8I2DK",
-              "label": "Dual Gatling Guns (18\u0022, A6, Anti-Cover, Surge), Death Roller (A3, Thrust)",
+              "label": "Dual Gatling Guns (18\u0022, A6, Ignores Cover, Surge), Death Roller (A3, Thrust)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4396,7 +4396,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4916,7 +4916,7 @@
           "options": [
             {
               "id": "cM4rIwDxuS",
-              "label": "Heavy Titan Strike (A2, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Titan Strike (A2, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4934,7 +4934,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -4955,7 +4955,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 65,
+      "basePointCost": 60,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5019,39 +5019,6 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "Edrjs",
-              "label": "Toxin Catapult (24\u0022, A2, Blast(3), Indirect, Bane)",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Toxin Catapult",
-                  "quantity": 1,
-                  "rangeInches": 24,
-                  "attacks": 2,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Indirect"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Bane"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "sMhg52uJSN",
               "label": "Cannon (30\u0022, A2, AP(1), Blast(3))",
               "cost": 5,
@@ -5078,7 +5045,7 @@
             },
             {
               "id": "qc8u9hjUXi",
-              "label": "Gatling Gun (18\u0022, A6, Anti-Cover, Surge)",
+              "label": "Gatling Gun (18\u0022, A6, Ignores Cover, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5091,7 +5058,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -5134,9 +5101,42 @@
               "modelsGained": 0
             },
             {
+              "id": "Edrjs",
+              "label": "Toxin Catapult (24\u0022, A2, Blast(3), Indirect, Bane)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Toxin Catapult",
+                  "quantity": 1,
+                  "rangeInches": 24,
+                  "attacks": 2,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Indirect"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Bane"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "VvCIF",
               "label": "Heavy Cannon (30\u0022, A2, AP(3), Deadly(3))",
-              "cost": 30,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5360,7 +5360,7 @@
             {
               "id": "qYUS6N1I9z",
               "label": "Tinkering Inventor - Leader (Increased Shooting Range Aura)",
-              "cost": 5,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5878,7 +5878,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -6132,7 +6132,7 @@
       "description": "Once per game, when it\u0027s this model\u0027s turn to strike in melee, it may make X attacks at Quality 2\u002B with AP(2), Deadly(3), and Takedown."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -6153,7 +6153,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

@@ -1,7 +1,7 @@
 {
   "name": "Mummified Undead",
   "faction": "Mummified Undead",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -1691,7 +1691,7 @@
             {
               "id": "zbe0-ogPzP",
               "label": "Rapid Cursed Bow (18\u0022, A3, AP(1), Pierce)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1819,7 +1819,7 @@
             {
               "id": "y9tqmP62Lt",
               "label": "Nomad Hunter (Indirect when Shooting Aura)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2094,7 +2094,7 @@
       "sections": [
         {
           "id": "FMqlyx_",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2261,7 +2261,7 @@
       "sections": [
         {
           "id": "FMqlyx_",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2331,7 +2331,7 @@
             {
               "id": "v4EM8JkFa9",
               "label": "Cursed Bow (18\u0022, A1, AP(1), Pierce)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2367,7 +2367,7 @@
             {
               "id": "eZEvy9Xa",
               "label": "Spotting Vulture (Piercing Spotter)",
-              "cost": 20,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2436,7 +2436,7 @@
       "sections": [
         {
           "id": "FMqlyx_",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2580,7 +2580,7 @@
             {
               "id": "oinfFICD0f",
               "label": "Cursed Bow (18\u0022, A1, AP(1), Pierce), Strike (A1)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2657,7 +2657,7 @@
             {
               "id": "eZEvy9Xa",
               "label": "Spotting Vulture (Piercing Spotter)",
-              "cost": 20,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2825,7 +2825,7 @@
       "sections": [
         {
           "id": "FMqlyx_",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3022,7 +3022,7 @@
             {
               "id": "eZEvy9Xa",
               "label": "Spotting Vulture (Piercing Spotter)",
-              "cost": 20,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3097,7 +3097,7 @@
       "sections": [
         {
           "id": "FMqlyx_",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3275,7 +3275,7 @@
             {
               "id": "eZEvy9Xa",
               "label": "Spotting Vulture (Piercing Spotter)",
-              "cost": 20,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3641,7 +3641,7 @@
       "sections": [
         {
           "id": "FMqlyx_",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4776,7 +4776,7 @@
             {
               "id": "3vFV-Z5Dfw",
               "label": "Giant Bow (18\u0022, A2, AP(4), Deadly(6))",
-              "cost": 65,
+              "cost": 60,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4801,7 +4801,7 @@
             {
               "id": "2iLF5yX",
               "label": "Giant Cursed Bow (18\u0022, A2, AP(3), Deadly(6), Pierce)",
-              "cost": 70,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5940,7 +5940,7 @@
           "options": [
             {
               "id": "jXGVp",
-              "label": "Godly Spear (A3, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Godly Spear (A3, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 70,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5958,7 +5958,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -6183,7 +6183,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -6372,7 +6372,7 @@
       "description": "Counts as having Infiltrate. The first time this unit is activated, pick one enemy unit within 6\u0022 in line of sight, and roll X dice. For each 2\u002B it takes one hit with AP(1)."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

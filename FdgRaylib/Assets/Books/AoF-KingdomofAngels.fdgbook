@@ -1,7 +1,7 @@
 {
   "name": "Kingdom of Angels",
   "faction": "Kingdom of Angels",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -211,9 +211,28 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "Cvzst2VyDI",
+              "label": "Dual Hand Weapons (A8)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Dual Hand Weapons",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 8,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "x3wHiqM6ON",
               "label": "Sorcerer Staff (A4, Spell Amplifier)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -228,25 +247,6 @@
                       "name": "Spell Amplifier"
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "Cvzst2VyDI",
-              "label": "Dual Hand Weapons (A8)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Dual Hand Weapons",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 8,
-                  "armorPenetration": 0,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -525,7 +525,7 @@
             {
               "id": "gLkufbj9md",
               "label": "Blessed Greatbow (18\u0022, A6, AP(1), Shatter)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -723,7 +723,7 @@
             {
               "id": "gilx2izi",
               "label": "Judge (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -787,7 +787,7 @@
             {
               "id": "G2iSeluL",
               "label": "Master Sorcerer (Caster(3))",
-              "cost": 55,
+              "cost": 60,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1288,16 +1288,16 @@
               "modelsGained": 0
             },
             {
-              "id": "nLpBoklU44",
-              "label": "Rapid Repeater Crossbow (12\u0022, A4, Rending)",
-              "cost": 10,
+              "id": "OsXPbwcGAK",
+              "label": "Rapid Crossbow (18\u0022, A3, Rending)",
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Rapid Repeater Crossbow",
+                  "name": "Rapid Crossbow",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 4,
+                  "rangeInches": 18,
+                  "attacks": 3,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
@@ -1312,16 +1312,16 @@
               "modelsGained": 0
             },
             {
-              "id": "OsXPbwcGAK",
-              "label": "Rapid Crossbow (18\u0022, A3, Rending)",
+              "id": "nLpBoklU44",
+              "label": "Rapid Repeater Crossbow (12\u0022, A4, Rending)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Rapid Crossbow",
+                  "name": "Rapid Repeater Crossbow",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
+                  "rangeInches": 12,
+                  "attacks": 4,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
@@ -1792,7 +1792,7 @@
             {
               "id": "Ji72V",
               "label": "Enforcer (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2440,7 +2440,7 @@
             {
               "id": "E7_DCJBm",
               "label": "Enforcer (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2528,7 +2528,7 @@
       "sections": [
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2698,7 +2698,7 @@
       "sections": [
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2866,7 +2866,7 @@
       "sections": [
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3087,7 +3087,7 @@
       "sections": [
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3536,7 +3536,7 @@
         },
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3747,7 +3747,7 @@
         },
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3912,7 +3912,7 @@
             {
               "id": "KOUlGpG6E-",
               "label": "Blessed Greatbow (18\u0022, A3, AP(1), Shatter), Strike (A1)",
-              "cost": 45,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3999,7 +3999,7 @@
         },
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4099,7 +4099,7 @@
       "sections": [
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4256,7 +4256,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 95,
+      "basePointCost": 90,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -4309,7 +4309,7 @@
             {
               "id": "MCFisB2zrk",
               "label": "Repeater Crossbow (12\u0022, A2, Rending)",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4372,7 +4372,7 @@
         },
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4437,7 +4437,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 125,
+      "basePointCost": 120,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -4493,7 +4493,7 @@
             {
               "id": "JztOFGfwQo",
               "label": "Handbow (9\u0022, A1, Rending, Assault)",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4725,7 +4725,7 @@
       "sections": [
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4793,6 +4793,25 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "yj2XmL1Fb_",
+              "label": "Shortbow (18\u0022, A2)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Shortbow",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "buDhQzvEJu",
               "label": "Flail (A1, AP(1), Surge)",
               "cost": 15,
@@ -4810,25 +4829,6 @@
                       "name": "Surge"
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "yj2XmL1Fb_",
-              "label": "Shortbow (18\u0022, A2)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Shortbow",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 0,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -4916,7 +4916,7 @@
       "sections": [
         {
           "id": "pPweu7S",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5495,7 +5495,7 @@
             {
               "id": "h_X2XpgeMA",
               "label": "Shortbow Crew (18\u0022, A8)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5562,7 +5562,7 @@
             {
               "id": "KyCvoElX",
               "label": "Smite the Heretic (Slayer Mark)",
-              "cost": 35,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5714,7 +5714,7 @@
             {
               "id": "KyCvoElX",
               "label": "Smite the Heretic (Slayer Mark)",
-              "cost": 35,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -6173,7 +6173,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -6325,12 +6325,23 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "isNotSpell"
             },
             "right": {
-              "kind": "mostModelsHaveThisRule"
+              "kind": "and",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
+              },
+              "right": {
+                "kind": "mostModelsHaveThisRule"
+              }
             }
           },
           "effect": {
@@ -6345,7 +6356,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a spell, then it is ignored on a 2\u002B. If the wound was not from a spell, and the unit was shot/charged from over 9\u0022/6\u0022 away, then it is ignored on a 6\u002B instead."
+      "description": "When a unit where most models have this rule takes wounds, roll one die for each. If the wound was from a spell, then it is ignored on a 2\u002B. If the wound was not from a spell, and the models haven\u0027t activated and moved during their activation this round, then it is ignored on a 6\u002B instead."
     },
     {
       "name": "Brace in Melee",
@@ -6391,17 +6402,14 @@
               "left": {
                 "kind": "and",
                 "left": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 0,
-                  "chargeInches": 0
+                  "kind": "isShootingOrCharging"
                 },
                 "right": {
-                  "kind": "not",
-                  "inner": {
-                    "kind": "attackedFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
-                  }
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
                 }
               },
               "right": {
@@ -6421,7 +6429,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Angelic Blessing, they always ignore shooting/charging wounds on rolls of 6\u002B from Angelic Blessing (instead of only when shot/charged from over 9\u0022/6\u0022 away)."
+      "description": "If most models in this unit have Angelic Blessing, they always ignore shooting/charging wounds on rolls of 6\u002B from Angelic Blessing (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Angelic Blessing Buff",
@@ -6549,7 +6557,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\u0022/6\u0022 away, all models with this rule in it either get AP(\u002B1) or get \u002B1 to hit rolls."
+      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(\u002B1) on their weapons or get \u002B1 to hit rolls."
     },
     {
       "name": "Piercing Marksman",
@@ -6618,9 +6626,7 @@
         {
           "hookID": "Shooting_OnHitRollComplete",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -6635,7 +6641,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "AP(\u002B1) when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "AP(\u002B1) when shooting/charging the closest valid target, for this activation."
     },
     {
       "name": "Versatile Warrior (Precision)",
@@ -6643,9 +6649,7 @@
         {
           "hookID": "Shooting_OnHitRollModifier",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -6660,7 +6664,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to hit rolls when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "\u002B1 to hit rolls when shooting/charging the closest valid target, for this activation."
     }
   ],
   "spells": [

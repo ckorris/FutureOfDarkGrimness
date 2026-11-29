@@ -1,7 +1,7 @@
 {
   "name": "Goblin Reclaimers",
   "faction": "Goblin Reclaimers",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -231,7 +231,7 @@
             {
               "id": "l_r7DI5G",
               "label": "Expert Tactician (Quick Shot Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -438,25 +438,21 @@
             },
             {
               "id": "j-arQXSh",
-              "label": "Assault Heavy Flamer (6\u0022, A1, AP(1), Blast(3), Reliable, Assault), Dual Death Claws (A6, AP(1), Surge)",
+              "label": "Assault Rocket Launcher (9\u0022, A1, AP(2), Deadly(3), Assault), Dual Death Claws (A6, AP(1), Surge)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Assault Heavy Flamer",
+                  "name": "Assault Rocket Launcher",
                   "quantity": 1,
-                  "rangeInches": 6,
+                  "rangeInches": 9,
                   "attacks": 1,
-                  "armorPenetration": 1,
+                  "armorPenetration": 2,
                   "specialRules": [
                     {
                       "kind": "coreNumeric",
-                      "name": "Blast",
+                      "name": "Deadly",
                       "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -484,25 +480,21 @@
             },
             {
               "id": "ueEdtU2sTF",
-              "label": "Assault Heavy Flamer (6\u0022, A1, AP(1), Blast(3), Reliable, Assault), Dual Death Saws (A2, AP(4), Deadly(3))",
+              "label": "Assault Rocket Launcher (9\u0022, A1, AP(2), Deadly(3), Assault), Dual Death Saws (A2, AP(4), Deadly(3))",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Assault Heavy Flamer",
+                  "name": "Assault Rocket Launcher",
                   "quantity": 1,
-                  "rangeInches": 6,
+                  "rangeInches": 9,
                   "attacks": 1,
-                  "armorPenetration": 1,
+                  "armorPenetration": 2,
                   "specialRules": [
                     {
                       "kind": "coreNumeric",
-                      "name": "Blast",
+                      "name": "Deadly",
                       "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -689,45 +681,16 @@
         },
         {
           "id": "LJZogKV5",
-          "label": "Replace Assault Heavy Flamer",
+          "label": "Replace Assault Rocket Launcher",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Assault Heavy Flamer"
+            "Assault Rocket Launcher"
           ],
           "maxApplications": 0,
           "minPicks": 0,
           "maxPicks": 1,
           "options": [
-            {
-              "id": "MbuaYH7QPF",
-              "label": "Assault Rocket Launcher (9\u0022, A1, AP(2), Deadly(3), Assault)",
-              "cost": 0,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Assault Rocket Launcher",
-                  "quantity": 1,
-                  "rangeInches": 9,
-                  "attacks": 1,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Assault"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
             {
               "id": "LwSJSlQ7",
               "label": "Assault Heavy Machinegun (15\u0022, A3, AP(1), Assault)",
@@ -769,6 +732,39 @@
                       "kind": "coreNumeric",
                       "name": "Blast",
                       "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Assault"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "nCtwuGPjoc",
+              "label": "Assault Heavy Flamer (6\u0022, A1, AP(1), Blast(3), Reliable, Assault)",
+              "cost": 5,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Assault Heavy Flamer",
+                  "quantity": 1,
+                  "rangeInches": 6,
+                  "attacks": 1,
+                  "armorPenetration": 1,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -824,7 +820,7 @@
             {
               "id": "_rFq-_Yp",
               "label": "Expert Tactician (Quick Shot Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -934,7 +930,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -985,7 +981,7 @@
             {
               "id": "2ppNqeHIiv",
               "label": "Expert Tactician (Quick Shot Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1048,7 +1044,7 @@
             {
               "id": "_Z12uyk",
               "label": "Weirdo (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1128,33 +1124,9 @@
               "modelsGained": 0
             },
             {
-              "id": "wzLlfc3UF7",
-              "label": "Weirdo Staff (A2, Spell Amplifier)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Weirdo Staff",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 2,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Spell Amplifier"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "J6__3_56Ok",
-              "label": "Burst Boss Carbine (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1), Trash Goggles (Good Shot)",
-              "cost": 15,
+              "label": "Burst Boss Carbine (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1), Trash Goggles (Good Shot)",
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1166,7 +1138,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1196,6 +1168,30 @@
                   ]
                 }
               ],
+              "modelsGained": 0
+            },
+            {
+              "id": "wzLlfc3UF7",
+              "label": "Weirdo Staff (A2, Spell Amplifier)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Weirdo Staff",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 2,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Spell Amplifier"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
               "modelsGained": 0
             },
             {
@@ -1336,6 +1332,34 @@
               "modelsGained": 0
             },
             {
+              "id": "Wc-5JIxc",
+              "label": "Chucker-Mod (18\u0022, A3, Limited, Rending)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Chucker-Mod",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Limited"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Rending"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "JcmesXnn",
               "label": "Atom-Fuser-Mod (12\u0022, A1, AP(4), Deadly(3), Limited)",
               "cost": 15,
@@ -1356,34 +1380,6 @@
                     {
                       "kind": "core",
                       "name": "Limited"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "Wc-5JIxc",
-              "label": "Chucker-Mod (18\u0022, A3, Limited, Rending)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Chucker-Mod",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Limited"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Rending"
                     }
                   ]
                 }
@@ -1436,7 +1432,7 @@
             },
             {
               "id": "gY-gTm45dH",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1449,11 +1445,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -2127,7 +2123,7 @@
             },
             {
               "id": "J_5OB",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2140,11 +2136,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -2494,7 +2490,7 @@
             {
               "id": "4Q07ch5U",
               "label": "Expert Tactician (Quick Shot Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2557,7 +2553,7 @@
             {
               "id": "errQpt5U",
               "label": "Weirdo (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3339,6 +3335,30 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "6SV3-",
+              "label": "Heavy Atom-Smasher Gun (18\u0022, A3, Hazardous)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Atom-Smasher Gun",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Hazardous"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "YKbhz",
               "label": "Flamer (12\u0022, A1, Blast(3), Reliable)",
               "cost": 15,
@@ -3380,30 +3400,6 @@
                   "attacks": 2,
                   "armorPenetration": 2,
                   "specialRules": []
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "6SV3-",
-              "label": "Heavy Atom-Smasher Gun (18\u0022, A3, Hazardous)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Atom-Smasher Gun",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Hazardous"
-                    }
-                  ]
                 }
               ],
               "rulesGained": [],
@@ -3719,6 +3715,30 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "DboyO",
+              "label": "Heavy Atom-Smasher Gun (18\u0022, A3, Hazardous)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Atom-Smasher Gun",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Hazardous"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "hC6NZ",
               "label": "Flamer (12\u0022, A1, Blast(3), Reliable)",
               "cost": 15,
@@ -3760,30 +3780,6 @@
                   "attacks": 2,
                   "armorPenetration": 2,
                   "specialRules": []
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "DboyO",
-              "label": "Heavy Atom-Smasher Gun (18\u0022, A3, Hazardous)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Atom-Smasher Gun",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Hazardous"
-                    }
-                  ]
                 }
               ],
               "rulesGained": [],
@@ -3910,7 +3906,7 @@
             {
               "id": "JBskd",
               "label": "Camo Cloaks (Stealth)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3990,7 +3986,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -4030,8 +4026,8 @@
           "options": [
             {
               "id": "6X3ky",
-              "label": "Boss Pistol (9\u0022, A1, Anti-Cover, Assault, Surge), Hand Weapon (A1)",
-              "cost": 10,
+              "label": "Boss Pistol (9\u0022, A1, Ignores Cover, Assault, Surge), Hand Weapon (A1)",
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4043,7 +4039,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4071,7 +4067,7 @@
             {
               "id": "WccYGOXMHW",
               "label": "Shotgun (12\u0022, A2, AP(1)), Strike (A1)",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4111,7 +4107,7 @@
           "options": [
             {
               "id": "lPrhBwnG6p",
-              "label": "Boss Carbine (18\u0022, A1, Anti-Cover, Surge), Flamer-Mod (12\u0022, A1, Blast(3), Limited, Reliable)",
+              "label": "Boss Carbine (18\u0022, A1, Ignores Cover, Surge), Flamer-Mod (12\u0022, A1, Blast(3), Limited, Reliable)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4124,7 +4120,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4599,7 +4595,7 @@
             {
               "id": "vV-gf",
               "label": "Heavy Atom-Fuser Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4690,7 +4686,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 110,
+      "basePointCost": 105,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -4699,11 +4695,11 @@
       },
       "weapons": [
         {
-          "name": "Scrap Sniper Rifle",
+          "name": "Scrap Sniper Carbine",
           "quantity": 3,
-          "rangeInches": 30,
-          "attacks": 1,
-          "armorPenetration": 1,
+          "rangeInches": 18,
+          "attacks": 2,
+          "armorPenetration": 0,
           "specialRules": [
             {
               "kind": "core",
@@ -4746,11 +4742,11 @@
       "sections": [
         {
           "id": "vZhlcvAE",
-          "label": "Replace all Scrap Sniper Rifles",
+          "label": "Replace all Scrap Sniper Carbines",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Scrap Sniper Rifles"
+            "Scrap Sniper Carbines"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -4758,16 +4754,16 @@
           "options": [
             {
               "id": "xUh_6rt_I1",
-              "label": "Scrap Sniper Carbine (18\u0022, A2, Reliable, Takedown)",
+              "label": "Scrap Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Scrap Sniper Carbine",
+                  "name": "Scrap Sniper Rifle",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 0,
+                  "rangeInches": 30,
+                  "attacks": 1,
+                  "armorPenetration": 1,
                   "specialRules": [
                     {
                       "kind": "core",
@@ -5263,7 +5259,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 160,
+      "basePointCost": 155,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -5538,7 +5534,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 155,
+      "basePointCost": 150,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.968504,
@@ -5641,7 +5637,7 @@
             {
               "id": "oTKwPLFygW",
               "label": "Light Assault Heavy Machinegun (15\u0022, A1, AP(1), Assault), Dual Death Saws (A1, AP(4), Deadly(3))",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5679,7 +5675,7 @@
             {
               "id": "-Co3YeBA4-",
               "label": "Light Assault Heavy Machinegun (15\u0022, A1, AP(1), Assault), Dual Death Claws (A3, AP(1), Surge)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5805,7 +5801,7 @@
             },
             {
               "id": "jmbxuIXfki",
-              "label": "Light Assault Heavy Flamer (6\u0022, A1, AP(1), Reliable, Anti-Cover, Assault)",
+              "label": "Light Assault Heavy Flamer (6\u0022, A1, AP(1), Ignores Cover, Reliable, Assault)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5818,11 +5814,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -5894,9 +5890,33 @@
               "modelsGained": 0
             },
             {
+              "id": "mTRy83e1ZA",
+              "label": "Atom-Smasher Cannon (30\u0022, A3, Hazardous)",
+              "cost": 5,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Atom-Smasher Cannon",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Hazardous"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "TY-4R5kE",
               "label": "Heavy Flamer (12\u0022, A1, AP(1), Blast(3), Reliable)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5923,54 +5943,6 @@
               "modelsGained": 0
             },
             {
-              "id": "mTRy83e1ZA",
-              "label": "Atom-Smasher Cannon (30\u0022, A3, Hazardous)",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Atom-Smasher Cannon",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Hazardous"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "qhOcqyRu",
-              "label": "Chucker Cannon (30\u0022, A3, Rending)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Chucker Cannon",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "zXLaS9AX",
               "label": "Atom-Fuser Cannon (24\u0022, A1, AP(4), Deadly(3))",
               "cost": 10,
@@ -5987,6 +5959,30 @@
                       "kind": "coreNumeric",
                       "name": "Deadly",
                       "numericValue": 3
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "qhOcqyRu",
+              "label": "Chucker Cannon (30\u0022, A3, Rending)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Chucker Cannon",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
                     }
                   ]
                 }
@@ -6040,7 +6036,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 165,
+      "basePointCost": 160,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.968504,
@@ -6185,7 +6181,7 @@
             {
               "id": "ykS27Rzz",
               "label": "Heavy Flamer (12\u0022, A1, AP(1), Blast(3), Reliable)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6214,7 +6210,7 @@
             {
               "id": "UVh6eyO-",
               "label": "Chucker Cannon (30\u0022, A3, Rending)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6399,9 +6395,33 @@
               "modelsGained": 0
             },
             {
+              "id": "GfCMwO_Fs3",
+              "label": "Atom-Smasher Cannon (30\u0022, A3, Hazardous)",
+              "cost": 5,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Atom-Smasher Cannon",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Hazardous"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "y7yuNdVb",
               "label": "Heavy Flamer (12\u0022, A1, AP(1), Blast(3), Reliable)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6428,54 +6448,6 @@
               "modelsGained": 0
             },
             {
-              "id": "GfCMwO_Fs3",
-              "label": "Atom-Smasher Cannon (30\u0022, A3, Hazardous)",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Atom-Smasher Cannon",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Hazardous"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "puG5WFiV",
-              "label": "Chucker Cannon (30\u0022, A3, Rending)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Chucker Cannon",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "uWN7wePe",
               "label": "Atom-Fuser Cannon (24\u0022, A1, AP(4), Deadly(3))",
               "cost": 10,
@@ -6492,6 +6464,30 @@
                       "kind": "coreNumeric",
                       "name": "Deadly",
                       "numericValue": 3
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "puG5WFiV",
+              "label": "Chucker Cannon (30\u0022, A3, Rending)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Chucker Cannon",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
                     }
                   ]
                 }
@@ -6536,7 +6532,7 @@
             {
               "id": "B1lqLGK5v3",
               "label": "Targeted Frenzy (Unpredictable Shooter Mark)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -6660,7 +6656,7 @@
             {
               "id": "wDaV74O3oA",
               "label": "Super-Magnet (18\u0022, A6, AP(3), Unstoppable)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6871,7 +6867,7 @@
             {
               "id": "Z8S_YcQ3P7",
               "label": "Targeted Frenzy (Unpredictable Shooter Mark)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -7206,7 +7202,7 @@
             {
               "id": "yriCl1uOB0",
               "label": "Super-Magnet (18\u0022, A4, AP(3), Unstoppable)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7812,7 +7808,7 @@
       "description": "When this model is activated, if it is able to shoot/charge an enemy unit, then it must immediately attack the closest valid target and gets \u002B1 to hit rolls for that attack."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",

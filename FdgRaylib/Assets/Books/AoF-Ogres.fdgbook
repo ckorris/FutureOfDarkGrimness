@@ -1,7 +1,7 @@
 {
   "name": "Ogres",
   "faction": "Ogres",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -176,7 +176,7 @@
             {
               "id": "peCe3-BX",
               "label": "Cannon Slug-Gun (18\u0022, A6, AP(1)), Strike (A2)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -475,7 +475,7 @@
             {
               "id": "m65X31XG",
               "label": "Cannon Bomb-Lobber (18\u0022, A2, AP(3), Deadly(3), Indirect)",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -672,7 +672,7 @@
             {
               "id": "U6xcTkV4m7",
               "label": "Ice Mammoth (Heavy Tusks (A3, AP(1), Blast(3)), Stomp (A4, AP(1)), Armor(3), Fear(2), Melee Evasion, Tough(12))",
-              "cost": 350,
+              "cost": 345,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -755,7 +755,7 @@
             {
               "id": "G6QqGeHJNL",
               "label": "Giant Bison (Rough Horns (A9, Fragment), Stomp (A4, AP(1)), Armor(3), Fear(2), Fortified, Tough(12))",
-              "cost": 380,
+              "cost": 395,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -900,7 +900,7 @@
             {
               "id": "06F9iJZw",
               "label": "Icicle Blast (18\u0022, A2, AP(3), Deadly(6))",
-              "cost": 75,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -939,7 +939,7 @@
             {
               "id": "nnz4mNKw",
               "label": "Great Horns (A9, AP(2))",
-              "cost": 30,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -958,7 +958,7 @@
             {
               "id": "pcDYhsGJl8",
               "label": "Shatter-Horns (A9, AP(1), Surge)",
-              "cost": 35,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1446,7 +1446,7 @@
             {
               "id": "nCh2FCGsWV",
               "label": "Cannon Slug-Gun (18\u0022, A6, AP(1)), Strike (A2)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1826,7 +1826,7 @@
             {
               "id": "-bByccC",
               "label": "Cannon Bomb-Lobber (18\u0022, A2, AP(3), Deadly(3), Indirect)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2034,7 +2034,7 @@
             {
               "id": "qdKnCRH9NN",
               "label": "Giant Bison (Rough Horns (A9, Fragment), Stomp (A4, AP(1)), Armor(3), Fear(2), Fortified, Tough(12))",
-              "cost": 335,
+              "cost": 345,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2179,7 +2179,7 @@
             {
               "id": "N32HbulUCq",
               "label": "Icicle Blast (18\u0022, A2, AP(3), Deadly(6))",
-              "cost": 55,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2218,7 +2218,7 @@
             {
               "id": "uIIcnmg3",
               "label": "Great Horns (A9, AP(2))",
-              "cost": 25,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2237,7 +2237,7 @@
             {
               "id": "TqxH_Tfe",
               "label": "Shatter-Horns (A9, AP(1), Surge)",
-              "cost": 35,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2315,7 +2315,7 @@
             {
               "id": "mRvdo405X0",
               "label": "Hunt Master (Unstoppable when Shooting Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2608,7 +2608,7 @@
       "sections": [
         {
           "id": "-JkQdDI",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2876,7 +2876,7 @@
       "sections": [
         {
           "id": "-JkQdDI",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3118,27 +3118,6 @@
               "modelsGained": 0
             },
             {
-              "id": "cYC8Mnw1zh",
-              "label": "Gore Seer (Caster Group)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Gore Seer",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Caster Group"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "vj4NpwXT",
               "label": "Wall Crusher (Fast, Furious)",
               "cost": 45,
@@ -3157,6 +3136,27 @@
                     {
                       "kind": "core",
                       "name": "Furious"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
+              "id": "cYC8Mnw1zh",
+              "label": "Gore Seer (Caster Group)",
+              "cost": 45,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Gore Seer",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Caster Group"
                     }
                   ]
                 }
@@ -3350,7 +3350,7 @@
             {
               "id": "ZwFFtLDjHx",
               "label": "Rapid Crossbow (18\u0022, A3, Rending), Strike (A1)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3500,7 +3500,7 @@
       "sections": [
         {
           "id": "-JkQdDI",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3667,7 +3667,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 160,
+      "basePointCost": 155,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -3707,7 +3707,7 @@
       "sections": [
         {
           "id": "-JkQdDI",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3866,7 +3866,7 @@
             {
               "id": "QgoLYTgM",
               "label": "Doom of Kingdoms (Piercing Feat)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3896,7 +3896,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 160,
+      "basePointCost": 165,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -3905,7 +3905,7 @@
       },
       "weapons": [
         {
-          "name": "Rough Claws",
+          "name": "Sabre-Bites",
           "quantity": 3,
           "rangeInches": 0,
           "attacks": 3,
@@ -3913,7 +3913,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Fragment"
+              "name": "Bane"
             }
           ]
         }
@@ -3941,11 +3941,11 @@
       "sections": [
         {
           "id": "5iblKHPFrs",
-          "label": "Replace all Rough Claws",
+          "label": "Replace all Sabre-Bites",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Rough Claws"
+            "Sabre-Bites"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -3953,12 +3953,12 @@
           "options": [
             {
               "id": "v1wOIigubV",
-              "label": "Sabre-Bites (A3, Bane)",
+              "label": "Rough Claws (A3, Fragment)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Sabre-Bites",
+                  "name": "Rough Claws",
                   "quantity": 1,
                   "rangeInches": 0,
                   "attacks": 3,
@@ -3966,7 +3966,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Bane"
+                      "name": "Fragment"
                     }
                   ]
                 }
@@ -4011,7 +4011,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 150,
+      "basePointCost": 155,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.968504,
@@ -4020,17 +4020,30 @@
       },
       "weapons": [
         {
-          "name": "Rough Claws",
+          "name": "Throw Rocks",
           "quantity": 3,
-          "rangeInches": 0,
-          "attacks": 3,
+          "rangeInches": 12,
+          "attacks": 1,
           "armorPenetration": 0,
           "specialRules": [
             {
+              "kind": "coreNumeric",
+              "name": "Blast",
+              "numericValue": 3
+            },
+            {
               "kind": "core",
-              "name": "Fragment"
+              "name": "Indirect"
             }
           ]
+        },
+        {
+          "name": "Strike",
+          "quantity": 3,
+          "rangeInches": 0,
+          "attacks": 1,
+          "armorPenetration": 0,
+          "specialRules": []
         }
       ],
       "rules": [
@@ -4056,11 +4069,12 @@
       "sections": [
         {
           "id": "LQ9zXj0kXf",
-          "label": "Replace all Rough Claws",
+          "label": "Replace all Throw Rocks and Strikes",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Rough Claws"
+            "Throw Rocks",
+            "Strikes"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -4068,35 +4082,22 @@
           "options": [
             {
               "id": "GBW43SMNTt",
-              "label": "Throw Rocks (12\u0022, A1, Blast(3), Indirect), Strike (A1)",
+              "label": "Rough Claws (A3, Fragment)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Throw Rocks",
+                  "name": "Rough Claws",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 1,
+                  "rangeInches": 0,
+                  "attacks": 3,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    },
-                    {
                       "kind": "core",
-                      "name": "Indirect"
+                      "name": "Fragment"
                     }
                   ]
-                },
-                {
-                  "name": "Strike",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 1,
-                  "armorPenetration": 0,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -4106,7 +4107,7 @@
             {
               "id": "SQRvahNdUS",
               "label": "Heavy Fists (A3, AP(2))",
-              "cost": 25,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4125,7 +4126,7 @@
             {
               "id": "2XwCvWsmno",
               "label": "Sweeping Fists (A3, AP(1), Surge)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4167,15 +4168,20 @@
       },
       "weapons": [
         {
-          "name": "Rough Claws",
+          "name": "Throw Rocks",
           "quantity": 1,
-          "rangeInches": 0,
-          "attacks": 4,
+          "rangeInches": 12,
+          "attacks": 2,
           "armorPenetration": 0,
           "specialRules": [
             {
+              "kind": "coreNumeric",
+              "name": "Blast",
+              "numericValue": 3
+            },
+            {
               "kind": "core",
-              "name": "Fragment"
+              "name": "Indirect"
             }
           ]
         },
@@ -4220,11 +4226,11 @@
       "sections": [
         {
           "id": "w2q1KRCx",
-          "label": "Replace Rough Claws",
+          "label": "Replace Throw Rocks",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Rough Claws"
+            "Throw Rocks"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -4232,25 +4238,20 @@
           "options": [
             {
               "id": "e6rDo0dN",
-              "label": "Throw Rocks (12\u0022, A2, Blast(3), Indirect)",
+              "label": "Rough Claws (A4, Fragment)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Throw Rocks",
+                  "name": "Rough Claws",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 2,
+                  "rangeInches": 0,
+                  "attacks": 4,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    },
-                    {
                       "kind": "core",
-                      "name": "Indirect"
+                      "name": "Fragment"
                     }
                   ]
                 }
@@ -4281,7 +4282,7 @@
             {
               "id": "sQeelkGSdS",
               "label": "Sweeping Fists (A4, AP(1), Surge)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4465,7 +4466,7 @@
             {
               "id": "kGCpXL5ZzJ",
               "label": "Icicle Blast (18\u0022, A2, AP(3), Deadly(6))",
-              "cost": 75,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4625,7 +4626,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 385,
+      "basePointCost": 395,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4692,7 +4693,7 @@
             {
               "id": "BFPp9Ejn",
               "label": "Great Horns (A9, AP(2))",
-              "cost": 30,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4711,7 +4712,7 @@
             {
               "id": "U0f9m83x",
               "label": "Shatter-Horns (A9, AP(1), Surge)",
-              "cost": 35,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4985,7 +4986,7 @@
             {
               "id": "mAOvQJvMNo",
               "label": "Rapid Crossbow (18\u0022, A6, Rending)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5141,7 +5142,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 120,
+      "basePointCost": 115,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5229,7 +5230,7 @@
             {
               "id": "ZGQLg_ZjOs",
               "label": "Great Weapon Crew (A3, AP(2)), Chariot Shock (Heavy Impact(4))",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5260,7 +5261,7 @@
             {
               "id": "zaWfBS9CXb",
               "label": "Shatter-Cannon (18\u0022, A2, AP(3), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5651,7 +5652,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -5813,7 +5814,7 @@
           "hookID": "Shooting_OnSaveRollComplete",
           "condition": {
             "kind": "targetMostModelsDefenseInRange",
-            "minDefense": 5,
+            "minDefense": 4,
             "maxDefense": 6
           },
           "effect": {
@@ -5821,7 +5822,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -5832,7 +5833,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When attacking units where most models have Defense 5\u002B to Defense 6\u002B, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "When attacking units where most models have Defense 4\u002B to Defense 6\u002B, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",
@@ -6028,9 +6029,7 @@
         {
           "hookID": "Shooting_OnSaveRollComplete",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "addExtraWound",
@@ -6045,7 +6044,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this model shoots/charges enemies over 9\u0022/6\u0022 away, unmodified results of 1 to block hits from weapons deal 1 extra wound."
+      "description": "When this model shoots/charges the closest valid target, unmodified results of 1 to block hits from weapons deal 1 extra wound."
     },
     {
       "name": "Enhanced Destroyer",
@@ -6063,9 +6062,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               },
               "right": {
@@ -6086,7 +6083,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If this model has Destroyer, enemies always take wounds on unmodified results of 1 to block from Destroyer (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+      "description": "If this model has Destroyer, enemies always take wounds on unmodified results of 1 to block from Destroyer (instead of only when shooting/charging the closest valid target)."
     },
     {
       "name": "Enhanced Destroyer Aura",

@@ -408,7 +408,8 @@ public class ArmyForgeScreenTests
     // DAO Union Tactical Grunts: 5 rifles, "Replace all" (#1) above "Replace one" (#2). Taking the all-swap used to
     // eat the pool, so the compiler dropped the specialist AND the Forge grayed it out. Both halves are checked
     // here: the Forge still offers the swap, and the compile honours it. #438: the 3.6 book renamed the Pulse
-    // Rifles "Long Rifles" (all -> Carbine 5, one -> Plasma Rifle 15, base 100).
+    // Rifles "Long Rifles"; #481: 3.6.1 swapped the default and the option (default Carbine, all -> Long Rifle 5,
+    // one -> Plasma Rifle 15, base 100 - deep-diff "Tactical Grunts: weapons -5x Long Rifle +5x Carbine").
     [Test]
     public void TacticalGrunts_AllSwapLeavesTheSpecialistSwapAvailableAndCompiled()
     {
@@ -416,8 +417,8 @@ public class ArmyForgeScreenTests
             File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Assets", "Books",
                 "DAOUnion" + BookFile.EXTENSION_WITH_PERIOD)), RuleJson.Options)!;
         RosterUnit grunts = book.Units.Single(u => u.Name == "Tactical Grunts");
-        UpgradeSection all = grunts.Sections.Single(s => s.Label == "Replace all Long Rifles");
-        UpgradeSection one = grunts.Sections.Single(s => s.Label == "Replace one Long Rifle");
+        UpgradeSection all = grunts.Sections.Single(s => s.Label == "Replace all Carbines");
+        UpgradeSection one = grunts.Sections.Single(s => s.Label == "Replace one Carbine");
         UpgradeOption plasma = one.Options.Single(o => o.Label.StartsWith("Plasma Rifle"));
 
         var screen = new ArmyForgeScreen(book);
@@ -434,9 +435,9 @@ public class ArmyForgeScreenTests
         ArmyForgeScreen.SetChoice(bu, one, plasma.Id, 1);
 
         UnitFileEntry compiled = screen.Compile().Units.Single();
-        Assert.That(compiled.Weapons.Single(w => w.Name == "Carbine").Quantity, Is.EqualTo(4));
+        Assert.That(compiled.Weapons.Single(w => w.Name == "Long Rifle").Quantity, Is.EqualTo(4));
         Assert.That(compiled.Weapons.Single(w => w.Name == "Plasma Rifle").Quantity, Is.EqualTo(1));
-        Assert.That(compiled.Weapons.Any(w => w.Name == "Long Rifle"), Is.False);
+        Assert.That(compiled.Weapons.Any(w => w.Name == "Carbine"), Is.False);
         Assert.That(compiled.PointCost, Is.EqualTo(120), "100 base + 5 flat all-swap + 15 plasma");
 
         // And switching the specialist to another option still works with the all-swap in place.

@@ -1,7 +1,7 @@
 {
   "name": "Dark Elf Raiders",
   "faction": "Dark Elf Raiders",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -140,7 +140,7 @@
             {
               "id": "V2DHs8gWPS",
               "label": "Tormentor (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -175,7 +175,7 @@
           "options": [
             {
               "id": "JyMWcf3z",
-              "label": "Torrent Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault), Hand Weapon (A3)",
+              "label": "Torrent Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault), Hand Weapon (A3)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -188,11 +188,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1107,7 +1107,7 @@
             {
               "id": "m4uv7izx",
               "label": "Tormentor (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1142,7 +1142,7 @@
           "options": [
             {
               "id": "t9koY7AS",
-              "label": "Torrent Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault), Hand Weapon (A3)",
+              "label": "Torrent Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault), Hand Weapon (A3)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1155,11 +1155,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1785,7 +1785,7 @@
             },
             {
               "id": "4N4am48",
-              "label": "Torrent Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Torrent Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1798,11 +1798,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -2294,7 +2294,7 @@
             {
               "id": "m4uv7izx",
               "label": "Tormentor (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2810,7 +2810,7 @@
             {
               "id": "uEZu5yf7",
               "label": "Soul Carrier (Caster(2))",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3468,7 +3468,7 @@
             {
               "id": "aj7cH-v",
               "label": "EMP Rifle (18\u0022, A3, Rending)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4237,7 +4237,7 @@
             {
               "id": "NOzKfQIX",
               "label": "EMP Rifle (18\u0022, A3, Rending)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4589,7 +4589,7 @@
             },
             {
               "id": "XRU9M",
-              "label": "Naga Guns (9\u0022, A3, Anti-Cover, Assault, Surge), Hand Weapon (A1)",
+              "label": "Naga Guns (9\u0022, A3, Ignores Cover, Assault, Surge), Hand Weapon (A1)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4602,7 +4602,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4972,7 +4972,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 125,
+      "basePointCost": 120,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -5077,7 +5077,7 @@
             {
               "id": "fyXr7tW",
               "label": "EMP Rifle (18\u0022, A3, Rending)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5125,7 +5125,7 @@
             {
               "id": "jcDO4",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5223,7 +5223,7 @@
             {
               "id": "xZADoSR9",
               "label": "Sgt. Barb Pistol (12\u0022, A1, Assault, Lacerate), Sgt. Energy Sword (A1, Rending)",
-              "cost": 0,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5912,7 +5912,7 @@
             {
               "id": "2tLM41D",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6596,7 +6596,7 @@
             {
               "id": "P7SzPRZ9ca",
               "label": "Leech-Slug Blaster (18\u0022, A2, AP(2), Deadly(3))",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6828,7 +6828,7 @@
             {
               "id": "O2kBY26",
               "label": "Twin Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7848,7 +7848,7 @@
             {
               "id": "rG5wXiNg",
               "label": "Shield of Darkness (Stealth)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -7878,7 +7878,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 260,
+      "basePointCost": 255,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -8179,7 +8179,7 @@
             {
               "id": "C1GkZp-KQS",
               "label": "Strafing Reaper Cannon (18\u0022, A1, AP(3), Deadly(3))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8618,7 +8618,7 @@
       "description": "Place one token on this model when it ignores a wound. Once per round, when it\u0027s this model\u0027s turn to strike in melee, roll as many dice as tokens on it before attacking, unless this unit is Fatigued. For each 4\u002B the target takes one wound."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",

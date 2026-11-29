@@ -1,7 +1,7 @@
 {
   "name": "Deep-Sea Elves",
   "faction": "Deep-Sea Elves",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -430,7 +430,7 @@
             },
             {
               "id": "YAgomkLcog",
-              "label": "Deep-Sea Blast (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Deep-Sea Blast (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -443,11 +443,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -758,7 +758,7 @@
             {
               "id": "_xKdXPMM",
               "label": "Depth Scryer (Ranged Shrouding Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1052,7 +1052,7 @@
             {
               "id": "5U9uCSLkHz",
               "label": "Tidemage Staff (A2, Spell Amplifier)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1227,7 +1227,7 @@
             },
             {
               "id": "hcGJtpXxmN",
-              "label": "Deep-Sea Blast (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Deep-Sea Blast (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1240,11 +1240,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1647,7 +1647,7 @@
             {
               "id": "V_RleiVj",
               "label": "Tidemage (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1669,7 +1669,7 @@
             {
               "id": "dQZXy5dQ",
               "label": "Depth Scryer (Ranged Shrouding Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1762,7 +1762,7 @@
       "sections": [
         {
           "id": "tVmhdBR",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -1905,7 +1905,7 @@
             {
               "id": "JI5h-eJ2fH",
               "label": "Mage Apprentice (Spell Accumulator(1))",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2114,7 +2114,7 @@
       "sections": [
         {
           "id": "tVmhdBR",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2337,7 +2337,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 150,
+      "basePointCost": 155,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -2387,7 +2387,7 @@
       "sections": [
         {
           "id": "tVmhdBR",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2455,6 +2455,25 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "2850THnjlL",
+              "label": "Dual Hand Weapons (A4)",
+              "cost": 0,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Dual Hand Weapons",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 4,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "Bl_CY",
               "label": "Hand Weapon (A3, Parry(3))",
               "cost": 5,
@@ -2473,25 +2492,6 @@
                       "numericValue": 3
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "2850THnjlL",
-              "label": "Dual Hand Weapons (A4)",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Dual Hand Weapons",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 4,
-                  "armorPenetration": 0,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -2601,7 +2601,7 @@
       "sections": [
         {
           "id": "tVmhdBR",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2846,7 +2846,7 @@
       "sections": [
         {
           "id": "tVmhdBR",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2998,7 +2998,7 @@
             {
               "id": "Cj6nGpp",
               "label": "Electric Barrier (Stealth)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4107,35 +4107,6 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "KX-Xb0uIv2",
-              "label": "Barb Net Launcher (18\u0022, A4, AP(1), Blast(3), Reap)",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Barb Net Launcher",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 4,
-                  "armorPenetration": 1,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Reap"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "vW53uVnO3n",
               "label": "Javelin Crew (12\u0022, A6, Assault), Great Weapon Crew (A6, AP(2))",
               "cost": 5,
@@ -4168,9 +4139,38 @@
               "modelsGained": 0
             },
             {
+              "id": "KX-Xb0uIv2",
+              "label": "Barb Net Launcher (18\u0022, A4, AP(1), Blast(3), Reap)",
+              "cost": 5,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Barb Net Launcher",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 4,
+                  "armorPenetration": 1,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Reap"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "VkriLDEday",
               "label": "Heavy Harpoon Launcher (18\u0022, A2, AP(4), Deadly(6))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4371,7 +4371,7 @@
             {
               "id": "Pw5Me09Y4s",
               "label": "Assault Barb Net Launcher (9\u0022, A2, AP(1), Blast(3), Assault, Reap)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4404,7 +4404,7 @@
             {
               "id": "Tkk8dMu7F6",
               "label": "Harpoon Launcher (18\u0022, A2, AP(3), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4561,7 +4561,7 @@
             {
               "id": "PiuWvpMo9z",
               "label": "Barb Net Catapult (24\u0022, A2, AP(1), Blast(3), Indirect, Reap)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4886,7 +4886,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -5012,7 +5012,7 @@
       "description": "This model may shoot after using Rush actions."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -5045,7 +5045,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -5056,7 +5056,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",

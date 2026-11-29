@@ -1,7 +1,7 @@
 {
   "name": "Elven Jesters",
   "faction": "Elven Jesters",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -281,7 +281,7 @@
             },
             {
               "id": "Ddx5Tb10da",
-              "label": "Fragment Sniper Rifle (24\u0022, A2, Reliable, Anti-Cover, Destructive, Takedown)",
+              "label": "Fragment Sniper Rifle (24\u0022, A2, Ignores Cover, Reliable, Destructive, Takedown)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -294,11 +294,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -317,7 +317,7 @@
             },
             {
               "id": "-91VuvHFf-",
-              "label": "Fragment Jester-Sling (12\u0022, A3, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Jester-Sling (12\u0022, A3, Ignores Cover, Assault, Destructive)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
@@ -330,7 +330,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -391,7 +391,7 @@
             },
             {
               "id": "K_CVSiO1WP",
-              "label": "Fragment Pistol (12\u0022, A1, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Pistol (12\u0022, A1, Ignores Cover, Assault, Destructive)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -404,7 +404,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -728,7 +728,7 @@
             },
             {
               "id": "yvy3FFXaoB",
-              "label": "Combat Jetbike (Fragment Cannon (36\u0022, A3, Anti-Cover, Destructive), Fast, Strider, Tough(3))",
+              "label": "Combat Jetbike (Fragment Cannon (36\u0022, A3, Ignores Cover, Destructive), Fast, Strider, Tough(3))",
               "cost": 135,
               "costUnpriced": false,
               "weaponsGained": [
@@ -741,7 +741,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -780,7 +780,7 @@
                       "specialRules": [
                         {
                           "kind": "core",
-                          "name": "Anti-Cover"
+                          "name": "Ignores Cover"
                         },
                         {
                           "kind": "core",
@@ -795,7 +795,7 @@
             },
             {
               "id": "XOaf1OI",
-              "label": "Assault Jetbike (Assault Fragment Cannon (18\u0022, A3, Anti-Cover, Assault, Destructive), Fast, Strider, Tough(3))",
+              "label": "Assault Jetbike (Assault Fragment Cannon (18\u0022, A3, Ignores Cover, Assault, Destructive), Fast, Strider, Tough(3))",
               "cost": 145,
               "costUnpriced": false,
               "weaponsGained": [
@@ -808,7 +808,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -851,7 +851,7 @@
                       "specialRules": [
                         {
                           "kind": "core",
-                          "name": "Anti-Cover"
+                          "name": "Ignores Cover"
                         },
                         {
                           "kind": "core",
@@ -883,7 +883,7 @@
             {
               "id": "4kL02NYN-h",
               "label": "Death Dealer (Increased Shooting Range Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -989,7 +989,7 @@
             {
               "id": "IF6uP",
               "label": "Jester Seer (Caster(2))",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1114,7 +1114,7 @@
             {
               "id": "fGCgLFDh",
               "label": "Death Dealer (Increased Shooting Range Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1220,7 +1220,7 @@
             {
               "id": "INTCopeN",
               "label": "Jester Seer (Caster(2))",
-              "cost": 35,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1292,7 +1292,7 @@
             },
             {
               "id": "0KICyo5fi2",
-              "label": "Fragment Sniper Rifle (24\u0022, A2, Reliable, Anti-Cover, Destructive, Takedown), Hand Weapon (A1)",
+              "label": "Fragment Sniper Rifle (24\u0022, A2, Ignores Cover, Reliable, Destructive, Takedown), Hand Weapon (A1)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1305,11 +1305,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1337,7 +1337,7 @@
             {
               "id": "W7fTY-FMjO",
               "label": "Seer Staff (A2, Spell Amplifier)",
-              "cost": 30,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1374,7 +1374,7 @@
           "options": [
             {
               "id": "pwVCcnFSkb",
-              "label": "Fragment Pistol (12\u0022, A1, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Pistol (12\u0022, A1, Ignores Cover, Assault, Destructive)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1387,7 +1387,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1696,7 +1696,7 @@
             },
             {
               "id": "OCEYPdlrz2",
-              "label": "Fragment Pistol (12\u0022, A1, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Pistol (12\u0022, A1, Ignores Cover, Assault, Destructive)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1709,7 +1709,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1888,7 +1888,7 @@
             },
             {
               "id": "ITJFbmB1xY",
-              "label": "Dual Fragment Pistols (12\u0022, A2, Anti-Cover, Assault, Destructive)",
+              "label": "Dual Fragment Pistols (12\u0022, A2, Ignores Cover, Assault, Destructive)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1901,7 +1901,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1991,7 +1991,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 130,
+      "basePointCost": 125,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2264,7 +2264,7 @@
             },
             {
               "id": "n6aenwUc19",
-              "label": "Fragment Pistol (12\u0022, A1, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Pistol (12\u0022, A1, Ignores Cover, Assault, Destructive)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2277,7 +2277,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2633,7 +2633,7 @@
           "options": [
             {
               "id": "qlstih50lO",
-              "label": "Fragment Sniper Rifle (24\u0022, A2, Reliable, Anti-Cover, Destructive, Takedown)",
+              "label": "Fragment Sniper Rifle (24\u0022, A2, Ignores Cover, Reliable, Destructive, Takedown)",
               "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2646,11 +2646,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -2814,7 +2814,7 @@
           "options": [
             {
               "id": "BNlPcp37ku",
-              "label": "Fragment Jester-Sling (12\u0022, A3, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Jester-Sling (12\u0022, A3, Ignores Cover, Assault, Destructive)",
               "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2827,7 +2827,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3071,7 +3071,7 @@
             },
             {
               "id": "uTaD18Kb",
-              "label": "Fragment Pistol (12\u0022, A1, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Pistol (12\u0022, A1, Ignores Cover, Assault, Destructive)",
               "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3084,7 +3084,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3291,7 +3291,7 @@
             },
             {
               "id": "Wq0cNfYb4v",
-              "label": "Fragment Sniper Rifle (24\u0022, A2, Reliable, Anti-Cover, Destructive, Takedown)",
+              "label": "Fragment Sniper Rifle (24\u0022, A2, Ignores Cover, Reliable, Destructive, Takedown)",
               "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3304,11 +3304,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -3327,7 +3327,7 @@
             },
             {
               "id": "6DHC_hkzgB",
-              "label": "Fragment Jester-Sling (12\u0022, A3, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Jester-Sling (12\u0022, A3, Ignores Cover, Assault, Destructive)",
               "cost": 85,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3340,7 +3340,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3386,7 +3386,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -3456,7 +3456,7 @@
           "options": [
             {
               "id": "ghm0zMgn9A",
-              "label": "EMP Cannon (30\u0022, A3, Rending), Fragment Bike-Rifle (24\u0022, A1, Anti-Cover, Destructive), Strike (A1)",
+              "label": "EMP Cannon (30\u0022, A3, Rending), Fragment Bike-Rifle (24\u0022, A1, Ignores Cover, Destructive), Strike (A1)",
               "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3482,7 +3482,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3505,7 +3505,7 @@
             },
             {
               "id": "ngJ8zvWjpl",
-              "label": "Fragment Cannon (36\u0022, A3, Anti-Cover, Destructive), Fragment Bike-Rifle (24\u0022, A1, Anti-Cover, Destructive), Strike (A1)",
+              "label": "Fragment Cannon (36\u0022, A3, Ignores Cover, Destructive), Fragment Bike-Rifle (24\u0022, A1, Ignores Cover, Destructive), Strike (A1)",
               "cost": 60,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3518,7 +3518,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3535,7 +3535,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3601,7 +3601,7 @@
             },
             {
               "id": "Liji3TM5ti",
-              "label": "Fragment Jester-Sling (12\u0022, A3, Anti-Cover, Assault, Destructive)",
+              "label": "Fragment Jester-Sling (12\u0022, A3, Ignores Cover, Assault, Destructive)",
               "cost": 70,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3614,7 +3614,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3643,7 +3643,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 245,
+      "basePointCost": 240,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -3660,7 +3660,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -3770,41 +3770,9 @@
               "modelsGained": 0
             },
             {
-              "id": "xOG-hbMo",
-              "label": "Fragment Jester-Sling (12\u0022, A3, Anti-Cover, Assault, Destructive)",
-              "cost": 25,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Fragment Jester-Sling",
-                  "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Anti-Cover"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Assault"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Destructive"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "dKG6DbRVVa",
               "label": "2x Scatter Cannon (18\u0022, A1, AP(1), Blast(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3827,8 +3795,40 @@
               "modelsGained": 0
             },
             {
+              "id": "xOG-hbMo",
+              "label": "Fragment Jester-Sling (12\u0022, A3, Ignores Cover, Assault, Destructive)",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Fragment Jester-Sling",
+                  "quantity": 1,
+                  "rangeInches": 12,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Ignores Cover"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Assault"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Destructive"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "HOvrfQ62P1",
-              "label": "Assault Fragment Cannon (18\u0022, A3, Anti-Cover, Assault, Destructive)",
+              "label": "Assault Fragment Cannon (18\u0022, A3, Ignores Cover, Assault, Destructive)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3841,7 +3841,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3923,8 +3923,8 @@
             },
             {
               "id": "wS7maIhq0M",
-              "label": "Fragment Cannon (36\u0022, A3, Anti-Cover, Destructive)",
-              "cost": 20,
+              "label": "Fragment Cannon (36\u0022, A3, Ignores Cover, Destructive)",
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3936,7 +3936,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4008,7 +4008,7 @@
             {
               "id": "CJX9zCdqu9",
               "label": "Spectacle of Death (Slayer Mark)",
-              "cost": 35,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4437,7 +4437,7 @@
       "description": "Once per game, when this model shoots, it may make X extra attacks against the target at Quality 2\u002B with AP(2), Deadly(3), and Takedown."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",

@@ -1,7 +1,7 @@
 {
   "name": "Shadow Stalkers",
   "faction": "Shadow Stalkers",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -16,7 +16,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 170,
+      "basePointCost": 160,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -173,7 +173,7 @@
             },
             {
               "id": "gIKWM_rvZS",
-              "label": "Master Butcher Great-Axe (A2, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Butcher Great-Axe (A2, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
@@ -191,7 +191,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -434,6 +434,27 @@
               "modelsGained": 0
             },
             {
+              "id": "69Wxd4Yz",
+              "label": "Shadow Master (Enhanced Shadowborn Aura)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Shadow Master",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Shadowborn Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "QhrP5pWF",
               "label": "Dream Stalker (Thrust in Melee Aura)",
               "cost": 35,
@@ -474,27 +495,6 @@
                 }
               ],
               "modelsGained": 0
-            },
-            {
-              "id": "69Wxd4Yz",
-              "label": "Shadow Master (Enhanced Shadowborn Aura)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Shadow Master",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Shadowborn Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
             }
           ]
         }
@@ -508,7 +508,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 75,
+      "basePointCost": 70,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -929,7 +929,7 @@
             {
               "id": "K_pJd",
               "label": "Great Flayer (Dodge, Fast, Impact(6), Tough(6))",
-              "cost": 145,
+              "cost": 140,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -964,7 +964,7 @@
             {
               "id": "5yk78",
               "label": "Flying Beast (Toxic Breath (6\u0022, A1, Blast(3), Reliable, Assault, Bane), Stomp (A4, AP(1)), Toxin Claws (A8, Bane), Armor(3), Fear(2), Flying, Tough(12))",
-              "cost": 410,
+              "cost": 395,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1150,6 +1150,27 @@
               "modelsGained": 0
             },
             {
+              "id": "Y0YNO6Aj",
+              "label": "Shadow Master (Enhanced Shadowborn Aura)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Shadow Master",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Shadowborn Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "-TA_WHoh",
               "label": "Dream Stalker (Thrust in Melee Aura)",
               "cost": 35,
@@ -1190,27 +1211,6 @@
                 }
               ],
               "modelsGained": 0
-            },
-            {
-              "id": "Y0YNO6Aj",
-              "label": "Shadow Master (Enhanced Shadowborn Aura)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Shadow Master",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Shadowborn Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
             }
           ]
         }
@@ -1224,7 +1224,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 55,
+      "basePointCost": 50,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -1541,7 +1541,7 @@
             {
               "id": "S-ss40PV",
               "label": "Umbral Horror (Increased Shooting Range Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1574,28 +1574,6 @@
                     {
                       "kind": "core",
                       "name": "Strider Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
-              "id": "c6J7PssVTj",
-              "label": "Hex Banshee (Caster(2))",
-              "cost": 35,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Hex Banshee",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Caster",
-                      "numericValue": 2
                     }
                   ]
                 }
@@ -1643,6 +1621,28 @@
                 }
               ],
               "modelsGained": 0
+            },
+            {
+              "id": "c6J7PssVTj",
+              "label": "Hex Banshee (Caster(2))",
+              "cost": 35,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Hex Banshee",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Caster",
+                      "numericValue": 2
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
             }
           ]
         }
@@ -1656,7 +1656,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 55,
+      "basePointCost": 50,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -1727,7 +1727,7 @@
             {
               "id": "KBIOKbtn",
               "label": "Hex Banshee Staff (A2, Spell Amplifier)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1946,7 +1946,7 @@
             {
               "id": "S-ss40PV",
               "label": "Umbral Horror (Increased Shooting Range Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1979,28 +1979,6 @@
                     {
                       "kind": "core",
                       "name": "Strider Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
-              "id": "c6J7PssVTj",
-              "label": "Hex Banshee (Caster(2))",
-              "cost": 35,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Hex Banshee",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Caster",
-                      "numericValue": 2
                     }
                   ]
                 }
@@ -2048,6 +2026,28 @@
                 }
               ],
               "modelsGained": 0
+            },
+            {
+              "id": "c6J7PssVTj",
+              "label": "Hex Banshee (Caster(2))",
+              "cost": 35,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Hex Banshee",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Caster",
+                      "numericValue": 2
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
             }
           ]
         }
@@ -2061,7 +2061,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 45,
+      "basePointCost": 40,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2478,7 +2478,7 @@
             {
               "id": "F0VCK",
               "label": "Great Hound (Jagged Claws (A3, Shred), Strider, Tough(3))",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2586,6 +2586,27 @@
               "modelsGained": 0
             },
             {
+              "id": "Y0YNO6Aj",
+              "label": "Shadow Master (Enhanced Shadowborn Aura)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Shadow Master",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Enhanced Shadowborn Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "-TA_WHoh",
               "label": "Dream Stalker (Thrust in Melee Aura)",
               "cost": 35,
@@ -2626,27 +2647,6 @@
                 }
               ],
               "modelsGained": 0
-            },
-            {
-              "id": "Y0YNO6Aj",
-              "label": "Shadow Master (Enhanced Shadowborn Aura)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Shadow Master",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Enhanced Shadowborn Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
             }
           ]
         }
@@ -2660,7 +2660,7 @@
       "baseModelCount": 10,
       "minModels": 10,
       "maxModels": 10,
-      "basePointCost": 120,
+      "basePointCost": 110,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2760,7 +2760,7 @@
         },
         {
           "id": "wS6BD",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2828,7 +2828,7 @@
             {
               "id": "UqFTBb3e",
               "label": "Scourging Censer (Enhanced Shadowborn Aura)",
-              "cost": 60,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2858,7 +2858,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 85,
+      "basePointCost": 80,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3007,7 +3007,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 85,
+      "basePointCost": 75,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3099,7 +3099,7 @@
             {
               "id": "UqFTBb3e",
               "label": "Scourging Censer (Enhanced Shadowborn Aura)",
-              "cost": 35,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3129,7 +3129,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 100,
+      "basePointCost": 95,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3308,7 +3308,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 215,
+      "basePointCost": 205,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -3525,7 +3525,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 85,
+      "basePointCost": 75,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3727,7 +3727,7 @@
         },
         {
           "id": "wS6BD",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3826,7 +3826,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 135,
+      "basePointCost": 130,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -3871,7 +3871,7 @@
       "sections": [
         {
           "id": "wS6BD",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4071,7 +4071,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 70,
+      "basePointCost": 65,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4232,7 +4232,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 115,
+      "basePointCost": 100,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -4420,7 +4420,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 180,
+      "basePointCost": 170,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -4502,7 +4502,7 @@
             {
               "id": "8OCoVYfSL-",
               "label": "Venom Spitters (18\u0022, A3, Bane), Strike (A1)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4534,7 +4534,7 @@
             {
               "id": "HZJY30jTPo",
               "label": "Needle Spitters (18\u0022, A3, AP(1), Destructive), Strike (A1)",
-              "cost": 55,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4676,7 +4676,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 140,
+      "basePointCost": 130,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -4849,7 +4849,7 @@
             {
               "id": "Y6YbAYAe",
               "label": "Scourging Censer (Enhanced Shadowborn)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4879,7 +4879,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 160,
+      "basePointCost": 150,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4961,7 +4961,7 @@
             {
               "id": "7CnBpflx",
               "label": "Venom Spitters (18\u0022, A6, Bane), Strike (A2)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4993,7 +4993,7 @@
             {
               "id": "j6dzY_sF",
               "label": "Needle Spitters (18\u0022, A6, AP(1), Destructive), Strike (A2)",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5135,7 +5135,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 155,
+      "basePointCost": 150,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -5231,7 +5231,7 @@
             {
               "id": "E4W_S",
               "label": "Mind-Piercer Screech (18\u0022, A2, AP(2), Deadly(3)), Strike (A2)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5276,7 +5276,7 @@
             {
               "id": "Y6YbAYAe",
               "label": "Scourging Censer (Enhanced Shadowborn)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5306,7 +5306,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 315,
+      "basePointCost": 300,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5554,7 +5554,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 340,
+      "basePointCost": 320,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5741,7 +5741,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 425,
+      "basePointCost": 405,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5836,7 +5836,7 @@
             {
               "id": "GSS-QzA5",
               "label": "Venom Spitters (18\u0022, A12, Bane)",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5860,7 +5860,7 @@
             {
               "id": "9ZLcViNm",
               "label": "Needle Spitters (18\u0022, A12, AP(1), Destructive)",
-              "cost": 100,
+              "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5994,7 +5994,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 500,
+      "basePointCost": 475,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6222,7 +6222,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 90,
+      "basePointCost": 80,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6337,6 +6337,61 @@
     }
   ],
   "ruleDefinitions": [
+    {
+      "name": "Combat Possession Effect",
+      "passive": [
+        {
+          "hookID": "Movement_OnMoveActionDeclared",
+          "condition": {
+            "kind": "actionTypeIs",
+            "actionType": "Advance"
+          },
+          "effect": {
+            "kind": "movementBonus",
+            "actionType": "Advance",
+            "distanceInches": 2,
+            "minResultInches": 0
+          },
+          "lifetime": "ThisActivation",
+          "seat": "Actor"
+        },
+        {
+          "hookID": "Movement_OnMoveActionDeclared",
+          "condition": {
+            "kind": "actionTypeIs",
+            "actionType": "Rush"
+          },
+          "effect": {
+            "kind": "movementBonus",
+            "actionType": "Rush",
+            "distanceInches": 4,
+            "minResultInches": 0
+          },
+          "lifetime": "ThisActivation",
+          "seat": "Actor"
+        },
+        {
+          "hookID": "Movement_OnMoveActionDeclared",
+          "condition": {
+            "kind": "actionTypeIs",
+            "actionType": "Charge"
+          },
+          "effect": {
+            "kind": "movementBonus",
+            "actionType": "Charge",
+            "distanceInches": 4,
+            "minResultInches": 0
+          },
+          "lifetime": "ThisActivation",
+          "seat": "Actor"
+        }
+      ],
+      "activated": [],
+      "scope": "Unit",
+      "engineArgumentCount": 0,
+      "valence": "Positive",
+      "description": "Moves \u002B2\u0022 when using Advance, and \u002B4\u0022 when using Rush/Charge (from Combat Possession)."
+    },
     {
       "name": "Destructive",
       "passive": [
@@ -6674,7 +6729,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -6769,7 +6824,7 @@
       "description": "Enemy units using Ambush must be set up over 12\u0022 away from this model\u0027s unit."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -6819,7 +6874,20 @@
         {
           "hookID": "Shooting_OnRangeCheck",
           "condition": {
-            "kind": "mostModelsHaveThisRule"
+            "kind": "and",
+            "left": {
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
+            },
+            "right": {
+              "kind": "mostModelsHaveThisRule"
+            }
           },
           "effect": {
             "kind": "rangeModifier",
@@ -6835,7 +6903,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When a unit where most models have this rule is targeted by an enemy unit for shooting/charging, that enemy unit gets -4\u0022/-2\u0022 range to a min. of 6\u0022."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, when they are targeted by an enemy unit for shooting/charging, the enemy unit gets -4\u0022/-2\u0022 range to a min. of 6\u0022."
     },
     {
       "name": "Assault",
@@ -6870,7 +6938,17 @@
               "ruleName": "Shadowborn"
             },
             "right": {
-              "kind": "mostModelsHaveThisRule"
+              "kind": "and",
+              "left": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              },
+              "right": {
+                "kind": "mostModelsHaveThisRule"
+              }
             }
           },
           "effect": {
@@ -6887,7 +6965,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Shadowborn, enemy units shooting/charging it get -8\u0022/-4\u0022 range to a min. of 6\u0022 from Shadowborn (instead of only -4\u0022/-2\u0022)."
+      "description": "If most models in this unit have Shadowborn, enemy units shooting/charging it always get -4\u0022/-2\u0022 range when targeting it from Shadowborn (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Shadowborn Aura",
@@ -7111,6 +7189,26 @@
           "Deadly(3)"
         ],
         "armorPenetration": 2
+      }
+    },
+    {
+      "name": "Combat Possession",
+      "threshold": 2,
+      "target": {
+        "rangeInches": 12,
+        "minCount": 1,
+        "maxCount": 2,
+        "targetAffinity": "Friend",
+        "requireLineOfSight": false,
+        "requiredToken": null,
+        "singleModel": false,
+        "requiredRule": null,
+        "maxCountFromArgument": false
+      },
+      "effect": {
+        "kind": "addRule",
+        "ruleName": "Combat Possession Effect",
+        "scope": "NextTrigger"
       }
     },
     {

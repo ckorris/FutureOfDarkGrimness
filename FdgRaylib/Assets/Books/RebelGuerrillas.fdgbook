@@ -1,7 +1,7 @@
 {
   "name": "Rebel Guerrillas",
   "faction": "Rebel Guerrillas",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -122,7 +122,7 @@
             {
               "id": "_v6pqmGK",
               "label": "Sergeant (Bane when Shooting Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -230,7 +230,7 @@
             {
               "id": "J4QwjryrqL",
               "label": "Plasma Carbine (18\u0022, A6, AP(2)), Hand Weapon (A2)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -419,7 +419,7 @@
             {
               "id": "vRvATXcGF5",
               "label": "Flying Jetbike (Triple Shred Bike-Gun (18\u0022, A6, Shred), Strike (A2), Fast, Flying)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -889,7 +889,7 @@
             },
             {
               "id": "9oHT2Q8s6b",
-              "label": "Assault Alternator Bike-Gun (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Assault Alternator Bike-Gun (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -902,7 +902,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1269,7 +1269,7 @@
             },
             {
               "id": "58X8k74",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1282,11 +1282,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1617,7 +1617,7 @@
             {
               "id": "GqYrohet",
               "label": "Sergeant (Bane when Shooting Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1690,7 +1690,7 @@
       "baseModelCount": 10,
       "minModels": 10,
       "maxModels": 10,
-      "basePointCost": 140,
+      "basePointCost": 135,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -1864,7 +1864,7 @@
             },
             {
               "id": "-VW4NU8Gt4",
-              "label": "Alternator Gun (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Alternator Gun (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1877,7 +1877,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1893,7 +1893,7 @@
             {
               "id": "YL-ywWDAaB",
               "label": "Shredder Rifle (18\u0022, A3, Rending)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1950,7 +1950,7 @@
             {
               "id": "UJvS1m9dMH",
               "label": "Spotting Beacon (Piercing Tag(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2618,7 +2618,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 80,
+      "basePointCost": 75,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2881,7 +2881,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 95,
+      "basePointCost": 90,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2937,7 +2937,7 @@
             {
               "id": "k98D0ll",
               "label": "Carbine (18\u0022, A2)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2998,7 +2998,7 @@
             {
               "id": "2dz_xufeyG",
               "label": "Laser Rifle (18\u0022, A1, AP(3), Deadly(3))",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3063,7 +3063,7 @@
             {
               "id": "PGpoT-aV",
               "label": "Spotting Beacon (Piercing Tag(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3180,7 +3180,7 @@
             },
             {
               "id": "T5AvNTv4Rz",
-              "label": "Alternator Gun (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Alternator Gun (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3193,7 +3193,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3451,7 +3451,7 @@
             {
               "id": "ULuYREZfOm",
               "label": "Spotting Beacon (Piercing Tag(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3759,7 +3759,7 @@
             {
               "id": "WX8fVm6V5Y",
               "label": "Plasma Carbine (18\u0022, A3, AP(2)), Strike (A1)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3857,7 +3857,7 @@
             {
               "id": "7uFrn_BVRH",
               "label": "Optical Distorter (Stealth)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4198,7 +4198,7 @@
             },
             {
               "id": "4Na1iHk66i",
-              "label": "Assault Alternator Bike-Gun (9\u0022, A1, Anti-Cover, Assault, Surge)",
+              "label": "Assault Alternator Bike-Gun (9\u0022, A1, Ignores Cover, Assault, Surge)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4211,7 +4211,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4273,7 +4273,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 255,
+      "basePointCost": 250,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4346,7 +4346,7 @@
             {
               "id": "zCZCeaAs71",
               "label": "Plasma Bike-Gun (18\u0022, A3, AP(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4403,7 +4403,7 @@
             {
               "id": "iShDH9yDRt",
               "label": "Triple Plasma Bike-Gun (18\u0022, A6, AP(2))",
-              "cost": 55,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4578,7 +4578,7 @@
             },
             {
               "id": "OGncuQbyb9",
-              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge), Heavy Brute Claw (A6, Bane)",
+              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge), Heavy Brute Claw (A6, Bane)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4591,7 +4591,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4742,7 +4742,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 190,
+      "basePointCost": 185,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4956,7 +4956,7 @@
             {
               "id": "yjXxbIba",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4995,7 +4995,7 @@
             {
               "id": "g36rrqduZQ",
               "label": "Triple Plasma Bike-Gun (18\u0022, A3, AP(2))",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5040,7 +5040,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -5263,7 +5263,7 @@
             },
             {
               "id": "axgkJ9D68W",
-              "label": "Alternator Gun (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Alternator Gun (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5276,7 +5276,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -5359,7 +5359,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 385,
+      "basePointCost": 380,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5442,60 +5442,6 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "mF9Nk1Wv",
-              "label": "Cluster-Nade Cannon (30\u0022, A3, AP(1), Blast(3), Reap)",
-              "cost": 30,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Cluster-Nade Cannon",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 3,
-                  "armorPenetration": 1,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Reap"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "IuxMrO3vQb",
-              "label": "Plasma Cannon (30\u0022, A3, AP(2), Blast(3))",
-              "cost": 35,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Plasma Cannon",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 3,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "MD5PAZ9f",
               "label": "Flamer Cannon (18\u0022, A3, AP(1), Blast(3), Reliable)",
               "cost": 35,
@@ -5525,9 +5471,63 @@
               "modelsGained": 0
             },
             {
-              "id": "06BxDL0har",
-              "label": "Alternator Cannon (30\u0022, A9, Anti-Cover, Surge)",
+              "id": "mF9Nk1Wv",
+              "label": "Cluster-Nade Cannon (30\u0022, A3, AP(1), Blast(3), Reap)",
               "cost": 40,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Cluster-Nade Cannon",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 3,
+                  "armorPenetration": 1,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Reap"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "IuxMrO3vQb",
+              "label": "Plasma Cannon (30\u0022, A3, AP(2), Blast(3))",
+              "cost": 40,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Plasma Cannon",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 3,
+                  "armorPenetration": 2,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "06BxDL0har",
+              "label": "Alternator Cannon (30\u0022, A9, Ignores Cover, Surge)",
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5539,7 +5539,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -5555,7 +5555,7 @@
             {
               "id": "5JdVstsl",
               "label": "Fusion Cannon (24\u0022, A3, AP(4), Deadly(3))",
-              "cost": 60,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5691,7 +5691,7 @@
             },
             {
               "id": "W6QoUQX6CG",
-              "label": "Pintle Alternator Gun (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Alternator Gun (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5704,7 +5704,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -5900,7 +5900,7 @@
             {
               "id": "wUXkf52wuH",
               "label": "Assault Cluster-Nade Launcher (9\u0022, A1, AP(1), Blast(3), Assault, Reap)",
-              "cost": 25,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5994,7 +5994,7 @@
             },
             {
               "id": "rpPKB0gCf8",
-              "label": "Assault Alternator Cannon (15\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Assault Alternator Cannon (15\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -6007,7 +6007,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -6108,7 +6108,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -6191,7 +6191,7 @@
             },
             {
               "id": "Hpqq6AN8K5",
-              "label": "Strafing Alternator Cannons (15\u0022, A6, Anti-Cover, Surge)",
+              "label": "Strafing Alternator Cannons (15\u0022, A6, Ignores Cover, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -6204,7 +6204,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -6245,7 +6245,7 @@
             {
               "id": "8_sFYSryxE",
               "label": "Strafing Laser Cannons (18\u0022, A2, AP(3), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6269,7 +6269,7 @@
             },
             {
               "id": "FIFmBIxNy6",
-              "label": "Strafing Alternator Cannon (15\u0022, A3, Anti-Cover, Surge), Cargo Space (Transport(11))",
+              "label": "Strafing Alternator Cannon (15\u0022, A3, Ignores Cover, Surge), Cargo Space (Transport(11))",
               "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
@@ -6282,7 +6282,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -6602,7 +6602,7 @@
       "description": "Once per game, when it\u0027s this model\u0027s turn to strike in melee, it may make X attacks at Quality 2\u002B with AP(2), Deadly(3), and Takedown."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -6635,7 +6635,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -6646,7 +6646,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",

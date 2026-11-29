@@ -1,7 +1,7 @@
 {
   "name": "Lust Disciples",
   "faction": "Lust Disciples",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -113,9 +113,45 @@
               "modelsGained": 0
             },
             {
+              "id": "OXvOM",
+              "label": "Burst Cyclic Rifle (18\u0022, A6, Ignores Cover, Surge), Hand Weapon (A2)",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Burst Cyclic Rifle",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 6,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Ignores Cover"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Surge"
+                    }
+                  ]
+                },
+                {
+                  "name": "Hand Weapon",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 2,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "sAFBhMRsVx",
-              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge), Hand Weapon (A6)",
-              "cost": 30,
+              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge), Hand Weapon (A6)",
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -127,7 +163,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -144,42 +180,6 @@
                   "quantity": 1,
                   "rangeInches": 0,
                   "attacks": 6,
-                  "armorPenetration": 0,
-                  "specialRules": []
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "OXvOM",
-              "label": "Burst Cyclic Rifle (18\u0022, A6, Anti-Cover, Surge), Hand Weapon (A2)",
-              "cost": 30,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Burst Cyclic Rifle",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 6,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Anti-Cover"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Surge"
-                    }
-                  ]
-                },
-                {
-                  "name": "Hand Weapon",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 2,
                   "armorPenetration": 0,
                   "specialRules": []
                 }
@@ -227,28 +227,9 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "5f-k3",
-              "label": "Plasma-Mod (24\u0022, A2, AP(2))",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Plasma-Mod",
-                  "quantity": 1,
-                  "rangeInches": 24,
-                  "attacks": 2,
-                  "armorPenetration": 2,
-                  "specialRules": []
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "ul9Pc",
               "label": "Shred-Mod (18\u0022, A3, Rending)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -263,6 +244,25 @@
                       "name": "Rending"
                     }
                   ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "5f-k3",
+              "label": "Plasma-Mod (24\u0022, A2, AP(2))",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Plasma-Mod",
+                  "quantity": 1,
+                  "rangeInches": 24,
+                  "attacks": 2,
+                  "armorPenetration": 2,
+                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -665,7 +665,7 @@
             {
               "id": "w21tuwEYNF",
               "label": "Dual Burst Shrieker Pistols (9\u0022, A2, Assault, Unstoppable)",
-              "cost": -5,
+              "cost": -10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -692,7 +692,7 @@
             },
             {
               "id": "33TLikV0o7",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault), Hand Weapon (A3)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault), Hand Weapon (A3)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -705,11 +705,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -733,7 +733,7 @@
             {
               "id": "voXmnR7Ysb",
               "label": "Burst Heavy Rifle (18\u0022, A3, AP(1)), Hand Weapon (A1)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -759,8 +759,8 @@
             },
             {
               "id": "q77O5k-CQn",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1)",
-              "cost": 15,
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1)",
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -772,7 +772,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1279,7 +1279,7 @@
             {
               "id": "DTKHb",
               "label": "Combat Bike (Heavy Bike-Rifle (18\u0022, A3, AP(1)), Fast, Tough(3))",
-              "cost": 95,
+              "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1566,11 +1566,11 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Reliable"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Reliable"
             },
             {
               "kind": "core",
@@ -2017,7 +2017,7 @@
             },
             {
               "id": "kRzgG412js",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1)",
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2030,7 +2030,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2729,7 +2729,7 @@
             },
             {
               "id": "Ev-IZXy10w",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2742,11 +2742,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -3185,7 +3185,7 @@
             {
               "id": "2aLTIyD6UD",
               "label": "Chain-Sniper Carbine (18\u0022, A2, Reliable, Scourge)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3246,7 +3246,7 @@
             {
               "id": "jfNfn",
               "label": "Icon of Havoc (Versatile Defense Aura)",
-              "cost": 25,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3276,7 +3276,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 125,
+      "basePointCost": 120,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3357,7 +3357,7 @@
             {
               "id": "qxYwHc18Lj",
               "label": "Heavy Pistol (9\u0022, A1, AP(1), Assault), Hand Weapon (A1)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3432,7 +3432,7 @@
             {
               "id": "P1C9hnj",
               "label": "Shrieker Quad-Shotgun (9\u0022, A4, Unstoppable)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3522,7 +3522,7 @@
             },
             {
               "id": "kpyfo",
-              "label": "Bullet-Hail Cannon (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Bullet-Hail Cannon (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3535,7 +3535,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3948,7 +3948,7 @@
             {
               "id": "jfNfn",
               "label": "Icon of Havoc (Versatile Defense Aura)",
-              "cost": 25,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4226,7 +4226,7 @@
             {
               "id": "4hOm7EIPdB",
               "label": "Burst Heavy Rifle (18\u0022, A3, AP(1))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4236,6 +4236,58 @@
                   "attacks": 3,
                   "armorPenetration": 1,
                   "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "ddSIz",
+              "label": "Shredder Rifle (18\u0022, A3, Rending)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Shredder Rifle",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "6Lv93",
+              "label": "Bullet-Hail Cannon (18\u0022, A3, Ignores Cover, Surge)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Bullet-Hail Cannon",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Ignores Cover"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Surge"
+                    }
+                  ]
                 }
               ],
               "rulesGained": [],
@@ -4259,58 +4311,6 @@
                       "kind": "coreNumeric",
                       "name": "Deadly",
                       "numericValue": 3
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "ddSIz",
-              "label": "Shredder Rifle (18\u0022, A3, Rending)",
-              "cost": 20,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Shredder Rifle",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "6Lv93",
-              "label": "Bullet-Hail Cannon (18\u0022, A3, Anti-Cover, Surge)",
-              "cost": 20,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Bullet-Hail Cannon",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Anti-Cover"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Surge"
                     }
                   ]
                 }
@@ -4686,7 +4686,7 @@
             {
               "id": "jfNfn",
               "label": "Icon of Havoc (Versatile Defense Aura)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4835,12 +4835,11 @@
         },
         {
           "id": "SUZEDSC",
-          "label": "Replace one Heavy Pistol and Hand Weapon",
+          "label": "Replace one Dual Combat Claws",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Heavy Pistol",
-            "Hand Weapon"
+            "Dual Combat Claws"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -4849,7 +4848,7 @@
             {
               "id": "nbVrZGP",
               "label": "Assault Flamer (6\u0022, A1, Blast(3), Reliable, Assault), Strike (A1)",
-              "cost": 10,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4890,7 +4889,7 @@
             {
               "id": "xyWOJV6Gxy",
               "label": "Heavy Pistol (9\u0022, A1, AP(1), Assault), Energy Hammer (A1, AP(1), Blast(3))",
-              "cost": 15,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4928,7 +4927,7 @@
             {
               "id": "esWhDePgFN",
               "label": "Heavy Pistol (9\u0022, A1, AP(1), Assault), Energy Sword (A3, Rending)",
-              "cost": 25,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4965,7 +4964,7 @@
             {
               "id": "O6jnbxsj3K",
               "label": "Dual Energy Claws (A4, AP(1), Surge)",
-              "cost": 25,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4989,7 +4988,7 @@
             {
               "id": "Wmvv2suxSv",
               "label": "Assault Plasma Rifle (12\u0022, A2, AP(2), Assault), Strike (A1)",
-              "cost": 30,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5021,7 +5020,7 @@
             {
               "id": "BeX0bkgT5C",
               "label": "Heavy Pistol (9\u0022, A1, AP(1), Assault), Energy Fist (A3, AP(2))",
-              "cost": 30,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5053,7 +5052,7 @@
             {
               "id": "nG9TCbSgrf",
               "label": "Heavy Pistol (9\u0022, A1, AP(1), Assault), Energy Chain-Axe (A1, AP(4), Deadly(3))",
-              "cost": 35,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5091,7 +5090,7 @@
             {
               "id": "XfnNmXqCWo",
               "label": "Assault Fusion Rifle (6\u0022, A1, AP(4), Deadly(3), Assault), Strike (A1)",
-              "cost": 45,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5424,8 +5423,8 @@
             },
             {
               "id": "N81q6Ss",
-              "label": "Bullet-Hail Cannon (18\u0022, A3, Anti-Cover, Surge)",
-              "cost": 10,
+              "label": "Bullet-Hail Cannon (18\u0022, A3, Ignores Cover, Surge)",
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5437,7 +5436,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -5466,6 +5465,31 @@
                     {
                       "kind": "coreNumeric",
                       "name": "Blast",
+                      "numericValue": 3
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "G87Kv",
+              "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Fusion Rifle",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 1,
+                  "armorPenetration": 4,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
                       "numericValue": 3
                     }
                   ]
@@ -5539,31 +5563,6 @@
                     {
                       "kind": "core",
                       "name": "Unstoppable"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "G87Kv",
-              "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 30,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Fusion Rifle",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 1,
-                  "armorPenetration": 4,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 3
                     }
                   ]
                 }
@@ -5774,7 +5773,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -5868,8 +5867,8 @@
             },
             {
               "id": "bYtaFYhz4p",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1)",
-              "cost": 25,
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1)",
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5881,7 +5880,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -6048,28 +6047,9 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "lH5Jtq3cGZ",
-              "label": "Plasma-Mod (24\u0022, A2, AP(2))",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Plasma-Mod",
-                  "quantity": 1,
-                  "rangeInches": 24,
-                  "attacks": 2,
-                  "armorPenetration": 2,
-                  "specialRules": []
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "3skJbL-C0B",
               "label": "Shred-Mod (18\u0022, A3, Rending)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6084,6 +6064,25 @@
                       "name": "Rending"
                     }
                   ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "lH5Jtq3cGZ",
+              "label": "Plasma-Mod (24\u0022, A2, AP(2))",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Plasma-Mod",
+                  "quantity": 1,
+                  "rangeInches": 24,
+                  "attacks": 2,
+                  "armorPenetration": 2,
+                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -6201,8 +6200,8 @@
             },
             {
               "id": "Vv2m5tt",
-              "label": "Bullet-Hail Cannon (18\u0022, A6, Anti-Cover, Surge), Hand Weapon (A1)",
-              "cost": 40,
+              "label": "Bullet-Hail Cannon (18\u0022, A6, Ignores Cover, Surge), Hand Weapon (A1)",
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6214,7 +6213,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -6304,7 +6303,7 @@
             {
               "id": "jfNfn",
               "label": "Icon of Havoc (Versatile Defense Aura)",
-              "cost": 60,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -6544,7 +6543,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 240,
+      "basePointCost": 235,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6609,7 +6608,7 @@
             {
               "id": "gGouWbaddi",
               "label": "Assault Heavy Bike-Rifle (9\u0022, A2, AP(1), Assault)",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7059,7 +7058,7 @@
           "options": [
             {
               "id": "folQxwfwW_",
-              "label": "Mutated Assault Gun (15\u0022, A3, Anti-Cover, Assault, Surge), Mutated Claws (A3, AP(1), Surge)",
+              "label": "Mutated Assault Gun (15\u0022, A3, Ignores Cover, Assault, Surge), Mutated Claws (A3, AP(1), Surge)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -7072,7 +7071,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -7104,7 +7103,7 @@
             },
             {
               "id": "v7j8JFn",
-              "label": "Mutated Gun (30\u0022, A6, Anti-Cover, Surge)",
+              "label": "Mutated Gun (30\u0022, A6, Ignores Cover, Surge)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
@@ -7117,7 +7116,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -7208,7 +7207,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 170,
+      "basePointCost": 165,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -7225,7 +7224,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -7327,7 +7326,7 @@
             },
             {
               "id": "DL94j2S",
-              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -7340,7 +7339,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -7574,7 +7573,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 385,
+      "basePointCost": 375,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -7642,7 +7641,7 @@
             {
               "id": "tOM2PBIlSo",
               "label": "Battle Cannon (30\u0022, A3, AP(1), Blast(3)), Sponson Heavy Machineguns (30\u0022, A3, AP(1))",
-              "cost": 40,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7675,7 +7674,7 @@
             {
               "id": "WYEnC",
               "label": "Twin Laser Cannon (36\u0022, A3, AP(3), Deadly(3)), Sponson Heavy Machineguns (30\u0022, A3, AP(1))",
-              "cost": 125,
+              "cost": 130,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7708,7 +7707,7 @@
             {
               "id": "vAxalV2",
               "label": "Autocannon (36\u0022, A9, AP(2)), Sponson Heavy Machineguns (30\u0022, A3, AP(1))",
-              "cost": 125,
+              "cost": 130,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7831,7 +7830,7 @@
             },
             {
               "id": "tatqJ30z",
-              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -7844,7 +7843,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8239,6 +8238,35 @@
               "modelsGained": 0
             },
             {
+              "id": "EI-a_O5YRz",
+              "label": "Siege Missile Battery (18\u0022, A2, AP(2), Deadly(3), Unstoppable)",
+              "cost": 35,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Siege Missile Battery",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 2,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Unstoppable"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "sSOutaMZPt",
               "label": "Heavy Chain-Cannon (30\u0022, A6, Scourge)",
               "cost": 35,
@@ -8279,35 +8307,6 @@
                       "kind": "coreNumeric",
                       "name": "Deadly",
                       "numericValue": 3
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "EI-a_O5YRz",
-              "label": "Siege Missile Battery (18\u0022, A2, AP(2), Deadly(3), Unstoppable)",
-              "cost": 40,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Siege Missile Battery",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Unstoppable"
                     }
                   ]
                 }
@@ -8362,7 +8361,7 @@
             },
             {
               "id": "PvVR9izbgM",
-              "label": "Heavy Bullet-Hail Cannon (30\u0022, A6, Anti-Cover, Surge)",
+              "label": "Heavy Bullet-Hail Cannon (30\u0022, A6, Ignores Cover, Surge)",
               "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
@@ -8375,7 +8374,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8391,7 +8390,7 @@
             {
               "id": "t9mibJldan",
               "label": "Twin Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8473,8 +8472,8 @@
           "options": [
             {
               "id": "qFnhMXx0Yi",
-              "label": "Burst Cyclic Rifle (18\u0022, A6, Anti-Cover, Surge)",
-              "cost": 15,
+              "label": "Burst Cyclic Rifle (18\u0022, A6, Ignores Cover, Surge)",
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8486,7 +8485,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8515,7 +8514,7 @@
           "options": [
             {
               "id": "YeMbPuk",
-              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -8528,7 +8527,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8729,7 +8728,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 645,
+      "basePointCost": 635,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -8814,7 +8813,7 @@
             {
               "id": "C4hFvWdv0w",
               "label": "Sponson Heavy Laser Cannons (36\u0022, A2, AP(4), Deadly(6))",
-              "cost": 85,
+              "cost": 95,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8871,7 +8870,7 @@
             },
             {
               "id": "aY0P-YkE89",
-              "label": "Heavy Bullet-Hail Cannon (30\u0022, A6, Anti-Cover, Surge)",
+              "label": "Heavy Bullet-Hail Cannon (30\u0022, A6, Ignores Cover, Surge)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -8884,7 +8883,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8957,7 +8956,7 @@
             },
             {
               "id": "iM6_Rp5F",
-              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -8970,7 +8969,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -9447,33 +9446,9 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "hFB0KlLBfT",
-              "label": "Heavy Chain-Cannon (30\u0022, A6, Scourge)",
-              "cost": 20,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Chain-Cannon",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 6,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Scourge"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "onoJkx6zo8",
               "label": "Siege Missile Battery (18\u0022, A2, AP(2), Deadly(3), Unstoppable)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -9491,6 +9466,30 @@
                     {
                       "kind": "core",
                       "name": "Unstoppable"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "hFB0KlLBfT",
+              "label": "Heavy Chain-Cannon (30\u0022, A6, Scourge)",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Chain-Cannon",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 6,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Scourge"
                     }
                   ]
                 }
@@ -9520,7 +9519,7 @@
             },
             {
               "id": "muhDFooHIw",
-              "label": "Heavy Bullet-Hail Cannon (30\u0022, A6, Anti-Cover, Surge)",
+              "label": "Heavy Bullet-Hail Cannon (30\u0022, A6, Ignores Cover, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -9533,7 +9532,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -9681,7 +9680,7 @@
             },
             {
               "id": "hqnOiJcslQ",
-              "label": "Assault Heavy Bullet-Hail Cannon (15\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Assault Heavy Bullet-Hail Cannon (15\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -9694,7 +9693,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -9738,7 +9737,7 @@
             {
               "id": "0y53fCM_4l",
               "label": "Assault Twin Laser Cannon (18\u0022, A1, AP(3), Deadly(3), Assault)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -10012,7 +10011,7 @@
             {
               "id": "Ea5DMAN",
               "label": "Strafing Forge-Cannons (18\u0022, A6, AP(2))",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -10201,7 +10200,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(\u002B1) when attacking, or get \u002B1 to hit rolls when attacking."
+      "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(\u002B1) on their weapons, or get \u002B1 to hit rolls."
     },
     {
       "name": "Versatile Defense Aura",
@@ -10359,7 +10358,7 @@
       "description": "This model may shoot after using Rush actions."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -10405,7 +10404,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -10416,7 +10415,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Scourge",
@@ -10661,7 +10660,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "AP(\u002B1) when attacking, for this activation."
+      "description": "AP(\u002B1) on their weapons, for this activation."
     },
     {
       "name": "Versatile Expert (Precision)",
@@ -10684,7 +10683,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to hit rolls when attacking, for this activation."
+      "description": "\u002B1 to hit rolls, for this activation."
     },
     {
       "name": "Versatile Defense",
@@ -10798,7 +10797,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When a unit where most models have this rule is shot/charged from over 9\u0022/6\u0022 away, pick one effect: the unit either gets \u002B1 to Defense rolls, or enemy units get -1 to hit rolls against it. Note that you may pick a different effect each time the unit is attacked."
+      "description": "When a unit where most models have this rule is attacked, as long as they haven\u0027t activated and moved during their activation this round, pick one effect: the unit either gets \u002B1 to Defense rolls, or enemy units get -1 to hit rolls against it. Note that you may pick a different effect each time the unit is attacked."
     },
     {
       "name": "Steadfast",
@@ -10865,9 +10864,14 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -10886,7 +10890,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to Defense rolls when shot/charged from over 9\u0022/6\u0022 away."
+      "description": "\u002B1 to Defense rolls, as long as they haven\u0027t activated and moved during their activation this round."
     },
     {
       "name": "Versatile Defense (Evasion)",
@@ -10896,9 +10900,14 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -10917,7 +10926,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Enemy units shooting/charging it from over 9\u0022/6\u0022 away get -1 to hit rolls."
+      "description": "Enemy units attacking it get -1 to hit rolls, as long as they haven\u0027t activated and moved during their activation this round."
     }
   ],
   "spells": [

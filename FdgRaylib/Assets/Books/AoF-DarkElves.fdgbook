@@ -1,7 +1,7 @@
 {
   "name": "Dark Elves",
   "faction": "Dark Elves",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -211,7 +211,7 @@
             {
               "id": "bdeMI6o",
               "label": "Seeker Bow (18\u0022, A9, Bane), Strike (A2)",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -314,7 +314,7 @@
             {
               "id": "r02P_nIIko",
               "label": "Medusa Mask (Death Stare (9\u0022, A3, Assault, Unstoppable))",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -468,7 +468,7 @@
             {
               "id": "QTUT7b5GCJ",
               "label": "Hunting Harpoons (9\u0022, A3, AP(2), Deadly(3), Assault)",
-              "cost": 55,
+              "cost": 60,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -528,27 +528,6 @@
               "modelsGained": 0
             },
             {
-              "id": "fBQFr3lB",
-              "label": "Freebooter Captain (Quick Shot Aura)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Freebooter Captain",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Quick Shot Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "zyX92wTe",
               "label": "Dark Tyrant (Rapid Charge Aura)",
               "cost": 10,
@@ -563,6 +542,27 @@
                     {
                       "kind": "core",
                       "name": "Rapid Charge Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
+              "id": "fBQFr3lB",
+              "label": "Freebooter Captain (Quick Shot Aura)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Freebooter Captain",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Quick Shot Aura"
                     }
                   ]
                 }
@@ -1687,27 +1687,6 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "oCeQW3Pd",
-              "label": "Freebooter Captain (Quick Shot Aura)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Freebooter Captain",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Quick Shot Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "npytsR2o",
               "label": "Dark Tyrant (Rapid Charge Aura)",
               "cost": 10,
@@ -1722,6 +1701,27 @@
                     {
                       "kind": "core",
                       "name": "Rapid Charge Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
+              "id": "oCeQW3Pd",
+              "label": "Freebooter Captain (Quick Shot Aura)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Freebooter Captain",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Quick Shot Aura"
                     }
                   ]
                 }
@@ -2535,7 +2535,7 @@
             {
               "id": "6yY_Db4G6t",
               "label": "Master Corsair (Stealth)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2811,7 +2811,7 @@
             {
               "id": "lNzMMhg2",
               "label": "Freebooter Captain (Quick Shot Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2994,7 +2994,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3220,7 +3220,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3771,7 +3771,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4009,7 +4009,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4258,7 +4258,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4464,7 +4464,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4689,7 +4689,7 @@
             {
               "id": "xnOZxLM",
               "label": "Seeker Bow (18\u0022, A3, Bane), Strike (A1)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4813,7 +4813,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4964,7 +4964,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5445,7 +5445,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5635,7 +5635,7 @@
       "sections": [
         {
           "id": "T7P8u4a",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -6512,7 +6512,7 @@
             {
               "id": "vRym5",
               "label": "Harpoon Launcher (18\u0022, A2, AP(3), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7268,7 +7268,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",

@@ -1,7 +1,7 @@
 {
   "name": "Saurians",
   "faction": "Saurians",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -16,7 +16,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 230,
+      "basePointCost": 225,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -260,7 +260,7 @@
             },
             {
               "id": "HCTN9WfbIs",
-              "label": "Magic Shock (9\u0022, A3, AP(1), Anti-Cover, Assault)",
+              "label": "Magic Shock (9\u0022, A3, AP(1), Ignores Cover, Assault)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -273,7 +273,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -302,8 +302,8 @@
           "options": [
             {
               "id": "FzwfYfFf3y",
-              "label": "Sorcerous Shock (18\u0022, A6, AP(1), Anti-Cover)",
-              "cost": 30,
+              "label": "Sorcerous Shock (18\u0022, A6, AP(1), Ignores Cover)",
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -315,7 +315,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     }
                   ]
                 }
@@ -718,7 +718,7 @@
             },
             {
               "id": "1RFEwzaE6B",
-              "label": "Master Mace of Destiny (A2, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Mace of Destiny (A2, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
@@ -736,7 +736,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -973,7 +973,7 @@
             },
             {
               "id": "0QhBG35p3a",
-              "label": "Piranha-God Strike (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Piranha-God Strike (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -986,7 +986,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1518,7 +1518,7 @@
             },
             {
               "id": "NUy4prD-2I",
-              "label": "Piranha-God Strike (9\u0022, A1, Anti-Cover, Assault, Surge)",
+              "label": "Piranha-God Strike (9\u0022, A1, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1531,7 +1531,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1643,7 +1643,7 @@
             {
               "id": "zZQnfg8",
               "label": "Tyrannosaur (Crushing Jaws (A8, AP(2)), Stomp (A4, AP(1)), Enhanced Primal Buff, Fear(2), Tough(12))",
-              "cost": 380,
+              "cost": 375,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2018,7 +2018,7 @@
             {
               "id": "SqD8V15_c_",
               "label": "Priest Staff (A2, Spell Amplifier)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2154,7 +2154,7 @@
           "options": [
             {
               "id": "9hr9MbIFtw",
-              "label": "Rapid Scatter Blowpipe (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Rapid Scatter Blowpipe (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2167,7 +2167,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2570,7 +2570,7 @@
       "sections": [
         {
           "id": "K7vBaqU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2771,7 +2771,7 @@
       "sections": [
         {
           "id": "K7vBaqU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2865,7 +2865,7 @@
             {
               "id": "A1Xu2xb",
               "label": "Toxin Blowpipe (18\u0022, A1, Bane), Strike (A1)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2896,8 +2896,8 @@
             },
             {
               "id": "4AIh0J23v-",
-              "label": "Scatter Blowpipe (18\u0022, A1, Anti-Cover, Surge), Strike (A1)",
-              "cost": 35,
+              "label": "Scatter Blowpipe (18\u0022, A1, Ignores Cover, Surge), Strike (A1)",
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2909,7 +2909,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3011,7 +3011,7 @@
       "sections": [
         {
           "id": "K7vBaqU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3238,7 +3238,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 115,
+      "basePointCost": 110,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3533,7 +3533,7 @@
       "sections": [
         {
           "id": "K7vBaqU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3689,7 +3689,7 @@
       "sections": [
         {
           "id": "K7vBaqU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3911,7 +3911,7 @@
       "sections": [
         {
           "id": "K7vBaqU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4126,7 +4126,7 @@
       "sections": [
         {
           "id": "K7vBaqU",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4709,7 +4709,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 175,
+      "basePointCost": 170,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5094,6 +5094,30 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "feLd0taoE7",
+              "label": "Giant Toxin Blowpipes (18\u0022, A12, Bane)",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Giant Toxin Blowpipes",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 12,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Bane"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "3as2Tu3VBO",
               "label": "Javelin Crew (12\u0022, A3, Assault), Great Horns (A8, Rending)",
               "cost": 25,
@@ -5122,30 +5146,6 @@
                     {
                       "kind": "core",
                       "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "feLd0taoE7",
-              "label": "Giant Toxin Blowpipes (18\u0022, A12, Bane)",
-              "cost": 30,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Giant Toxin Blowpipes",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 12,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Bane"
                     }
                   ]
                 }
@@ -5205,8 +5205,8 @@
             },
             {
               "id": "_t3PFGsgFe",
-              "label": "Giant Scatter Blowpipes (18\u0022, A12, Anti-Cover, Surge)",
-              "cost": 50,
+              "label": "Giant Scatter Blowpipes (18\u0022, A12, Ignores Cover, Surge)",
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5218,7 +5218,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -5234,7 +5234,7 @@
             {
               "id": "aeKUmapV0p",
               "label": "Light Bolt Thrower (18\u0022, A2, AP(4), Deadly(6))",
-              "cost": 60,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5344,7 +5344,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 365,
+      "basePointCost": 355,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5440,7 +5440,7 @@
             {
               "id": "VRc1MKxXT5",
               "label": "Lunar Beam (18\u0022, A2, AP(4), Deadly(6))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5465,7 +5465,7 @@
             {
               "id": "Lc7ZLOpjQ4",
               "label": "Jagged Claws (A8, Shred), Serpent Ark (Spawn(Snake Swarms [3]))",
-              "cost": 55,
+              "cost": 60,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5715,7 +5715,7 @@
           "options": [
             {
               "id": "p7z9bHbi0i",
-              "label": "Great Mace Tail (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Great Mace Tail (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5733,7 +5733,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -5875,7 +5875,7 @@
             {
               "id": "NWhrO",
               "label": "Dread Behemoth Carrier (Tough(6), Transport(21))",
-              "cost": 165,
+              "cost": 170,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5911,7 +5911,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 245,
+      "basePointCost": 240,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.968504,
@@ -6001,7 +6001,7 @@
             {
               "id": "tsToXUhw_C",
               "label": "Divine Serpent (9\u0022, A2, Blast(3), Assault, Bane)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6290,7 +6290,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 135,
+      "basePointCost": 130,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6387,7 +6387,7 @@
             {
               "id": "jB3ApGWOkV",
               "label": "Haki, Patient Spotter (Precision Spotter)",
-              "cost": 15,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -6785,7 +6785,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\u0022/6\u0022 away, all models with this rule in it either get AP(\u002B1) or get \u002B1 to hit rolls."
+      "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(\u002B1) on their weapons or get \u002B1 to hit rolls."
     },
     {
       "name": "Versatile Warrior Aura",
@@ -6969,7 +6969,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Precision Target",
@@ -7163,7 +7163,7 @@
       "description": "Once per game, when this model is activated, you may place a new unit of X fully within 6\u0022 of it. Units placed via Spawn can\u0027t seize or contest objectives on the round they are placed."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -7184,7 +7184,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -7391,9 +7391,7 @@
         {
           "hookID": "Shooting_OnHitRollComplete",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -7408,7 +7406,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "AP(\u002B1) when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "AP(\u002B1) when shooting/charging the closest valid target, for this activation."
     },
     {
       "name": "Versatile Warrior (Precision)",
@@ -7416,9 +7414,7 @@
         {
           "hookID": "Shooting_OnHitRollModifier",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "rollModifier",
@@ -7433,7 +7429,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to hit rolls when shooting/charging enemies over 9\u0022/6\u0022 away, for this activation."
+      "description": "\u002B1 to hit rolls when shooting/charging the closest valid target, for this activation."
     },
     {
       "name": "Protection Feat Guard",

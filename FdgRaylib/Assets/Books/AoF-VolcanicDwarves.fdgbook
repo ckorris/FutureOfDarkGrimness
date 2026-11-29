@@ -1,7 +1,7 @@
 {
   "name": "Volcanic Dwarves",
   "faction": "Volcanic Dwarves",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -422,6 +422,25 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "o2EhL_Z7",
+              "label": "Rapid Magma Long-Shooter (18\u0022, A3, AP(1))",
+              "cost": 0,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Rapid Magma Long-Shooter",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 1,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "U-vNWaCV",
               "label": "Rapid Lava Long-Shooter (24\u0022, A3, Demolish)",
               "cost": 5,
@@ -456,25 +475,6 @@
                   "quantity": 1,
                   "rangeInches": 12,
                   "attacks": 4,
-                  "armorPenetration": 1,
-                  "specialRules": []
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "o2EhL_Z7",
-              "label": "Rapid Magma Long-Shooter (18\u0022, A3, AP(1))",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Rapid Magma Long-Shooter",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
                   "armorPenetration": 1,
                   "specialRules": []
                 }
@@ -771,7 +771,7 @@
             {
               "id": "pyWpLMt2",
               "label": "Smite Forger (Quick Shot Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1179,7 +1179,7 @@
             {
               "id": "lzrGSXStJj",
               "label": "Rune Smith Staff (A2, Spell Amplifier)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1683,7 +1683,7 @@
             {
               "id": "YGBEex3L",
               "label": "Smite Forger (Quick Shot Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1855,7 +1855,7 @@
       "sections": [
         {
           "id": "UkxBvgO",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2063,7 +2063,7 @@
       "sections": [
         {
           "id": "UkxBvgO",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2525,7 +2525,7 @@
       "sections": [
         {
           "id": "UkxBvgO",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2803,7 +2803,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 120,
+      "basePointCost": 115,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -2887,7 +2887,7 @@
             {
               "id": "qB_ZYP_DI5",
               "label": "Lava Shooter (12\u0022, A2, Demolish)",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2911,7 +2911,7 @@
             {
               "id": "lT6DRL8XyP",
               "label": "Magma Shooter (12\u0022, A2, AP(1))",
-              "cost": 25,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2973,7 +2973,7 @@
             {
               "id": "JkLPAh5",
               "label": "Volcanic Bolt-Shooter (18\u0022, A1, AP(2), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3413,7 +3413,7 @@
             {
               "id": "ypL74Ko8PZ",
               "label": "Lava Burst (18\u0022, A6, Reliable, Demolish)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3883,7 +3883,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",

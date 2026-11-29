@@ -1,7 +1,7 @@
 {
   "name": "Vampiric Undead",
   "faction": "Vampiric Undead",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -243,7 +243,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 105,
+      "basePointCost": 110,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -521,7 +521,7 @@
             {
               "id": "7YUpZ-PxZv",
               "label": "Master Cursed Blade (A6, AP(1), Fragment)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -626,7 +626,7 @@
             {
               "id": "ew0Lqwfo",
               "label": "Throwing Daggers (12\u0022, A3, Assault), Cursed Blade (A6, Fragment)",
-              "cost": 25,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -654,229 +654,6 @@
                       "name": "Fragment"
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            }
-          ]
-        },
-        {
-          "id": "X0imoacV",
-          "label": "Replace Dual Hand Weapons",
-          "variant": "Replace",
-          "affects": "One",
-          "targets": [
-            "Dual Hand Weapons"
-          ],
-          "maxApplications": 0,
-          "minPicks": 0,
-          "maxPicks": 1,
-          "options": [
-            {
-              "id": "7YUpZ-PxZv",
-              "label": "Master Cursed Blade (A6, AP(1), Fragment)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Master Cursed Blade",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 6,
-                  "armorPenetration": 1,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Fragment"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "c8UeBmLICP",
-              "label": "Master Sharp Claws (A6, AP(1), Rending)",
-              "cost": 20,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Master Sharp Claws",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 6,
-                  "armorPenetration": 1,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "qAZSLuNF9q",
-              "label": "Master Razor Blades (A6, AP(2), Surge)",
-              "cost": 40,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Master Razor Blades",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 6,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Surge"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "ieoe9H1OOx",
-              "label": "Master Great Weapon (A6, AP(4))",
-              "cost": 40,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Master Great Weapon",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 6,
-                  "armorPenetration": 4,
-                  "specialRules": []
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "ew0Lqwfo",
-              "label": "Throwing Daggers (12\u0022, A3, Assault), Razor Blades (A6, AP(1), Surge)",
-              "cost": 50,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Throwing Daggers",
-                  "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Assault"
-                    }
-                  ]
-                },
-                {
-                  "name": "Razor Blades",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 6,
-                  "armorPenetration": 1,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Surge"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            }
-          ]
-        },
-        {
-          "id": "L-TW5JwF",
-          "label": "Replace Cursed Blade",
-          "variant": "Replace",
-          "affects": "One",
-          "targets": [
-            "Cursed Blade"
-          ],
-          "maxApplications": 0,
-          "minPicks": 0,
-          "maxPicks": 1,
-          "options": [
-            {
-              "id": "aXGOOOQHFH",
-              "label": "Sharp Claws (A6, Rending)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Sharp Claws",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 6,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "iKBwT6lN_P",
-              "label": "Razor Blades (A6, AP(1), Surge)",
-              "cost": 25,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Razor Blades",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 6,
-                  "armorPenetration": 1,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Surge"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "2gcoLK51",
-              "label": "Great Weapon (A6, AP(2))",
-              "cost": 25,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Great Weapon",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 6,
-                  "armorPenetration": 2,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -1357,33 +1134,9 @@
               "modelsGained": 0
             },
             {
-              "id": "HnNn4mHWau",
-              "label": "Halberd (A3, Rending)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Halberd",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "cSoV98GH",
               "label": "Spear (A3, Counter, Brace(1))",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1410,9 +1163,33 @@
               "modelsGained": 0
             },
             {
+              "id": "HnNn4mHWau",
+              "label": "Halberd (A3, Rending)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Halberd",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "RgRAeNe6",
               "label": "Great Weapon (A3, AP(2))",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2257,7 +2034,7 @@
             },
             {
               "id": "IC2-kdlT",
-              "label": "Sling (12\u0022, A1, Assault), Cursed Blade (A3, Fragment)",
+              "label": "Sling (12\u0022, A1, Assault), Toxin Claws (A3, Bane)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2275,7 +2052,7 @@
                   ]
                 },
                 {
-                  "name": "Cursed Blade",
+                  "name": "Toxin Claws",
                   "quantity": 1,
                   "rangeInches": 0,
                   "attacks": 3,
@@ -2283,7 +2060,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Fragment"
+                      "name": "Bane"
                     }
                   ]
                 }
@@ -2295,7 +2072,7 @@
             {
               "id": "0kt-3-HV9a",
               "label": "Master Cursed Blade (A3, AP(1), Fragment)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2363,11 +2140,11 @@
         },
         {
           "id": "qE0GWUkM",
-          "label": "Replace Cursed Blade",
+          "label": "Replace Toxin Claws",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Cursed Blade"
+            "Toxin Claws"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -2375,12 +2152,12 @@
           "options": [
             {
               "id": "jAVZZ2gnGi",
-              "label": "Toxin Claws (A3, Bane)",
+              "label": "Cursed Blade (A3, Fragment)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Toxin Claws",
+                  "name": "Cursed Blade",
                   "quantity": 1,
                   "rangeInches": 0,
                   "attacks": 3,
@@ -2388,7 +2165,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Bane"
+                      "name": "Fragment"
                     }
                   ]
                 }
@@ -2783,7 +2560,7 @@
             {
               "id": "mZMlPhee",
               "label": "Hunt Master (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2887,7 +2664,7 @@
             {
               "id": "Nj1VQO_oOl",
               "label": "Master Cursed Blade (A3, AP(1), Fragment)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3021,7 +2798,7 @@
             {
               "id": "p_gBw2Nn",
               "label": "Throwing Daggers (12\u0022, A1, Assault), Cursed Blade (A3, Fragment)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3058,7 +2835,7 @@
             {
               "id": "CpsoTwMq",
               "label": "Rapid Cursed Crossbow (18\u0022, A3, Fragment), Strike (A1)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3206,7 +2983,7 @@
             {
               "id": "4mWljKY_",
               "label": "Great Weapon (A3, AP(2))",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3541,7 +3318,7 @@
             {
               "id": "24iohcdu",
               "label": "Hunt Master (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4146,6 +3923,27 @@
               "modelsGained": 0
             },
             {
+              "id": "341WYbCn",
+              "label": "Hunt Master (Piercing Marksman Aura)",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Hunt Master",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Piercing Marksman Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "O4RyBcSj",
               "label": "Great Corpse Master (Reanimation Aura)",
               "cost": 35,
@@ -4160,27 +3958,6 @@
                     {
                       "kind": "core",
                       "name": "Reanimation Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
-              "id": "341WYbCn",
-              "label": "Hunt Master (Piercing Marksman Aura)",
-              "cost": 35,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Hunt Master",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Piercing Marksman Aura"
                     }
                   ]
                 }
@@ -4304,7 +4081,7 @@
       "sections": [
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4492,7 +4269,7 @@
       "sections": [
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4624,7 +4401,7 @@
       "baseModelCount": 10,
       "minModels": 10,
       "maxModels": 10,
-      "basePointCost": 130,
+      "basePointCost": 135,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -4656,7 +4433,7 @@
       "sections": [
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4726,7 +4503,7 @@
             {
               "id": "5lFXcl4-E0",
               "label": "Hand Weapon (A1, Parry(1))",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4751,7 +4528,7 @@
             {
               "id": "26M5Y23",
               "label": "Halberd (A1, Rending)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4775,7 +4552,7 @@
             {
               "id": "CYMmv",
               "label": "Spear (A1, Counter, Brace(1))",
-              "cost": 25,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4804,7 +4581,7 @@
             {
               "id": "StPWo",
               "label": "Great Weapon (A1, AP(2))",
-              "cost": 30,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4867,7 +4644,7 @@
       "sections": [
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4995,7 +4772,7 @@
       },
       "weapons": [
         {
-          "name": "Cursed Blade",
+          "name": "Toxin Claws",
           "quantity": 5,
           "rangeInches": 0,
           "attacks": 1,
@@ -5003,7 +4780,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Fragment"
+              "name": "Bane"
             }
           ]
         }
@@ -5026,11 +4803,11 @@
       "sections": [
         {
           "id": "m6DC4",
-          "label": "Replace all Cursed Blades",
+          "label": "Replace all Toxin Claws",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Cursed Blades"
+            "Toxin Claws"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -5038,12 +4815,12 @@
           "options": [
             {
               "id": "XY8DM",
-              "label": "Toxin Claws (A1, Bane)",
+              "label": "Cursed Blade (A1, Fragment)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Toxin Claws",
+                  "name": "Cursed Blade",
                   "quantity": 1,
                   "rangeInches": 0,
                   "attacks": 1,
@@ -5051,7 +4828,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Bane"
+                      "name": "Fragment"
                     }
                   ]
                 }
@@ -5063,7 +4840,7 @@
             {
               "id": "Qt6dc",
               "label": "Halberd (A1, Rending)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5112,7 +4889,7 @@
         },
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5300,7 +5077,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 90,
+      "basePointCost": 95,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -5340,7 +5117,7 @@
       "sections": [
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5410,7 +5187,7 @@
             {
               "id": "eVBO811Apf",
               "label": "Crossbow (18\u0022, A1, Rending)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5448,7 +5225,7 @@
             {
               "id": "1iXbnAptPc",
               "label": "Hand-Held Bolt Thrower (18\u0022, A1, AP(3), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5482,10 +5259,10 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 90,
+      "basePointCost": 95,
       "base": {
         "shape": "Circle",
-        "diameterInches": 1.2598425,
+        "diameterInches": 0.984252,
         "widthInches": 0.984252,
         "heightInches": 1.968504
       },
@@ -5531,7 +5308,7 @@
             {
               "id": "Sa2MyHYs",
               "label": "Hand Weapon (A1, Parry(1))",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5556,7 +5333,7 @@
             {
               "id": "yigg9Iuo",
               "label": "Great Weapon (A1, AP(2))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5648,7 +5425,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 95,
+      "basePointCost": 100,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5689,7 +5466,7 @@
       "sections": [
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5808,7 +5585,7 @@
             {
               "id": "WJY9bghalH",
               "label": "Great Weapon (A1, AP(2))",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5836,7 +5613,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 130,
+      "basePointCost": 135,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5881,7 +5658,7 @@
       "sections": [
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -5975,7 +5752,7 @@
             {
               "id": "Fg9JU",
               "label": "Hand Weapon (A1, Parry(1))",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6000,7 +5777,7 @@
             {
               "id": "4x5dcmIQAK",
               "label": "Throwing Daggers (12\u0022, A1, Assault)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6013,6 +5790,34 @@
                     {
                       "kind": "core",
                       "name": "Assault"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "NXVQozAVvX",
+              "label": "Dark Bolts (9\u0022, A1, Assault, Bane)",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Dark Bolts",
+                  "quantity": 1,
+                  "rangeInches": 9,
+                  "attacks": 1,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Assault"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Bane"
                     }
                   ]
                 }
@@ -6041,34 +5846,6 @@
                     {
                       "kind": "core",
                       "name": "Fragment"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "NXVQozAVvX",
-              "label": "Dark Bolts (9\u0022, A1, Assault, Bane)",
-              "cost": 25,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Dark Bolts",
-                  "quantity": 1,
-                  "rangeInches": 9,
-                  "attacks": 1,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Assault"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Bane"
                     }
                   ]
                 }
@@ -6492,7 +6269,7 @@
       },
       "weapons": [
         {
-          "name": "Cursed Blade",
+          "name": "Toxin Claws",
           "quantity": 3,
           "rangeInches": 0,
           "attacks": 3,
@@ -6500,7 +6277,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Fragment"
+              "name": "Bane"
             }
           ]
         }
@@ -6528,11 +6305,11 @@
       "sections": [
         {
           "id": "R10xu2l1FN",
-          "label": "Replace all Cursed Blades",
+          "label": "Replace all Toxin Claws",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Cursed Blades"
+            "Toxin Claws"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -6540,12 +6317,12 @@
           "options": [
             {
               "id": "Xj6phH9KZ7",
-              "label": "Toxin Claws (A3, Bane)",
+              "label": "Cursed Blade (A3, Fragment)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Toxin Claws",
+                  "name": "Cursed Blade",
                   "quantity": 1,
                   "rangeInches": 0,
                   "attacks": 3,
@@ -6553,7 +6330,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Bane"
+                      "name": "Fragment"
                     }
                   ]
                 }
@@ -6624,7 +6401,7 @@
       "sections": [
         {
           "id": "4ReuvzS",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -6718,7 +6495,7 @@
             {
               "id": "ix7K_Kdlz7",
               "label": "Sling (12\u0022, A1, Assault)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7574,7 +7351,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 160,
+      "basePointCost": 165,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -8246,6 +8023,195 @@
           ]
         }
       ]
+    },
+    {
+      "id": "4-B-omI",
+      "name": "Vlasmyir",
+      "quality": 5,
+      "defense": 6,
+      "baseModelCount": 1,
+      "minModels": 1,
+      "maxModels": 1,
+      "basePointCost": 55,
+      "base": {
+        "shape": "Circle",
+        "diameterInches": 0.984252,
+        "widthInches": 0.984252,
+        "heightInches": 1.968504
+      },
+      "weapons": [
+        {
+          "name": "Snarling Staff",
+          "quantity": 1,
+          "rangeInches": 9,
+          "attacks": 3,
+          "armorPenetration": 0,
+          "specialRules": [
+            {
+              "kind": "core",
+              "name": "Assault"
+            },
+            {
+              "kind": "core",
+              "name": "Shred"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "kind": "core",
+          "name": "Unique Hero"
+        },
+        {
+          "kind": "coreNumeric",
+          "name": "Tough",
+          "numericValue": 3
+        },
+        {
+          "kind": "core",
+          "name": "Cursed Undead"
+        }
+      ],
+      "items": [
+        {
+          "name": "Stitched Minions",
+          "quantity": 1,
+          "rules": [
+            {
+              "kind": "coreNumeric",
+              "name": "Ravage",
+              "numericValue": 2
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "08kJWRP0za",
+          "label": "Upgrade with",
+          "variant": "Upgrade",
+          "affects": "One",
+          "targets": [],
+          "maxApplications": 0,
+          "minPicks": 0,
+          "maxPicks": 1,
+          "options": [
+            {
+              "id": "rGmxt516Du",
+              "label": "Endless Horde (Spawn(Stitched Zombies [10]))",
+              "cost": 110,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Endless Horde",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "coreText",
+                      "name": "Spawn",
+                      "textValue": "Stitched Zombies [10]"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FEOSRvL",
+      "name": "Duke Razvran",
+      "quality": 4,
+      "defense": 4,
+      "baseModelCount": 1,
+      "minModels": 1,
+      "maxModels": 1,
+      "basePointCost": 75,
+      "base": {
+        "shape": "Circle",
+        "diameterInches": 0.984252,
+        "widthInches": 0.984252,
+        "heightInches": 1.968504
+      },
+      "weapons": [
+        {
+          "name": "Ravager Mace",
+          "quantity": 1,
+          "rangeInches": 0,
+          "attacks": 3,
+          "armorPenetration": 4,
+          "specialRules": []
+        }
+      ],
+      "rules": [
+        {
+          "kind": "core",
+          "name": "Cursed Undead"
+        },
+        {
+          "kind": "coreNumeric",
+          "name": "Tough",
+          "numericValue": 3
+        },
+        {
+          "kind": "core",
+          "name": "Unique Hero"
+        }
+      ],
+      "items": [
+        {
+          "name": "Tyrant of Svalidraz",
+          "quantity": 1,
+          "rules": [
+            {
+              "kind": "core",
+              "name": "Fearless"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "1L1FSymezS",
+          "label": "Replace Tyrant of Svalidraz",
+          "variant": "Replace",
+          "affects": "One",
+          "targets": [
+            "Tyrant of Svalidraz"
+          ],
+          "maxApplications": 0,
+          "minPicks": 0,
+          "maxPicks": 1,
+          "options": [
+            {
+              "id": "1l3BzcqMnZ",
+              "label": "Tyrant of Svalidraz - Leader (Fearless Aura)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Tyrant of Svalidraz - Leader",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Fearless Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            }
+          ]
+        }
+      ]
     }
   ],
   "ruleDefinitions": [
@@ -8420,7 +8386,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -8660,7 +8626,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Units may only be moved once per round in this way."
+      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Each unit may only be moved once per round in this way."
     },
     {
       "name": "No Retreat Aura",
@@ -8767,7 +8733,7 @@
           "hookID": "Shooting_OnSaveRollComplete",
           "condition": {
             "kind": "targetMostModelsDefenseInRange",
-            "minDefense": 5,
+            "minDefense": 4,
             "maxDefense": 6
           },
           "effect": {
@@ -8775,7 +8741,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -8786,7 +8752,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When attacking units where most models have Defense 5\u002B to Defense 6\u002B, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "When attacking units where most models have Defense 4\u002B to Defense 6\u002B, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",

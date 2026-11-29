@@ -1,7 +1,7 @@
 {
   "name": "Giant Tribes Lust Disciples",
   "faction": "Giant Tribes Lust Disciples",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -80,7 +80,7 @@
             {
               "id": "wRYK9YbZNL",
               "label": "Throw Boulders (18\u0022, A3, AP(1), Blast(3), Indirect)",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -109,7 +109,7 @@
             {
               "id": "A_X_Vw9fIX",
               "label": "Hurl Trees (18\u0022, A3, AP(2), Deadly(3))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1331,7 +1331,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 310,
+      "basePointCost": 300,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -1397,31 +1397,6 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "nLvT0SARpE",
-              "label": "Giant Sling (30\u0022, A2, AP(2), Blast(6))",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Giant Sling",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 2,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 6
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "Sfb4V7ENjW",
               "label": "Throw Giant Boulders (18\u0022, A2, AP(2), Blast(6), Indirect)",
               "cost": 5,
@@ -1451,9 +1426,34 @@
               "modelsGained": 0
             },
             {
+              "id": "nLvT0SARpE",
+              "label": "Giant Sling (30\u0022, A2, AP(2), Blast(6))",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Giant Sling",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 2,
+                  "armorPenetration": 2,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 6
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "UDZlqRcT",
               "label": "Giant Bow (30\u0022, A2, AP(4), Deadly(6))",
-              "cost": 60,
+              "cost": 70,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1764,7 +1764,7 @@
             },
             {
               "id": "I_CByI7C",
-              "label": "Giant Spear (A2, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Giant Spear (A2, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1782,7 +1782,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2120,7 +2120,7 @@
             },
             {
               "id": "P10LMV5B",
-              "label": "Giant Spear (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Giant Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2138,7 +2138,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2358,7 +2358,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 495,
+      "basePointCost": 480,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -2424,31 +2424,6 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "CPJ04pJ7Vt",
-              "label": "Giant Sling (30\u0022, A3, AP(2), Blast(6))",
-              "cost": 5,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Giant Sling",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 3,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 6
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "Qv3YhGF9t_",
               "label": "Throw Giant Boulders (18\u0022, A3, AP(2), Blast(6), Indirect)",
               "cost": 5,
@@ -2478,9 +2453,34 @@
               "modelsGained": 0
             },
             {
+              "id": "CPJ04pJ7Vt",
+              "label": "Giant Sling (30\u0022, A3, AP(2), Blast(6))",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Giant Sling",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 3,
+                  "armorPenetration": 2,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 6
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "Ytkdyr_Wg0",
               "label": "Giant Bow (30\u0022, A3, AP(4), Deadly(6))",
-              "cost": 95,
+              "cost": 105,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2698,7 +2698,7 @@
             },
             {
               "id": "7rKjyPIu9Z",
-              "label": "Giant Spear (A3, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Giant Spear (A3, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2716,7 +2716,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2728,7 +2728,7 @@
             {
               "id": "LbNh2MTcTG",
               "label": "Hurl Giant Trees (18\u0022, A4, AP(3), Deadly(6))",
-              "cost": 105,
+              "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2753,7 +2753,7 @@
             {
               "id": "9ZnkQ_M6cf",
               "label": "Throw Giant Boulders (18\u0022, A4, AP(2), Blast(6), Indirect)",
-              "cost": 110,
+              "cost": 95,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3069,7 +3069,7 @@
             {
               "id": "lRmESunX",
               "label": "Wandering Mystic (Caster(4))",
-              "cost": 60,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3218,7 +3218,7 @@
       "description": "This model may shoot after using Rush actions."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -3265,7 +3265,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -3276,7 +3276,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "Ignores Regeneration, and when attacking units where most models have Tough(3) or higher, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",

@@ -1,7 +1,7 @@
 {
   "name": "Daemons of Change",
   "faction": "Daemons of Change",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -16,7 +16,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 730,
+      "basePointCost": 725,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -152,6 +152,30 @@
               "modelsGained": 0
             },
             {
+              "id": "8ws7no3q9w",
+              "label": "Heavy Magic Bolt (18\u0022, A18, Shred)",
+              "cost": 105,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Magic Bolt",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 18,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Shred"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "zVlt_BMl3V",
               "label": "Heavy Hexed Chakram (24\u0022, A18, Lacerate)",
               "cost": 115,
@@ -167,30 +191,6 @@
                     {
                       "kind": "core",
                       "name": "Lacerate"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "8ws7no3q9w",
-              "label": "Heavy Magic Bolt (18\u0022, A18, Shred)",
-              "cost": 120,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Magic Bolt",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 18,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Shred"
                     }
                   ]
                 }
@@ -239,7 +239,7 @@
             },
             {
               "id": "hvyqJoG",
-              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -257,7 +257,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -557,6 +557,30 @@
               "modelsGained": 0
             },
             {
+              "id": "24cqPCySdL",
+              "label": "Heavy Magic Bolt (18\u0022, A12, Shred)",
+              "cost": 45,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Magic Bolt",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 12,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Shred"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "hC-vf5PH9e",
               "label": "Heavy Hexed Chakram (24\u0022, A12, Lacerate)",
               "cost": 50,
@@ -572,30 +596,6 @@
                     {
                       "kind": "core",
                       "name": "Lacerate"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "24cqPCySdL",
-              "label": "Heavy Magic Bolt (18\u0022, A12, Shred)",
-              "cost": 50,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Magic Bolt",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 12,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Shred"
                     }
                   ]
                 }
@@ -705,7 +705,7 @@
             },
             {
               "id": "rej8Nod",
-              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -723,7 +723,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -895,7 +895,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 160,
+      "basePointCost": 155,
       "base": {
         "shape": "Circle",
         "diameterInches": 2.3622048,
@@ -985,6 +985,30 @@
               "modelsGained": 0
             },
             {
+              "id": "-6rncJ5EvH",
+              "label": "Heavy Magic Bolt (18\u0022, A6, Shred)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Magic Bolt",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 6,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Shred"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "ZO6WlHEHZs",
               "label": "Heavy Hexed Chakram (24\u0022, A6, Lacerate)",
               "cost": 20,
@@ -1000,30 +1024,6 @@
                     {
                       "kind": "core",
                       "name": "Lacerate"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "-6rncJ5EvH",
-              "label": "Heavy Magic Bolt (18\u0022, A6, Shred)",
-              "cost": 20,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Magic Bolt",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 6,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Shred"
                     }
                   ]
                 }
@@ -1368,7 +1368,7 @@
             {
               "id": "qWbrUAmp",
               "label": "Lore of Change (Caster(3))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1521,7 +1521,7 @@
             },
             {
               "id": "mu_XX-tS99",
-              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1539,7 +1539,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -1658,7 +1658,7 @@
             {
               "id": "hxMTVYFPgR",
               "label": "Daemon Loremaster Staff (A2, Spell Amplifier)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1803,7 +1803,7 @@
             {
               "id": "7m9A5NZbI4",
               "label": "Heavy Magic Bolt (18\u0022, A3, Shred)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2097,6 +2097,27 @@
               "modelsGained": 0
             },
             {
+              "id": "g1UYxI6Y",
+              "label": "Icon of Change (Indirect when Shooting Aura)",
+              "cost": 25,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Icon of Change",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Indirect when Shooting Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "pudrwamS",
               "label": "Lore of Change (Caster(2))",
               "cost": 30,
@@ -2112,27 +2133,6 @@
                       "kind": "coreNumeric",
                       "name": "Caster",
                       "numericValue": 2
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
-              "id": "g1UYxI6Y",
-              "label": "Icon of Change (Indirect when Shooting Aura)",
-              "cost": 30,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Icon of Change",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Indirect when Shooting Aura"
                     }
                   ]
                 }
@@ -2256,7 +2256,7 @@
             },
             {
               "id": "Okyf4KtMZR",
-              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2274,7 +2274,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2489,7 +2489,7 @@
             {
               "id": "VmVf2NOWvJ",
               "label": "Heavy Magic Bolt (18\u0022, A3, Shred)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2567,7 +2567,7 @@
             {
               "id": "O1NPpRZ_",
               "label": "Icon of Change (Indirect when Shooting Aura)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2832,7 +2832,7 @@
       "sections": [
         {
           "id": "qlNM8hz",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3136,7 +3136,7 @@
       "sections": [
         {
           "id": "qlNM8hz",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3369,7 +3369,7 @@
             {
               "id": "3exDEe9C",
               "label": "Magic Bolt (18\u0022, A1, Shred)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3466,7 +3466,7 @@
       "sections": [
         {
           "id": "qlNM8hz",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3536,7 +3536,7 @@
             {
               "id": "-hjtF2PJ1d",
               "label": "Magic Bolt (18\u0022, A1, Shred)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3930,7 +3930,7 @@
             {
               "id": "lp7MZJnSek",
               "label": "Hexed Flames (18\u0022, A1, Blast(3), Reliable, Lacerate)",
-              "cost": 30,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4155,7 +4155,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 180,
+      "basePointCost": 175,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4259,7 +4259,7 @@
             {
               "id": "WmaFmfhYlR",
               "label": "Great Flame Blast (6\u0022, A1, AP(1), Blast(3), Reliable, Assault), Chariot Shock (Heavy Impact(4))",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4475,7 +4475,7 @@
             {
               "id": "GXDriPe4mm",
               "label": "Hexed Cannon (18\u0022, A9, Assault, Lacerate)",
-              "cost": 80,
+              "cost": 75,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4626,12 +4626,23 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "isShootingOrCharging"
             },
             "right": {
-              "kind": "mostModelsHaveThisRule"
+              "kind": "and",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
+              },
+              "right": {
+                "kind": "mostModelsHaveThisRule"
+              }
             }
           },
           "effect": {
@@ -4647,7 +4658,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\u0022/6\u0022 away get -1 to hit rolls."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation round, enemy units shooting/charging them get -1 to hit rolls."
     },
     {
       "name": "Spell Resistance",
@@ -4860,7 +4871,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -4980,7 +4991,7 @@
       "description": "Once per activation, before attacking, pick one enemy model within 18\u0022 in line of sight, which must take a Morale Test. If failed, it loses 2 spell tokens."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -5036,11 +5047,19 @@
             "right": {
               "kind": "and",
               "left": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                "kind": "or",
+                "left": {
+                  "kind": "not",
+                  "inner": {
+                    "kind": "isShootingOrCharging"
+                  }
+                },
+                "right": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
                 }
               },
               "right": {
@@ -5061,7 +5080,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Changebound, enemies attacking them always get -1 to hit rolls from Changebound (instead of only when shooting/charging from over 9\u0022/6\u0022 away)."
+      "description": "If most models in this unit have Changebound, enemies attacking them always get -1 to hit rolls from Changebound (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Changebound Aura",

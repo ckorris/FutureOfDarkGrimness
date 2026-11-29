@@ -1,7 +1,7 @@
 {
   "name": "Saurian Starhosts",
   "faction": "Saurian Starhosts",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -120,7 +120,7 @@
             {
               "id": "81tXpeszy9",
               "label": "Sacred Priest (Caster(2))",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -335,8 +335,8 @@
           "options": [
             {
               "id": "O43ISd3S5y",
-              "label": "Sorcerous Shock (18\u0022, A6, AP(1), Anti-Cover)",
-              "cost": 30,
+              "label": "Sorcerous Shock (18\u0022, A6, AP(1), Ignores Cover)",
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -348,7 +348,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     }
                   ]
                 }
@@ -458,7 +458,7 @@
             },
             {
               "id": "pDxnVhkAah",
-              "label": "Magic Shock (9\u0022, A3, AP(1), Anti-Cover, Assault)",
+              "label": "Magic Shock (9\u0022, A3, AP(1), Ignores Cover, Assault)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -471,7 +471,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -520,7 +520,7 @@
             {
               "id": "Jp6PuXJTuU",
               "label": "Ancient Palanquin (Magic Pulse (A3, Unstoppable), Caster(1), Tough(3))",
-              "cost": 95,
+              "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -673,7 +673,7 @@
             {
               "id": "yOtlu01_",
               "label": "Crusader (Rending when Shooting Aura)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1022,7 +1022,7 @@
             {
               "id": "W2j62Pq0",
               "label": "Crusader (Rending when Shooting Aura)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1069,11 +1069,11 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Reliable"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Reliable"
             },
             {
               "kind": "core",
@@ -1127,7 +1127,7 @@
             {
               "id": "wQ7ruUeaaE",
               "label": "Burst Carbine (18\u0022, A4), Hand Weapon (A1)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1547,7 +1547,7 @@
             {
               "id": "U_2i3n-",
               "label": "Tyrannosaur (Crushing Jaws (A8, AP(2)), Stomp (A4, AP(1)), Armor(2), Enhanced Primal Buff, Fear(2), Tough(12))",
-              "cost": 465,
+              "cost": 460,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1693,7 +1693,7 @@
             {
               "id": "9FOOoTN3",
               "label": "Crusader (Rending when Shooting Aura)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1949,7 +1949,7 @@
             },
             {
               "id": "VfNRcPxI5U",
-              "label": "Burst Precision Carbine (18\u0022, A2, AP(1), Anti-Cover, Precise)",
+              "label": "Burst Precision Carbine (18\u0022, A2, AP(1), Ignores Cover, Precise)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1962,7 +1962,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2222,7 +2222,7 @@
             },
             {
               "id": "XAsFwdD7cn",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2235,11 +2235,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -3185,7 +3185,7 @@
             {
               "id": "VKk18cA",
               "label": "Carbine (18\u0022, A2), Strike (A1)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3255,7 +3255,7 @@
             {
               "id": "yTms4eH",
               "label": "Beam Gun (18\u0022, A2, Precise, Puncture)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3327,7 +3327,7 @@
             {
               "id": "6iuwtF4",
               "label": "Spike Shooter (18\u0022, A3, Rending)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3636,7 +3636,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 115,
+      "basePointCost": 110,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -3704,7 +3704,7 @@
           "options": [
             {
               "id": "m-KJZCljvv",
-              "label": "Precision Carbine (18\u0022, A1, AP(1), Anti-Cover, Precise)",
+              "label": "Precision Carbine (18\u0022, A1, AP(1), Ignores Cover, Precise)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3717,7 +3717,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3733,7 +3733,7 @@
             {
               "id": "CXKAM15-l7",
               "label": "Scatter Gun (12\u0022, A2, AP(1))",
-              "cost": 30,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3801,7 +3801,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 100,
+      "basePointCost": 95,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3810,11 +3810,11 @@
       },
       "weapons": [
         {
-          "name": "Sniper Rifle",
+          "name": "Shock-Sniper Carbine",
           "quantity": 3,
-          "rangeInches": 30,
+          "rangeInches": 18,
           "attacks": 1,
-          "armorPenetration": 1,
+          "armorPenetration": 2,
           "specialRules": [
             {
               "kind": "core",
@@ -3853,11 +3853,11 @@
       "sections": [
         {
           "id": "9G5WegfgO9",
-          "label": "Replace all Sniper Rifles",
+          "label": "Replace all Shock-Sniper Carbines",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Sniper Rifles"
+            "Shock-Sniper Carbines"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -3865,16 +3865,16 @@
           "options": [
             {
               "id": "EOzTtBKS95",
-              "label": "Shock-Sniper Carbine (18\u0022, A1, AP(2), Reliable, Takedown)",
+              "label": "Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Shock-Sniper Carbine",
+                  "name": "Sniper Rifle",
                   "quantity": 1,
-                  "rangeInches": 18,
+                  "rangeInches": 30,
                   "attacks": 1,
-                  "armorPenetration": 2,
+                  "armorPenetration": 1,
                   "specialRules": [
                     {
                       "kind": "core",
@@ -3979,6 +3979,33 @@
               "modelsGained": 0
             },
             {
+              "id": "i-xoC",
+              "label": "Dual Heavy Shooters (18\u0022, A4), Strike (A1)",
+              "cost": 5,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Dual Heavy Shooters",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 4,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                },
+                {
+                  "name": "Strike",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 1,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "jukm1lkJDZ",
               "label": "Assault Heavy Shooter (12\u0022, A1, Assault), Power Claw (A3, Shred)",
               "cost": 10,
@@ -4009,33 +4036,6 @@
                       "name": "Shred"
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "i-xoC",
-              "label": "Dual Heavy Shooters (18\u0022, A4), Strike (A1)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Dual Heavy Shooters",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 4,
-                  "armorPenetration": 0,
-                  "specialRules": []
-                },
-                {
-                  "name": "Strike",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 1,
-                  "armorPenetration": 0,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -4313,7 +4313,7 @@
             {
               "id": "MrLetEMs",
               "label": "Shock Rifle (18\u0022, A3, AP(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4496,7 +4496,7 @@
             {
               "id": "U3wpI7Oix-",
               "label": "Shock Rifle (18\u0022, A3, AP(2)), Strike (A1)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5271,7 +5271,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 175,
+      "basePointCost": 170,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5656,6 +5656,35 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "nAaz_LNpXm",
+              "label": "Heavy Arc-Rockets Launcher (18\u0022, A2, AP(2), Blast(6), Indirect)",
+              "cost": 40,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Arc-Rockets Launcher",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 2,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 6
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Indirect"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "NGfsA",
               "label": "Gecko Crew (9\u0022, A3, AP(2), Assault), Great Horns (A8, Rending)",
               "cost": 45,
@@ -5684,35 +5713,6 @@
                     {
                       "kind": "core",
                       "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "nAaz_LNpXm",
-              "label": "Heavy Arc-Rockets Launcher (18\u0022, A2, AP(2), Blast(6), Indirect)",
-              "cost": 50,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Arc-Rockets Launcher",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 6
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Indirect"
                     }
                   ]
                 }
@@ -5922,7 +5922,7 @@
             },
             {
               "id": "tw2RCLctUe",
-              "label": "Heavy Fusion-Blaster Cannon (24\u0022, A2, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Fusion-Blaster Cannon (24\u0022, A2, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5940,7 +5940,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -6158,7 +6158,7 @@
             {
               "id": "iWxmQoa",
               "label": "Dread Scorcher (Scorcher Cannon (18\u0022, A4, AP(2), Blast(6), Reliable), Tough(6))",
-              "cost": 280,
+              "cost": 260,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6218,7 +6218,7 @@
             },
             {
               "id": "eq7hOAvwBP",
-              "label": "Dread Behemoth (Heavy Fusion-Blaster Cannon (24\u0022, A4, AP(4), Deadly(6), Anti-Regen), Tough(6))",
+              "label": "Dread Behemoth (Heavy Fusion-Blaster Cannon (24\u0022, A4, AP(4), Deadly(6), Ignores Regeneration), Tough(6))",
               "cost": 375,
               "costUnpriced": false,
               "weaponsGained": [
@@ -6236,7 +6236,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -6268,7 +6268,7 @@
                         },
                         {
                           "kind": "core",
-                          "name": "Anti-Regen"
+                          "name": "Ignores Regeneration"
                         }
                       ]
                     }
@@ -6280,7 +6280,7 @@
             {
               "id": "DYsxn",
               "label": "Dread Tyrannosaur (Heavy Laser Cannon (36\u0022, A3, AP(4), Deadly(6)), Arc-Rockets Launcher (18\u0022, A2, AP(1), Blast(3), Indirect), Tough(6))",
-              "cost": 445,
+              "cost": 440,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6667,7 +6667,7 @@
       "description": "Once per game, when this unit takes wounds and most of its models have this rule, you may use this rule and roll one die per wound, and on a 5\u002B it is ignored."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -6688,7 +6688,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

@@ -1,7 +1,7 @@
 {
   "name": "Eternal Wardens",
   "faction": "Eternal Wardens",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -629,16 +629,16 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "YVooGC70l7",
-              "label": "Volley Crossbow (12\u0022, A8, Rending)",
-              "cost": 35,
+              "id": "rAxdQxgaGh",
+              "label": "Rapid Crossbow (18\u0022, A6, Rending)",
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Volley Crossbow",
+                  "name": "Rapid Crossbow",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 8,
+                  "rangeInches": 18,
+                  "attacks": 6,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
@@ -653,16 +653,16 @@
               "modelsGained": 0
             },
             {
-              "id": "rAxdQxgaGh",
-              "label": "Rapid Crossbow (18\u0022, A6, Rending)",
+              "id": "YVooGC70l7",
+              "label": "Volley Crossbow (12\u0022, A8, Rending)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Rapid Crossbow",
+                  "name": "Volley Crossbow",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 6,
+                  "rangeInches": 12,
+                  "attacks": 8,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
@@ -1329,7 +1329,7 @@
             },
             {
               "id": "_CgrrY46oV",
-              "label": "Master Storm Sword (A2, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Storm Sword (A2, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1347,7 +1347,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -1796,16 +1796,16 @@
               "modelsGained": 0
             },
             {
-              "id": "W2ovx",
-              "label": "Volley Crossbow (12\u0022, A8, Rending)",
-              "cost": 35,
+              "id": "96RQI",
+              "label": "Rapid Crossbow (18\u0022, A6, Rending)",
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Volley Crossbow",
+                  "name": "Rapid Crossbow",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 8,
+                  "rangeInches": 18,
+                  "attacks": 6,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
@@ -1820,16 +1820,16 @@
               "modelsGained": 0
             },
             {
-              "id": "96RQI",
-              "label": "Rapid Crossbow (18\u0022, A6, Rending)",
+              "id": "W2ovx",
+              "label": "Volley Crossbow (12\u0022, A8, Rending)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Rapid Crossbow",
+                  "name": "Volley Crossbow",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 6,
+                  "rangeInches": 12,
+                  "attacks": 8,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
@@ -2081,7 +2081,7 @@
             {
               "id": "jZq4QuEH",
               "label": "Soul Collector (Bane when Shooting Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2123,7 +2123,7 @@
             {
               "id": "prYq5BFo",
               "label": "Exorcist (Caster(2))",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2578,7 +2578,7 @@
             {
               "id": "aUFCrwwEHl",
               "label": "Rapid Bow (24\u0022, A3)",
-              "cost": 0,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2716,7 +2716,7 @@
             {
               "id": "Y2Mh0NCA",
               "label": "Soul Collector (Bane when Shooting Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2824,7 +2824,7 @@
       "sections": [
         {
           "id": "4hH8jUe",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3118,7 +3118,7 @@
         },
         {
           "id": "4hH8jUe",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4470,16 +4470,16 @@
               "modelsGained": 0
             },
             {
-              "id": "dN_Xpql",
-              "label": "Volley Crossbow (12\u0022, A4, Rending)",
-              "cost": 50,
+              "id": "lx3s6Mi",
+              "label": "Rapid Crossbow (18\u0022, A3, Rending)",
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Volley Crossbow",
+                  "name": "Rapid Crossbow",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 4,
+                  "rangeInches": 18,
+                  "attacks": 3,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
@@ -4494,16 +4494,16 @@
               "modelsGained": 0
             },
             {
-              "id": "lx3s6Mi",
-              "label": "Rapid Crossbow (18\u0022, A3, Rending)",
-              "cost": 55,
+              "id": "dN_Xpql",
+              "label": "Volley Crossbow (12\u0022, A4, Rending)",
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Rapid Crossbow",
+                  "name": "Volley Crossbow",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
+                  "rangeInches": 12,
+                  "attacks": 4,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
@@ -4746,7 +4746,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 190,
+      "basePointCost": 185,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -4813,7 +4813,7 @@
             {
               "id": "MQWh2CG",
               "label": "Precision Crossbow (18\u0022, A1, AP(2), Deadly(3), Takedown)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5458,7 +5458,7 @@
         },
         {
           "id": "4hH8jUe",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -6503,7 +6503,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -6627,7 +6627,7 @@
       "description": "Enemy units using Ambush must be set up over 12\u0022 away from this model\u0027s unit."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

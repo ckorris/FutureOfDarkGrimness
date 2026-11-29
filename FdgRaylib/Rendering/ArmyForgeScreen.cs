@@ -866,28 +866,8 @@ public class ArmyForgeScreen : IAppScreen
             ImGui.SameLine();
             UiText.Disabled(FDG.Stages.SpellText.Describe(spell));
         }
-        foreach (string note in SpellDataNotes(_book))
-            UiText.Colored(YellowText, note);
         ImGui.PopTextWrapPos();
     }
-
-    /// <summary>
-    /// #441: spells OPR's own 3.6.0 data leaves out, one line per gap, keyed by (game system, book name) - so a
-    /// five-spell list reads as a known data gap, not a dropped spell. The importer skips a spell whose source text
-    /// is truncated (#439 D1) and the book cannot record what it skipped, hence a table here;
-    /// <c>ArmyForge36Tests</c> fails when a re-bake makes an entry stale (or a new book falls short). ASCII.
-    /// </summary>
-    private static readonly (string System, string Book, string Note)[] SpellGaps =
-    {
-        (GameSystems.AgeOfFantasy, "Shadow Stalkers",
-            "Combat Possession: text missing in OPR's 3.6.0 data, so it is not listed or castable."),
-    };
-
-    internal static IReadOnlyList<string> SpellDataNotes(BookFile book) => SpellGaps
-        .Where(g => GameSystems.SameSystem(g.System, book.GameSystem)
-                    && string.Equals(g.Book, book.Name, StringComparison.OrdinalIgnoreCase))
-        .Select(g => g.Note)
-        .ToList();
 
     /// <summary>#403: what the import popup leads with. Held as constants rather than inline so the
     /// ASCII-only rule (the ImGui atlas bakes Basic Latin + Latin-1; anything else draws as '?') can be

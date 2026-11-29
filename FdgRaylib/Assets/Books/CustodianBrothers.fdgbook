@@ -1,7 +1,7 @@
 {
   "name": "Custodian Brothers",
   "faction": "Custodian Brothers",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -255,6 +255,27 @@
               "modelsGained": 0
             },
             {
+              "id": "wmPqXhJo",
+              "label": "Disruptor (Stealth)",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Disruptor",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Stealth"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "axz_H59y",
               "label": "Captain (Enhanced Guardian)",
               "cost": 25,
@@ -269,27 +290,6 @@
                     {
                       "kind": "core",
                       "name": "Enhanced Guardian"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
-              "id": "wmPqXhJo",
-              "label": "Disruptor (Stealth)",
-              "cost": 25,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Disruptor",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Stealth"
                     }
                   ]
                 }
@@ -337,18 +337,27 @@
               "modelsGained": 0
             },
             {
-              "id": "wsMRQEe4",
-              "label": "Shot-Mount (12\u0022, A12, AP(1)), Guardian Blade (A3)",
-              "cost": 30,
+              "id": "gJUX5a6k",
+              "label": "Cyclic-Mount (18\u0022, A9, Ignores Cover, Surge), Guardian Blade (A3)",
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Shot-Mount",
+                  "name": "Cyclic-Mount",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 12,
-                  "armorPenetration": 1,
-                  "specialRules": []
+                  "rangeInches": 18,
+                  "attacks": 9,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Ignores Cover"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Surge"
+                    }
+                  ]
                 },
                 {
                   "name": "Guardian Blade",
@@ -364,27 +373,18 @@
               "modelsGained": 0
             },
             {
-              "id": "gJUX5a6k",
-              "label": "Cyclic-Mount (18\u0022, A9, Anti-Cover, Surge), Guardian Blade (A3)",
+              "id": "wsMRQEe4",
+              "label": "Shot-Mount (12\u0022, A12, AP(1)), Guardian Blade (A3)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Cyclic-Mount",
+                  "name": "Shot-Mount",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 9,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Anti-Cover"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Surge"
-                    }
-                  ]
+                  "rangeInches": 12,
+                  "attacks": 12,
+                  "armorPenetration": 1,
+                  "specialRules": []
                 },
                 {
                   "name": "Guardian Blade",
@@ -1151,8 +1151,8 @@
             },
             {
               "id": "5C3u4Msy0q",
-              "label": "Burst Cyclic-Mount (18\u0022, A6, Anti-Cover, Surge), Guardian Blade (A2)",
-              "cost": 40,
+              "label": "Burst Cyclic-Mount (18\u0022, A6, Ignores Cover, Surge), Guardian Blade (A2)",
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1164,7 +1164,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1990,8 +1990,8 @@
             },
             {
               "id": "5C3u4Msy0q",
-              "label": "Burst Cyclic-Mount (18\u0022, A6, Anti-Cover, Surge), Guardian Blade (A2)",
-              "cost": 30,
+              "label": "Burst Cyclic-Mount (18\u0022, A6, Ignores Cover, Surge), Guardian Blade (A2)",
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2003,7 +2003,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2780,7 +2780,7 @@
             },
             {
               "id": "kJ3v4LohiE",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2793,11 +2793,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -3110,7 +3110,7 @@
             {
               "id": "7k5EozSm",
               "label": "Master Sorceress (Caster(3))",
-              "cost": 55,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3343,7 +3343,7 @@
             {
               "id": "50Nj3YSJFp",
               "label": "Carbine (18\u0022, A2)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3561,11 +3561,11 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Reliable"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Reliable"
             },
             {
               "kind": "core",
@@ -3620,8 +3620,8 @@
           "options": [
             {
               "id": "3mNkc7ga_X",
-              "label": "Cyclic-Mount (18\u0022, A3, Anti-Cover, Surge), Guardian Blade (A1)",
-              "cost": 25,
+              "label": "Cyclic-Mount (18\u0022, A3, Ignores Cover, Surge), Guardian Blade (A1)",
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3633,7 +3633,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4047,11 +4047,11 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Reliable"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Reliable"
             },
             {
               "kind": "core",
@@ -4184,18 +4184,27 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "tEzRG0f0",
-              "label": "Shot-Mount (12\u0022, A4, AP(1)), Guardian Blade (A1)",
-              "cost": 35,
+              "id": "4HkltVtU",
+              "label": "Cyclic-Mount (18\u0022, A3, Ignores Cover, Surge), Guardian Blade (A1)",
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Shot-Mount",
+                  "name": "Cyclic-Mount",
                   "quantity": 1,
-                  "rangeInches": 12,
-                  "attacks": 4,
-                  "armorPenetration": 1,
-                  "specialRules": []
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Ignores Cover"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Surge"
+                    }
+                  ]
                 },
                 {
                   "name": "Guardian Blade",
@@ -4211,27 +4220,18 @@
               "modelsGained": 0
             },
             {
-              "id": "4HkltVtU",
-              "label": "Cyclic-Mount (18\u0022, A3, Anti-Cover, Surge), Guardian Blade (A1)",
-              "cost": 40,
+              "id": "tEzRG0f0",
+              "label": "Shot-Mount (12\u0022, A4, AP(1)), Guardian Blade (A1)",
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Cyclic-Mount",
+                  "name": "Shot-Mount",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Anti-Cover"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Surge"
-                    }
-                  ]
+                  "rangeInches": 12,
+                  "attacks": 4,
+                  "armorPenetration": 1,
+                  "specialRules": []
                 },
                 {
                   "name": "Guardian Blade",
@@ -4537,11 +4537,11 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Reliable"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Reliable"
             },
             {
               "kind": "core",
@@ -4600,7 +4600,7 @@
             {
               "id": "1p3464U4LE",
               "label": "Ion Revolver Carbine (18\u0022, A3, Shred), Strike (A1), Combat Buckler (Dodge)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4857,7 +4857,7 @@
             {
               "id": "Jicek25X",
               "label": "Inhibitor Array (Ranged Shrouding Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5190,7 +5190,7 @@
             {
               "id": "MRQo61yk",
               "label": "Inhibitor Array (Ranged Shrouding Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5297,8 +5297,8 @@
           "options": [
             {
               "id": "DyibGfDJ",
-              "label": "Cyclic-Mount (18\u0022, A6, Anti-Cover, Surge), Guardian Blade (A2)",
-              "cost": 15,
+              "label": "Cyclic-Mount (18\u0022, A6, Ignores Cover, Surge), Guardian Blade (A2)",
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5310,7 +5310,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -6304,7 +6304,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -6364,7 +6364,7 @@
           "options": [
             {
               "id": "wZdI2JBfIR",
-              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -6377,7 +6377,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -6532,16 +6532,15 @@
       },
       "weapons": [
         {
-          "name": "Laser Blaster",
+          "name": "Laser Burster",
           "quantity": 1,
-          "rangeInches": 30,
-          "attacks": 1,
-          "armorPenetration": 1,
+          "rangeInches": 18,
+          "attacks": 2,
+          "armorPenetration": 3,
           "specialRules": [
             {
-              "kind": "coreNumeric",
-              "name": "Blast",
-              "numericValue": 3
+              "kind": "core",
+              "name": "Ignores Cover"
             }
           ]
         },
@@ -6604,11 +6603,11 @@
       "sections": [
         {
           "id": "Zz4YodReHC",
-          "label": "Replace Laser Blaster",
+          "label": "Replace Laser Burster",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Laser Blaster"
+            "Laser Burster"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -6616,20 +6615,21 @@
           "options": [
             {
               "id": "_LbKIbCGa2",
-              "label": "Laser Burster (18\u0022, A2, AP(3), Anti-Cover)",
+              "label": "Laser Blaster (30\u0022, A1, AP(1), Blast(3))",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Laser Burster",
+                  "name": "Laser Blaster",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 3,
+                  "rangeInches": 30,
+                  "attacks": 1,
+                  "armorPenetration": 1,
                   "specialRules": [
                     {
-                      "kind": "core",
-                      "name": "Anti-Cover"
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
                     }
                   ]
                 }
@@ -6641,7 +6641,7 @@
             {
               "id": "MC7KQA-T65",
               "label": "Laser Beamer (36\u0022, A1, AP(3), Deadly(3))",
-              "cost": 25,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6766,7 +6766,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 505,
+      "basePointCost": 500,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -6775,16 +6775,15 @@
       },
       "weapons": [
         {
-          "name": "Laser Blaster",
+          "name": "Laser Burster",
           "quantity": 1,
-          "rangeInches": 30,
-          "attacks": 3,
-          "armorPenetration": 1,
+          "rangeInches": 18,
+          "attacks": 6,
+          "armorPenetration": 3,
           "specialRules": [
             {
-              "kind": "coreNumeric",
-              "name": "Blast",
-              "numericValue": 3
+              "kind": "core",
+              "name": "Ignores Cover"
             }
           ]
         },
@@ -6847,11 +6846,11 @@
       "sections": [
         {
           "id": "KWH6Pts",
-          "label": "Replace Laser Blaster",
+          "label": "Replace Laser Burster",
           "variant": "Replace",
           "affects": "One",
           "targets": [
-            "Laser Blaster"
+            "Laser Burster"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -6859,20 +6858,21 @@
           "options": [
             {
               "id": "pWhs5ZjjgT",
-              "label": "Laser Burster (18\u0022, A6, AP(3), Anti-Cover)",
+              "label": "Laser Blaster (30\u0022, A3, AP(1), Blast(3))",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Laser Burster",
+                  "name": "Laser Blaster",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 6,
-                  "armorPenetration": 3,
+                  "rangeInches": 30,
+                  "attacks": 3,
+                  "armorPenetration": 1,
                   "specialRules": [
                     {
-                      "kind": "core",
-                      "name": "Anti-Cover"
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
                     }
                   ]
                 }
@@ -6884,7 +6884,7 @@
             {
               "id": "coakjxI",
               "label": "Twin Pulverizer Cannon (36\u0022, A6, Disintegrate)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6908,7 +6908,7 @@
             {
               "id": "FYtoX-LruJ",
               "label": "Laser Beamer (36\u0022, A3, AP(3), Deadly(3))",
-              "cost": 80,
+              "cost": 85,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7154,8 +7154,8 @@
           "options": [
             {
               "id": "pm6EJhnk1v",
-              "label": "Laser Burster (18\u0022, A12, AP(3), Anti-Cover)",
-              "cost": 15,
+              "label": "Laser Burster (18\u0022, A12, AP(3), Ignores Cover)",
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7167,7 +7167,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     }
                   ]
                 }
@@ -7357,7 +7357,7 @@
             },
             {
               "id": "OJy92Bs",
-              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -7370,7 +7370,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -7895,7 +7895,7 @@
             },
             {
               "id": "zfZQx9xb",
-              "label": "Arm-Mounted Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Arm-Mounted Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -7908,7 +7908,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8137,6 +8137,25 @@
               "modelsGained": 0
             },
             {
+              "id": "bH7zZUQXYw",
+              "label": "Plasma Beamer (18\u0022, A6, AP(2))",
+              "cost": 40,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Plasma Beamer",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 6,
+                  "armorPenetration": 2,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "-_bsnIrDEN",
               "label": "Twin Shredder Cannon (30\u0022, A6, Rending)",
               "cost": 45,
@@ -8162,7 +8181,7 @@
             },
             {
               "id": "PLfw9TwWWG",
-              "label": "Gatling Cannon (30\u0022, A6, Anti-Cover, Surge)",
+              "label": "Gatling Cannon (30\u0022, A6, Ignores Cover, Surge)",
               "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
@@ -8175,32 +8194,13 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
                       "name": "Surge"
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "bH7zZUQXYw",
-              "label": "Plasma Beamer (18\u0022, A6, AP(2))",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Plasma Beamer",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 6,
-                  "armorPenetration": 2,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -8254,7 +8254,7 @@
             {
               "id": "WqaNe_NgIk",
               "label": "Twin Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8337,7 +8337,7 @@
             {
               "id": "zffW0kqwtm",
               "label": "Shredder Rifle (18\u0022, A6, Rending)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8360,8 +8360,8 @@
             },
             {
               "id": "ssquZ_kolq",
-              "label": "Burst Cyclic Rifle (18\u0022, A6, Anti-Cover, Surge)",
-              "cost": 40,
+              "label": "Burst Cyclic Rifle (18\u0022, A6, Ignores Cover, Surge)",
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8373,7 +8373,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8455,7 +8455,7 @@
             },
             {
               "id": "MDvr0stDlv",
-              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -8468,7 +8468,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8527,6 +8527,39 @@
           "maxPicks": 2,
           "options": [
             {
+              "id": "7MM0gEZH_P",
+              "label": "Disposable Missile Rack (30\u0022, A1, AP(2), Deadly(3), Limited, Unstoppable)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Disposable Missile Rack",
+                  "quantity": 1,
+                  "rangeInches": 30,
+                  "attacks": 1,
+                  "armorPenetration": 2,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Limited"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Unstoppable"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "I7G2Rq6D",
               "label": "Super-Charging Array  (Shred Mark)",
               "cost": 30,
@@ -8546,35 +8579,6 @@
                 }
               ],
               "modelsGained": 0
-            },
-            {
-              "id": "7MM0gEZH_P",
-              "label": "Disposable Missile Rack (30\u0022, A1, AP(2), Deadly(3), Unstoppable)",
-              "cost": 45,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Disposable Missile Rack",
-                  "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 1,
-                  "armorPenetration": 2,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Unstoppable"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
             }
           ]
         }
@@ -8588,7 +8592,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 585,
+      "basePointCost": 575,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -8673,7 +8677,7 @@
             {
               "id": "SrjELXC1bB",
               "label": "Assault Plasma Rifle (12\u0022, A2, AP(2), Assault), Walker Fist (A3, AP(2))",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8705,7 +8709,7 @@
             {
               "id": "rfPiEpVGZF",
               "label": "Twin Plasma Rifle (24\u0022, A4, AP(2)), Light Walker Fist (A1, AP(2))",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8732,7 +8736,7 @@
             {
               "id": "V8L95",
               "label": "Twin Pulverizer Cannon (36\u0022, A4, Disintegrate)",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8756,7 +8760,7 @@
             {
               "id": "PthneVDK70",
               "label": "Twin Laser Cannon (36\u0022, A2, AP(3), Deadly(3))",
-              "cost": 65,
+              "cost": 70,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -9055,7 +9059,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(\u002B1) when attacking, or get \u002B1 to hit rolls when attacking."
+      "description": "When this unit is activated, pick one effect: until the end of the activation all models with this rule in this unit either get AP(\u002B1) on their weapons, or get \u002B1 to hit rolls."
     },
     {
       "name": "Steadfast",
@@ -9246,7 +9250,7 @@
       "description": "This model and its unit get Dash."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -9359,7 +9363,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "AP(\u002B1) when attacking, for this activation."
+      "description": "AP(\u002B1) on their weapons, for this activation."
     },
     {
       "name": "Versatile Expert (Precision)",
@@ -9382,7 +9386,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "\u002B1 to hit rolls when attacking, for this activation."
+      "description": "\u002B1 to hit rolls, for this activation."
     }
   ],
   "spells": [

@@ -1,7 +1,7 @@
 {
   "name": "Ghostly Undead",
   "faction": "Ghostly Undead",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -462,7 +462,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 85,
+      "basePointCost": 80,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -648,7 +648,7 @@
             {
               "id": "TZtx1h_pjn",
               "label": "Master Scythe (A3, AP(2), Reap)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2637,7 +2637,7 @@
       "baseModelCount": 10,
       "minModels": 10,
       "maxModels": 10,
-      "basePointCost": 105,
+      "basePointCost": 100,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2674,7 +2674,7 @@
       "sections": [
         {
           "id": "Uyd0KkV",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3607,7 +3607,7 @@
       "sections": [
         {
           "id": "Uyd0KkV",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4080,7 +4080,7 @@
       "sections": [
         {
           "id": "Uyd0KkV",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4622,7 +4622,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 160,
+      "basePointCost": 155,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5017,7 +5017,7 @@
             {
               "id": "F_0tWpnwfR",
               "label": "Crossbow Crew (18\u0022, A6, Rending)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5041,7 +5041,7 @@
             {
               "id": "LBq4BuwO0n",
               "label": "Soul Crossbow Crew (18\u0022, A6, AP(1), Indirect)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5281,7 +5281,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Heavy Impact",
@@ -5369,7 +5369,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -5380,7 +5380,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",
@@ -5411,12 +5411,23 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "isShootingOrCharging"
             },
             "right": {
-              "kind": "mostModelsHaveThisRule"
+              "kind": "and",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
+              },
+              "right": {
+                "kind": "mostModelsHaveThisRule"
+              }
             }
           },
           "effect": {
@@ -5432,7 +5443,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\u0022/6\u0022 away get -1 to hit rolls."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation round, enemy units shooting/charging them get -1 to hit rolls."
     },
     {
       "name": "Traversal",
@@ -5615,11 +5626,19 @@
             "right": {
               "kind": "and",
               "left": {
-                "kind": "not",
-                "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                "kind": "or",
+                "left": {
+                  "kind": "not",
+                  "inner": {
+                    "kind": "isShootingOrCharging"
+                  }
+                },
+                "right": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
                 }
               },
               "right": {
@@ -5640,7 +5659,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have Empyrean Spirit, enemies attacking them always get -1 to hit rolls from Empyrean Spirit (instead of only when shooting/charging from over 9\u0022/6\u0022 away)."
+      "description": "If most models in this unit have Empyrean Spirit, enemies attacking them always get -1 to hit rolls from Empyrean Spirit (instead of only as long as they haven\u0027t activated and moved during their activation)."
     },
     {
       "name": "Enhanced Empyrean Spirit Aura",

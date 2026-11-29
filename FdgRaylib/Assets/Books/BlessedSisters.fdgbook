@@ -1,7 +1,7 @@
 {
   "name": "Blessed Sisters",
   "faction": "Blessed Sisters",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -115,7 +115,7 @@
             {
               "id": "5JLsdRkEs9",
               "label": "Rangefinder Backpack - Leader (Increased Shooting Range Aura)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -279,7 +279,7 @@
             },
             {
               "id": "6CtQl",
-              "label": "Arm-Mounted Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Arm-Mounted Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -292,7 +292,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -588,7 +588,7 @@
             {
               "id": "EkcOHi8t",
               "label": "Witch (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -610,7 +610,7 @@
             {
               "id": "PJHZYISh",
               "label": "Master Witch (Caster(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -726,7 +726,7 @@
             },
             {
               "id": "WY1j4z74mT",
-              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge), Hand Weapon (A6)",
+              "label": "Assault Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge), Hand Weapon (A6)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -739,7 +739,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -766,8 +766,8 @@
             },
             {
               "id": "XxYth",
-              "label": "Burst Cyclic Rifle (18\u0022, A6, Anti-Cover, Surge), Hand Weapon (A2)",
-              "cost": 25,
+              "label": "Burst Cyclic Rifle (18\u0022, A6, Ignores Cover, Surge), Hand Weapon (A2)",
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -779,7 +779,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -979,7 +979,7 @@
             {
               "id": "gkbA6386",
               "label": "Superior (Enhanced Devout Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1042,7 +1042,7 @@
             {
               "id": "2y2DbQLJ",
               "label": "Canoness (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1063,7 +1063,7 @@
             {
               "id": "GeXddVZt",
               "label": "Witch (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1085,7 +1085,7 @@
             {
               "id": "jW3DizbA",
               "label": "Master Witch (Caster(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1196,7 +1196,7 @@
             {
               "id": "43GX-hVc",
               "label": "Superior (Enhanced Devout Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1238,7 +1238,7 @@
             {
               "id": "M0t79fcd",
               "label": "Canoness (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1259,7 +1259,7 @@
             {
               "id": "--yYiqDD",
               "label": "Witch (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1281,7 +1281,7 @@
             {
               "id": "Xz9I3GPi",
               "label": "Master Witch (Caster(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1395,7 +1395,7 @@
             },
             {
               "id": "zoqUUzSLh-",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1)",
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1408,7 +1408,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1676,7 +1676,7 @@
             },
             {
               "id": "gqlqDpcbds",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1689,11 +1689,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -2340,7 +2340,7 @@
             },
             {
               "id": "PKHcwb5Nvw",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1)",
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2353,7 +2353,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2601,7 +2601,7 @@
             },
             {
               "id": "KXgY-",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2614,11 +2614,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -3029,7 +3029,7 @@
             {
               "id": "43GX-hVc",
               "label": "Superior (Enhanced Devout Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3071,7 +3071,7 @@
             {
               "id": "M0t79fcd",
               "label": "Canoness (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3092,7 +3092,7 @@
             {
               "id": "--yYiqDD",
               "label": "Witch (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3114,7 +3114,7 @@
             {
               "id": "Xz9I3GPi",
               "label": "Master Witch (Caster(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3382,7 +3382,7 @@
             {
               "id": "MJRXeoqXrY",
               "label": "Deacon (Spell Conduit)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3403,7 +3403,7 @@
             {
               "id": "IJLtqfK",
               "label": "Superior (Enhanced Devout Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3543,7 +3543,7 @@
             {
               "id": "vxWIvyu_yK",
               "label": "Deacon (Spell Conduit)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3606,7 +3606,7 @@
             {
               "id": "L9rBb7BuaS",
               "label": "Canoness (Piercing Marksman Aura)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3627,7 +3627,7 @@
             {
               "id": "TMpje0B-",
               "label": "Witch (Caster(2))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3811,7 +3811,7 @@
             },
             {
               "id": "D3UVkqOZ",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3824,11 +3824,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -4599,8 +4599,8 @@
             },
             {
               "id": "nIeStPD",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge)",
-              "cost": 25,
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge)",
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4612,7 +4612,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4653,7 +4653,7 @@
             {
               "id": "l3kpnPc",
               "label": "Shredder Rifle (18\u0022, A3, Rending)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4729,7 +4729,7 @@
             {
               "id": "G_LYmDL",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5694,8 +5694,8 @@
             },
             {
               "id": "LTn0Z",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge)",
-              "cost": 25,
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge)",
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5707,7 +5707,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -5748,7 +5748,7 @@
             {
               "id": "wurG-JI9V6",
               "label": "Shredder Rifle (18\u0022, A3, Rending)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6238,7 +6238,7 @@
             },
             {
               "id": "DoSZ4wjxY-",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -6251,11 +6251,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -6631,7 +6631,7 @@
             },
             {
               "id": "OxeDp",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -6644,7 +6644,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -6875,7 +6875,7 @@
             {
               "id": "_6f7V0Yzrb",
               "label": "Blessed Flamer (18\u0022, A1, Blast(3), Reliable, Purge)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6927,7 +6927,7 @@
             {
               "id": "4kdZ_Z2",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6970,19 +6970,20 @@
       },
       "weapons": [
         {
-          "name": "Sniper Rifle",
+          "name": "Flame-Sniper Carbine",
           "quantity": 3,
-          "rangeInches": 30,
+          "rangeInches": 18,
           "attacks": 1,
-          "armorPenetration": 1,
+          "armorPenetration": 0,
           "specialRules": [
             {
-              "kind": "core",
-              "name": "Reliable"
+              "kind": "coreNumeric",
+              "name": "Blast",
+              "numericValue": 3
             },
             {
               "kind": "core",
-              "name": "Takedown"
+              "name": "Reliable"
             }
           ]
         },
@@ -7017,11 +7018,11 @@
       "sections": [
         {
           "id": "XOLatrECoH",
-          "label": "Replace all Sniper Rifles",
+          "label": "Replace all Flame-Sniper Carbines",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Sniper Rifles"
+            "Flame-Sniper Carbines"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -7029,25 +7030,24 @@
           "options": [
             {
               "id": "tK36W37FI0",
-              "label": "Flame-Sniper Carbine (18\u0022, A1, Blast(3), Reliable)",
+              "label": "Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Flame-Sniper Carbine",
+                  "name": "Sniper Rifle",
                   "quantity": 1,
-                  "rangeInches": 18,
+                  "rangeInches": 30,
                   "attacks": 1,
-                  "armorPenetration": 0,
+                  "armorPenetration": 1,
                   "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    },
                     {
                       "kind": "core",
                       "name": "Reliable"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Takedown"
                     }
                   ]
                 }
@@ -7059,7 +7059,7 @@
             {
               "id": "rt0IoGYpMv",
               "label": "Blessed Flame-Sniper Rifle (24\u0022, A2, Reliable, Purge)",
-              "cost": 30,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7153,7 +7153,7 @@
           "options": [
             {
               "id": "-TzMXQ_-l5",
-              "label": "Assault Cyclic Rifle (9\u0022, A1, Anti-Cover, Assault, Surge), Hand Weapon (A3)",
+              "label": "Assault Cyclic Rifle (9\u0022, A1, Ignores Cover, Assault, Surge), Hand Weapon (A3)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -7166,7 +7166,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -7193,8 +7193,8 @@
             },
             {
               "id": "YkLuz",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1)",
-              "cost": 40,
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1)",
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -7206,7 +7206,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -7437,7 +7437,7 @@
             {
               "id": "Dbgs3-c",
               "label": "Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -8294,7 +8294,7 @@
             },
             {
               "id": "WTHFNh2",
-              "label": "Arm-Mounted Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Arm-Mounted Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -8307,7 +8307,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8543,7 +8543,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -8632,7 +8632,7 @@
             },
             {
               "id": "b7aeq",
-              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -8645,7 +8645,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -8891,7 +8891,7 @@
             {
               "id": "r5GTN--Plq",
               "label": "Holy Statue\u0027s Flame Blasts (18\u0022, A2, Blast(3), Reliable, Purge), Holy Statue of Retribution (Precision Shooter Buff)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -9192,7 +9192,7 @@
             },
             {
               "id": "b7aeq",
-              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -9205,7 +9205,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -9268,7 +9268,7 @@
             {
               "id": "cSCEVrCOIQ",
               "label": "Dual Flamer Cannons (18\u0022, A2, AP(1), Blast(3), Reliable)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -9349,7 +9349,7 @@
             {
               "id": "mAVn0Sj",
               "label": "Dual Linked Heavy Fusion Rifles (18\u0022, A2, AP(4), Deadly(3))",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -9497,7 +9497,7 @@
           "options": [
             {
               "id": "kXwRX5HwHQ",
-              "label": "Hull Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Hull Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -9510,7 +9510,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -9777,7 +9777,7 @@
           "options": [
             {
               "id": "kXwRX5HwHQ",
-              "label": "Hull Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Hull Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -9790,7 +9790,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -10092,7 +10092,7 @@
             },
             {
               "id": "b7aeq",
-              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Anti-Cover, Assault, Surge)",
+              "label": "Pintle Burst Cyclic Rifle (9\u0022, A3, Ignores Cover, Assault, Surge)",
               "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
@@ -10105,7 +10105,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -10278,7 +10278,7 @@
             {
               "id": "PLQ9SWMe-2",
               "label": "Sponson Heavy Fusion Rifles (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -10316,7 +10316,7 @@
           "options": [
             {
               "id": "kXwRX5HwHQ",
-              "label": "Hull Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Hull Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -10329,7 +10329,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -10876,7 +10876,7 @@
             {
               "id": "YCVZjh7lXU",
               "label": "Dual Blessed Flamers (18\u0022, A3, Blast(3), Reliable, Purge)",
-              "cost": 35,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -11207,7 +11207,7 @@
             {
               "id": "vqHsnLC9ln",
               "label": "2x Heavy Proximity Missile Array (18\u0022, A2, AP(3), Deadly(6), Unstoppable)",
-              "cost": 175,
+              "cost": 155,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -11279,7 +11279,7 @@
             {
               "id": "r8Jg9KUdf3",
               "label": "Assault Autocannon (18\u0022, A12, AP(2), Assault), Titan Flail (A3, AP(1), Blast(3))",
-              "cost": 285,
+              "cost": 270,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -11413,7 +11413,7 @@
             {
               "id": "t-osV6Kr87",
               "label": "Heavy Battle Cannon (30\u0022, A2, AP(2), Blast(6))",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -11438,7 +11438,7 @@
             {
               "id": "Z3okvIqqyw",
               "label": "Heavy Anti-Tank Cannon (30\u0022, A2, AP(4), Deadly(6))",
-              "cost": 70,
+              "cost": 85,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -11463,7 +11463,7 @@
             {
               "id": "rQtJ-aMjlT",
               "label": "Autocannon (36\u0022, A12, AP(2))",
-              "cost": 145,
+              "cost": 155,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -11658,9 +11658,7 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackingFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "attackingClosestValidTarget"
             },
             "right": {
               "kind": "unmodifiedRollEquals",
@@ -11680,7 +11678,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this model shoots/charges enemies over 9\u0022/6\u0022 away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
+      "description": "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
     },
     {
       "name": "Bravery Aura",
@@ -12051,7 +12049,7 @@
       "description": "Once per activation, before attacking, pick one enemy model within 18\u0022 in line of sight, which must take a Morale Test. If failed, it loses 2 spell tokens."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -12133,9 +12131,7 @@
                 "left": {
                   "kind": "not",
                   "inner": {
-                    "kind": "attackingFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
+                    "kind": "attackingClosestValidTarget"
                   }
                 },
                 "right": {
@@ -12161,7 +12157,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If this model has Devout, the target always takes hits on unmodified hit results of 6 from Devout (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+      "description": "If this model has Devout, the target always takes hits on unmodified hit results of 6 from Devout (instead of only when shooting/charging the closest valid target)."
     },
     {
       "name": "Enhanced Devout Aura",
@@ -12219,9 +12215,14 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "not",
+              "inner": {
+                "kind": "tokenPresent",
+                "tType": {
+                  "id": "MovedThisRound"
+                },
+                "minCount": 1
+              }
             },
             "right": {
               "kind": "mostModelsHaveThisRule"
@@ -12240,7 +12241,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, they get \u002B1 to Defense rolls when shot/charged from over 9\u0022/6\u0022 away."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation this round, they get \u002B1 to Defense rolls."
     },
     {
       "name": "Precision Fighter",

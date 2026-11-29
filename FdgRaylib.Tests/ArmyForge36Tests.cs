@@ -68,7 +68,7 @@ public class ArmyForge36Tests
     {
         foreach (BookFile book in AllBooks())
         {
-            Assert.That(book.Version, Is.EqualTo("OPR v3.6.0"), book.Name);
+            Assert.That(book.Version, Is.EqualTo("OPR v3.6.1"), book.Name);
             Assert.That(GameSystems.Normalize(book.GameSystem),
                 Is.EqualTo(GameSystems.GrimdarkFuture).Or.EqualTo(GameSystems.AgeOfFantasy), book.Name);
             Assert.That(book.Units, Is.Not.Empty, $"{book.Name}: a parent entry is not a book");
@@ -395,11 +395,11 @@ public class ArmyForge36Tests
         }
 
         Assert.That(enhanced, Is.GreaterThan(50), "the books embed the Enhanced family");
-        Assert.That(lines, Is.EqualTo(new Dictionary<string, string>
-        {
-            ["Enhanced Vinci Tech"] = "Base rule: Vinci Tech.",
-            ["Enhanced Watchborn"] = "Base rule: Watchborn.",
-        }), "OPR's 3.6.0 text for these says \"Versatile Attack\" (F7); every other Enhanced text names its base");
+        // #481: OPR's 3.6.1 texts for Enhanced Vinci Tech / Enhanced Watchborn now name their base ("If this model has Vinci
+        // Tech, ... from Vinci Tech"; the 3.6.0 text said "Versatile Attack", F7), so no shipped Enhanced hover needs the
+        // "Base rule: X." line any more. The line itself stays (3.6.0 armies embed the old text) - this pins that no book
+        // needs it.
+        Assert.That(lines, Is.Empty, "every 3.6.1 Enhanced text names its base");
         Assert.That(lines.Values.All(l => l.All(c => c < 0x80)), Is.True, "ASCII");
     }
 
@@ -576,10 +576,12 @@ public class ArmyForge36Tests
 
         Assert.That(wrong, Is.Empty, string.Join("\n  ", wrong));
         Assert.That(passThroughPairs, Is.GreaterThan(0), "the Assault Brothers / Havoc Destroyers shape is in the corpus");
-        // Census 2026-11-01 over the 88 shipped 3.6.0 books: 3662 Replace sections, 841 of which cannot land on the
+        // Census over the 88 shipped books: 3663 Replace sections (counted from the 3.6.1 snapshots' upgrade packages,
+        // #481; 3.6.0 had 3662 - Thunder Support gains one, Werewolf Champion loses two), 840 of which cannot land on the
         // base loadout alone (their target comes from another section - "Replace Sgt. Hand Weapon" below the Sergeant
-        // upgrade that grants it) and so report one line each; 51 D3 pass-through pairs, none reporting.
-        Assert.That((lonePicks, loneLines, passThroughPairs), Is.EqualTo((3662, 841, 51)), "census");
+        // upgrade that grants it) and so report one line each (3.6.0: 841 - Werewolf Champion's "Replace Cursed Blade"
+        // section is gone); 51 D3 pass-through pairs, none reporting.
+        Assert.That((lonePicks, loneLines, passThroughPairs), Is.EqualTo((3663, 840, 51)), "census");
     }
 
     // After the 3.6 re-bake the import preview's "RULES NOT ENFORCED" list and the launch-time "N special rules ...
@@ -607,23 +609,21 @@ public class ArmyForge36Tests
         Assert.That(inert, Is.Empty, string.Join("\n", inert));
     }
 
-    // AoF Shadow Stalkers ships five spells: OPR's 3.6.0 text for Combat Possession stops mid-sentence (#439 D1). The
-    // Forge says so under the spell list rather than silently listing five; the table follows the shipped books.
+    // #481: OPR completed Combat Possession in 3.6.1 (the 3.6.0 text stopped mid-sentence, #439 D1), so every shipped
+    // book carries all six spells and the Forge has no source-defect note to print (the #441 note is gone).
     [Test]
-    public void ABookShortOfSixSpells_SaysWhy_UnderItsSpellList_AndNoOtherBookDoes()
+    public void EveryBook_ListsSixSpells_AndShadowStalkersCombatPossessionIsCastable()
     {
         foreach (BookFile book in AllBooks())
-        {
-            IReadOnlyList<string> notes = ArmyForgeScreen.SpellDataNotes(book);
-            if (book.Spells.Count == 6) Assert.That(notes, Is.Empty, book.Name);
-            else Assert.That(notes, Has.Count.EqualTo(6 - book.Spells.Count), $"{book.Name}: {book.Spells.Count} spells, no note");
-        }
+            Assert.That(book.Spells, Has.Count.EqualTo(6), book.Name);
 
-        BookFile stalkers = Book("AoF-ShadowStalkers");
-        Assert.That(stalkers.Spells, Has.Count.EqualTo(5));
-        Assert.That(stalkers.Spells.Select(sp => sp.Name), Has.None.EqualTo("Combat Possession"));
-        Assert.That(ArmyForgeScreen.SpellDataNotes(stalkers).Single(),
-            Is.EqualTo("Combat Possession: text missing in OPR's 3.6.0 data, so it is not listed or castable."));
+        var cp = Book("AoF-ShadowStalkers").Spells.Single(sp => sp.Name == "Combat Possession");
+        Assert.That(cp.Threshold, Is.EqualTo(2));
+        Assert.That(cp.Target.RangeInches, Is.EqualTo(12));
+        Assert.That(cp.Target.MaxCount, Is.EqualTo(2));
+        Assert.That(cp.Target.TargetAffinity.ToString(), Is.EqualTo("Friend"));
+        Assert.That(cp.Effect, Is.InstanceOf<FDG.Rules.Definitions.Effect.AddRule>());
+        Assert.That(((FDG.Rules.Definitions.Effect.AddRule)cp.Effect).RuleName, Is.EqualTo("Combat Possession Effect"));
     }
 
     // The spell list prints SpellText's canonical line per spell (#439 left OPR's prose unstored - fork F3). Every

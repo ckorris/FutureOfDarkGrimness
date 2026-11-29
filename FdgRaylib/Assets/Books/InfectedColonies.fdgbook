@@ -1,7 +1,7 @@
 {
   "name": "Infected Colonies",
   "faction": "Infected Colonies",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -533,7 +533,7 @@
             {
               "id": "5lJOoh6u8R",
               "label": "Burst Energy Rifle (18\u0022, A3, AP(2)), Hand Weapon (A1)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1084,7 +1084,7 @@
             },
             {
               "id": "9Rt12Gu",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1097,11 +1097,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1310,7 +1310,7 @@
             {
               "id": "CfCAPSdd",
               "label": "Enlarged Brain (Caster(2))",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1374,7 +1374,7 @@
             {
               "id": "4zyy7Cz0",
               "label": "Rapid Mutator (Unpredictable Shooter Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2585,7 +2585,7 @@
             {
               "id": "FbK2-oBlr_",
               "label": "Bio-Mimic Pattern (Stealth)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2667,7 +2667,7 @@
             {
               "id": "5cTl4tRyOs",
               "label": "Energy Rifle (18\u0022, A1, AP(2))",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3559,7 +3559,7 @@
             {
               "id": "YNq2YMwmlM",
               "label": "Spore Shooter (18\u0022, A2, AP(1), Blast(3), Decimate)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3634,6 +3634,31 @@
               "modelsGained": 0
             },
             {
+              "id": "rLWku51N3t",
+              "label": "Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
+              "cost": 35,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Heavy Fusion Rifle",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 4,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Deadly",
+                      "numericValue": 3
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "W1X3Ajj2p4",
               "label": "Shredder Cannon (30\u0022, A6, Rending)",
               "cost": 40,
@@ -3649,31 +3674,6 @@
                     {
                       "kind": "core",
                       "name": "Rending"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "rLWku51N3t",
-              "label": "Heavy Fusion Rifle (18\u0022, A2, AP(4), Deadly(3))",
-              "cost": 40,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Heavy Fusion Rifle",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 4,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Deadly",
-                      "numericValue": 3
                     }
                   ]
                 }
@@ -3807,7 +3807,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 380,
+      "basePointCost": 370,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -3829,7 +3829,7 @@
             },
             {
               "kind": "core",
-              "name": "Anti-Regen"
+              "name": "Ignores Regeneration"
             }
           ]
         },
@@ -3879,7 +3879,7 @@
             {
               "id": "KlWOHXEolW",
               "label": "Dual Heavy Missile Launchers (30\u0022, A2, AP(3), Deadly(6), Unstoppable)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3908,7 +3908,7 @@
             {
               "id": "PrdTkQWaZe",
               "label": "Dual Heavy Flamer Cannons (18\u0022, A2, AP(2), Blast(6), Reliable)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3937,7 +3937,7 @@
             {
               "id": "M0dCsAw6L-",
               "label": "Dual Heavy Spore Mortars (24\u0022, A2, AP(2), Blast(6), Indirect, Decimate)",
-              "cost": 25,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3970,7 +3970,7 @@
             {
               "id": "XJEv0CqfyU",
               "label": "Dual Heavy Mortars (30\u0022, A2, AP(2), Blast(6), Indirect)",
-              "cost": 40,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4926,7 +4926,7 @@
             {
               "id": "Tibux",
               "label": "Strafing Laser Cannons (18\u0022, A2, AP(3), Deadly(3))",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4951,7 +4951,7 @@
             {
               "id": "ewtve3sdfB",
               "label": "Strafing Autocannons (18\u0022, A6, AP(2))",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5145,9 +5145,7 @@
         {
           "hookID": "Shooting_OnSaveRollComplete",
           "condition": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "effect": {
             "kind": "addExtraWound",
@@ -5162,7 +5160,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this model shoots/charges enemies over 9\u0022/6\u0022 away, unmodified results of 1 to block hits from weapons deal 1 extra wound."
+      "description": "When this model shoots/charges the closest valid target, unmodified results of 1 to block hits from weapons deal 1 extra wound."
     },
     {
       "name": "Thrust in Melee Aura",
@@ -5368,7 +5366,7 @@
       "description": "This model and its unit get No Retreat."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -5389,7 +5387,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",
@@ -5507,9 +5505,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               },
               "right": {
@@ -5530,7 +5526,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If this model has Infected, enemies always take wounds on unmodified results of 1 to block from Infected (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+      "description": "If this model has Infected, enemies always take wounds on unmodified results of 1 to block from Infected (instead of only when shooting/charging the closest valid target)."
     },
     {
       "name": "Enhanced Infected Aura",

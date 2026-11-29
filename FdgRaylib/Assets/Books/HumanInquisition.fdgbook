@@ -1,7 +1,7 @@
 {
   "name": "Human Inquisition",
   "faction": "Human Inquisition",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -83,7 +83,7 @@
           "options": [
             {
               "id": "rZrqCsMmkC",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault), Hand Weapon (A3)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault), Hand Weapon (A3)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -96,11 +96,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -204,7 +204,7 @@
             },
             {
               "id": "GYu4PGMaPl",
-              "label": "Burst Cyclic Rifle (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Burst Cyclic Rifle (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -217,7 +217,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -764,7 +764,7 @@
             {
               "id": "2RRRJ0nM",
               "label": "Alien Hunter (Precision Shooter Aura)",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -776,6 +776,28 @@
                     {
                       "kind": "core",
                       "name": "Precision Shooter Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
+              "id": "GyPa-3He",
+              "label": "Forbidden Loremaster (Caster(2))",
+              "cost": 45,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Forbidden Loremaster",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Caster",
+                      "numericValue": 2
                     }
                   ]
                 }
@@ -797,28 +819,6 @@
                     {
                       "kind": "core",
                       "name": "Spell Resistance Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
-              "id": "GyPa-3He",
-              "label": "Forbidden Loremaster (Caster(2))",
-              "cost": 50,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Forbidden Loremaster",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Caster",
-                      "numericValue": 2
                     }
                   ]
                 }
@@ -973,7 +973,7 @@
             {
               "id": "64fprUaNWV",
               "label": "Loremaster Staff (A2, Spell Amplifier)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1062,7 +1062,7 @@
             },
             {
               "id": "pDSMe_dx",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1075,11 +1075,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1336,7 +1336,7 @@
             {
               "id": "934nLGL5",
               "label": "Forbidden Loremaster (Caster(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1388,7 +1388,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 190,
+      "basePointCost": 185,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -1542,7 +1542,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 180,
+      "basePointCost": 175,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.2598425,
@@ -1876,7 +1876,7 @@
             {
               "id": "2PcAV6M",
               "label": "Shredder Drum-Rifle (18\u0022, A3, Rending)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3017,7 +3017,7 @@
             },
             {
               "id": "jF4H884rJL",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3030,11 +3030,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -3262,7 +3262,7 @@
             },
             {
               "id": "AZcqqFK-",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3275,11 +3275,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -3986,7 +3986,7 @@
             {
               "id": "u0obp-4sVp",
               "label": "Heavy Fusion Rifle (18\u0022, A1, AP(4), Deadly(3))",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4154,7 +4154,7 @@
             {
               "id": "I1g3SFb5HX",
               "label": "Burst Needler Rifle (18\u0022, A3, Bane)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4178,7 +4178,7 @@
             {
               "id": "bqGt5tDZjH",
               "label": "Burst Carbine (18\u0022, A4)",
-              "cost": 20,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4247,7 +4247,7 @@
             {
               "id": "hD9M4_35",
               "label": "Bearer of the Core (Piercing Tag(2))",
-              "cost": 70,
+              "cost": 65,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -4806,7 +4806,7 @@
             {
               "id": "NChT4CVVDQ",
               "label": "Burst Carbine (18\u0022, A4), Strike (A1)",
-              "cost": 35,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5510,7 +5510,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 270,
+      "basePointCost": 265,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -5631,7 +5631,7 @@
             {
               "id": "nQ6NDwdp",
               "label": "Camouflage Netting (Stealth)",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5733,7 +5733,7 @@
             {
               "id": "KKxODh4-W1",
               "label": "Twin Flamer Cannon (18\u0022, A2, AP(1), Blast(3), Reliable)",
-              "cost": 45,
+              "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5762,7 +5762,7 @@
             {
               "id": "bnOVR7G3iE",
               "label": "Fusion Cannon (24\u0022, A2, AP(4), Deadly(3))",
-              "cost": 65,
+              "cost": 70,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6842,7 +6842,7 @@
       "description": "Counts as having Infiltrate. The first time this unit is activated, pick one enemy unit within 6\u0022 in line of sight, and roll X dice. For each 2\u002B it takes one hit with AP(1)."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",

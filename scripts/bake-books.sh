@@ -3,15 +3,15 @@
 # snapshots in ONE command, then run the post-bake curation passes.
 #
 # Usage: scripts/bake-books.sh [gdfSnapshotDir] [aofSnapshotDir] [outDir]
-#   gdfSnapshotDir  default ~/Projects/GDF Armies/opr-json-snapshots-3.6.0-refetch-2026-10-30
-#   aofSnapshotDir  default ~/Projects/GDF Armies/Age of Fantasy/opr-json-snapshots-3.6.0-refetch-2026-10-30
+#   gdfSnapshotDir  default ~/Projects/GDF Armies/opr-json-snapshots-3.6.1
+#   aofSnapshotDir  default ~/Projects/GDF Armies/Age of Fantasy/opr-json-snapshots-3.6.1
 #   outDir          default FdgRaylib/Assets/Books (pass a scratch dir to dry-run a bake out of tree)
 # Env: OFFLINE=1 skips the one live-API pass (--import-section-shapes).
 #
 # The snapshot dirs live OUTSIDE the repo (copyrighted OPR data is only redistributed as imported .fdgbook files
 # under CC-BY-SA): one `<Book Name>.json` per /api/army-books/<uid>?gameSystem=N dump plus `_index.json`. Never copy
-# them into the repo. The shipped books were baked from the 2026-10-30 re-fetch (WorkItems/438-rebake-books-3-6.md
-# records the provenance).
+# them into the repo. The shipped books were baked from the 3.6.1 snapshots (2026-11-28 intake; WorkItems/481-opr-3-6-1-rebake-books.md
+# records the provenance; the 3.6.0 bake is WorkItems/438-rebake-books-3-6.md).
 #
 # What it does, in order:
 #   1. --import-opr every snapshot. GDF books bake against GdfRuleSupplement.json; AoF books against GDF + AoF +
@@ -20,7 +20,7 @@
 #      dropped - the AoF- prefix keeps the Disciples books from colliding with their GDF namesakes. The importer
 #      skips OPR's 0-unit parent entries ("Wormhole Daemons", "Rift Daemons") itself and writes nothing.
 #   2. Post-bake passes (the order the 3.5 books received them):
-#      --import-book            SKIPPED: every 3.6.0 (unit, option) pair carries a per-unit price (#437 D7).
+#      --import-book            SKIPPED: every 3.6.x (unit, option) pair carries a per-unit price (#437 D7).
 #      --import-section-shapes  live API, per-model section shapes (#383); a no-op on a fresh import.
 #      --retrofit-effects       faction default effect sets (#239); the import already stamps them.
 #      --retrofit-bases         base orientation (#225); the importer is already length-first, so a no-op.
@@ -29,14 +29,14 @@
 #      did not write (a stale book from an older bake - delete or git rm it by hand).
 # #439: the bake FAILS (exit 1, after step 1) if the importer skipped any spell as "unrecognized effect text" - a
 # parser gap must never ship as a silently missing spell. A spell whose OPR source text is truncated after its target
-# clause warns differently and does not fail the bake (AoF Shadow Stalkers' Combat Possession in the 3.6.0 data).
+# clause warns differently and does not fail the bake (none in the 3.6.1 data; AoF Shadow Stalkers' Combat Possession was truncated in 3.6.0).
 #
 # Replaces scripts/bake-aof-books.sh (#378, AoF only; retired by #438).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-GDF_SNAP="${1:-$HOME/Projects/GDF Armies/opr-json-snapshots-3.6.0-refetch-2026-10-30}"
-AOF_SNAP="${2:-$HOME/Projects/GDF Armies/Age of Fantasy/opr-json-snapshots-3.6.0-refetch-2026-10-30}"
+GDF_SNAP="${1:-$HOME/Projects/GDF Armies/opr-json-snapshots-3.6.1}"
+AOF_SNAP="${2:-$HOME/Projects/GDF Armies/Age of Fantasy/opr-json-snapshots-3.6.1}"
 OUT="${3:-FdgRaylib/Assets/Books}"
 SUPP=FdgRaylib/Assets/Books
 BIN=FdgRaylib/bin/Debug/net8.0/FdgRaylib
@@ -86,7 +86,7 @@ if [ "${#unparsed[@]}" -gt 0 ]; then
     exit 1
 fi
 
-echo "== 2a. --import-book: skipped (3.6.0 snapshots price every option per unit, #437 D7)"
+echo "== 2a. --import-book: skipped (3.6.x snapshots price every option per unit, #437 D7)"
 
 if [ "${OFFLINE:-0}" = "1" ]; then
     echo "== 2b. --import-section-shapes: skipped (OFFLINE=1)"

@@ -1,7 +1,7 @@
 {
   "name": "Goblins",
   "faction": "Goblins",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -123,7 +123,7 @@
             },
             {
               "id": "Gji6Wq8OGX",
-              "label": "Master Great Hammer (A2, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Great Hammer (A2, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 40,
               "costUnpriced": false,
               "weaponsGained": [
@@ -141,7 +141,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -820,7 +820,7 @@
             {
               "id": "ws0HbEAVfa",
               "label": "Shaman Staff (A2, Spell Amplifier)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1589,27 +1589,6 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "uvMbaHYSAM",
-              "label": "Skirmisher (Quick Shot Aura)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Skirmisher",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "core",
-                      "name": "Quick Shot Aura"
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "xfmjADLN",
               "label": "Trailmaster (Rapid Charge Aura)",
               "cost": 10,
@@ -1624,6 +1603,27 @@
                     {
                       "kind": "core",
                       "name": "Rapid Charge Aura"
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
+              "id": "uvMbaHYSAM",
+              "label": "Skirmisher (Quick Shot Aura)",
+              "cost": 15,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Skirmisher",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "core",
+                      "name": "Quick Shot Aura"
                     }
                   ]
                 }
@@ -1728,7 +1728,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 135,
+      "basePointCost": 130,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -1830,7 +1830,7 @@
       "sections": [
         {
           "id": "4O3HF3X",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2517,7 +2517,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 80,
+      "basePointCost": 75,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2563,7 +2563,7 @@
       "sections": [
         {
           "id": "4O3HF3X",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2899,7 +2899,7 @@
       "sections": [
         {
           "id": "4O3HF3X",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2993,7 +2993,7 @@
             {
               "id": "DV9EgYzs1D",
               "label": "Shortbow (18\u0022, A2)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3299,7 +3299,7 @@
             {
               "id": "xoyCEWPQ9q",
               "label": "Rapid Shortbow (18\u0022, A4), Heavy Bites (A1, AP(1))",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3344,15 +3344,20 @@
       },
       "weapons": [
         {
-          "name": "Jagged Fangs",
+          "name": "Pester Bombs",
           "quantity": 3,
-          "rangeInches": 0,
-          "attacks": 3,
+          "rangeInches": 12,
+          "attacks": 1,
           "armorPenetration": 0,
           "specialRules": [
             {
+              "kind": "coreNumeric",
+              "name": "Blast",
+              "numericValue": 3
+            },
+            {
               "kind": "core",
-              "name": "Shred"
+              "name": "Assault"
             }
           ]
         }
@@ -3387,11 +3392,11 @@
       "sections": [
         {
           "id": "HUllsDFeAZ",
-          "label": "Replace all Jagged Fangs",
+          "label": "Replace all Pester Bombs",
           "variant": "Replace",
           "affects": "All",
           "targets": [
-            "Jagged Fangs"
+            "Pester Bombs"
           ],
           "maxApplications": 0,
           "minPicks": 0,
@@ -3399,29 +3404,20 @@
           "options": [
             {
               "id": "MQpzPmwvD4",
-              "label": "Poison Bombs (9\u0022, A1, Blast(3), Assault, Bane)",
+              "label": "Jagged Fangs (A3, Shred)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Poison Bombs",
+                  "name": "Jagged Fangs",
                   "quantity": 1,
-                  "rangeInches": 9,
-                  "attacks": 1,
+                  "rangeInches": 0,
+                  "attacks": 3,
                   "armorPenetration": 0,
                   "specialRules": [
                     {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    },
-                    {
                       "kind": "core",
-                      "name": "Assault"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Bane"
+                      "name": "Shred"
                     }
                   ]
                 }
@@ -3716,7 +3712,7 @@
             {
               "id": "erYOVeU",
               "label": "Shortbow Crew (18\u0022, A16)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3735,7 +3731,7 @@
             {
               "id": "hlPqq",
               "label": "Web Catapult (24\u0022, A2, AP(1), Blast(6), Indirect)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3793,7 +3789,7 @@
             {
               "id": "1cFftxrWA_",
               "label": "Light Bolt Thrower (18\u0022, A2, AP(4), Deadly(6))",
-              "cost": 35,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4159,7 +4155,7 @@
             {
               "id": "LZd7m3v",
               "label": "Throw Skewer-Spear (18\u0022, A4, Deadly(3), Hazardous)",
-              "cost": 20,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4213,7 +4209,7 @@
             {
               "id": "hPBeriQj1q",
               "label": "Throw Giant Boulders (18\u0022, A2, AP(2), Blast(6), Indirect)",
-              "cost": 40,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4242,7 +4238,7 @@
             {
               "id": "ONF7r8uETX",
               "label": "Giant Hand-Held Bolt Thrower (18\u0022, A2, AP(4), Deadly(6))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4748,7 +4744,7 @@
           "options": [
             {
               "id": "Z3e6BLO6EE",
-              "label": "Fighter Plane (Volley Gun (18\u0022, A6, Anti-Cover, Surge))",
+              "label": "Fighter Plane (Volley Gun (18\u0022, A6, Ignores Cover, Surge))",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -4761,7 +4757,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4786,7 +4782,7 @@
                       "specialRules": [
                         {
                           "kind": "core",
-                          "name": "Anti-Cover"
+                          "name": "Ignores Cover"
                         },
                         {
                           "kind": "core",
@@ -4811,7 +4807,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 85,
+      "basePointCost": 80,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.968504,
@@ -4828,7 +4824,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -4950,7 +4946,7 @@
             {
               "id": "3L1Tgj-",
               "label": "Stone Thrower (36\u0022, A2, AP(1), Blast(3), Indirect)",
-              "cost": 45,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5256,7 +5252,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -5570,7 +5566,7 @@
       "description": "When this model is activated, if it is able to shoot/charge an enemy unit, then it must immediately attack the closest valid target and gets \u002B1 to hit rolls for that attack."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -5591,7 +5587,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

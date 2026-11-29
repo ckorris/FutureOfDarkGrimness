@@ -1,7 +1,7 @@
 {
   "name": "Soul-Snatcher Cults",
   "faction": "Soul-Snatcher Cults",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -583,11 +583,11 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Reliable"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Reliable"
             },
             {
               "kind": "core",
@@ -697,7 +697,7 @@
             },
             {
               "id": "9WQ6f9hz4s",
-              "label": "Arm-Mancatcher (9\u0022, A1, Anti-Cover, Assault, Surge)",
+              "label": "Arm-Mancatcher (9\u0022, A1, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -710,7 +710,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1446,7 +1446,7 @@
             },
             {
               "id": "mfl_l6JfeO",
-              "label": "Flamer Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Flamer Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1459,11 +1459,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1478,7 +1478,7 @@
             },
             {
               "id": "hB51WYbt68",
-              "label": "Mancatcher Pistol (9\u0022, A1, Anti-Cover, Assault, Surge)",
+              "label": "Mancatcher Pistol (9\u0022, A1, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1491,7 +1491,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1782,7 +1782,7 @@
             {
               "id": "X9_-q",
               "label": "Propagandist (Quick Shot Aura)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2514,7 +2514,7 @@
             },
             {
               "id": "9IatFQrnmv",
-              "label": "Mancatcher Pistol (9\u0022, A1, Anti-Cover, Assault, Surge)",
+              "label": "Mancatcher Pistol (9\u0022, A1, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2527,7 +2527,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2889,8 +2889,8 @@
             },
             {
               "id": "4UbMHBG",
-              "label": "Mancatcher Carbine (18\u0022, A3, Anti-Cover, Surge)",
-              "cost": 20,
+              "label": "Mancatcher Carbine (18\u0022, A3, Ignores Cover, Surge)",
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2902,7 +2902,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2918,7 +2918,7 @@
             {
               "id": "wNXTY0u",
               "label": "Pulsar Beamer (18\u0022, A1, AP(3), Deadly(3))",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3083,7 +3083,7 @@
             },
             {
               "id": "rGvTDlS45G",
-              "label": "Mancatcher Pistol (9\u0022, A1, Anti-Cover, Assault, Surge)",
+              "label": "Mancatcher Pistol (9\u0022, A1, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -3096,7 +3096,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -3255,7 +3255,7 @@
             {
               "id": "6lsjJ6vR2Y",
               "label": "Reaping Claws (A1, AP(1), Reap)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4094,8 +4094,8 @@
             },
             {
               "id": "1Yvsgl0VDi",
-              "label": "Mancatcher Carbine (18\u0022, A3, Anti-Cover, Surge)",
-              "cost": 20,
+              "label": "Mancatcher Carbine (18\u0022, A3, Ignores Cover, Surge)",
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4107,7 +4107,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4186,7 +4186,7 @@
             {
               "id": "Ckk6Q5LOtf",
               "label": "Reaping Claws (A3, AP(1), Reap)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4863,7 +4863,7 @@
             {
               "id": "bxpDTid",
               "label": "Spotter (Increased Shooting Range Buff)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5248,7 +5248,7 @@
             {
               "id": "sWJPk5tfGs",
               "label": "Flamer Cannon (18\u0022, A3, AP(1), Blast(3), Reliable), Grinder (A1, AP(4), Deadly(3))",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5512,7 +5512,7 @@
             },
             {
               "id": "eiX5T2w",
-              "label": "Gatling Cannon (30\u0022, A9, Anti-Cover, Surge)",
+              "label": "Gatling Cannon (30\u0022, A9, Ignores Cover, Surge)",
               "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [
@@ -5525,7 +5525,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -5541,7 +5541,7 @@
             {
               "id": "upYwrVP",
               "label": "Siege Cannon (18\u0022, A3, AP(3), Blast(3), Indirect)",
-              "cost": 45,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -6616,7 +6616,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Units may only be moved once per round in this way."
+      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Each unit may only be moved once per round in this way."
     },
     {
       "name": "Quick Shot Aura",
@@ -6683,7 +6683,7 @@
       "description": "Once per game, when it\u0027s this model\u0027s turn to strike in melee, it may make X attacks at Quality 2\u002B with AP(2), Deadly(3), and Takedown."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -6716,7 +6716,7 @@
             "roll": "Save",
             "condition": {
               "kind": "onUnmodifiedValue",
-              "minValue": 5
+              "minValue": 4
             }
           },
           "lifetime": "ThisAttack",
@@ -6727,7 +6727,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense results of 5-6."
+      "description": "When attacking units that are Shaken or Fatigued, the target must re-roll successful unmodified Defense results of 4-6."
     },
     {
       "name": "Assault",

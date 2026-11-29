@@ -1,7 +1,7 @@
 {
   "name": "Jackals",
   "faction": "Jackals",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -33,7 +33,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -130,7 +130,7 @@
             {
               "id": "grMJt",
               "label": "Shaman (Caster(2))",
-              "cost": 35,
+              "cost": 30,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -152,7 +152,7 @@
             {
               "id": "kxI3l",
               "label": "Hunt Master (Ranged Shrouding Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -173,7 +173,7 @@
             {
               "id": "vfX1a",
               "label": "Merchant (Unpredictable Shooter Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -258,6 +258,42 @@
               "modelsGained": 0
             },
             {
+              "id": "u5hbTTHTOn",
+              "label": "Burst Energy Rifle (18\u0022, A3, Ignores Cover, Surge), Hand Weapon (A1)",
+              "cost": 5,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Burst Energy Rifle",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Ignores Cover"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Surge"
+                    }
+                  ]
+                },
+                {
+                  "name": "Hand Weapon",
+                  "quantity": 1,
+                  "rangeInches": 0,
+                  "attacks": 1,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "HndrAEfl",
               "label": "Shaman Staff (A2, Spell Amplifier)",
               "cost": 10,
@@ -275,42 +311,6 @@
                       "name": "Spell Amplifier"
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "u5hbTTHTOn",
-              "label": "Burst Energy Rifle (18\u0022, A3, Anti-Cover, Surge), Hand Weapon (A1)",
-              "cost": 10,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Burst Energy Rifle",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Anti-Cover"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Surge"
-                    }
-                  ]
-                },
-                {
-                  "name": "Hand Weapon",
-                  "quantity": 1,
-                  "rangeInches": 0,
-                  "attacks": 1,
-                  "armorPenetration": 0,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -385,7 +385,7 @@
             },
             {
               "id": "Jc3E4gzwcd",
-              "label": "Burst Heavy Flamer Pistol (6\u0022, A1, AP(1), Reliable, Anti-Cover, Assault)",
+              "label": "Burst Heavy Flamer Pistol (6\u0022, A1, AP(1), Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -398,11 +398,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -975,7 +975,7 @@
             },
             {
               "id": "xaEMwQmaXn",
-              "label": "Zapper Pistol (9\u0022, A1, Anti-Cover, Assault, Surge)",
+              "label": "Zapper Pistol (9\u0022, A1, Ignores Cover, Assault, Surge)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -988,7 +988,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1031,7 +1031,7 @@
             },
             {
               "id": "TysaP26Luu",
-              "label": "Fumigator Pistol (6\u0022, A1, Reliable, Anti-Cover, Assault)",
+              "label": "Fumigator Pistol (6\u0022, A1, Ignores Cover, Reliable, Assault)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1044,11 +1044,11 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Reliable"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Reliable"
                     },
                     {
                       "kind": "core",
@@ -1271,6 +1271,28 @@
               "modelsGained": 0
             },
             {
+              "id": "7fZiX5K4",
+              "label": "Shaman (Caster(2))",
+              "cost": 30,
+              "costUnpriced": false,
+              "weaponsGained": [],
+              "rulesGained": [],
+              "itemsGained": [
+                {
+                  "name": "Shaman",
+                  "quantity": 1,
+                  "rules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Caster",
+                      "numericValue": 2
+                    }
+                  ]
+                }
+              ],
+              "modelsGained": 0
+            },
+            {
               "id": "MVFaZNhw",
               "label": "Pathfinder (Scout Aura)",
               "cost": 35,
@@ -1292,31 +1314,9 @@
               "modelsGained": 0
             },
             {
-              "id": "7fZiX5K4",
-              "label": "Shaman (Caster(2))",
-              "cost": 35,
-              "costUnpriced": false,
-              "weaponsGained": [],
-              "rulesGained": [],
-              "itemsGained": [
-                {
-                  "name": "Shaman",
-                  "quantity": 1,
-                  "rules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Caster",
-                      "numericValue": 2
-                    }
-                  ]
-                }
-              ],
-              "modelsGained": 0
-            },
-            {
               "id": "Rm1ZPt1w",
               "label": "Hunt Master (Ranged Shrouding Aura)",
-              "cost": 40,
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1651,7 +1651,7 @@
             },
             {
               "id": "GTg1OL-",
-              "label": "Zapper Gun (18\u0022, A3, Anti-Cover, Surge)",
+              "label": "Zapper Gun (18\u0022, A3, Ignores Cover, Surge)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1664,7 +1664,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -1704,7 +1704,7 @@
             },
             {
               "id": "jTPolKe5iA",
-              "label": "Marksman Carbine (18\u0022, A2, AP(1), Anti-Cover, Precise)",
+              "label": "Marksman Carbine (18\u0022, A2, AP(1), Ignores Cover, Precise)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1717,7 +1717,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2013,7 +2013,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 105,
+      "basePointCost": 100,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -2030,7 +2030,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -2074,7 +2074,7 @@
             {
               "id": "ncb2Mwk",
               "label": "Shotgun (12\u0022, A2, AP(1))",
-              "cost": 20,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2107,7 +2107,7 @@
             {
               "id": "CLjKAWt",
               "label": "Heavy Flamer (12\u0022, A1, AP(1), Blast(3), Reliable)",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2358,7 +2358,7 @@
             },
             {
               "id": "JtG0PtVecN",
-              "label": "Energy Rifle (18\u0022, A1, Anti-Cover, Surge), Strike (A1)",
+              "label": "Energy Rifle (18\u0022, A1, Ignores Cover, Surge), Strike (A1)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2371,7 +2371,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2427,8 +2427,8 @@
             },
             {
               "id": "p9G9NJ8",
-              "label": "Zapper Gun (18\u0022, A3, Anti-Cover, Surge)",
-              "cost": 20,
+              "label": "Zapper Gun (18\u0022, A3, Ignores Cover, Surge)",
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2440,7 +2440,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -2682,7 +2682,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -2811,17 +2811,17 @@
               "modelsGained": 0
             },
             {
-              "id": "X0mgRdE7Zd",
-              "label": "Scrap Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
+              "id": "RPGDv7wyxz",
+              "label": "Scrap Sniper Carbine (18\u0022, A2, Reliable, Takedown)",
               "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Scrap Sniper Rifle",
+                  "name": "Scrap Sniper Carbine",
                   "quantity": 1,
-                  "rangeInches": 30,
-                  "attacks": 1,
-                  "armorPenetration": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 0,
                   "specialRules": [
                     {
                       "kind": "core",
@@ -2839,17 +2839,17 @@
               "modelsGained": 0
             },
             {
-              "id": "RPGDv7wyxz",
-              "label": "Scrap Sniper Carbine (18\u0022, A2, Reliable, Takedown)",
-              "cost": 15,
+              "id": "X0mgRdE7Zd",
+              "label": "Scrap Sniper Rifle (30\u0022, A1, AP(1), Reliable, Takedown)",
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
-                  "name": "Scrap Sniper Carbine",
+                  "name": "Scrap Sniper Rifle",
                   "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 0,
+                  "rangeInches": 30,
+                  "attacks": 1,
+                  "armorPenetration": 1,
                   "specialRules": [
                     {
                       "kind": "core",
@@ -3528,8 +3528,8 @@
             },
             {
               "id": "CJMkxLYAum",
-              "label": "Marksman Carbine (18\u0022, A2, AP(1), Anti-Cover, Precise)",
-              "cost": 10,
+              "label": "Marksman Carbine (18\u0022, A2, AP(1), Ignores Cover, Precise)",
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3541,7 +3541,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4265,8 +4265,8 @@
             },
             {
               "id": "WYJMZwL",
-              "label": "Harpoon Launcher (18\u0022, A2, AP(4), Deadly(6), Anti-Regen)",
-              "cost": 55,
+              "label": "Harpoon Launcher (18\u0022, A2, AP(4), Deadly(6), Ignores Regeneration)",
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4283,7 +4283,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -4783,7 +4783,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -4874,7 +4874,7 @@
             {
               "id": "9S9z5nMn6g",
               "label": "Dazzle Cloak - Leader (Stealth Aura)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5110,7 +5110,7 @@
             {
               "id": "nTFENEHPKF",
               "label": "Shaman (Caster(2))",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -5536,10 +5536,10 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Units may only be moved once per round in this way."
+      "description": "Once per activation, before attacking, pick one enemy unit within 18\u0022 in line of sight, which must take a Morale Test. If failed you may move it by up to 6\u0022 in a straight line in any direction. Each unit may only be moved once per round in this way."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -5560,7 +5560,7 @@
       "description": "This weapon ignores Cover."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

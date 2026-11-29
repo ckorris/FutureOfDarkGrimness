@@ -27,7 +27,7 @@ Numbers 476-484 are reserved for the upgrade (filed 2026-11-28). Order and decis
 - [ ] 478 — 3.6.1 "closest valid target": the offensive army-wide family and its Enhanced variants; Targeting Visor / Buccaneer rework (Brutal Gunner). Landed; awaiting GUI hand-verify (supplement changes reach play with #481; AI / Calculator parity is #480). ([WorkItems/478](WorkItems/478-opr-3-6-1-closest-valid-target.md))
 - [ ] 479 — 3.6.1 "haven't activated and moved": the defensive, morale and range-debuff families and their Enhanced variants; free moves now count as moving. Landed; awaiting GUI hand-verify (supplement changes reach play with #481). ([WorkItems/479](WorkItems/479-opr-3-6-1-not-moved-family.md))
 - [ ] 480 — 3.6.1 AI, Combat Calculator and GUI parity for both new conditions, with a bench. Landed; awaiting GUI hand-verify (owner flags D2/D4/D9/D12/D19 + a design fork). ([WorkItems/480](WorkItems/480-opr-3-6-1-ai-calculator-parity.md))
-- [ ] 481 — Re-bake all 88 books from the 3.6.1 snapshots: spells (528), new-weapon effect keywords, shipped-data re-pins.
+- [ ] 481 — Re-bake all 88 books from the 3.6.1 snapshots: spells (528), new-weapon effect keywords, shipped-data re-pins. Landed; awaiting GUI hand-verify. ([WorkItems/481](WorkItems/481-opr-3-6-1-rebake-books.md))
 - [ ] 482 — 3.6.1 derived data: `--reforge` on major.minor, Random Army catalog, FdgLab pool, scenarios; amber notice for 3.6.0 armies.
 - [ ] 483 — 3.6.1 version and docs: `CurrentStamp`, `RULES_VERSION` x2 plus a test tying them together, app 0.4.2, release notes.
 - [ ] 484 — 3.6.1 final verification and the GUI hand-verify list.

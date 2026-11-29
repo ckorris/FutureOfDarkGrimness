@@ -1,7 +1,7 @@
 {
   "name": "Halflings",
   "faction": "Halflings",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -988,7 +988,7 @@
             {
               "id": "fHFd0QSs",
               "label": "Clover Bearer (Enhanced Lucky Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1073,7 +1073,7 @@
             {
               "id": "O-d0LVYSKi",
               "label": "Weaponsmith (Rending when Shooting Aura)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1626,7 +1626,7 @@
             {
               "id": "DpydUbII0a",
               "label": "Flame Bombs (6\u0022, A1, Blast(3), Reliable, Assault)",
-              "cost": 5,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1657,9 +1657,33 @@
               "modelsGained": 0
             },
             {
+              "id": "qMUrOCpnfe",
+              "label": "Rapid Crossbow (18\u0022, A3, Rending)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Rapid Crossbow",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 3,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Rending"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "qMse7HP9U6",
               "label": "Impact Bombs (9\u0022, A1, AP(2), Deadly(3), Assault)",
-              "cost": 10,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -1677,30 +1701,6 @@
                     {
                       "kind": "core",
                       "name": "Assault"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "qMUrOCpnfe",
-              "label": "Rapid Crossbow (18\u0022, A3, Rending)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Rapid Crossbow",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 3,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Rending"
                     }
                   ]
                 }
@@ -1954,7 +1954,7 @@
             {
               "id": "gLyrEw7v",
               "label": "Clover Bearer (Enhanced Lucky Aura)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2018,7 +2018,7 @@
             {
               "id": "BW4tT-v8",
               "label": "Weaponsmith (Rending when Shooting Aura)",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2168,7 +2168,7 @@
       "sections": [
         {
           "id": "FClLCl9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2370,7 +2370,7 @@
       "sections": [
         {
           "id": "FClLCl9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3224,7 +3224,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 180,
+      "basePointCost": 175,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -3371,7 +3371,7 @@
       "sections": [
         {
           "id": "FClLCl9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3439,6 +3439,25 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "z3rvgZ3",
+              "label": "Shortbow (18\u0022, A2)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Shortbow",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 2,
+                  "armorPenetration": 0,
+                  "specialRules": []
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "r3NWNoXpZ_",
               "label": "Crossbow (18\u0022, A1, Rending)",
               "cost": 15,
@@ -3456,25 +3475,6 @@
                       "name": "Rending"
                     }
                   ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "z3rvgZ3",
-              "label": "Shortbow (18\u0022, A2)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Shortbow",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 2,
-                  "armorPenetration": 0,
-                  "specialRules": []
                 }
               ],
               "rulesGained": [],
@@ -3649,7 +3649,7 @@
       "sections": [
         {
           "id": "FClLCl9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3720,7 +3720,7 @@
             {
               "id": "umSEYqeijo",
               "label": "Matchlock Rifle (18\u0022, A1, AP(1)), Strike (A1)",
-              "cost": 5,
+              "cost": 0,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3784,7 +3784,7 @@
             {
               "id": "cK6u9JXiZ_",
               "label": "Shortbow (18\u0022, A2), Strike (A1)",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -3811,7 +3811,7 @@
             {
               "id": "pu7Qokdx0y",
               "label": "Crossbow (18\u0022, A1, Rending), Strike (A1)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4057,7 +4057,7 @@
       "baseModelCount": 3,
       "minModels": 3,
       "maxModels": 3,
-      "basePointCost": 220,
+      "basePointCost": 210,
       "base": {
         "shape": "Circle",
         "diameterInches": 1.5748031,
@@ -4115,7 +4115,7 @@
             {
               "id": "VnNS_49rED",
               "label": "Matchlock Rifle Assault Rider (9\u0022, A1, AP(1), Assault), Great Weapon (A3, AP(2))",
-              "cost": 5,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4179,7 +4179,7 @@
             {
               "id": "FhP7vX14IT",
               "label": "Crossbow Assault Rider (9\u0022, A1, Rending, Assault), Great Weapon (A3, AP(2))",
-              "cost": 15,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4440,8 +4440,8 @@
             },
             {
               "id": "Z25GN4DoNT",
-              "label": "Smasher Gun (18\u0022, A12, Anti-Cover, Surge)",
-              "cost": 45,
+              "label": "Smasher Gun (18\u0022, A12, Ignores Cover, Surge)",
+              "cost": 35,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4453,7 +4453,7 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
@@ -4469,7 +4469,7 @@
             {
               "id": "fFKGcDGvQZ",
               "label": "Light Bolt Thrower (18\u0022, A2, AP(4), Deadly(6))",
-              "cost": 60,
+              "cost": 50,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4584,7 +4584,7 @@
             {
               "id": "Houi1nw",
               "label": "Shortbow Crew (18\u0022, A8)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4603,7 +4603,7 @@
             {
               "id": "ShFIQuirsi",
               "label": "Matchlock Rifle Crew (18\u0022, A6, AP(1))",
-              "cost": 15,
+              "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4622,7 +4622,7 @@
             {
               "id": "XIznRGUmpc",
               "label": "Crossbow Crew (18\u0022, A6, Rending)",
-              "cost": 25,
+              "cost": 20,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4857,7 +4857,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 65,
+      "basePointCost": 60,
       "base": {
         "shape": "Rectangle",
         "diameterInches": 1.1023622,
@@ -4909,6 +4909,10 @@
         {
           "kind": "core",
           "name": "Cumbersome"
+        },
+        {
+          "kind": "core",
+          "name": "Slow"
         }
       ],
       "items": [],
@@ -4926,42 +4930,9 @@
           "maxPicks": 1,
           "options": [
             {
-              "id": "oSt1Rx9",
-              "label": "Hot Pot (24\u0022, A2, Blast(3), Indirect, Bane)",
-              "cost": 20,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Hot Pot",
-                  "quantity": 1,
-                  "rangeInches": 24,
-                  "attacks": 2,
-                  "armorPenetration": 0,
-                  "specialRules": [
-                    {
-                      "kind": "coreNumeric",
-                      "name": "Blast",
-                      "numericValue": 3
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Indirect"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Bane"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
               "id": "9gMlgz3",
               "label": "Rocket Battery (18\u0022, A2, AP(1), Blast(3), Indirect)",
-              "cost": 20,
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -4989,8 +4960,8 @@
             },
             {
               "id": "gkk6eCalfk",
-              "label": "Volley Gun (18\u0022, A6, Anti-Cover, Surge)",
-              "cost": 20,
+              "label": "Volley Gun (18\u0022, A6, Ignores Cover, Surge)",
+              "cost": 15,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5002,11 +4973,44 @@
                   "specialRules": [
                     {
                       "kind": "core",
-                      "name": "Anti-Cover"
+                      "name": "Ignores Cover"
                     },
                     {
                       "kind": "core",
                       "name": "Surge"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
+              "id": "oSt1Rx9",
+              "label": "Hot Pot (24\u0022, A2, Blast(3), Indirect, Bane)",
+              "cost": 20,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Hot Pot",
+                  "quantity": 1,
+                  "rangeInches": 24,
+                  "attacks": 2,
+                  "armorPenetration": 0,
+                  "specialRules": [
+                    {
+                      "kind": "coreNumeric",
+                      "name": "Blast",
+                      "numericValue": 3
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Indirect"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Bane"
                     }
                   ]
                 }
@@ -5296,7 +5300,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -5521,7 +5525,7 @@
       "description": "When this unit is fully destroyed, place as many Vengeance tokens on the unit that destroyed it as models with this rule in this unit at the beginning of the game. Friendly units get \u002BX to hit rolls when attacking that unit, where X is the number of tokens on it."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
@@ -5630,9 +5634,7 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackingFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "attackingClosestValidTarget"
             },
             "right": {
               "kind": "unmodifiedRollEquals",
@@ -5652,7 +5654,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "When this model shoots/charges enemies over 9\u0022/6\u0022 away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
+      "description": "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
     },
     {
       "name": "Good Fighter",
@@ -5695,9 +5697,7 @@
                 "left": {
                   "kind": "not",
                   "inner": {
-                    "kind": "attackingFromOver",
-                    "shootInches": 9,
-                    "chargeInches": 6
+                    "kind": "attackingClosestValidTarget"
                   }
                 },
                 "right": {
@@ -5723,7 +5723,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If this model has Lucky, the target always takes hits on unmodified hit results of 6 from Lucky (instead of only when shooting/charging enemies over 9\u0022/6\u0022 away)."
+      "description": "If this model has Lucky, the target always takes hits on unmodified hit results of 6 from Lucky (instead of only when shooting/charging the closest valid target)."
     },
     {
       "name": "Enhanced Lucky Aura",

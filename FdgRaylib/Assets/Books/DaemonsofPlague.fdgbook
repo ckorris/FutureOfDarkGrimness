@@ -1,7 +1,7 @@
 {
   "name": "Daemons of Plague",
   "faction": "Daemons of Plague",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "grimdark-future",
@@ -150,7 +150,7 @@
             {
               "id": "lK88Mxaaj8",
               "label": "Heavy Long-Sling (18\u0022, A18, Bane)",
-              "cost": 105,
+              "cost": 90,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -211,7 +211,7 @@
             },
             {
               "id": "scA_fan",
-              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -229,7 +229,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -592,7 +592,7 @@
             {
               "id": "_e8DGeGfY5",
               "label": "Heavy Long-Sling (18\u0022, A12, Bane)",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -697,7 +697,7 @@
             },
             {
               "id": "d4Gcx20",
-              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Anti-Regen)",
+              "label": "Heavy Daemon Spear (A1, AP(4), Deadly(6), Ignores Regeneration)",
               "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
@@ -715,7 +715,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -856,7 +856,7 @@
             {
               "id": "j9UI_swr",
               "label": "Lore of Plague (Caster(4))",
-              "cost": 80,
+              "cost": 75,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1359,7 +1359,7 @@
             {
               "id": "3fZ8gBl9",
               "label": "Lore of Plague (Caster(3))",
-              "cost": 60,
+              "cost": 55,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -1536,7 +1536,7 @@
             },
             {
               "id": "PbaIuP5rHm",
-              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 10,
               "costUnpriced": false,
               "weaponsGained": [
@@ -1554,7 +1554,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -1641,7 +1641,7 @@
             {
               "id": "fakPgZ9Vck",
               "label": "Heavy Long-Sling (18\u0022, A3, Bane), Strike (A1)",
-              "cost": 10,
+              "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -2266,7 +2266,7 @@
             },
             {
               "id": "ZzFSkriyis",
-              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Anti-Regen)",
+              "label": "Master Daemon Spear (A1, AP(4), Deadly(3), Ignores Regeneration)",
               "cost": 5,
               "costUnpriced": false,
               "weaponsGained": [
@@ -2284,7 +2284,7 @@
                     },
                     {
                       "kind": "core",
-                      "name": "Anti-Regen"
+                      "name": "Ignores Regeneration"
                     }
                   ]
                 }
@@ -2854,7 +2854,7 @@
       "sections": [
         {
           "id": "6VwJPph",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3273,7 +3273,7 @@
       "sections": [
         {
           "id": "6VwJPph",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3664,7 +3664,7 @@
       "sections": [
         {
           "id": "6VwJPph",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3931,6 +3931,34 @@
           "maxPicks": 1,
           "options": [
             {
+              "id": "BZWIFS1Fa5",
+              "label": "Toxin Spit (18\u0022, A4, AP(1), Bane, Unstoppable)",
+              "cost": 10,
+              "costUnpriced": false,
+              "weaponsGained": [
+                {
+                  "name": "Toxin Spit",
+                  "quantity": 1,
+                  "rangeInches": 18,
+                  "attacks": 4,
+                  "armorPenetration": 1,
+                  "specialRules": [
+                    {
+                      "kind": "core",
+                      "name": "Bane"
+                    },
+                    {
+                      "kind": "core",
+                      "name": "Unstoppable"
+                    }
+                  ]
+                }
+              ],
+              "rulesGained": [],
+              "itemsGained": [],
+              "modelsGained": 0
+            },
+            {
               "id": "7oB4jrdOTR",
               "label": "Toxin Vomit (12\u0022, A2, Blast(3), Reliable, Bane)",
               "cost": 15,
@@ -3955,34 +3983,6 @@
                     {
                       "kind": "core",
                       "name": "Bane"
-                    }
-                  ]
-                }
-              ],
-              "rulesGained": [],
-              "itemsGained": [],
-              "modelsGained": 0
-            },
-            {
-              "id": "BZWIFS1Fa5",
-              "label": "Toxin Spit (18\u0022, A4, AP(1), Bane, Unstoppable)",
-              "cost": 15,
-              "costUnpriced": false,
-              "weaponsGained": [
-                {
-                  "name": "Toxin Spit",
-                  "quantity": 1,
-                  "rangeInches": 18,
-                  "attacks": 4,
-                  "armorPenetration": 1,
-                  "specialRules": [
-                    {
-                      "kind": "core",
-                      "name": "Bane"
-                    },
-                    {
-                      "kind": "core",
-                      "name": "Unstoppable"
                     }
                   ]
                 }
@@ -4503,7 +4503,7 @@
       "baseModelCount": 1,
       "minModels": 1,
       "maxModels": 1,
-      "basePointCost": 85,
+      "basePointCost": 80,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -5001,12 +5001,23 @@
           "condition": {
             "kind": "and",
             "left": {
-              "kind": "attackedFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "isShootingOrCharging"
             },
             "right": {
-              "kind": "mostModelsHaveThisRule"
+              "kind": "and",
+              "left": {
+                "kind": "not",
+                "inner": {
+                  "kind": "tokenPresent",
+                  "tType": {
+                    "id": "MovedThisRound"
+                  },
+                  "minCount": 1
+                }
+              },
+              "right": {
+                "kind": "mostModelsHaveThisRule"
+              }
             }
           },
           "effect": {
@@ -5022,7 +5033,7 @@
       "scope": "Unit",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "If most models in this unit have this rule, enemy units shooting/charging them from over 9\u0022/6\u0022 away get -1 to hit rolls."
+      "description": "If most models in this unit have this rule, as long as they haven\u0027t activated and moved during their activation round, enemy units shooting/charging them get -1 to hit rolls."
     },
     {
       "name": "Screened Aura",
@@ -5105,7 +5116,7 @@
       "description": "This model and its unit get Ravage(\u002B1)."
     },
     {
-      "name": "Anti-Regen",
+      "name": "Ignores Regeneration",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollComplete",

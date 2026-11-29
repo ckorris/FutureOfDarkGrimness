@@ -1,7 +1,7 @@
 {
   "name": "High Elves",
   "faction": "High Elves",
-  "version": "OPR v3.6.0",
+  "version": "OPR v3.6.1",
   "source": "OnePageRules - Army Forge (army-forge.onepagerules.com)",
   "license": "CC-BY-SA 4.0",
   "gameSystem": "age-of-fantasy",
@@ -2244,7 +2244,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2412,7 +2412,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2638,7 +2638,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -2706,7 +2706,7 @@
             {
               "id": "-E5i3_8YWX",
               "label": "Light-Beacon Conjurer (Piercing Tag(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -2894,7 +2894,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3062,7 +3062,7 @@
             {
               "id": "-E5i3_8YWX",
               "label": "Light-Beacon Conjurer (Piercing Tag(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3134,7 +3134,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3283,7 +3283,7 @@
             {
               "id": "-E5i3_8YWX",
               "label": "Light-Beacon Conjurer (Piercing Tag(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3354,7 +3354,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -3490,7 +3490,7 @@
       "baseModelCount": 5,
       "minModels": 5,
       "maxModels": 5,
-      "basePointCost": 105,
+      "basePointCost": 110,
       "base": {
         "shape": "Circle",
         "diameterInches": 0.984252,
@@ -3674,7 +3674,7 @@
             {
               "id": "-E5i3_8YWX",
               "label": "Light-Beacon Conjurer (Piercing Tag(2))",
-              "cost": 50,
+              "cost": 45,
               "costUnpriced": false,
               "weaponsGained": [],
               "rulesGained": [],
@@ -3950,7 +3950,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4204,7 +4204,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4422,7 +4422,7 @@
       "sections": [
         {
           "id": "1E77oC9",
-          "label": "Upgrade up to three models with one",
+          "label": "Upgrade up to three models with one each",
           "variant": "Upgrade",
           "affects": "Any",
           "targets": [],
@@ -4626,7 +4626,7 @@
       "basePointCost": 185,
       "base": {
         "shape": "Circle",
-        "diameterInches": 2.3622048,
+        "diameterInches": 1.5748031,
         "widthInches": 0.984252,
         "heightInches": 1.968504
       },
@@ -5247,7 +5247,7 @@
             {
               "id": "bZoJAxtgu5",
               "label": "Shockwave (12\u0022, A1, Blast(3), Assault)",
-              "cost": 30,
+              "cost": 25,
               "costUnpriced": false,
               "weaponsGained": [
                 {
@@ -5826,7 +5826,7 @@
           "specialRules": [
             {
               "kind": "core",
-              "name": "Anti-Cover"
+              "name": "Ignores Cover"
             },
             {
               "kind": "core",
@@ -6223,7 +6223,7 @@
       "scope": "Weapon",
       "engineArgumentCount": 0,
       "valence": "Positive",
-      "description": "This model gets AP(\u002B1) when attacking."
+      "description": "This model gets AP(\u002B1) on its weapons when attacking."
     },
     {
       "name": "Armor",
@@ -6317,7 +6317,7 @@
       "description": "This model may shoot after using Rush actions."
     },
     {
-      "name": "Anti-Cover",
+      "name": "Ignores Cover",
       "passive": [
         {
           "hookID": "Shooting_OnSaveRollModifier",
