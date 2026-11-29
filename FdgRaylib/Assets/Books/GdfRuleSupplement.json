@@ -626,9 +626,7 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 0,
-            "chargeInches": 0
+            "kind": "isShootingOrCharging"
           },
           "right": {
             "kind": "and",
@@ -750,9 +748,7 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 0,
-            "chargeInches": 0
+            "kind": "isShootingOrCharging"
           },
           "right": {
             "kind": "and",
@@ -5800,9 +5796,7 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackedFromOver",
-            "shootInches": 0,
-            "chargeInches": 0
+            "kind": "isShootingOrCharging"
           },
           "right": {
             "kind": "and",
@@ -8600,9 +8594,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 0,
-                  "chargeInches": 0
+                  "kind": "isShootingOrCharging"
                 }
               },
               "right": {
@@ -8651,9 +8643,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 0,
-                  "chargeInches": 0
+                  "kind": "isShootingOrCharging"
                 }
               },
               "right": {
@@ -8702,9 +8692,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackedFromOver",
-                  "shootInches": 0,
-                  "chargeInches": 0
+                  "kind": "isShootingOrCharging"
                 }
               },
               "right": {
@@ -8831,9 +8819,7 @@
             "left": {
               "kind": "and",
               "left": {
-                "kind": "attackedFromOver",
-                "shootInches": 0,
-                "chargeInches": 0
+                "kind": "isShootingOrCharging"
               },
               "right": {
                 "kind": "tokenPresent",
@@ -8878,9 +8864,7 @@
             "left": {
               "kind": "and",
               "left": {
-                "kind": "attackedFromOver",
-                "shootInches": 0,
-                "chargeInches": 0
+                "kind": "isShootingOrCharging"
               },
               "right": {
                 "kind": "tokenPresent",

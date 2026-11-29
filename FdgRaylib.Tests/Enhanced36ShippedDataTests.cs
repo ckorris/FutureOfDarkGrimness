@@ -47,7 +47,7 @@ public class Enhanced36ShippedDataTests
     private static readonly Condition MostModels = new Condition.MostModelsHaveThisRule();
     private static readonly Condition Attacking = new Condition.AttackingFromOver(9f, 6f);
     private static readonly Condition Moved = new Condition.TokenPresent(TokenType.MovedThisRound);
-    private static readonly Condition ShotOrCharged = new Condition.AttackedFromOver(0f, 0f);
+    private static readonly Condition ShotOrCharged = new Condition.IsShootingOrCharging();
     private static Condition Not(Condition c) => new Condition.Not(c);
     private static Condition And(Condition l, Condition r) => new Condition.And(l, r);
 

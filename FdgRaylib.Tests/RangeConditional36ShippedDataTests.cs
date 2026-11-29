@@ -43,7 +43,7 @@ public class RangeConditional36ShippedDataTests
     private static readonly Condition MostModels = new Condition.MostModelsHaveThisRule();
     // #479: the 3.6.1 gate, and "shooting/charging" (any distance) for the -1 to hit family.
     private static readonly Condition NotMoved = new Condition.Not(new Condition.TokenPresent(TokenType.MovedThisRound));
-    private static readonly Condition ShotOrCharged = new Condition.AttackedFromOver(0f, 0f);
+    private static readonly Condition ShotOrCharged = new Condition.IsShootingOrCharging();
 
     private const string ExtraHitText =
         "When this model shoots/charges enemies over 9\"/6\" away, unmodified result of 6 to hit deal 1 extra hit " +

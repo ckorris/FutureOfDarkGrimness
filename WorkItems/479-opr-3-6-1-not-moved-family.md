@@ -51,6 +51,46 @@ Enhanced Melee / Ranged Shrouding exists in the 3.6.1 data. No Hive Bond / Valia
 
 ## Notes
 
+- 2026-11-28: **Corrections after an independent review** (done at the start of #478; engine and superproject commits
+  `479: ...` after `1ab9511`). Each finding was checked in the code first; all four were real.
+  - (a) **`attackedFromOver {0, 0}` did not mean "shot or charged at all".** It means "launched from MORE than 0 inches":
+    `CombatActionContext.ChargeOriginDistanceAgainstDefender` returns 0 when the charger stood in base contact at activation
+    start (or the defender is missing from the snapshot), the hit contexts then report a 0" charge (`0 > 0` is false) and
+    `SaveRollCompleteContext.ChargeDistanceInches` returns null for any origin not above 0. So base Changebound /
+    Machine-Fog / Screened / Empyrean Spirit gave no -1 against such a charge, and a moved unit with Knightborn (Warding,
+    Angelic Blessing) + its Enhanced rule charged from a 0" gap got NEITHER arm. Fixed with a real fact: new capability
+    `IHasShootChargeTarget.IsShootingOrCharging` on the hit-modifier, hit-complete and save-complete contexts (a shot that
+    is not spell damage, or the charger's swing; `SaveRollCompleteContext` gained `IsCharging`, fed by `AssignWoundsStage`
+    from `ICombatMetadata.IsCharging` and by `CombatMath.ResolveSaves`), read by the new condition
+    `isShootingOrCharging` (seat-agnostic, JSON `{"kind": "isShootingOrCharging"}`). The 11 `{0, 0}` uses in the
+    supplements (8 GDF, 3 AoF: the -1 family's base and Enhanced arms, Enhanced Knightborn / Warding / Angelic Blessing)
+    now read it. The legacy kind keeps its meaning for 3.6.0 copies. #478 adds its closest-target fact to the same
+    capability. Tests: `ShootChargeTarget361ConditionTests` (8), `NotMoved361RuleIntegrationTests` +7 (the renamed-in-place
+    `Changebound_Charged_MinusOneToHit_AtAnyChargeDistance` gains its 0" case, so the name is now true; three new
+    real-charge-path tests from base contact: base Changebound, Enhanced Changebound once, Knightborn + Enhanced moved and
+    unmoved); the lint seeds charging save contexts.
+  - (b) **Stale comment.** `GameOperationServices.MoraleTestThen` said the on-failure effect is resolved "against the
+    failing unit as both bearer and target"; the code passes the caster as bearer, which is exactly what keeps a Mind
+    Control / Deep Hypnosis victim from stamping `MovedThisRound` (`Effect.TriggeredMove` calls a move "own" only when the
+    mover is the bearer). Comment now says so. New pins: the Deep Hypnosis spell path through the real `CastSpellStage`
+    stamps neither the victim nor the caster (`CasterRuleIntegrationTests.CastSpellStage_ConditionalSpell_FailedMorale_
+    CasterMovesEnemy`), and the charged unit's own Hit & Run Fighter move in the CHARGER's activation stamps it
+    (`MovedThisRound361StampTests.TheChargedUnitsOwnHitAndRun_InTheEnemysActivation_Stamps`, D15).
+  - (c) **Three epsilons.** `MovedThisRoundStamp` (> 0.0001" on the plane), `PostCombatMoveGate` (> 0.001" per axis) and
+    the "held its position" reports of `RepositionPlacement.Offer` and `TeleportStage` (> 0.001") now share one
+    definition, `MovedThisRoundStamp.ModelMoved` / `AnyModelMoved` (> 0.0001" on the table plane). A post-combat move between
+    0.0001" and 0.001" now spends the budget it stamps (it used to stamp but keep the budget).
+  - (d) **This file was wrong twice.** D8 (corrected below, D21) and the readers-table row for `TacticianPlanner` ("no /
+    right"): the `assumed` parameters added to `TacticalAnalysis.ChargeDistanceAgainst`,
+    `MovementRuleQueries.EffectiveChargeDistanceAgainst` and `TacticalAnalysis.MoralePassChance` have NO production
+    caller - every call passes nothing (`TacticianPlanner` :798 / :1770 / :2066 / :2097 / :2131 / :2138 / :2161,
+    `MacroActionGenerator` :652, `TacticianRangedAttackResolver` :96). So for a MOVE candidate the planner still prices the
+    enemy's charge against us (`EnemyFacts.ThreatReach`, :1770) with our live Melee Shrouding -2" in place, although the
+    move would stamp us and switch it off - live now for catalog Melee Shrouding (DAO Union's bikes, the Aura carriers),
+    and for the whole family after #481. Not fixed here; owed to #480 (Notes for #480, item 2). The engine commit
+    `e76990d5`'s subject ("assumed-token overlay reaches the range, charge-reach and morale estimates") overstates it: the
+    overlay reaches the RANGE estimate (`CombatMath`'s gate and the `ShotEstimate` shortcut, both wired); for charge reach
+    and morale only the parameter exists.
 - 2026-11-28: **Landed** (engine `1e3648b3`, `e76990d5`; superproject commit with this file).
   - **Stamping (D4 amendment).** New `FDG.Stages.MovedThisRoundStamp` is the one writer: `Stamp(unit)` (idempotent),
     `StampIfMoved(unit, before)` (any model > 0.0001" on the table plane, the #333 epsilon). `MovementStage` and
@@ -134,9 +174,10 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
   Entrenched's shape (plan D4). Because it is a `TokenPresent`, `TokenReadership`, the #459 overlay, `RuleFireLint` (it
   seeds the token for a positive read) and the Calculator tick all see it with no new condition type.
 - **D2 (flag) The -1 to hit family keeps "shooting/charging".** 3.6.1 still prints "enemy units shooting/charging them", so
-  the base is `and(attackedFromOver {0, 0}, not moved, most models)` - #433's reading of "shot or charged at all". A
-  strike-back gets no -1 (the Changebound unit charged, so it has normally moved anyway), and neither does a charge whose
-  pre-charge gap was 0" (a unit already in base contact). Alternative: drop the qualifier (any attack).
+  the base is `and(isShootingOrCharging, not moved, most models)` - #433's reading of "shot or charged at all" (corrected
+  2026-11-28, D21: first authored as `attackedFromOver {0, 0}`, which wrongly denied the -1 to a charge whose pre-charge
+  gap was 0"). A strike-back gets no -1 (the Changebound unit charged, so it has normally moved anyway); a charge from base
+  contact does. Alternative: drop the qualifier (any attack).
 - **D3 (flag) Guarded / Sturdy: every Defense roll while unmoved.** The 3.6.0 "when shot/charged" qualifier is gone, so the
   +1 applies to shooting, every melee attack (the charge and the strike-back), and spell hits (the spell pipeline fires
   the hit-complete hook) - pinned. Known gap, NOT fixed (pre-existing, #432 D2): Impact hits never run
@@ -148,7 +189,8 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
   shot / charged distances for the 3.6.0 copies.
 - **D5 Knightborn's 6+ arm needs `isNotSpell` now** (the 3.6.0 range gate excluded spells for free) and covers every
   non-spell wound the save-complete hook sees: shots, charges, strike-backs, Impact.
-- **D6 (flag) Enhanced Changebound family: the exact complement, `or(not(attackedFromOver {0,0}), tokenPresent Moved)`.** The
+- **D6 (flag) Enhanced Changebound family: the exact complement, `or(not(isShootingOrCharging), tokenPresent Moved)`**
+  (corrected 2026-11-28, D21; first `not(attackedFromOver {0,0})`). The
   plan sketched `and(unitHasRule X, tokenPresent MovedThisRound)`, but the base has two conjuncts, so the moved arm alone
   would leave a strike-back against an unmoved Enhanced Changebound unit at no -1, contradicting "enemies attacking them
   always get -1" and #433 D4 (strike-backs included). The complement keeps "every attack, once". For Guarded, Hive Bond and
@@ -156,8 +198,10 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
 - **D7 Enhanced Darkborn family: the moved arm of the same `{-4, 6, -2}`.** The 3.6.0 second stacked delta is gone, so
   -8"/-4" cannot occur (pinned both ways). The 6" floor is kept although the 3.6.1 Enhanced text omits "to a min. of 6"":
   it is Darkborn's own effect "from Darkborn".
-- **D8 Enhanced Knightborn family: `and(attackedFromOver {0,0}, tokenPresent Moved)`** - #433's "shooting/charging wounds"
-  meaning kept; a moved unit's strike-back wound gets nothing (neither arm), an unmoved one's gets the base.
+- **D8 Enhanced Knightborn family: `and(isShootingOrCharging, tokenPresent Moved)`** (corrected 2026-11-28, D21; first
+  authored as `attackedFromOver {0,0}`) - #433's "shooting/charging wounds" meaning kept; a moved unit's strike-back wound
+  gets nothing (neither arm), an unmoved one's gets the base. A charge from base contact IS a charging wound (the {0,0}
+  spelling got this wrong).
 - **D9 Versatile Defense.** Helpers on the unmoved gate with no qualifier ("is attacked"); engine-authored helper texts
   "+1 to Defense rolls, as long as they haven't ..." / "Enemy units attacking it get -1 to hit rolls, as long as ...". The
   pick is still the #434 D3 interim (deploy / activation start, until the next activation) - the per-attack pick stays
@@ -192,6 +236,15 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
   it no longer infers it from the round-scoped token.
 - **D19 AI scope: the overlay is honoured at every hook; behaviour tuning is #480's.** Fixed only where an existing input
   (`AttackContext.DefenderMoved`) was silently ignored. Left, named: see "Notes for #480".
+- **D21 (correction) "Shooting/charging" is a fact of the attack, `isShootingOrCharging`**, not `attackedFromOver {0, 0}`
+  (which is "launched from over 0 inches" and missed a charge from base contact). Applies to D2, D6 and D8: the -1 family's
+  base and Enhanced arms and Enhanced Knightborn's arm. The save context now knows `IsCharging`; its
+  `ChargeDistanceInches` keeps the 3.6.0 "origin > 0" reading so the legacy copies evaluate exactly as before.
+- **D22 (correction) One "did this unit move" test**, `MovedThisRoundStamp.ModelMoved` (> 0.0001" on the table plane), for
+  the stamp, the post-combat budget and the two "held its position" reports.
+- **D23 (correction) The AI overlay reaches the range estimate only.** The charge-reach and morale `assumed` parameters have
+  no caller; the planner's enemy-charge reach and our own Morale estimates still read the live token for a move candidate
+  (owed to #480).
 - **D20 Legacy.** `attackedFromOver` / `attackingFromOver` stay (3.6.0 armies, the bundled books until #481, the offensive
   family until #478); the 3.6.0 test shapes stay as legacy pins and a 3.6.0 JSON copy is pinned to load and evaluate.
 
@@ -203,7 +256,7 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
 | Entrenched (GDF supplement, HDF only) + Entrenched Buff | yes, same | intended; no shipped Entrenched unit has a free-move rule (a friendly given Entrenched by the Buff could). Live now (the definition is unchanged; the stamping is engine-side). |
 | The #479 family (base + Enhanced, supplement) | new readers | after #481 for books (they embed 3.6.0 copies); catalog Ranged / Melee Shrouding (+ Auras) live now. |
 | `TacticianRangedAttackResolver` (AI "did this shot follow a move?") | would have: a free move would price a held shot as moving | wrong, so FIXED (D18). |
-| `TacticianPlanner` (#459: a moving candidate is priced as moved, a Hold reads the live token) | no | right: after a free move the live token is present, so a Hold is priced as moved. The pre-plan at activation start does not price what the free move forfeits (#480). |
+| `TacticianPlanner` (#459: a moving candidate is priced as moved, a Hold reads the live token) | partly (corrected 2026-11-28, D23) | the incoming SHOT estimate is right (a move candidate passes `DefenderMoved: true`; after a free move the live token is present, so a Hold is priced as moved). NOT right: the enemy's charge reach against a move candidate (`EnemyFacts.ThreatReach`) and our own Morale pass chances read the live token, so a candidate that moves is still priced with our Melee Shrouding -2" / Hive Bond +1 - the `assumed` parameters exist but nothing passes them (#480). The pre-plan at activation start does not price what the free move forfeits (#480). |
 | `CombatMath.DefenderAssumptions` / `AttackContext.DefenderMoved` | no (semantics) | now also reaches the range gate (D19). |
 | Combat Calculator "Defender moved this round" tick (`TokenReadership`) | yes: offered for far more defenders, grant-held readers included | expected (plan); fixed for grants (D17). |
 | "Moved" chip (`VisibleOnlyWhenRead`) | yes: visible on every unit carrying (or granted) a reader | expected (plan): it is the only visible reason a defensive bonus switched off. After #481 that is most Changebound / Darkborn / Hive Bond ... armies. |
@@ -233,6 +286,10 @@ Reviewed by exception; the ones I am least sure of are **(flag)**.
 
 ## Notes for #480
 
+- (2026-11-28, D23) The `assumed` parameters on `TacticalAnalysis.ChargeDistanceAgainst`,
+  `MovementRuleQueries.EffectiveChargeDistanceAgainst` and `TacticalAnalysis.MoralePassChance` have no production caller
+  yet: wiring them (items 2 and 3 below) is #480's, and until then catalog Melee Shrouding is priced as if a moving
+  candidate kept it.
 - Candidate-dependent pricing the new readers need, none built here: (1) `CombatMath.EstimateMelee` has no defender-moved
   input, so the enemy's charge on a move candidate's endpoint prices our unmoved Guarded / Changebound / Knightborn bonus;
   (2) `EnemyFacts.ThreatReach` is per enemy, so our Melee Shrouding / Darkborn -2" charge debuff is priced at a move
