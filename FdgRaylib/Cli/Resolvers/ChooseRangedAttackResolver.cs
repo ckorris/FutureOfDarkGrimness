@@ -92,6 +92,10 @@ public class ChooseRangedAttackResolver : IStageResolver<ChooseRangedAttackReque
                 // it as ignored rather than a penalty.
                 if (targetStats.HasCover)
                     label += weaponOption.IgnoresCover ? ", Cover (ignored)" : ", Cover";
+                // #478: the engine's closest-valid-target mark for THIS weapon, said only when one of the attacker's
+                // rules reads it (OPR 3.6.1 Brutal, Havocbound, Versatile Warrior, Brutal Gunner ...).
+                if (targetStats.IsClosestValidTarget && request.ClosestTargetReaders != null)
+                    label += $", closest valid target ({request.ClosestTargetReaders})";
                 label += ")";
 
                 bool selectable = targetStats.UnselectableReason == null && canShoot > 0;

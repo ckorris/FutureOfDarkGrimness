@@ -51,8 +51,8 @@ Enhanced Melee / Ranged Shrouding exists in the 3.6.1 data. No Hive Bond / Valia
 
 ## Notes
 
-- 2026-11-28: **Corrections after an independent review** (done at the start of #478; engine and superproject commits
-  `479: ...` after `1ab9511`). Each finding was checked in the code first; all four were real.
+- 2026-11-28: **Corrections after an independent review** (done at the start of #478; engine `cc796276`, superproject
+  `607a9f8`). Each finding was checked in the code first; all four were real.
   - (a) **`attackedFromOver {0, 0}` did not mean "shot or charged at all".** It means "launched from MORE than 0 inches":
     `CombatActionContext.ChargeOriginDistanceAgainstDefender` returns 0 when the charger stood in base contact at activation
     start (or the defender is missing from the snapshot), the hit contexts then report a 0" charge (`0 > 0` is false) and

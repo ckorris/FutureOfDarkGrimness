@@ -1404,9 +1404,7 @@
       {
         "hookID": "Shooting_OnSaveRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "addExtraWound",
@@ -1421,7 +1419,7 @@
     "scope": "Weapon",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified results of 1 to block hits from weapons deal 1 extra wound."
+    "description": "When this model shoots/charges the closest valid target, unmodified results of 1 to block hits from weapons deal 1 extra wound."
   },
   {
     "name": "Violent",
@@ -1429,9 +1427,7 @@
       {
         "hookID": "Shooting_OnSaveRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "addExtraWound",
@@ -1446,7 +1442,7 @@
     "scope": "Weapon",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified results of 1 to block hits from weapons deal 1 extra wound."
+    "description": "When this model shoots/charges the closest valid target, unmodified results of 1 to block hits from weapons deal 1 extra wound."
   },
   {
     "name": "Infected",
@@ -1454,9 +1450,7 @@
       {
         "hookID": "Shooting_OnSaveRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "addExtraWound",
@@ -1471,7 +1465,7 @@
     "scope": "Weapon",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified results of 1 to block hits from weapons deal 1 extra wound."
+    "description": "When this model shoots/charges the closest valid target, unmodified results of 1 to block hits from weapons deal 1 extra wound."
   },
   {
     "name": "Shred Mark",
@@ -1514,9 +1508,7 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "right": {
             "kind": "unmodifiedRollEquals",
@@ -1536,7 +1528,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
+    "description": "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
   },
   {
     "name": "Brutal",
@@ -1546,9 +1538,7 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "right": {
             "kind": "unmodifiedRollEquals",
@@ -1568,7 +1558,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
+    "description": "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
   },
   {
     "name": "Devout",
@@ -1578,9 +1568,7 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "right": {
             "kind": "unmodifiedRollEquals",
@@ -1600,7 +1588,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
+    "description": "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
   },
   {
     "name": "Havocbound",
@@ -1608,9 +1596,7 @@
       {
         "hookID": "Shooting_OnHitRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "rollModifier",
@@ -1625,7 +1611,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, its weapons get AP(+1)."
+    "description": "When this model shoots/charges the closest valid target, its weapons get AP(+1)."
   },
   {
     "name": "Piercing Warrior",
@@ -1633,9 +1619,7 @@
       {
         "hookID": "Shooting_OnHitRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "rollModifier",
@@ -1650,13 +1634,13 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, its weapons get AP(+1)."
+    "description": "When this model shoots/charges the closest valid target, its weapons get AP(+1)."
   },
   {
     "name": "Targeting Visor",
     "passive": [
       {
-        "hookID": "Shooting_OnHitRollModifier",
+        "hookID": "Shooting_OnHitRollComplete",
         "condition": {
           "kind": "and",
           "left": {
@@ -1666,14 +1650,20 @@
             }
           },
           "right": {
-            "kind": "distanceGreaterThan",
-            "distanceInches": 9
+            "kind": "and",
+            "left": {
+              "kind": "attackingClosestValidTarget"
+            },
+            "right": {
+              "kind": "unmodifiedRollEquals",
+              "dieValue": 6
+            }
           }
         },
         "effect": {
-          "kind": "rollModifier",
-          "rollKind": "Hit",
-          "delta": 1
+          "kind": "addExtraHit",
+          "onRollValue": 6,
+          "count": 1
         },
         "lifetime": "ThisAttack",
         "seat": "Actor"
@@ -1683,13 +1673,13 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When shooting at enemies over 9\" away, this model gets +1 to hit rolls."
+    "description": "When this model shoots the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
   },
   {
-    "name": "Precision Marksman",
+    "name": "Brutal Gunner",
     "passive": [
       {
-        "hookID": "Shooting_OnHitRollModifier",
+        "hookID": "Shooting_OnHitRollComplete",
         "condition": {
           "kind": "and",
           "left": {
@@ -1699,14 +1689,20 @@
             }
           },
           "right": {
-            "kind": "distanceGreaterThan",
-            "distanceInches": 9
+            "kind": "and",
+            "left": {
+              "kind": "attackingClosestValidTarget"
+            },
+            "right": {
+              "kind": "unmodifiedRollEquals",
+              "dieValue": 6
+            }
           }
         },
         "effect": {
-          "kind": "rollModifier",
-          "rollKind": "Hit",
-          "delta": 1
+          "kind": "addExtraHit",
+          "onRollValue": 6,
+          "count": 1
         },
         "lifetime": "ThisAttack",
         "seat": "Actor"
@@ -1716,7 +1712,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When shooting at enemies over 9\" away, this model gets +1 to hit rolls."
+    "description": "When this model shoots the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
   },
   {
     "name": "Bad Shot",
@@ -3414,9 +3410,7 @@
       {
         "hookID": "Shooting_OnHitRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "rollModifier",
@@ -3431,7 +3425,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "AP(+1) when shooting/charging enemies over 9\"/6\" away, for this activation."
+    "description": "AP(+1) when shooting/charging the closest valid target, for this activation."
   },
   {
     "name": "Watchborn (Precision)",
@@ -3439,9 +3433,7 @@
       {
         "hookID": "Shooting_OnHitRollModifier",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "rollModifier",
@@ -3456,7 +3448,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "+1 to hit rolls when shooting/charging enemies over 9\"/6\" away, for this activation."
+    "description": "+1 to hit rolls when shooting/charging the closest valid target, for this activation."
   },
   {
     "name": "Versatile Warrior",
@@ -3516,7 +3508,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\"/6\" away, all models with this rule in it either get AP(+1) or get +1 to hit rolls."
+    "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(+1) on their weapons or get +1 to hit rolls."
   },
   {
     "name": "Versatile Warrior (Piercing)",
@@ -3524,9 +3516,7 @@
       {
         "hookID": "Shooting_OnHitRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "rollModifier",
@@ -3541,7 +3531,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "AP(+1) when shooting/charging enemies over 9\"/6\" away, for this activation."
+    "description": "AP(+1) when shooting/charging the closest valid target, for this activation."
   },
   {
     "name": "Versatile Warrior (Precision)",
@@ -3549,9 +3539,7 @@
       {
         "hookID": "Shooting_OnHitRollModifier",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "rollModifier",
@@ -3566,7 +3554,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "+1 to hit rolls when shooting/charging enemies over 9\"/6\" away, for this activation."
+    "description": "+1 to hit rolls when shooting/charging the closest valid target, for this activation."
   },
   {
     "name": "Versatile Warrior Aura",
@@ -3788,7 +3776,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\"/6\" away, all models with this rule in it either get AP(+1) or get +1 to hit rolls."
+    "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(+1) on their weapons or get +1 to hit rolls."
   },
   {
     "name": "Versatile Defense (Guard)",
@@ -9031,9 +9019,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               },
               "right": {
@@ -9059,7 +9045,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Devout, the target always takes hits on unmodified hit results of 6 from Devout (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Devout, the target always takes hits on unmodified hit results of 6 from Devout (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Ferocious",
@@ -9079,9 +9065,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               },
               "right": {
@@ -9107,7 +9091,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Ferocious, the target always takes hits on unmodified hit results of 6 from Ferocious (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Ferocious, the target always takes hits on unmodified hit results of 6 from Ferocious (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Brutal",
@@ -9127,9 +9111,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               },
               "right": {
@@ -9155,7 +9137,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Brutal, the target always takes hits on unmodified hit results of 6 from Brutal (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Brutal, the target always takes hits on unmodified hit results of 6 from Brutal (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Havocbound",
@@ -9173,9 +9155,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -9196,7 +9176,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Havocbound, it always gets AP(+1) from Havocbound (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Havocbound, it always gets AP(+1) from Havocbound (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Piercing Warrior",
@@ -9214,9 +9194,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -9237,7 +9215,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Piercing Warrior, it always gets AP(+1) from Piercing Warrior (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Piercing Warrior, it always gets AP(+1) from Piercing Warrior (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Infected",
@@ -9255,9 +9233,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -9278,7 +9254,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Infected, enemies always take wounds on unmodified results of 1 to block from Infected (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Infected, enemies always take wounds on unmodified results of 1 to block from Infected (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Warbound",
@@ -9296,9 +9272,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -9319,7 +9293,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Warbound, enemies always take wounds on unmodified results of 1 to block from Warbound (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Warbound, enemies always take wounds on unmodified results of 1 to block from Warbound (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Violent",
@@ -9337,9 +9311,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -9360,7 +9332,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Violent, enemies always take wounds on unmodified results of 1 to block from Violent (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Violent, enemies always take wounds on unmodified results of 1 to block from Violent (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Versatile Warrior",
@@ -9378,9 +9350,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -9407,9 +9377,7 @@
           "right": {
             "kind": "not",
             "inner": {
-              "kind": "attackingFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "attackingClosestValidTarget"
             }
           }
         },
@@ -9426,7 +9394,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Versatile Attack, it always gets either AP(+1) or +1 to hit rolls from Versatile Attack (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Versatile Warrior, it always gets either AP(+1) or +1 to hit rolls from Versatile Warrior (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Watchborn",
@@ -9444,9 +9412,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -9473,9 +9439,7 @@
           "right": {
             "kind": "not",
             "inner": {
-              "kind": "attackingFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "attackingClosestValidTarget"
             }
           }
         },
@@ -9492,13 +9456,13 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Versatile Attack, it always gets either AP(+1) or +1 to hit rolls from Versatile Attack (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Watchborn, it always gets either AP(+1) or +1 to hit rolls from Watchborn (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Targeting Visor",
     "passive": [
       {
-        "hookID": "Shooting_OnHitRollModifier",
+        "hookID": "Shooting_OnHitRollComplete",
         "condition": {
           "kind": "and",
           "left": {
@@ -9506,26 +9470,38 @@
             "ruleName": "Targeting Visor"
           },
           "right": {
-            "kind": "not",
-            "inner": {
+            "kind": "and",
+            "left": {
               "kind": "and",
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "isMelee"
+                  "kind": "and",
+                  "left": {
+                    "kind": "not",
+                    "inner": {
+                      "kind": "isMelee"
+                    }
+                  },
+                  "right": {
+                    "kind": "attackingClosestValidTarget"
+                  }
                 }
               },
               "right": {
-                "kind": "distanceGreaterThan",
-                "distanceInches": 9
+                "kind": "isNotSpell"
               }
+            },
+            "right": {
+              "kind": "unmodifiedRollEquals",
+              "dieValue": 6
             }
           }
         },
         "effect": {
-          "kind": "rollModifier",
-          "rollKind": "Hit",
-          "delta": 1
+          "kind": "addExtraHit",
+          "onRollValue": 6,
+          "count": 1
         },
         "lifetime": "ThisAttack",
         "seat": "Actor"
@@ -9535,40 +9511,52 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Targeting Visor, it always gets +1 to hit rolls from Targeting Visor (instead of only when shooting over 9\" away)."
+    "description": "If this model has Targeting Visor, the target always takes hits on unmodified hit results of 6 from Targeting Visor (instead of only when shooting the closest valid target)."
   },
   {
-    "name": "Enhanced Precision Marksman",
+    "name": "Enhanced Brutal Gunner",
     "passive": [
       {
-        "hookID": "Shooting_OnHitRollModifier",
+        "hookID": "Shooting_OnHitRollComplete",
         "condition": {
           "kind": "and",
           "left": {
             "kind": "unitHasRule",
-            "ruleName": "Precision Marksman"
+            "ruleName": "Brutal Gunner"
           },
           "right": {
-            "kind": "not",
-            "inner": {
+            "kind": "and",
+            "left": {
               "kind": "and",
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "isMelee"
+                  "kind": "and",
+                  "left": {
+                    "kind": "not",
+                    "inner": {
+                      "kind": "isMelee"
+                    }
+                  },
+                  "right": {
+                    "kind": "attackingClosestValidTarget"
+                  }
                 }
               },
               "right": {
-                "kind": "distanceGreaterThan",
-                "distanceInches": 9
+                "kind": "isNotSpell"
               }
+            },
+            "right": {
+              "kind": "unmodifiedRollEquals",
+              "dieValue": 6
             }
           }
         },
         "effect": {
-          "kind": "rollModifier",
-          "rollKind": "Hit",
-          "delta": 1
+          "kind": "addExtraHit",
+          "onRollValue": 6,
+          "count": 1
         },
         "lifetime": "ThisAttack",
         "seat": "Actor"
@@ -9578,7 +9566,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Precision Marksman, it always gets +1 to hit rolls from Precision Marksman (instead of only when shooting over 9\" away)."
+    "description": "If this model has Brutal Gunner, the target always takes hits on unmodified hit results of 6 from Brutal Gunner (instead of only when shooting the closest valid target)."
   },
   {
     "name": "Enhanced Bloodborn",

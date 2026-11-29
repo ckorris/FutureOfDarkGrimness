@@ -199,9 +199,7 @@
         "condition": {
           "kind": "and",
           "left": {
-            "kind": "attackingFromOver",
-            "shootInches": 9,
-            "chargeInches": 6
+            "kind": "attackingClosestValidTarget"
           },
           "right": {
             "kind": "unmodifiedRollEquals",
@@ -221,7 +219,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
+    "description": "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
   },
   {
     "name": "Royal Warrior",
@@ -661,7 +659,7 @@
     "name": "Buccaneer",
     "passive": [
       {
-        "hookID": "Shooting_OnHitRollModifier",
+        "hookID": "Shooting_OnHitRollComplete",
         "condition": {
           "kind": "and",
           "left": {
@@ -671,14 +669,20 @@
             }
           },
           "right": {
-            "kind": "distanceGreaterThan",
-            "distanceInches": 9
+            "kind": "and",
+            "left": {
+              "kind": "attackingClosestValidTarget"
+            },
+            "right": {
+              "kind": "unmodifiedRollEquals",
+              "dieValue": 6
+            }
           }
         },
         "effect": {
-          "kind": "rollModifier",
-          "rollKind": "Hit",
-          "delta": 1
+          "kind": "addExtraHit",
+          "onRollValue": 6,
+          "count": 1
         },
         "lifetime": "ThisAttack",
         "seat": "Actor"
@@ -688,7 +692,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When shooting at enemies over 9\" away, this model gets +1 to hit rolls."
+    "description": "When this model shoots the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)."
   },
   {
     "name": "Vinci Tech (Piercing)",
@@ -696,9 +700,7 @@
       {
         "hookID": "Shooting_OnHitRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "rollModifier",
@@ -713,7 +715,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "AP(+1) when shooting/charging enemies over 9\"/6\" away, for this activation."
+    "description": "AP(+1) when shooting/charging the closest valid target, for this activation."
   },
   {
     "name": "Vinci Tech (Precision)",
@@ -721,9 +723,7 @@
       {
         "hookID": "Shooting_OnHitRollModifier",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "rollModifier",
@@ -738,7 +738,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "+1 to hit rolls when shooting/charging enemies over 9\"/6\" away, for this activation."
+    "description": "+1 to hit rolls when shooting/charging the closest valid target, for this activation."
   },
   {
     "name": "Vinci Tech",
@@ -798,7 +798,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies over 9\"/6\" away, all models with this rule in it either get AP(+1) or get +1 to hit rolls."
+    "description": "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the closest valid target, all models with this rule in it either get AP(+1) on their weapons or get +1 to hit rolls."
   },
   {
     "name": "Good Fighter",
@@ -1136,9 +1136,7 @@
       {
         "hookID": "Shooting_OnSaveRollComplete",
         "condition": {
-          "kind": "attackingFromOver",
-          "shootInches": 9,
-          "chargeInches": 6
+          "kind": "attackingClosestValidTarget"
         },
         "effect": {
           "kind": "addExtraWound",
@@ -1153,7 +1151,7 @@
     "scope": "Weapon",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified results of 1 to block hits from weapons deal 1 extra wound."
+    "description": "When this model shoots/charges the closest valid target, unmodified results of 1 to block hits from weapons deal 1 extra wound."
   },
   {
     "name": "Brace in Melee",
@@ -1915,9 +1913,7 @@
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "attackingFromOver",
-                  "shootInches": 9,
-                  "chargeInches": 6
+                  "kind": "attackingClosestValidTarget"
                 }
               },
               "right": {
@@ -1943,7 +1939,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Lucky, the target always takes hits on unmodified hit results of 6 from Lucky (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Lucky, the target always takes hits on unmodified hit results of 6 from Lucky (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Destroyer",
@@ -1961,9 +1957,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -1984,7 +1978,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Destroyer, enemies always take wounds on unmodified results of 1 to block from Destroyer (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Destroyer, enemies always take wounds on unmodified results of 1 to block from Destroyer (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Vinci Tech",
@@ -2002,9 +1996,7 @@
             "left": {
               "kind": "not",
               "inner": {
-                "kind": "attackingFromOver",
-                "shootInches": 9,
-                "chargeInches": 6
+                "kind": "attackingClosestValidTarget"
               }
             },
             "right": {
@@ -2031,9 +2023,7 @@
           "right": {
             "kind": "not",
             "inner": {
-              "kind": "attackingFromOver",
-              "shootInches": 9,
-              "chargeInches": 6
+              "kind": "attackingClosestValidTarget"
             }
           }
         },
@@ -2050,13 +2040,13 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Versatile Attack, it always gets either AP(+1) or +1 to hit rolls from Versatile Attack (instead of only when shooting/charging enemies over 9\"/6\" away)."
+    "description": "If this model has Vinci Tech, it always gets either AP(+1) or +1 to hit rolls from Vinci Tech (instead of only when shooting/charging the closest valid target)."
   },
   {
     "name": "Enhanced Buccaneer",
     "passive": [
       {
-        "hookID": "Shooting_OnHitRollModifier",
+        "hookID": "Shooting_OnHitRollComplete",
         "condition": {
           "kind": "and",
           "left": {
@@ -2064,26 +2054,38 @@
             "ruleName": "Buccaneer"
           },
           "right": {
-            "kind": "not",
-            "inner": {
+            "kind": "and",
+            "left": {
               "kind": "and",
               "left": {
                 "kind": "not",
                 "inner": {
-                  "kind": "isMelee"
+                  "kind": "and",
+                  "left": {
+                    "kind": "not",
+                    "inner": {
+                      "kind": "isMelee"
+                    }
+                  },
+                  "right": {
+                    "kind": "attackingClosestValidTarget"
+                  }
                 }
               },
               "right": {
-                "kind": "distanceGreaterThan",
-                "distanceInches": 9
+                "kind": "isNotSpell"
               }
+            },
+            "right": {
+              "kind": "unmodifiedRollEquals",
+              "dieValue": 6
             }
           }
         },
         "effect": {
-          "kind": "rollModifier",
-          "rollKind": "Hit",
-          "delta": 1
+          "kind": "addExtraHit",
+          "onRollValue": 6,
+          "count": 1
         },
         "lifetime": "ThisAttack",
         "seat": "Actor"
@@ -2093,7 +2095,7 @@
     "scope": "Unit",
     "engineArgumentCount": 0,
     "valence": "Positive",
-    "description": "If this model has Buccaneer, it always gets +1 to hit rolls from Buccaneer (instead of only when shooting over 9\" away)."
+    "description": "If this model has Buccaneer, the target always takes hits on unmodified hit results of 6 from Buccaneer (instead of only when shooting the closest valid target)."
   },
   {
     "name": "Enhanced Royal Warrior",

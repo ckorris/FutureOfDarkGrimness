@@ -65,7 +65,8 @@ public class GdfSweep36ShippedDataTests
         yield return new TestCaseData("Shred Mark", "Once per activation, before attacking, pick one enemy unit within 18\" in line of sight, which friendly units gets Shred on their weapons when attacking against once (next time the effect would apply).").SetArgDisplayNames("Shred Mark");
         yield return new TestCaseData("Unstoppable Mark", "Once per activation, before attacking, pick one enemy unit within 18\" in line of sight, which friendly units gets Unstoppable on their weapons against once (next time the effect would apply).").SetArgDisplayNames("Unstoppable Mark");
         yield return new TestCaseData("Rending when Shooting Aura", "This model and its unit get Rending on its weapons when shooting.").SetArgDisplayNames("Rending when Shooting Aura");
-        yield return new TestCaseData("Targeting Visor", "When shooting at enemies over 9\" away, this model gets +1 to hit rolls.").SetArgDisplayNames("Targeting Visor");
+        // #478: OPR 3.6.1 changed Targeting Visor's effect to Brutal Gunner's (it aliases that rule in the books).
+        yield return new TestCaseData("Targeting Visor", "When this model shoots the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules).").SetArgDisplayNames("Targeting Visor");
         yield return new TestCaseData("Bane Mark", "Once per activation, before attacking, pick one enemy unit within 18\" in line of sight, which friendly units gets Bane on their weapons when attacking against once (next time the effect would apply).").SetArgDisplayNames("Bane Mark");
         yield return new TestCaseData("Bane in Melee Buff", "Once per activation, before attacking, pick one friendly unit within 12\", which gets Bane on its weapons in melee once (next time the effect would apply).").SetArgDisplayNames("Bane in Melee Buff");
         yield return new TestCaseData("Increased Shooting Range Buff", "Once per activation, before attacking, pick one friendly unit within 12\", which gets +6\" range on its weapons when shooting once (next time the effect would apply).").SetArgDisplayNames("Increased Shooting Range Buff");
@@ -101,7 +102,8 @@ public class GdfSweep36ShippedDataTests
         yield return new TestCaseData("Piercing Charge Aura", "This model and its unit get Piercing Charge.").SetArgDisplayNames("Piercing Charge Aura");
         yield return new TestCaseData("Piercing Marksman", "When shooting at enemies over 9\" away, this model's weapons get AP(+1).").SetArgDisplayNames("Piercing Marksman");
         yield return new TestCaseData("Piercing Marksman Aura", "This model and its unit get Piercing Marksman.").SetArgDisplayNames("Piercing Marksman Aura");
-        yield return new TestCaseData("Precision Marksman", "When shooting at enemies over 9\" away, this model gets +1 to hit rolls.").SetArgDisplayNames("Precision Marksman");
+        // #478: OPR 3.6.1 replaced Precision Marksman (gone from every book) with Brutal Gunner.
+        yield return new TestCaseData("Brutal Gunner", "When this model shoots the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules).").SetArgDisplayNames("Brutal Gunner");
         yield return new TestCaseData("Predator", "For each unmodified roll of 6 to hit when attacking, this model may roll +1 attack with that weapon. This rule doesn't apply to newly generated attacks.").SetArgDisplayNames("Predator");
         yield return new TestCaseData("Predator Aura", "This model and its unit get Predator.").SetArgDisplayNames("Predator Aura");
         yield return new TestCaseData("Rapid Rush Buff", "Once per activation, before attacking, pick one friendly unit within 12\", which gets Rapid Rush once (next time the effect would apply).").SetArgDisplayNames("Rapid Rush Buff");
@@ -269,7 +271,7 @@ public class GdfSweep36ShippedDataTests
     }
 
     // A 3.6 name that is another shipped rule's twin, entry for entry (the text is pinned above).
-    [TestCase("Precision Marksman", "Targeting Visor")]
+    [TestCase("Brutal Gunner", "Targeting Visor")]
     [TestCase("Predator", "Bloodborn")]
     [TestCase("Nimble", "Wolfborn")]
     [TestCase("Vicious", "Mischievous")]

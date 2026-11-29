@@ -24,7 +24,7 @@ Numbers 476-484 are reserved for the upgrade (filed 2026-11-28). Order and decis
 
 - [ ] 476 — OPR 3.6.1 umbrella: plan, branch policy, number reservation, master merges, release as v0.4.2. ([WorkItems/476](WorkItems/476-opr-3-6-1-umbrella.md))
 - [ ] 477 — 3.6.1 small batch: Immobile "may not move or be moved", Fragment / Obliterate / Reap re-roll 4-6, the five Ignores Cover / Regeneration renames, description parity. Landed; awaiting GUI hand-verify. ([WorkItems/477](WorkItems/477-opr-3-6-1-small-batch.md))
-- [ ] 478 — 3.6.1 "closest valid target": the offensive army-wide family and its Enhanced variants; Targeting Visor / Buccaneer rework (Brutal Gunner).
+- [ ] 478 — 3.6.1 "closest valid target": the offensive army-wide family and its Enhanced variants; Targeting Visor / Buccaneer rework (Brutal Gunner). Landed; awaiting GUI hand-verify (supplement changes reach play with #481; AI / Calculator parity is #480). ([WorkItems/478](WorkItems/478-opr-3-6-1-closest-valid-target.md))
 - [ ] 479 — 3.6.1 "haven't activated and moved": the defensive, morale and range-debuff families and their Enhanced variants; free moves now count as moving. Landed; awaiting GUI hand-verify (supplement changes reach play with #481). ([WorkItems/479](WorkItems/479-opr-3-6-1-not-moved-family.md))
 - [ ] 480 — 3.6.1 AI, Combat Calculator and GUI forecast parity for both new conditions, with a bench.
 - [ ] 481 — Re-bake all 88 books from the 3.6.1 snapshots: spells (528), new-weapon effect keywords, shipped-data re-pins.

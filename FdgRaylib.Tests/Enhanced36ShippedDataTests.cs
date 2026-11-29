@@ -22,7 +22,12 @@ namespace FdgRaylib.Tests;
 // #479 (OPR 3.6.1): the defensive / morale / range complements (Enhanced Changebound, Guarded, Knightborn, Hive Bond,
 // Darkborn families) are now complements of the "haven't activated and moved" gate, with the 3.6.1 texts; Enhanced
 // Darkborn's effect changed from a second stacked -4"/-2" to the moved arm of the same -4"/-2" (engine twin:
-// NotMoved361Definitions). The offensive complements keep their 3.6.0 shape and text until #478.
+// NotMoved361Definitions).
+// #478 (OPR 3.6.1): the offensive complements (Enhanced Brutal, Havocbound, Infected, Versatile Warrior families) are
+// complements of "shoots/charges the closest valid target" - not(attackingClosestValidTarget) - with the 3.6.1 texts, and
+// Enhanced Targeting Visor / Buccaneer, like their bases, changed effect: "the target always takes hits on unmodified hit
+// results of 6" (the new Enhanced Brutal Gunner's text); Enhanced Precision Marksman is gone (engine twin:
+// ClosestTarget361Definitions).
 [TestFixture]
 public class Enhanced36ShippedDataTests
 {
@@ -45,7 +50,8 @@ public class Enhanced36ShippedDataTests
 
     private static Condition Has(string x) => new Condition.UnitHasRule(x);
     private static readonly Condition MostModels = new Condition.MostModelsHaveThisRule();
-    private static readonly Condition Attacking = new Condition.AttackingFromOver(9f, 6f);
+    // #478: the 3.6.1 offensive gate (each complement reads its negation).
+    private static readonly Condition Attacking = new Condition.AttackingClosestValidTarget();
     private static readonly Condition Moved = new Condition.TokenPresent(TokenType.MovedThisRound);
     private static readonly Condition ShotOrCharged = new Condition.IsShootingOrCharging();
     private static Condition Not(Condition c) => new Condition.Not(c);
@@ -161,11 +167,14 @@ public class Enhanced36ShippedDataTests
             new Effect.RollModifier(ERollKind.Hit, 1), ELifetime.ThisAttack),
     };
 
-    private static HookEntry[] PlusHit(string x) => new[]
+    // #478: Enhanced Brutal Gunner / Targeting Visor / Buccaneer - the complement of the base's whole "shoots the closest
+    // valid target" (melee hits and farther shots alike, #433 D5's reading), never a spell's hits.
+    private static HookEntry[] Gunner(string x) => new[]
     {
-        new HookEntry(EHookID.Shooting_OnHitRollModifier,
-            And(Has(x), Not(And(Not(new Condition.IsMelee()), new Condition.DistanceGreaterThan(9f)))),
-            new Effect.RollModifier(ERollKind.Hit, 1), ELifetime.ThisAttack),
+        new HookEntry(EHookID.Shooting_OnHitRollComplete,
+            And(Has(x), And(And(Not(And(Not(new Condition.IsMelee()), Attacking)), NotSpell),
+                new Condition.UnmodifiedRollEquals(6))),
+            new Effect.AddExtraHit(6, 1), ELifetime.ThisAttack),
     };
 
     private static HookEntry[] HitsOnFive(string x) => new[]
@@ -180,7 +189,7 @@ public class Enhanced36ShippedDataTests
             new Effect.RepositionAtActivation(new DiceExpression.D3(), 0, Move: true), ELifetime.ThisActivation),
     };
 
-    // --- the book texts (3.6.0; 3.6.1 for #479's families): OPR templates them per family, so one per shape ---------------
+    // --- the book texts (3.6.0; 3.6.1 for #478's and #479's families): OPR templates them per family, so one per shape ---
 
     private const string MoveText =
         "If this model has {X}, it moves +2\" on Advance and +4\" on Rush/Charge from {X} (instead of only +1\" and +2\").";
@@ -215,19 +224,20 @@ public class Enhanced36ShippedDataTests
         "as they haven't activated and moved during their activation).";
     private const string ExtraHitText =
         "If this model has {X}, the target always takes hits on unmodified hit results of 6 from {X} (instead of only " +
-        "when shooting/charging enemies over 9\"/6\" away).";
+        "when shooting/charging the closest valid target).";
     private const string ApPlusOneText =
-        "If this model has {X}, it always gets AP(+1) from {X} (instead of only when shooting/charging enemies over " +
-        "9\"/6\" away).";
+        "If this model has {X}, it always gets AP(+1) from {X} (instead of only when shooting/charging the closest " +
+        "valid target).";
     private const string ExtraWoundText =
         "If this model has {X}, enemies always take wounds on unmodified results of 1 to block from {X} (instead of " +
-        "only when shooting/charging enemies over 9\"/6\" away).";
-    // OPR's own text names the mechanic ("Versatile Attack") for all three pick rules; kept verbatim (#435 note).
+        "only when shooting/charging the closest valid target).";
+    // #478: 3.6.1 names each pick rule in its own text (3.6.0 printed "Versatile Attack" for all three).
     private const string PickText =
-        "If this model has Versatile Attack, it always gets either AP(+1) or +1 to hit rolls from Versatile Attack " +
-        "(instead of only when shooting/charging enemies over 9\"/6\" away).";
-    private const string PlusHitText =
-        "If this model has {X}, it always gets +1 to hit rolls from {X} (instead of only when shooting over 9\" away).";
+        "If this model has {X}, it always gets either AP(+1) or +1 to hit rolls from {X} (instead of only when " +
+        "shooting/charging the closest valid target).";
+    private const string GunnerText =
+        "If this model has {X}, the target always takes hits on unmodified hit results of 6 from {X} (instead of only " +
+        "when shooting the closest valid target).";
     private const string HitsOnFiveText =
         "If this model has {X}, it gets extra attacks on successful unmodified hit results of 5-6 from {X} (instead of " +
         "only on 6).";
@@ -285,12 +295,13 @@ public class Enhanced36ShippedDataTests
             yield return Case(Gdf, x, Text(ExtraWoundText, x), ExtraWound(x));
         yield return Case(Aof, "Destroyer", Text(ExtraWoundText, "Destroyer"), ExtraWound("Destroyer"));
         foreach (string x in new[] { "Versatile Warrior", "Watchborn" })
-            yield return new TestCaseData(Gdf, $"Enhanced {x}", $"{x} (", PickText, Pick(x)).SetArgDisplayNames($"Enhanced {x}");
-        yield return new TestCaseData(Aof, "Enhanced Vinci Tech", "Vinci Tech (", PickText, Pick("Vinci Tech"))
-            .SetArgDisplayNames("Enhanced Vinci Tech");
-        foreach (string x in new[] { "Targeting Visor", "Precision Marksman" })
-            yield return Case(Gdf, x, Text(PlusHitText, x), PlusHit(x));
-        yield return Case(Aof, "Buccaneer", Text(PlusHitText, "Buccaneer"), PlusHit("Buccaneer"));
+            yield return new TestCaseData(Gdf, $"Enhanced {x}", $"{x} (", Text(PickText, x), Pick(x))
+                .SetArgDisplayNames($"Enhanced {x}");
+        yield return new TestCaseData(Aof, "Enhanced Vinci Tech", "Vinci Tech (", Text(PickText, "Vinci Tech"),
+            Pick("Vinci Tech")).SetArgDisplayNames("Enhanced Vinci Tech");
+        foreach (string x in new[] { "Targeting Visor", "Brutal Gunner" })
+            yield return Case(Gdf, x, Text(GunnerText, x), Gunner(x));
+        yield return Case(Aof, "Buccaneer", Text(GunnerText, "Buccaneer"), Gunner("Buccaneer"));
         // D: extra attacks on successful 5-6.
         foreach (string x in new[] { "Bloodborn", "Clan Warrior", "Primal", "Predator" })
             yield return Case(Gdf, x, Text(HitsOnFiveText, x), HitsOnFive(x));
@@ -398,7 +409,8 @@ public class Enhanced36ShippedDataTests
     public void TheFamily_IsExactlyThe36Inventory()
     {
         // Every "Enhanced X" / Aura / Buff the 3.6.0 book snapshots define (91 names referenced by units, the rest
-        // defined for spells and future books), 112 definitions, and nothing else under the prefix.
+        // defined for spells and future books), 112 definitions, and nothing else under the prefix. #478 (3.6.1): the
+        // count holds but the names move - Enhanced Precision Marksman left every book, Enhanced Brutal Gunner arrived.
         var expected = new HashSet<string>(PassiveRules().Select(c => (string)c.Arguments[1]!)
             .Concat(GdfAuras.Concat(AofAuras).Select(x => $"Enhanced {x} Aura"))
             .Concat(GdfBuffs.Concat(AofBuffs).Select(x => $"Enhanced {x} Buff")));

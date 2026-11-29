@@ -48,14 +48,24 @@ public class RuleGlossaryTests
         string path = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "Books", "GdfRuleSupplement.json");
         IReadOnlyList<SpecialRuleDefinition> definitions = BookRuleSupplement.LoadDefinitions(System.IO.File.ReadAllText(path));
         RuleGlossary glossary = RuleGlossary.Build(definitions);
-        SpecialRuleDefinition watchborn = definitions.Single(d => d.Name == "Enhanced Watchborn");
+        SpecialRuleDefinition shippedWatchborn = definitions.Single(d => d.Name == "Enhanced Watchborn");
         SpecialRuleDefinition lustbound = definitions.Single(d => d.Name == "Enhanced Lustbound");
+        // #478: OPR 3.6.1 names the base in Enhanced Watchborn's own text, so the premise is now a 3.6.0 copy - the text
+        // every bundled book embeds until #481 ("If this model has Versatile Attack ...") on the same gate.
+        SpecialRuleDefinition watchborn = shippedWatchborn with
+        {
+            Description = "If this model has Versatile Attack, it always gets either AP(+1) or +1 to hit rolls from " +
+                "Versatile Attack (instead of only when shooting/charging enemies over 9\"/6\" away).",
+        };
+        glossary = RuleGlossary.Build(definitions.Where(d => d.Name != watchborn.Name).Append(watchborn).ToList());
 
         Assert.Multiple(() =>
         {
             Assert.That(watchborn.Description, Does.Not.Contain("Watchborn"), "the premise: OPR's text says Versatile Attack");
             Assert.That(glossary.Describe("Enhanced Watchborn"), Is.EqualTo(watchborn.Description + "\nBase rule: Watchborn."));
             Assert.That(glossary.Tooltip("Enhanced Watchborn"), Does.EndWith("\nBase rule: Watchborn."));
+            Assert.That(RuleGlossary.Build(definitions).Describe("Enhanced Watchborn"),
+                Is.EqualTo(shippedWatchborn.Description), "the shipped 3.6.1 text names Watchborn itself");
             Assert.That(glossary.Describe("Enhanced Lustbound"), Is.EqualTo(lustbound.Description), "names Lustbound itself");
             Assert.That(glossary.Describe("Watchborn"), Is.EqualTo(definitions.Single(d => d.Name == "Watchborn").Description),
                 "only the Enhanced family gets a line");

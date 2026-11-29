@@ -63,7 +63,8 @@ public class AofSweep36ShippedDataTests
         yield return Case("Cursed Undead", "When a unit where most models have this rule takes wounds, roll one die for each. On a 6+ it is ignored.");
         yield return Case("Unmovable", "If a unit where most models have this rule is Shaken at the beginning of the round, roll one die. On a 4+, it stops being Shaken.");
         yield return Case("Vale Oath", "If a unit where most models have this rule is Shaken at the beginning of the round, roll one die. On a 4+, it stops being Shaken.");
-        yield return Case("Buccaneer", "When shooting at enemies over 9\" away, this model gets +1 to hit rolls.");
+        // #478: OPR 3.6.1 changed Buccaneer's effect to Brutal Gunner's (it aliases that rule in the book).
+        yield return Case("Buccaneer", "When this model shoots the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules).");
         yield return Case("Grounded Protection", "If a unit where most models have this rule has most of them within 1\" of terrain, when they take wounds roll one die per wound, and on a 5+ it is ignored.");
         yield return Case("Grounded Protection Aura", "This model and its unit get Grounded Protection.");
         yield return Case("Reckless Piercing", "When a unit where most models have this rule is activated, you may roll one die. On a 2+ their weapons get AP(+1) when attacking until the end of the round, but on a 1 enemy units get AP(+1) on their weapons when attacking them instead.");
@@ -187,7 +188,7 @@ public class AofSweep36ShippedDataTests
 
     // Text only: the 3.5 shape already does what the 3.6 sentence says.
     [TestCase("Bestial", "Mischievous")]
-    [TestCase("Buccaneer", "Precision Marksman")]
+    [TestCase("Buccaneer", "Brutal Gunner")]
     [TestCase("Unmovable", "Steadfast")]
     [TestCase("Vale Oath", "Steadfast")]
     [TestCase("Royal Warrior", "Predator")]

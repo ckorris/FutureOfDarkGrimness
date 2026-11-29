@@ -368,6 +368,8 @@ public class GuiChooseRangedAttackResolver
                     // #042 Blast/Indirect/Takedown: a weapon that ignores cover negates the +1.
                     if (ts.HasCover) sub += wo.IgnoresCover ? ", Cover (ignored)" : ", Cover (+1 Def)";
                     if (wo.IgnoresTerrain) sub += $", ignores LoS ({wo.LineOfSightIgnoreRule})";
+                    // #478: the engine's closest-valid-target mark for this weapon, only for a unit whose rules read it.
+                    if (ts.IsClosestValidTarget && request.ClosestTargetReaders != null) sub += ", closest";
                     colSub = ImGui.ColorConvertFloat4ToU32(new Vector4(0.40f, 0.85f, 0.40f, 1f));
                 }
                 dl.AddText(rMin + new Vector2(4, ImGui.GetTextLineHeight() + 4), colSub, sub);
@@ -502,6 +504,17 @@ public class GuiChooseRangedAttackResolver
                 // #042/#052 Indirect/Takedown: this weapon can fire at targets out of line of sight.
                 ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(0.45f, 0.80f, 0.45f, 1f));
                 ImGui.TextWrapped($"Ignores line of sight ({wo.LineOfSightIgnoreRule})");
+                ImGui.PopStyleColor();
+            }
+            // #478: OPR 3.6.1 "shoots/charges the closest valid target" - the engine's decision for THIS weapon, named
+            // with the rules that read it (the base rules apply only to it, their Enhanced complements to the rest).
+            if (request.ClosestTargetReaders != null)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, ts.IsClosestValidTarget
+                    ? new Vector4(0.45f, 0.80f, 0.45f, 1f) : new Vector4(0.70f, 0.70f, 0.70f, 1f));
+                ImGui.TextWrapped(ts.IsClosestValidTarget
+                    ? $"Closest valid target for this weapon ({request.ClosestTargetReaders})"
+                    : $"Not the closest valid target for this weapon ({request.ClosestTargetReaders})");
                 ImGui.PopStyleColor();
             }
         }

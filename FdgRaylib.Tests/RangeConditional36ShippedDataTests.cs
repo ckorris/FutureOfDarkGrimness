@@ -24,8 +24,10 @@ namespace FdgRaylib.Tests;
 // evaluator and queries (the guard BoostRuleCompositionTests used to give the Boost family).
 // #479 (OPR 3.6.1): the defensive, morale and range-debuff halves dropped "from over 9"/6" away" for "as long as they
 // haven't activated and moved during their activation this round" - Not(TokenPresent(MovedThisRound)); their shapes and
-// texts here are the 3.6.1 ones (engine twin: NotMoved361Definitions / NotMoved361RuleIntegrationTests). The offensive
-// half keeps its 3.6.0 shape and text until #478.
+// texts here are the 3.6.1 ones (engine twin: NotMoved361Definitions / NotMoved361RuleIntegrationTests).
+// #478 (OPR 3.6.1): the offensive half dropped "shoots/charges enemies over 9"/6" away" for "shoots/charges the closest
+// valid target" - attackingClosestValidTarget; Targeting Visor / Buccaneer became the new Brutal Gunner's "extra hit on 6
+// when shooting the closest valid target" (engine twin: ClosestTarget361Definitions / ClosestTarget361RuleIntegrationTests).
 [TestFixture]
 public class RangeConditional36ShippedDataTests
 {
@@ -39,22 +41,27 @@ public class RangeConditional36ShippedDataTests
     private const string Gdf = "GdfRuleSupplement.json";
     private const string Aof = "AofRuleSupplement.json";
 
-    private static readonly Condition Attacking = new Condition.AttackingFromOver(9f, 6f);
+    // #478: the 3.6.1 offensive gate.
+    private static readonly Condition Attacking = new Condition.AttackingClosestValidTarget();
     private static readonly Condition MostModels = new Condition.MostModelsHaveThisRule();
     // #479: the 3.6.1 gate, and "shooting/charging" (any distance) for the -1 to hit family.
     private static readonly Condition NotMoved = new Condition.Not(new Condition.TokenPresent(TokenType.MovedThisRound));
     private static readonly Condition ShotOrCharged = new Condition.IsShootingOrCharging();
 
+    // #478: the 3.6.1 offensive texts.
     private const string ExtraHitText =
-        "When this model shoots/charges enemies over 9\"/6\" away, unmodified result of 6 to hit deal 1 extra hit " +
+        "When this model shoots/charges the closest valid target, unmodified result of 6 to hit deal 1 extra hit " +
         "(only the original hit counts as a 6 for special rules).";
-    private const string ApText = "When this model shoots/charges enemies over 9\"/6\" away, its weapons get AP(+1).";
+    private const string ApText = "When this model shoots/charges the closest valid target, its weapons get AP(+1).";
     private const string ExtraWoundText =
-        "When this model shoots/charges enemies over 9\"/6\" away, unmodified results of 1 to block hits from weapons " +
+        "When this model shoots/charges the closest valid target, unmodified results of 1 to block hits from weapons " +
         "deal 1 extra wound.";
     private const string PickText =
-        "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging enemies " +
-        "over 9\"/6\" away, all models with this rule in it either get AP(+1) or get +1 to hit rolls.";
+        "When this unit is activated, pick one effect: until the end of the activation, when shooting/charging the " +
+        "closest valid target, all models with this rule in it either get AP(+1) on their weapons or get +1 to hit rolls.";
+    private const string GunnerText =
+        "When this model shoots the closest valid target, unmodified result of 6 to hit deal 1 extra hit (only the " +
+        "original hit counts as a 6 for special rules).";
     // #479: the 3.6.1 texts. OPR's "-1 to hit rolls ." is normalised (#436 D-whitespace); the -1 family keeps OPR's
     // "during their activation round" (its siblings print "activation this round" - same meaning).
     private const string MinusHitText =
@@ -99,6 +106,15 @@ public class RangeConditional36ShippedDataTests
     {
         new HookEntry(EHookID.Shooting_OnSaveRollComplete, Attacking, new Effect.AddExtraWound(1, 1),
             ELifetime.ThisAttack),
+    };
+
+    // #478: Brutal Gunner; 3.6.1's Targeting Visor and Buccaneer (their EFFECT changed from +1 to hit over 9").
+    private static HookEntry[] Gunner() => new[]
+    {
+        new HookEntry(EHookID.Shooting_OnHitRollComplete,
+            new Condition.And(new Condition.Not(new Condition.IsMelee()),
+                new Condition.And(Attacking, new Condition.UnmodifiedRollEquals(6))),
+            new Effect.AddExtraHit(6, 1), ELifetime.ThisAttack),
     };
 
     // --- #479: the 3.6.1 shapes -----------------------------------------------------------------------------------
@@ -152,9 +168,12 @@ public class RangeConditional36ShippedDataTests
         new(EHookID.Movement_OnMoveActionDeclared, new Condition.ActionTypeIs(action),
             new Effect.MovementBonus(action, inches, 0f), ELifetime.ThisActivation);
 
-    // file, name, the book text (3.6.0 for the offensive half until #478, 3.6.1 for #479's), scope, the passive entries.
+    // file, name, the 3.6.1 book text, scope, the passive entries.
     private static IEnumerable<TestCaseData> PassiveRules()
     {
+        foreach (string name in new[] { "Brutal Gunner", "Targeting Visor" })
+            yield return Case(Gdf, name, GunnerText, ERuleScope.Unit, Gunner());
+        yield return Case(Aof, "Buccaneer", GunnerText, ERuleScope.Unit, Gunner());
         foreach (string name in new[] { "Devout", "Ferocious", "Brutal" })
             yield return Case(Gdf, name, ExtraHitText, ERuleScope.Unit, ExtraHit());
         yield return Case(Aof, "Lucky", ExtraHitText, ERuleScope.Unit, ExtraHit());
@@ -203,7 +222,7 @@ public class RangeConditional36ShippedDataTests
     [TestCase(Gdf, "Versatile Warrior")]
     [TestCase(Gdf, "Watchborn")]
     [TestCase(Aof, "Vinci Tech")]
-    public void ThePickRules_OfferAPOrHit_GatedOnRange(string file, string name)
+    public void ThePickRules_OfferAPOrHit_GatedOnTheClosestValidTarget(string file, string name)
     {
         SpecialRuleDefinition pick = Shipped(file, name);
 
@@ -220,6 +239,21 @@ public class RangeConditional36ShippedDataTests
 
         Assert.That(Shipped(file, $"{name} (Piercing)").Passive, Is.EqualTo(Ap()));
         Assert.That(Shipped(file, $"{name} (Precision)").Passive, Is.EqualTo(PlusHit()));
+        // #478: the engine-authored helper texts follow the 3.6.1 condition.
+        Assert.That(Shipped(file, $"{name} (Piercing)").Description,
+            Is.EqualTo("AP(+1) when shooting/charging the closest valid target, for this activation."));
+        Assert.That(Shipped(file, $"{name} (Precision)").Description,
+            Is.EqualTo("+1 to hit rolls when shooting/charging the closest valid target, for this activation."));
+    }
+
+    // #478: OPR 3.6.1 removed Precision Marksman (and its Enhanced copy) from every book - Targeting Visor and Buccaneer
+    // now alias Brutal Gunner. Deleted, not aliased (3.6.0 armies embed their own copies).
+    [Test]
+    public void PrecisionMarksman_IsGone_BrutalGunnerShips()
+    {
+        IEnumerable<string> names = Load(Gdf).Concat(Load(Aof)).Select(r => r.Name);
+        Assert.That(names, Has.None.Contains("Precision Marksman"));
+        Assert.That(names, Has.Member("Brutal Gunner").And.Member("Enhanced Brutal Gunner"));
     }
 
     [Test]
@@ -411,6 +445,70 @@ public class RangeConditional36ShippedDataTests
         Assert.That(NetHit(8f), Is.EqualTo(0), "the 3.6.0 copy keeps its own 3.6.0 behaviour");
         StampMoved(daemons);
         Assert.That(NetHit(10f), Is.EqualTo(-1), "and knows nothing of the 3.6.1 moved gate");
+    }
+
+    // #478: shipped Brutal and Enhanced Brutal through the real evaluator - the base only at the closest valid target,
+    // the Enhanced arm everywhere else, never both.
+    [Test]
+    public void ShippedBrutalAndEnhancedBrutal_OneExtraHitPerSix_ClosestOrNot_NeverTwo()
+    {
+        var world = new World();
+        UnitData target = world.Unit();
+        UnitData orcs = world.Unit(Shipped(Gdf, "Brutal"));
+        UnitData veterans = world.Unit(Shipped(Gdf, "Brutal"), Shipped(Gdf, "Enhanced Brutal"));
+
+        float Extra(UnitData attacker, bool closest)
+        {
+            var sink = new HitInjectionSink();
+            sink.ApplyFrom(world.Evaluator.EvaluateAll(
+                new HitRollCompleteContext(attacker, target, new DiceResults(new float[] { 0, 0, 0, 0, 0, 1 }), 12f,
+                    ClosestValidTarget: closest),
+                RuleParticipant.Actor(attacker), RuleParticipant.Subject(target)));
+            return sink.TotalExtraHits;
+        }
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Extra(orcs, closest: true), Is.EqualTo(1f), "the closest valid target, at any range");
+            Assert.That(Extra(orcs, closest: false), Is.EqualTo(0f));
+            Assert.That(Extra(veterans, closest: true), Is.EqualTo(1f), "once");
+            Assert.That(Extra(veterans, closest: false), Is.EqualTo(1f), "always");
+        });
+    }
+
+    // #478: a 3.6.0 copy of Brutal - what every bundled .fdgbook embeds until the #481 re-bake and a 3.6.0 .fdgarmy keeps
+    // for good - still parses and evaluates on its 9" gate, and ignores the 3.6.1 closest-target fact.
+    private const string Legacy360Brutal = """
+        [ { "name": "Brutal",
+            "passive": [ { "hookID": "Shooting_OnHitRollComplete",
+              "condition": { "kind": "and",
+                "left": { "kind": "attackingFromOver", "shootInches": 9, "chargeInches": 6 },
+                "right": { "kind": "unmodifiedRollEquals", "dieValue": 6 } },
+              "effect": { "kind": "addExtraHit", "onRollValue": 6, "count": 1 },
+              "lifetime": "ThisAttack", "seat": "Actor" } ],
+            "activated": [], "scope": "Unit", "engineArgumentCount": 0, "valence": "Positive",
+            "description": "When this model shoots/charges enemies over 9\"/6\" away, unmodified result of 6 to hit deal 1 extra hit (only the original hit counts as a 6 for special rules)." } ]
+        """;
+
+    [Test]
+    public void ALegacy360OffensiveCopy_StillLoadsAndEvaluates_OnTheNineInchGate()
+    {
+        var world = new World();
+        UnitData target = world.Unit();
+        UnitData orcs = world.Unit(BookRuleSupplement.LoadDefinitions(Legacy360Brutal).Single());
+
+        float Extra(float distance, bool closest)
+        {
+            var sink = new HitInjectionSink();
+            sink.ApplyFrom(world.Evaluator.EvaluateAll(
+                new HitRollCompleteContext(orcs, target, new DiceResults(new float[] { 0, 0, 0, 0, 0, 1 }), distance,
+                    ClosestValidTarget: closest),
+                RuleParticipant.Actor(orcs), RuleParticipant.Subject(target)));
+            return sink.TotalExtraHits;
+        }
+
+        Assert.That(Extra(10f, closest: false), Is.EqualTo(1f), "over 9\": the 3.6.0 copy keeps its own behaviour");
+        Assert.That(Extra(8f, closest: true), Is.EqualTo(0f), "and knows nothing of the 3.6.1 closest target");
     }
 
     [Test]
