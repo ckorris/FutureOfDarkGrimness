@@ -80,6 +80,190 @@ public class ArmyReforgeTests
         Assert.That(again.Rebuilt!.TotalPoints, Is.EqualTo(110));
     }
 
+    // -- #482 (plan D7): a patch-level book change recompiles from the list's own selections ------------------------
+
+    [TestCase("OPR v3.6.0", "OPR v3.6.1", true)]
+    [TestCase("OPR v3.6.1", "OPR v3.6.1", true)]
+    [TestCase("OPR v3.5.3", "OPR v3.6.1", false)]
+    [TestCase(null, "OPR v3.6.1", false)]
+    [TestCase("custom", "custom", true)]
+    [TestCase("custom", "other", false)]
+    public void TheSameRuleset_IsTheSameMajorMinor(string? list, string book, bool same) =>
+        Assert.That(ArmyReforge.SameRuleset(list, book), Is.EqualTo(same));
+
+    private static UpgradeOption Gun(string id, string name, int cost, int range = 24, string label = "") => new()
+    {
+        Id = id, Label = label.Length > 0 ? label : $"{name} ({range}\", A1)", Cost = cost,
+        WeaponsGained = { new WeaponFileEntry { Name = name, Quantity = 1, RangeInches = range, Attacks = 1 } },
+    };
+
+    /// <summary>A three-model squad whose default gun is <paramref name="gun"/>, with a "Replace any" swap to
+    /// <paramref name="option"/> and a rule-only upgrade (no weapon), both under fixed ids.</summary>
+    private static RosterUnit Suits(string gun, string option, int cost) => new()
+    {
+        Id = "suits", Name = "Suits", Quality = 4, Defense = 4, BaseModelCount = 3, MinModels = 3, MaxModels = 3,
+        BasePointCost = cost,
+        Weapons = { new WeaponFileEntry { Name = gun, Quantity = 3, RangeInches = 18, Attacks = 1 } },
+        Sections =
+        {
+            new UpgradeSection
+            {
+                Id = "s-swap", Label = "Replace any " + gun, Variant = UpgradeVariant.Replace, Affects = UpgradeAffects.Any,
+                Targets = { gun }, Options = { Gun("o-swap", option, 5, 12) },
+            },
+            new UpgradeSection
+            {
+                Id = "s-locator", Label = "Upgrade one model with one", Variant = UpgradeVariant.Upgrade,
+                Options =
+                {
+                    new UpgradeOption
+                    {
+                        Id = "o-locator", Label = "Recon Locator (Scout)", Cost = 15,
+                        RulesGained = { new SpecialRuleEntry_Core("Scout") },
+                    },
+                },
+            },
+        },
+    };
+
+    private static BuilderUnit Pick(string roster, int models, params (string Section, string Option, int Count)[] picks) => new()
+    {
+        RosterUnitId = roster, ModelCount = models, Id = roster + "-1",
+        Choices = picks.Select(p => new UpgradeChoice { SectionId = p.Section, OptionId = p.Option, Count = p.Count }).ToList(),
+    };
+
+    [Test]
+    public void APatchBehind_RecompilesFromItsOwnPicksById_WhereOnlyTheLabelsMoved()
+    {
+        // 3.6.1 reworded the option and repriced unit and option; the ids are the same, so the pick is the same pick.
+        BookFile old = Book("OPR v3.6.0", "Rifle", 100);
+        BookFile now = Book("OPR v3.6.1", "Rifle", 95);
+        now.Units[0].Sections[0].Label = "Replace one Rifle each";
+        now.Units[0].Sections[0].Options[0].Label = "Heavy Rifle (36\", A1, AP(1), Ignores Cover)";
+        now.Units[0].Sections[0].Options[0].Cost = 25;
+        BuiltArmyFile saved = ListCompiler.Compile(old, new BuilderList
+        {
+            Name = "Demo", BookName = old.Name, PointsLimit = 1000, Units = { Pick("warriors", 5, ("w-heavy", "w-heavy-opt", 1)) },
+        });
+
+        ArmyReforge.Report report = ArmyReforge.Reforge("Demo.fdgarmy", saved, new[] { now });
+
+        Assert.That(report.Recompiled, Is.True);
+        ArmyReforge.UnitLine line = report.Units.Single();
+        Assert.That(line.Method, Is.EqualTo("recompiled"));
+        Assert.That(line.Notes, Has.Some.Contains("kept by id").And.Some.Contains("Ignores Cover"),
+            "the report says what moved under the stable ids");
+        BuiltArmyFile rebuilt = report.Rebuilt!;
+        Assert.That(rebuilt.Book!.Version, Is.EqualTo("OPR v3.6.1"));
+        Assert.That(rebuilt.Selections!.Units.Single().Choices.Single().OptionId, Is.EqualTo("w-heavy-opt"));
+        Assert.That(rebuilt.Selections.Units.Single().Id, Is.EqualTo("warriors-1"), "ids carry across untouched");
+        Assert.That(rebuilt.TotalPoints, Is.EqualTo(120), "3.6.1 prices: 95 + 25");
+        Assert.That(EditableSession.Measure(rebuilt)!.Differs, Is.False, "the Forge reopens exactly this army");
+    }
+
+    [Test]
+    public void APatchThatSwapsADefaultAndItsOption_RepairsThatUnitOnly_KeepingItsOtherPicks()
+    {
+        // 3.6.0: default Shredder Rifle, the list swapped ONE for a Fusion Carbine and bought the locator. 3.6.1
+        // swapped the default and the option under the same ids (DAO Union Stealth Suits), so re-applying the pick by
+        // id would field two Fusion Carbines. The repair keeps the locator and swaps TWO, reproducing the loadout.
+        BookFile old = Book("OPR v3.6.0", "Rifle", 100);
+        old.Units.Add(Suits("Shredder Rifle", "Fusion Carbine", 160));
+        BookFile now = Book("OPR v3.6.1", "Rifle", 100);
+        now.Units.Add(Suits("Fusion Carbine", "Shredder Rifle", 170));
+        BuiltArmyFile saved = ListCompiler.Compile(old, new BuilderList
+        {
+            Name = "Demo", BookName = old.Name, PointsLimit = 1000,
+            Units =
+            {
+                Pick("warriors", 5, ("w-heavy", "w-heavy-opt", 1)),
+                Pick("suits", 3, ("s-swap", "o-swap", 1), ("s-locator", "o-locator", 1)),
+            },
+        });
+
+        ArmyReforge.Report report = ArmyReforge.Reforge("Demo.fdgarmy", saved, new[] { now });
+
+        Assert.That(report.Units.Select(u => u.Method), Is.EqualTo(new[] { "recompiled", "repaired" }));
+        Assert.That(report.Units[1].Notes, Has.Some.Contains("swapped"));
+        BuilderUnit suits = report.Rebuilt!.Selections!.Units.Single(u => u.RosterUnitId == "suits");
+        Assert.That(suits.Id, Is.EqualTo("suits-1"));
+        Assert.That(suits.Choices.Select(c => (c.SectionId, c.OptionId, c.Count)),
+            Is.EquivalentTo(new[] { ("s-locator", "o-locator", 1), ("s-swap", "o-swap", 2) }));
+        UnitFileEntry compiled = report.Rebuilt.Units.Single(u => u.Name == "Suits");
+        Assert.That(compiled.Weapons.ToDictionary(w => w.Name, w => w.Quantity),
+            Is.EquivalentTo(new Dictionary<string, int> { ["Fusion Carbine"] = 1, ["Shredder Rifle"] = 2 }));
+        Assert.That(compiled.SpecialRules.Select(r => r.PrintableName), Does.Contain("Scout"), "the locator survived");
+        Assert.That(report.FitActions, Is.Empty);
+    }
+
+    [Test]
+    public void APickWhoseOptionIdIsGone_IsRepairedFromTheSavedLoadout()
+    {
+        BookFile old = Book("OPR v3.6.0", "Rifle", 100);
+        BookFile now = Book("OPR v3.6.1", "Rifle", 100);
+        now.Units[0].Sections[0].Options[0].Id = "w-heavy-new";
+        BuiltArmyFile saved = ListCompiler.Compile(old, new BuilderList
+        {
+            Name = "Demo", BookName = old.Name, PointsLimit = 1000, Units = { Pick("warriors", 5, ("w-heavy", "w-heavy-opt", 1)) },
+        });
+
+        ArmyReforge.Report report = ArmyReforge.Reforge("Demo.fdgarmy", saved, new[] { now });
+
+        ArmyReforge.UnitLine line = report.Units.Single();
+        Assert.That(line.Method, Is.EqualTo("repaired"));
+        Assert.That(line.Notes, Has.Some.Contains("is gone"));
+        Assert.That(report.Rebuilt!.Selections!.Units.Single().Choices.Single().OptionId, Is.EqualTo("w-heavy-new"));
+        Assert.That(report.Rebuilt.Units.Single().Weapons.Select(w => w.Name), Is.EquivalentTo(new[] { "Rifle", "Heavy Rifle" }));
+    }
+
+    [Test]
+    public void AUnitThePatchRemoved_FallsBackToTheRecoveryChain_AndIsReportedWhenNothingFits()
+    {
+        BookFile old = Book("OPR v3.6.0", "Rifle", 100);
+        old.Units.Add(Suits("Shredder Rifle", "Fusion Carbine", 160));
+        BookFile now = Book("OPR v3.6.1", "Rifle", 100);
+        BuiltArmyFile saved = ListCompiler.Compile(old, new BuilderList
+        {
+            Name = "Demo", BookName = old.Name, PointsLimit = 1000,
+            Units = { Pick("warriors", 5), Pick("suits", 3) },
+        });
+
+        ArmyReforge.Report report = ArmyReforge.Reforge("Demo.fdgarmy", saved, new[] { now });
+
+        Assert.That(report.Units[0].Method, Is.EqualTo("recompiled"));
+        Assert.That(report.Units[1].Method, Is.EqualTo("UNSOLVED"));
+        Assert.That(report.Units[1].Notes, Has.Some.Contains("is not in book"));
+        Assert.That(report.Unsolved, Is.EqualTo(1));
+        Assert.That(report.Rebuilt!.Units.Select(u => u.Name), Is.EqualTo(new[] { "Warriors" }));
+    }
+
+    [TestCase(1010, true, false)]
+    [TestCase(940, false, true)]
+    [TestCase(990, false, false)]
+    public void AListThePatchMovedOutOfItsBracket_IsReported_NotFitted(int newCost, bool over, bool under)
+    {
+        // A one-pick list at 990 in a 1k file; 3.6.1 reprices the unit. Even with a pick the fit could cut, nothing
+        // is cut or added (D7): the miss is the report's, the curation is Chris's.
+        BookFile old = Book("OPR v3.6.0", "Rifle", 970);
+        BookFile now = Book("OPR v3.6.1", "Rifle", newCost - 20);
+        BuiltArmyFile saved = ListCompiler.Compile(old, new BuilderList
+        {
+            Name = "Demo", BookName = old.Name, PointsLimit = 1000, Units = { Pick("warriors", 5, ("w-heavy", "w-heavy-opt", 1)) },
+        });
+        Assert.That(saved.TotalPoints, Is.EqualTo(990));
+
+        ArmyReforge.Report report = ArmyReforge.Reforge("1k - Demo.fdgarmy", saved, new[] { now });
+
+        Assert.That(report.NewTotal, Is.EqualTo(newCost));
+        Assert.That(report.FitActions, Is.Empty, "no bracket fit on the same-ruleset path");
+        Assert.That(report.OverBracket, Is.EqualTo(over));
+        Assert.That(report.UnderBracket, Is.EqualTo(under));
+        List<string> lines = ArmyReforge.Format(report).ToList();
+        Assert.That(lines.Any(l => l.Contains("OUT OF BRACKET")), Is.EqualTo(over || under), string.Join("\n", lines));
+        if (over) Assert.That(lines, Has.Some.Contains("OVER by 10"));
+        if (under) Assert.That(lines, Has.Some.Contains("UNDER the 950-1000 band by 10"));
+    }
+
     [Test]
     public void Closeness_PrefersTheRightSize_ThenTheSameWeapons()
     {

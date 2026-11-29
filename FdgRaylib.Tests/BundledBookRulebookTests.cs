@@ -132,6 +132,52 @@ public class BundledBookRulebookTests
         Assert.That(aof, Is.EqualTo(DefinitionsOfTheBundled(aofFile: true)), "an AoF list gets the AoF daemon book");
     }
 
+    // #482: OPR 3.6.1 renamed five rules (#477 R9) and the supplements deleted the old names. A 3.6.0 list too old to
+    // embed its definitions must still read as an OUTDATED list ("rebuild it"), not as an unimplemented rule - the
+    // rule is implemented, under its 3.6.1 name. Only the classification learns the old name; nothing resolves it.
+    [TestCase("Anti-Cover", "Ignores Cover")]
+    [TestCase("Anti-Regen", "Ignores Regeneration")]
+    [TestCase("Anti-Cover Aura", "Ignores Cover Aura")]
+    [TestCase("Anti-Cover when Shooting", "Ignores Cover when Shooting")]
+    [TestCase("Anti-Cover when Shooting Aura", "Ignores Cover when Shooting Aura")]
+    public void ARuleOprRenamedIn361_IsStillDefined_UnderItsOldName(string old, string successor)
+    {
+        BundledBookRulebook.Install();
+
+        Assert.That(CurrentRulebook.Defines(successor), Is.True, "the 3.6.1 name is in the bundled supplements");
+        Assert.That(CurrentRulebook.Defines(old), Is.True, "the 3.6.0 name classifies as an outdated list");
+    }
+
+    [Test]
+    public void AStale360List_NamingAntiCover_IsReportedOutdated_NotUnimplemented()
+    {
+        BundledBookRulebook.Install();
+
+        ArmyListFile stale = new ArmyListFile
+        {
+            Name = "Orcs 2k",
+            Faction = "Not A Bundled Faction",
+            Units =
+            {
+                new UnitFileEntry
+                {
+                    Name = "Grunts", ModelCount = 5, Quality = 4, Defense = 5,
+                    Weapons =
+                    {
+                        new WeaponFileEntry
+                        {
+                            Name = "Gatling Gun", Quantity = 1, RangeInches = 18, Attacks = 6,
+                            SpecialRules = { new SpecialRuleEntry_Core("Anti-Cover") },
+                        },
+                    },
+                },
+            },
+        };
+
+        RuleDrop drop = ArmyRuleAudit.Audit(stale).Drops.Single(d => d.RuleName == "Anti-Cover");
+        Assert.That(drop.Reason, Is.EqualTo(ERuleDropReason.OutdatedList));
+    }
+
     [Test]
     public void AnUnknownFaction_BackfillsNothing_AndDoesNotThrow()
     {

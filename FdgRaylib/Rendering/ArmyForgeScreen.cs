@@ -1525,9 +1525,11 @@ public class ArmyForgeScreen : IAppScreen
     /// <summary>The status line after a list is opened. #441 F2 (signed off B): a list whose embedded book is stamped
     /// for an older OPR ruleset gets the lobby's / CLI's legacy line (<see cref="LegacyArmyNotice.Line(ArmyListFile)"/>)
     /// in amber - the Forge edits it against its own embedded book, and the player should know it plays under the
-    /// current rules. A current list says only that it loaded. Pure, unit-tested.</summary>
-    internal static (EForgeStatusKind Kind, string Text) LoadedStatus(BuiltArmyFile loaded, string fileName) =>
-        LegacyArmyNotice.Line(loaded) is string legacy
+    /// current rules. A current list says only that it loaded. Pure, unit-tested. #482 (D6): a list one PATCH behind
+    /// (3.6.0 in a 3.6.1 build) gets the patch line the same way; <paramref name="currentStamp"/> is for tests.</summary>
+    internal static (EForgeStatusKind Kind, string Text) LoadedStatus(BuiltArmyFile loaded, string fileName,
+        string? currentStamp = null) =>
+        LegacyArmyNotice.Line(loaded, currentStamp ?? FDG.OprRulesVersion.CurrentStamp) is string legacy
             ? (EForgeStatusKind.Notice, $"Loaded {fileName} - {legacy}")
             : (EForgeStatusKind.Success, $"Loaded {fileName}");
 

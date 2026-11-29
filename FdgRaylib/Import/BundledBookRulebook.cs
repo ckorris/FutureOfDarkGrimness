@@ -64,9 +64,29 @@ public sealed class BundledBookRulebook : ICurrentRulebook
         lock (_lock)
         {
             _knownNames ??= LoadSupplementNames();
-            return _knownNames.Contains(ruleName);
+            return _knownNames.Contains(ruleName)
+                || (RetiredNames.TryGetValue(ruleName, out string? successor) && _knownNames.Contains(successor));
         }
     }
+
+    /// <summary>
+    /// #482 - rules OPR renamed with the text unchanged, old name -> the name the bundled supplements now carry
+    /// (OPR 3.6.1, #477 R9: the five "Anti-" rules became "Ignores ..."). The old names are deleted from the
+    /// supplements, not aliased - a 3.6.0 list that embeds its definitions keeps resolving them from its own copy.
+    /// This table only serves <see cref="Defines"/>: a list too old to carry the definition is reported as an
+    /// OUTDATED list ("rebuild the list") rather than as an unimplemented rule, which is the honest answer - the
+    /// rule is implemented, under its new name, and re-forging the list picks it up. It does NOT resolve the old
+    /// name for play (that would be an alias, and the #477 ruling was not to alias).
+    /// </summary>
+    internal static readonly IReadOnlyDictionary<string, string> RetiredNames =
+        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Anti-Cover"] = "Ignores Cover",
+            ["Anti-Regen"] = "Ignores Regeneration",
+            ["Anti-Cover Aura"] = "Ignores Cover Aura",
+            ["Anti-Cover when Shooting"] = "Ignores Cover when Shooting",
+            ["Anti-Cover when Shooting Aura"] = "Ignores Cover when Shooting Aura",
+        };
 
     // Matches on the book's Faction or its Name — a compiled army's Faction is copied from the book's
     // Faction, but a hand-authored list may name the book instead — within the army's game system

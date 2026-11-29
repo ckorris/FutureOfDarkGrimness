@@ -669,10 +669,14 @@ public class LobbyScreen : IAppScreen
     private static readonly Vector4 LegacyNoticeColor = new(1f, 0.7f, 0.2f, 1f); // amber (#440)
 
     /// <summary>#440 (Q5): the legacy-ruleset notice for every assigned army whose embedded book predates the
-    /// current OPR ruleset, in roster order, one line per distinct army. ImGui-free so it is testable.</summary>
-    internal static IReadOnlyList<string> LegacyArmyNotices(IEnumerable<LobbyPlayerInfoSummary> players) =>
+    /// current OPR ruleset, in roster order, one line per distinct army. ImGui-free so it is testable. #482 (D6): an
+    /// army one PATCH behind (3.6.0 in a 3.6.1 build) gets its own line here too, in the same amber, never blocking;
+    /// <paramref name="currentStamp"/> overrides <see cref="FDG.OprRulesVersion.CurrentStamp"/> for tests.</summary>
+    internal static IReadOnlyList<string> LegacyArmyNotices(IEnumerable<LobbyPlayerInfoSummary> players,
+        string? currentStamp = null) =>
         players.Where(p => p.ArmyListSummary.IsAssigned)
-            .Select(p => FDG.ArmyBuilding.LegacyArmyNotice.Line(p.ArmyListSummary.ArmyName, p.ArmyListSummary.RulesVersion))
+            .Select(p => FDG.ArmyBuilding.LegacyArmyNotice.Line(p.ArmyListSummary.ArmyName, p.ArmyListSummary.RulesVersion,
+                currentStamp ?? FDG.OprRulesVersion.CurrentStamp))
             .OfType<string>()
             .Distinct()
             .ToList();

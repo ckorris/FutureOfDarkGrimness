@@ -180,7 +180,7 @@ public class Legacy35ArmyTests
         {
             Slot(new ArmyListSummary(true, legacy.Name, legacy.Faction, legacy.TotalPoints, legacy.GameSystem,
                 LegacyArmyNotice.RulesVersionOf(legacy))),
-            Slot(new ArmyListSummary(true, "Fresh", "Ogres", 1000, GameSystems.AgeOfFantasy, "OPR v3.6.0")),
+            Slot(new ArmyListSummary(true, "Fresh", "Ogres", 1000, GameSystems.AgeOfFantasy, FDG.OprRulesVersion.CurrentStamp)),
             Slot(new ArmyListSummary(true, "Hand-made", "Test", 500)),
             Slot(new ArmyListSummary(false, "N/A", "N/A", 0)),
         };

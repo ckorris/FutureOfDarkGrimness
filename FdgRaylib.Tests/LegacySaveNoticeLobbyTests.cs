@@ -28,7 +28,7 @@ public class LegacySaveNoticeLobbyTests
     private static readonly LobbyPlayerInfoSummary[] OneLegacyArmyOneFresh =
     {
         Slot(new ArmyListSummary(true, "Old Guard", "Demo", 1000, GameSystems.GrimdarkFuture, "OPR v3.5.3")),
-        Slot(new ArmyListSummary(true, "Fresh", "Demo", 1000, GameSystems.GrimdarkFuture, "OPR v3.6.0")),
+        Slot(new ArmyListSummary(true, "Fresh", "Demo", 1000, GameSystems.GrimdarkFuture, FDG.OprRulesVersion.CurrentStamp)),
     };
 
     private const string OldGuardLine = "Army 'Old Guard' was built for OPR v3.5.3; it plays with 3.6 rules";

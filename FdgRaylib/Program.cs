@@ -593,9 +593,12 @@ if (editableIdx >= 0 && editableIdx + 1 < args.Length)
 // --reforge <fileOrDir> [more...] [--dry-run]  (#440): rebuild saved Forge armies against the CURRENT bundled
 // books (ArmyReforge): recover each unit's picks (SelectionSolver, then label translation of the file's own
 // selections), recompile, and write the result in place - stats, rules, spells, effect sets and points all the
-// bundled edition's, and the file reopens in the Forge. A file already on the bundled edition is recompiled from
-// its own selections (the hand-substitution loop). Prints a per-army report; units nothing could recover are
-// listed as UNSOLVED and left out of the written file. --dry-run reports without writing.
+// bundled edition's, and the file reopens in the Forge. A file on the same ruleset as the bundled book (same
+// major.minor, #482 D7: a 3.6.0 list against the 3.6.1 book) is recompiled from its own selections by id, only a
+// unit whose picks no longer re-apply is repaired / recovered, and no bracket fit runs - a list the patch moved
+// out of its bracket is reported "OUT OF BRACKET", not re-fitted. Prints a per-army report; units nothing could
+// recover are listed as UNSOLVED and left out of the written file. --dry-run reports without writing. Pass FILES,
+// not a folder, when the folder holds lists you do not want rewritten (a folder argument takes every .fdgarmy).
 int reforgeIdx = Array.IndexOf(args, "--reforge");
 if (reforgeIdx >= 0 && reforgeIdx + 1 < args.Length)
 {
