@@ -34,6 +34,17 @@ public sealed record BenchmarkOptions(
     // the #198 position-write trace next to each log.
     string? DumpLogsDir = null,
     bool Trace = false,
+    // #474: with DumpLogsDir, also write each game's .fdgreplay next to its log.
+    bool Replays = false,
+    // #474: interleave each planning AI's decision narration into the dumped log - with a Strategist that
+    // includes one "search ..." line per activation (iterations, nodes, depth, ms): what a clock budget bought.
+    bool LogDecisions = false,
+    // #474: play only every ShardCount-th game of the full list (stable order: matchup, seed, side), offset
+    // ShardIndex. One bench process does not scale its searches across concurrent games (6 games in a process
+    // bought ~24 nodes per worker of a clock budget against ~250 for one), so a big run is N single-game
+    // processes, each with its own --out; concatenating their bench.progress.jsonl files gives the whole run.
+    int ShardIndex = 0,
+    int ShardCount = 1,
     // #191 automated tuning: the raw --weights spec already applied to TacticianWeights, recorded
     // in the report header so a tuned run can never be mistaken for a default one.
     string? WeightOverrides = null,
@@ -108,6 +119,7 @@ public static class Benchmark
         // Build every game spec up front: per matchup, seeds seedBase..seedBase+N/2-1, each seed played
         // twice with sides swapped. Same options => same specs => (via #193) same outcomes.
         var work = new List<(int MatchupIndex, Matchup Matchup, int Seed, bool Swapped, GameSpec Spec)>();
+        int ordinal = 0;
         for (int m = 0; m < options.Matchups.Count; m++)
         {
             Matchup matchup = options.Matchups[m];
@@ -122,9 +134,13 @@ public static class Benchmark
             for (int s = 0; s < seeds; s++)
             {
                 int seed = options.SeedBase + s;
-                if (!alreadyDone.Contains((m, seed, false)))
+                // The shard key counts every game of the full list, played or not, so a resumed shard keeps
+                // exactly the games it had.
+                bool mineForward = ordinal++ % options.ShardCount == options.ShardIndex;
+                bool mineSwapped = ordinal++ % options.ShardCount == options.ShardIndex;
+                if (mineForward && !alreadyDone.Contains((m, seed, false)))
                     work.Add((m, matchup, seed, false, BuildSpec(matchup, seed, swapped: false, options, dump)));
-                if (!alreadyDone.Contains((m, seed, true)))
+                if (mineSwapped && !alreadyDone.Contains((m, seed, true)))
                     work.Add((m, matchup, seed, true, BuildSpec(matchup, seed, swapped: true, options, dump)));
             }
         }
@@ -218,7 +234,8 @@ public static class Benchmark
         List<SlotSpec> slots = swapped ? sideB.Concat(sideA).ToList() : sideA.Concat(sideB).ToList();
         return new GameSpec(slots, seed, options.Randomness, options.WatchdogSeconds,
             CaptureLog: dump, Trace: dump && options.Trace, SearchBudget: options.SearchBudget,
-            Evaluator: options.Evaluator);
+            Evaluator: options.Evaluator, RecordReplay: dump && options.Replays,
+            LogDecisions: dump && options.LogDecisions);
     }
 
     // #210: write the game's log/trace the moment it completes and strip them from the kept
@@ -235,7 +252,9 @@ public static class Benchmark
             File.WriteAllLines(Path.Combine(dir, baseName + ".log"), record.Log);
         if (record.Trace != null)
             File.WriteAllLines(Path.Combine(dir, baseName + ".trace"), record.Trace);
-        return record with { Log = null, Trace = null };
+        if (record.Replay != null)
+            File.WriteAllBytes(Path.Combine(dir, baseName + ".fdgreplay"), record.Replay);
+        return record with { Log = null, Trace = null, Replay = null };
     }
 
     private static string Sanitize(string label)

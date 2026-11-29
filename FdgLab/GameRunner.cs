@@ -81,7 +81,9 @@ public static class GameRunner
         settings.DiceSeed = spec.Seed;
 
         var completed = new TaskCompletionSource<GameResult>(TaskCreationOptions.RunContinuationsAsynchronously);
-        var server = new FDGServer(store, bus, settings, slots);
+        // #474: an opt-in replay of the game, the same recorder the app uses (openable in its replay viewer).
+        FDG.Replay.ReplayRecorder? replay = spec.RecordReplay ? new FDG.Replay.ReplayRecorder() : null;
+        var server = new FDGServer(store, bus, settings, slots, replay: replay);
         server.OnGameCompleted += result => completed.TrySetResult(result);
 
         // Watchdog: a hung game (resolver deadlock, engine bug) must never wedge the fleet. The
@@ -108,7 +110,8 @@ public static class GameRunner
         IReadOnlyList<string>? capturedLog;
         lock (logLock) capturedLog = log?.ToArray();
         return new GameRecord(spec, result, wall.Elapsed, stats, winnerSlot, capturedLog, tracer?.Entries,
-            byType.ToDictionary(kv => kv.Key, kv => (kv.Value.Count, kv.Value.TotalMs)));
+            byType.ToDictionary(kv => kv.Key, kv => (kv.Value.Count, kv.Value.TotalMs)),
+            Replay: replay is { Header: not null } ? replay.ExportGzip() : null);
     }
 
     // The game seed goes in whole; the engine derives the per-player stream by slot ID (#193).

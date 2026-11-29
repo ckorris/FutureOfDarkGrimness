@@ -841,3 +841,7 @@ A per-clone pre-push hook blocks duplicate numbers across the index and the arch
 > upgrade picks) and 462 (FdgLab twins). Renumbered again, from `origin/master` at `0dda312`, index + archive max
 > **462**: now **463**, file `WorkItems/463-client-resume-models-not-drawn.md`; index line and the #457 / #449 /
 > plan notes updated. No code references. Lesson: when master is live, fetch again right before the push.
+> **2026-11-28 - numbers 476-484 reserved clean for the OPR 3.6.1 upgrade.** Local master (items up to 475) was
+> pushed first; then `git fetch origin`, `origin/master` at `b0ea325`: index + archive max **475**, no branch on
+> either remote above it. **476-484 = the OPR 3.6.1 hotfix upgrade** (`docs/opr-3.6.1-upgrade-plan.md`), reserved
+> on master in one docs-only commit; the work itself happens on `feature/opr-3.6.1`. No collision.

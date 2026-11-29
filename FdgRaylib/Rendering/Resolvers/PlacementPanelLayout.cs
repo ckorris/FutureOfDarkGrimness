@@ -40,7 +40,7 @@ public static class PlacementPanelLayout
     /// <param name="edgeTextHeight">Wrapped height of the #029 table-edge line, or null when absent.</param>
     /// <param name="allowCancel">Whether the Back button is offered (cancellable placements only).</param>
     public static float FooterHeight(float itemSpacingY, float lineHeight, float statusTextHeight,
-        float? cohesionTextHeight, float? edgeTextHeight, bool allowCancel)
+        float? cohesionTextHeight, float? edgeTextHeight, bool allowCancel, float? bandTextHeight = null)
     {
         // Two Spacing() calls bracket the text block: one above it, one below.
         float height = itemSpacingY * 2f;
@@ -48,6 +48,7 @@ public static class PlacementPanelLayout
         height += statusTextHeight + itemSpacingY;
         if (cohesionTextHeight.HasValue) height += cohesionTextHeight.Value + itemSpacingY;
         if (edgeTextHeight.HasValue)     height += edgeTextHeight.Value + itemSpacingY;
+        if (bandTextHeight.HasValue)     height += bandTextHeight.Value + itemSpacingY;   // #471 two-band line
 
         height += DoneButtonHeight(lineHeight) + itemSpacingY;
         if (allowCancel) height += BackButtonHeight(lineHeight) + itemSpacingY;

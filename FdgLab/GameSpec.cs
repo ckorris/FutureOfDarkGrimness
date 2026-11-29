@@ -35,7 +35,11 @@ public sealed record GameSpec(
     FDG.Ai.Tactician.Search.UctOptions? SearchBudget = null,
     // #191 step 14: a learned leaf evaluator for the Strategists in this game (--evaluator PATH).
     // Null = the hand-weighted evaluator the B gate was measured on.
-    FDG.Ai.Tactician.Search.IPositionEvaluator? Evaluator = null)
+    FDG.Ai.Tactician.Search.IPositionEvaluator? Evaluator = null,
+    // #474: record the game with the engine's replay recorder; the .fdgreplay bytes come back on
+    // GameRecord.Replay (bench --replays writes them beside the dumped log). Off by default - a recorder
+    // costs memory and time a fleet run does not want (#457).
+    bool RecordReplay = false)
 {
     public static GameSpec TwoPlayer(SlotSpec a, SlotSpec b, int seed,
         ERandomnessType randomness = ERandomnessType.Realistic) =>
@@ -84,7 +88,9 @@ public sealed record GameRecord(
     IReadOnlyList<string>? Log = null,
     IReadOnlyList<string>? Trace = null,
     /// <summary>Per-request-type decision cost: type name -> (calls, total ms). #191 step 3/5.</summary>
-    IReadOnlyDictionary<string, (long Count, double TotalMs)>? DecisionsByType = null)
+    IReadOnlyDictionary<string, (long Count, double TotalMs)>? DecisionsByType = null,
+    /// <summary>#474: the game's <c>.fdgreplay</c> bytes when <see cref="GameSpec.RecordReplay"/> was set.</summary>
+    byte[]? Replay = null)
 {
     /// <summary>True when the watchdog killed the game rather than the engine finishing it.</summary>
     public bool TimedOut => Result.Outcome == EGameOutcome.Fault && Result.Message.StartsWith("watchdog:");

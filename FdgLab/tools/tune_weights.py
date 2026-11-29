@@ -20,10 +20,23 @@ ordered-pool gate before default changes (this script never edits source).
 would pass the deadline; screen hits left unconfirmed by the deadline are reported as such in
 result.json rather than silently dropped.
 
+#474 (3.6 retune): --objective pool replaces the fixed 2026-07 cell set (weak cells vs the solo
+bot on 3.5) with ONE bench over every ordered pairing of the lab pool against a frozen bot -
+--profile-a tactician --profile-b tacticianv1 is the fast scorer-only instrument, --profile-a
+strategist --profile-b strategistv1 (+ --search-budget) the real thing. `bench` binds profile A to
+army A, and the pool holds both (X, Y) and (Y, X), so the pooled (W + 0.5 T) / N has no army
+advantage in it. --games is then games PER PAIRING (64 pairings). The frozen bot has its own copy
+of the weights, so --weights moves only the live side. --lab pins the binary: a tuning run must
+not read a build that changes under it.
+The frozen bot (tacticianv1 / strategistv1) was removed after the #474 gate (engine 43a21d2c). The pool
+objective needs one: regenerate it with freeze_strategist.py (see its docstring) and pass --profile-b.
+
 Usage: python3 FdgLab/tools/tune_weights.py --out DIR [--games 50] [--rounds 2]
          [--threshold 3.0] [--confirm-games 150] [--confirm-seed-base 5000]
          [--confirm-threshold 2.0] [--deadline-epoch EPOCH]
-Runs from the repo root; expects FdgLab built (bin/Debug/net8.0/FdgLab.dll).
+         [--objective cells|pool] [--profile-a P] [--profile-b P] [--lab PATH] [--dop N]
+         [--search-budget B] [--knobs Name,Name]
+Runs from the repo root; expects FdgLab built (bin/Debug/net8.0/FdgLab.dll) unless --lab is given.
 """
 import argparse, json, os, re, subprocess, sys, time
 
@@ -35,6 +48,14 @@ ARMIES = "armies/GDF"  # #462: the shipped lists are the only copy
 # probed at +/-30% on 2026-07-26 (all flat), so the wide multipliers re-probe them last.
 # MoveDamage is the scale anchor and stays fixed; MoveReachableBonus is a tie-breaker.
 KNOBS = [
+    # #474 phase 3: terms that ship at 0 (built, not shown to help on their own) - probed ON, see EXPLICIT.
+    ("MeleeResult", 0.0),
+    ("ShootingMorale", 0.0),
+    ("ChargedResult", 0.0),
+    ("PostAttackMove", 0.0),
+    ("MoveObjectiveSupport", 0.3),
+    ("MoveFiringPosition", 0.15),
+    ("ObjectiveUrgencyBase", 0.55),
     ("MoveScreen", 0.8),
     ("MoveObjective", 0.75),
     ("MoveObjectiveApproach", 0.4),
@@ -49,6 +70,14 @@ KNOBS = [
     ("PostureObjectiveBoost", 0.30),
 ]
 CANDIDATE_MULTIPLIERS = [0.5, 2.0]
+# Knobs whose candidates are VALUES, not multiples of the current one: a default of 0 has no multiples, and a
+# switch has only its other position.
+EXPLICIT = {
+    "MeleeResult": [1.0],
+    "ShootingMorale": [1.0],
+    "ChargedResult": [1.0],
+    "PostAttackMove": [1.0],
+}
 
 # Tactician plays army A (profile A) vs the solo bot on army B.
 CELLS = [
@@ -63,6 +92,8 @@ CELLS = [
 ]
 
 SCORE_ROW = re.compile(r"^\|.*\|\s*\d+\s*\|\s*([0-9.]+)%")
+POOL_ROW = re.compile(r"^\|\s*(.+ vs .+?)\s*\|\s*(\d+)\s*\|\s*([0-9.]+)%\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|")
+OPTS = None  # the parsed command line, for the bench invocations
 
 
 def weights_spec(weights: dict) -> str:
@@ -73,33 +104,66 @@ def eval_key(weights: dict, games: int, seed_base: int) -> str:
     return f"{weights_spec(weights) or '(defaults)'}|g{games}|s{seed_base}"
 
 
-def run_cell(a, b, weights, games, seed_base, out_dir, log):
-    cmd = ["dotnet", LAB, "bench",
-           "--a", f"{ARMIES}/{a}.fdgarmy", "--b", f"{ARMIES}/{b}.fdgarmy",
-           "--profile-a", "tactician", "--profile-b", "solorules",
-           "--games", str(games), "--seed-base", str(seed_base), "--out", out_dir]
+def bench_cmd(matchup_args, weights, games, seed_base, out_dir):
+    lab = OPTS.lab
+    cmd = (["dotnet", lab] if lab.endswith(".dll") else [lab]) + ["bench"] + matchup_args + [
+        "--profile-a", OPTS.profile_a, "--profile-b", OPTS.profile_b,
+        "--games", str(games), "--seed-base", str(seed_base), "--out", out_dir]
+    if OPTS.dop:
+        cmd += ["--dop", str(OPTS.dop)]
+    if OPTS.search_budget:
+        cmd += ["--search-budget", OPTS.search_budget]
     spec = weights_spec(weights)
     if spec:
         cmd += ["--weights", spec]
+    return cmd
+
+
+def run_bench(cmd, what, total_games, log):
+    """Runs one bench to completion (rerunning the same --out resumes it). Fatal if it keeps failing."""
+    for attempt in range(4):
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True,
+                                  timeout=max(600, total_games * OPTS.seconds_per_game_cap))
+        except subprocess.TimeoutExpired:
+            log(f"bench TIMEOUT for {what} (attempt {attempt + 1}/4)")
+            continue
+        if proc.returncode == 0:
+            return
+        log(f"bench rc={proc.returncode} for {what} "
+            f"(attempt {attempt + 1}/4): {proc.stderr.strip()[:300]}")
+    log(f"FATAL bench kept failing for {what}")
+    sys.exit(1)
+
+
+def run_pool(weights, games, seed_base, out_dir, log):
+    """One bench over every ordered pairing. Returns (pooled score, {pairing: A score}, games played)."""
+    run_bench(bench_cmd(["--pool", ARMIES], weights, games, seed_base, out_dir), "pool",
+              games * 64, log)
+    wins = losses = ties = 0
+    rows = {}
+    with open(os.path.join(out_dir, "bench.md")) as f:
+        for line in f:
+            m = POOL_ROW.match(line)
+            if m:
+                rows[m.group(1)] = float(m.group(3))
+                wins += int(m.group(4)); losses += int(m.group(5)); ties += int(m.group(6))
+    played = wins + losses + ties
+    if played == 0:
+        log(f"FATAL no score rows in {out_dir}/bench.md")
+        sys.exit(1)
+    return 100.0 * (wins + 0.5 * ties) / played, rows, played
+
+
+def run_cell(a, b, weights, games, seed_base, out_dir, log):
+    cmd = bench_cmd(["--a", f"{ARMIES}/{a}.fdgarmy", "--b", f"{ARMIES}/{b}.fdgarmy"],
+                    weights, games, seed_base, out_dir)
     # Retry native crashes (one DOP-16 bench segfaulted mid-campaign 2026-07-26, rc=-11, after
     # nine identical invocations ran clean - transient, likely the #210 race under load) and
     # hangs (per-bench timeout ~8x the expected wall time; an unattended overnight run must
     # never wedge silently). A persistent failure is still fatal: a silently skipped cell
     # would skew the eval mean.
-    for attempt in range(3):
-        try:
-            proc = subprocess.run(cmd, capture_output=True, text=True,
-                                  timeout=max(600, games * 12))
-        except subprocess.TimeoutExpired:
-            log(f"bench TIMEOUT for {a} vs {b} (attempt {attempt + 1}/3)")
-            continue
-        if proc.returncode == 0:
-            break
-        log(f"bench rc={proc.returncode} for {a} vs {b} "
-            f"(attempt {attempt + 1}/3): {proc.stderr.strip()[:300]}")
-    else:
-        log(f"FATAL bench kept failing for {a} vs {b}")
-        sys.exit(1)
+    run_bench(cmd, f"{a} vs {b}", games, log)
     with open(os.path.join(out_dir, "bench.md")) as f:
         for line in f:
             m = SCORE_ROW.match(line)
@@ -120,7 +184,30 @@ def main():
     ap.add_argument("--confirm-seed-base", type=int, default=5000)
     ap.add_argument("--confirm-threshold", type=float, default=2.0)
     ap.add_argument("--deadline-epoch", type=float, default=None)
+    ap.add_argument("--objective", choices=["cells", "pool"], default="cells")
+    ap.add_argument("--profile-a", default="tactician")
+    ap.add_argument("--profile-b", default=None, help="default: solorules (cells); required for pool (a frozen bot)")
+    ap.add_argument("--lab", default=LAB, help="FdgLab binary or .dll - pin a copy for a long run")
+    ap.add_argument("--dop", type=int, default=None)
+    ap.add_argument("--search-budget", default=None, help="for Strategist profiles, e.g. benchmark")
+    ap.add_argument("--seconds-per-game-cap", type=float, default=12.0,
+                    help="bench timeout = games x this (raise for Strategist profiles)")
+    ap.add_argument("--knobs", default=None, help="comma-separated subset of the knob list")
     args = ap.parse_args()
+    if args.profile_b is None:
+        if args.objective == "pool":
+            ap.error("--objective pool needs --profile-b naming a frozen bot; the #474 one was removed after "
+                     "the gate - regenerate it with FdgLab/tools/freeze_strategist.py")
+        args.profile_b = "solorules"
+    global OPTS, KNOBS
+    OPTS = args
+    if args.knobs:
+        wanted = [k.strip() for k in args.knobs.split(",") if k.strip()]
+        unknown = [k for k in wanted if k not in dict(KNOBS)]
+        if unknown:
+            sys.exit(f"unknown knob(s): {', '.join(unknown)}")
+        KNOBS = [(name, default) for name, default in KNOBS if name in wanted]
+    units = 64 if args.objective == "pool" else len(CELLS)  # benches' worth of games per eval
 
     os.makedirs(args.out, exist_ok=True)
     log_path = os.path.join(args.out, "campaign.log")
@@ -143,7 +230,7 @@ def main():
     def time_for(games_per_cell):
         if args.deadline_epoch is None:
             return True
-        est = games_per_cell * len(CELLS) / rate()
+        est = games_per_cell * units / rate()
         return time.time() + est <= args.deadline_epoch
 
     # Resume: completed evals replay from evals.jsonl instead of re-running.
@@ -167,17 +254,24 @@ def main():
         started = time.time()
         cell_dir_root = os.path.join(args.out, f"eval-{evals:03d}")
         scores = {}
-        for i, (a, b) in enumerate(CELLS):
-            d = os.path.join(cell_dir_root, f"cell-{i}")
+        if args.objective == "pool":
+            d = os.path.join(cell_dir_root, "pool")
             os.makedirs(d, exist_ok=True)
-            scores[f"{a} vs {b}"] = run_cell(a, b, weights, games, seed_base, d, log)
-        stats["games"] += games * len(CELLS)
+            mean, scores, played = run_pool(weights, games, seed_base, d, log)
+            stats["games"] += played
+        else:
+            for i, (a, b) in enumerate(CELLS):
+                d = os.path.join(cell_dir_root, f"cell-{i}")
+                os.makedirs(d, exist_ok=True)
+                scores[f"{a} vs {b}"] = run_cell(a, b, weights, games, seed_base, d, log)
+            stats["games"] += games * len(CELLS)
+            mean = sum(scores.values()) / len(scores)
         stats["secs"] += time.time() - started
-        mean = sum(scores.values()) / len(scores)
         eval_cache[key] = (mean, scores)
         log(f"eval {evals:03d} [{label}] mean={mean:.2f} :: {key}")
-        for cell, s in scores.items():
-            log(f"    {s:5.1f}  {cell}")
+        if args.objective != "pool":
+            for cell, s in scores.items():
+                log(f"    {s:5.1f}  {cell}")
         with open(evals_path, "a") as f:
             f.write(json.dumps({"eval": evals, "label": label, "weights": weights,
                                 "games": games, "seed_base": seed_base,
@@ -187,7 +281,9 @@ def main():
     current = {}  # overrides on top of committed defaults
     values = {name: default for name, default in KNOBS}
     base_mean, _ = evaluate(current, "baseline", args.games, args.seed_base)
-    log(f"baseline mean {base_mean:.2f} over {len(CELLS)} cells x {args.games} games")
+    log(f"baseline mean {base_mean:.2f} over {units} "
+        f"{'pairings' if args.objective == 'pool' else 'cells'} x {args.games} games "
+        f"({args.profile_a} vs {args.profile_b}, {args.lab})")
     confirm_base = None  # mean of CURRENT config at confirm games/seeds, evaluated lazily
     adoptions, refuted, unconfirmed = [], [], []
     stopped = False
@@ -196,19 +292,24 @@ def main():
         adopted_this_round = 0
         for name, _default in KNOBS:
             trials = []
-            for mult in CANDIDATE_MULTIPLIERS:
+            if name in EXPLICIT:
+                candidate_values = [v for v in EXPLICIT[name] if v != values[name]]
+            else:
+                candidate_values = [round(values[name] * mult, 3) for mult in CANDIDATE_MULTIPLIERS]
+            for cand_value in candidate_values:
                 if not time_for(args.games):
-                    log(f"deadline: stopping before r{rnd} {name} x{mult}")
+                    log(f"deadline: stopping before r{rnd} {name}={cand_value}")
                     stopped = True
                     break
-                cand_value = round(values[name] * mult, 3)
                 cand = dict(current)
                 cand[name] = cand_value
                 mean, _ = evaluate(cand, f"r{rnd} {name}={cand_value}",
                                    args.games, args.seed_base)
                 trials.append((mean, cand_value, cand))
             if not trials:
-                break
+                if stopped:
+                    break
+                continue  # an explicit knob already at its only candidate
             best_mean, best_value, best = max(trials, key=lambda t: t[0])
             if best_mean - base_mean >= args.threshold:
                 hit = {"knob": name, "value": best_value, "screen_mean": best_mean,

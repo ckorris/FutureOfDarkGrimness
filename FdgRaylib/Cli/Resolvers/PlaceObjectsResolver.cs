@@ -72,6 +72,14 @@ public class PlaceObjectsResolver<T> : IStageResolver<PlaceObjectsRequest<T>, Ca
             Console.WriteLine("  Type 'back' to cancel and choose a different action.");
         if (request.MustTouchTableEdge)
             Console.WriteLine("  At least one model must touch a table edge (Aircraft redeploy).");
+        // #471: the two-band reposition (Teleport 3.6). The stage words both lines and judges the reply.
+        if (request.FreeDistanceFromStartInches > 0f)
+        {
+            Console.WriteLine($"  Within {request.FreeDistanceFromStartInches:0.#}\" of where a model stands: no restriction. " +
+                request.BeyondFreeDistanceNote);
+            if (request.BeyondFreeDistanceStandoffNote.Length > 0)
+                Console.WriteLine($"  {request.BeyondFreeDistanceStandoffNote}");
+        }
         Console.WriteLine();
 
         // Default facing: toward the table centre (a top-zone unit faces down) — matters for Aircraft,
@@ -191,6 +199,12 @@ public class PlaceObjectsResolver<T> : IStageResolver<PlaceObjectsRequest<T>, Ca
                     {
                         Console.WriteLine("    ! At least one model must touch a table edge.");
                         continue;
+                    }
+
+                    if (PlacementBandRules.IsPastFreeDistance(newPos, StartPositionOf(binding.GetValue()),
+                            request.FreeDistanceFromStartInches))
+                    {
+                        Console.WriteLine($"    (past {request.FreeDistanceFromStartInches:0.#}\" - {request.BeyondFreeDistanceNote})");
                     }
 
                     placed.Add(new PlacedObjectEntry<T>(binding, newPos, defaultFacing));

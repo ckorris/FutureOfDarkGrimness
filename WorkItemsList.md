@@ -7,6 +7,7 @@ and **never reused**, even across deletions; a split item's line stays and point
 - Completed / closed items: `WorkItems/Archive.md` (entries moved there verbatim).
 - Number-collision log: `WorkItems/Reconciliations.md` — read before filing new numbers on a branch that has drifted from origin/master. A per-clone pre-push hook blocks duplicate numbers across this file and the archive.
 - **OPR 3.6 upgrade (2026-10-29 ->):** `docs/opr-3.6-upgrade-plan.md` - the plan, ground rules for agents, and the item table. Work happens on branch `feature/opr-3.6` in both repos; items #415-#445 below are reserved for it.
+- **OPR 3.6.1 hotfix (2026-11-28 ->):** `docs/opr-3.6.1-upgrade-plan.md`. Work happens on branch `feature/opr-3.6.1` in both repos; items #476-#484 below are reserved for it.
 - **Replay system (2026-10-30 ->):** `docs/replay-plan.md` - record-what-happened replays (host + client), auto-saved, embedded in saves, GUI viewer + CLI tools. Work happens on branch `feature/replay` in both repos; items #449-#457 below are reserved for it.
 - Cross-session priority handoff: `WorkItems/FableWindowPlan.md` — what shipped during the 2026-07 Fable window and the agreed order for what's next (top item: #169 design fork, sign-off before building).
 
@@ -14,6 +15,22 @@ and **never reused**, even across deletions; a split item's line stays and point
 title, one-sentence scope/status, link. Running notes, commit hashes, root-cause narratives, and test
 tallies belong in the item's detail file, never here — move overflow there the same day it appears.
 When closing an item: write the Outcome in its detail file, tick the line, and move it to the archive.
+
+---
+
+## OPR 3.6.1 hotfix upgrade (branch `feature/opr-3.6.1`, plan: `docs/opr-3.6.1-upgrade-plan.md`)
+
+Numbers 476-484 are reserved for the upgrade (filed 2026-11-28). Order and decisions: plan sections 4 and 5.
+
+- [ ] 476 — OPR 3.6.1 umbrella: plan, branch policy, number reservation, master merges, release as v0.4.2. ([WorkItems/476](WorkItems/476-opr-3-6-1-umbrella.md))
+- [ ] 477 — 3.6.1 small batch: Immobile "may not move or be moved", Fragment / Obliterate / Reap re-roll 4-6, the five Ignores Cover / Regeneration renames, description parity.
+- [ ] 478 — 3.6.1 "closest valid target": the offensive army-wide family and its Enhanced variants; Targeting Visor / Buccaneer rework (Brutal Gunner).
+- [ ] 479 — 3.6.1 "haven't activated and moved": the defensive, morale and range-debuff families and their Enhanced variants; free moves now count as moving.
+- [ ] 480 — 3.6.1 AI, Combat Calculator and GUI forecast parity for both new conditions, with a bench.
+- [ ] 481 — Re-bake all 88 books from the 3.6.1 snapshots: spells (528), new-weapon effect keywords, shipped-data re-pins.
+- [ ] 482 — 3.6.1 derived data: `--reforge` on major.minor, Random Army catalog, FdgLab pool, scenarios; amber notice for 3.6.0 armies.
+- [ ] 483 — 3.6.1 version and docs: `CurrentStamp`, `RULES_VERSION` x2 plus a test tying them together, app 0.4.2, release notes.
+- [ ] 484 — 3.6.1 final verification and the GUI hand-verify list.
 
 ---
 
@@ -77,6 +94,9 @@ Numbers 415-447 are reserved for the upgrade. Released as v0.4.0 on 2026-11-02 (
 - [ ] 216 — Tactician solo-fallback: repair pass landed via #264 slice 4 (was stale here) and is now pinned at resolver level for the friendly-stacking arm (2026-08-05); the DE/RL mirror-drift attribution is the one remaining open facet. ([WorkItems/216](WorkItems/216-tactician-solo-fallback-on-stacked-plans.md))
 - [~] 263 — Off-table (Ambush reserve) units were chargeable at the origin (round-1 charge on undeployed Shifters): melee family now gated at the AreUnitsInMeleeRange chokepoint + standoff filter + off-table wound diagnostic; implemented + tested, awaiting GUI hand-verify. ([WorkItems/263](WorkItems/263-off-table-units-chargeable.md))
 - [~] 277 — Formation cycling in Group mode (Ctrl+Wheel: line/5x2/4-3-3..., index 0 = current shape) for deploy/teleport/movement/consolidation, layout math consolidated into engine FormationLibrary; implemented + tested, awaiting GUI hand-verify. ([WorkItems/277](WorkItems/277-formation-cycling.md))
+- [~] 468 — Movement: the orange charge-only band (charge > Rush) now labels itself on hover and refuses a click unless the unit would have a model within 3" of an enemy; new "Stay within Rush" checkbox / hold Ctrl. Awaiting GUI hand-verify. ([WorkItems/468](WorkItems/468-charge-only-band-clickable.md))
+- [~] 471 — Teleport 3.6 split (3" Advance/Charge, 6" Rush): past 3" the activation is a Rush (no shoot/charge), and it may not end where the unit would have to charge; placement shows both rings, band tints, a Shift limit and the warning. Built 2026-11-13; awaiting GUI hand-verify. ([WorkItems/471](WorkItems/471-teleport-advance-rush-split.md))
+- [~] 472 — Teleport placement drew the vacated bases solid under the new spots, so models looked stacked (Chris's R4 Shifters). Old spots now draw as faint outlines until Done (`IVacatingModelSource`); awaiting GUI hand-verify. ([WorkItems/472](WorkItems/472-teleport-placement-looks-stacked.md))
 - [~] 282 — Rotating mid-path (Wheel/R) re-oriented already-committed waypoints (single scalar offset applied to the whole path): PathTemplate now captures the offset per waypoint at placement, so rotation only shapes the next ghost; implemented + tested, awaiting GUI hand-verify. ([WorkItems/282](WorkItems/282-rotation-only-affects-ghost.md))
 - [~] 283 — Consolidation group rotation was preview-only (facing offsets silently dropped at Done AND ConsolidateStage never applied entry facings): executed via a new rotate-in-place derivation on #282's per-step offsets; implemented + tested, awaiting GUI hand-verify. ([WorkItems/283](WorkItems/283-consolidation-rotation-executes.md))
 - [~] 333 — Done with models still on the start line now asks first (names them, roster ordinals), and a unit that travelled 0" no longer stamps MovedThisRound (Skip all used to). Implemented + tested, CLI hand-driven; awaiting GUI hand-verify of the popup. ([WorkItems/333](WorkItems/333-confirm-unmoved-models-on-done.md))
@@ -86,6 +106,7 @@ Numbers 415-447 are reserved for the upgrade. Released as v0.4.0 on 2026-11-02 (
 
 ## Shooting & cover
 
+- [~] 470 — Removed Spotter markers / Tag tokens now cover the unit's whole attack on that target: one prompt per attack (`MarkerSpendLedger` on the action context), every weapon folds it. Awaiting GUI hand-verify; Holy Rage one-shot check deferred. ([WorkItems/470](WorkItems/470-spent-markers-cover-whole-attack.md))
 - [~] 385 — Dead models swayed the cover roll and kept occluded shots alive (stages iterated raw bindings; the preview filtered alive). Cover majority and the unit-sees-unit gate are now single shared engine functions (`CoverMajority`, `ShotEligibility.UnitSeesUnit`) used by preview + resolution alike. Implemented + tested; awaiting GUI hand-verify. ([WorkItems/385](WorkItems/385-dead-models-cover-occlusion.md))
 
 - [~] 201 — Shooting *out of* cover grants the defender cover: fixed 2026-07-21 via lobby-toggled proximity house rules (default on: 2" exit w/ both-hugging amendment + 6" shared cover), previews kept truthful; implemented + tested on `201-cover-proximity`, awaiting GUI hand-verify. ([WorkItems/201](WorkItems/201-cover-attacker-side.md))
@@ -167,6 +188,7 @@ Corpus coverage is complete too: shipped `--rule-coverage FdgRaylib/Assets/Books
 
 Master plan: `docs/ai-agent-plan.md` (heuristics -> MCTS -> learned value net; gates, invariants, vocabulary).
 
+- [ ] 475 — The AI never uses Teleport (no candidate, no placement resolver: it plays a Teleport unit as if the rule were blank), and Dash, Hit & Run and the Hero morale aura are likewise unbuilt (#474 phase 3 left them; no lab-pool army carries them). Needs armies that field them and Chris's games to judge. ([WorkItems/474](WorkItems/474-strategist-3-6-retune.md) notes 2026-11-12/13)
 - [~] 191 — Tactician AI agent umbrella: B (MCTS) gate MET 2026-09-06 (step 10 v5: 70.1% vs A at the shipping budget, every panel cell >= 50, 1k-4k + 2v2; P4 contest macro + marker terms shipped on engine b36cfca, slice 72.9 vs 71.9 flat, Orks 26 -> 44); L1 merge awaits Chris's verbatim games; step 11 C replan DONE 2026-09-06 (3 sign-offs pending: schema v3, drop generator item, plain-C# MLP), step 12 next per `docs/tactician-bc-campaign.md` on branch `tactician-bc`. ([WorkItems/191](WorkItems/191-tactician-agent.md))
 - [~] 264 — Tactician unit behind large impassible terrain rushes sideways/backwards round 1: all 8 causes fixed and merged to master, 11 pins green (`TacticianWalledUnitTests`); issue 1's melee half folded in 2026-07-25. Open: 8b hysteresis (owner's call, deferred) + GUI eyeball check. ([WorkItems/264](WorkItems/264-tactician-walled-unit-lateral-retreat.md))
 - [~] 296 — Tactician crowded-game drift (#264's friendly-congestion + team-game sibling): 2v2 scoring is team-BLIND (teammate priced as enemy everywhere but deployment/spells), screen credit pays behind the ward, no front-first activation order, markers undervalued vs safety. All four fix slices landed + observation-verified; pool bench in progress. ([WorkItems/296](WorkItems/296-tactician-crowded-game-drift.md))
@@ -194,6 +216,7 @@ from the tree 2026-08-12 - recover it from git history if needed.) Remainders be
 
 ## Client / renderer
 
+- [ ] 469 — Teal weapon-range ring draws raw weapon range, no range rules (Highborn +4", a hero aura's Enhanced Highborn +4"); the green fire lines use the engine's effective range, so the two disagree. ([WorkItems/469](WorkItems/469-range-ring-ignores-range-rules.md))
 - [~] 405 - Lobby could add local players and bots but never drop one, and the four add buttons
   said nothing about what each gets you. Per-row Remove (engine owns the policy; host's own row,
   connected clients, resumed/launched lobbies excluded) + tooltips. Implemented + tested;

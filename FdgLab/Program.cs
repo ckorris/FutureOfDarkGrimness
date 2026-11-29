@@ -9,7 +9,8 @@ return args.FirstOrDefault() switch
     "bench" => await RunBench(args.Skip(1).ToArray()),
     "smoke" => await RunSmoke(args.Skip(1).ToArray()),
     "probes" => await RunProbes(args.Skip(1).ToArray()),
-    "analyze" => FdgLab.Analyze.Run(args.Skip(1).ToArray()),
+    "ask" => await FdgLab.Ask.RunAsync(args.Skip(1).ToArray()), // #474 decision review
+    "analyze" => TryApplyWeights(args) ? FdgLab.Analyze.Run(args.Skip(1).ToArray()) : 2, // #474: --weights here too
     "b0" => await FdgLab.B0Spike.RunAsync(args.Skip(1).ToArray()),
     "selfplay" => await RunSelfPlay(args.Skip(1).ToArray()),
     _ => Usage(),
@@ -48,7 +49,15 @@ static int Usage()
                   [--out DIR]        report directory (default FdgLab/reports)
                   [--dump-logs DIR]  write each game's full log (stable filenames - diff two runs
                                      file by file to hunt divergence, #210); [--trace] adds the
-                                     #198 position-write trace next to each log
+                                     #198 position-write trace next to each log; [--replays] adds
+                                     each game's .fdgreplay (#474; opens in the app's replay viewer)
+                                     [--log-decisions] adds each planning AI's narration, incl. the
+                                     Strategist's "search ..." line per activation (iterations bought)
+                  [--shard I/N]      play every Nth game of the list, offset I (0-based), into this
+                                     --out; run N processes (--dop 1 each) and concatenate their
+                                     bench.progress.jsonl. One process does not scale searches across
+                                     concurrent games: at --dop 6 a clock budget buys about a tenth of
+                                     its iterations (#474, 2026-11-14)
                   [--triangle]       pool: unordered pairs only (pre-2026-07-10 shape; skews the
                                      aggregate toward profile A's alphabetically-early armies)
                   [--evaluator PATH|hand]   #191 step 14/15b: the Strategist's leaf. A weights JSON
@@ -101,10 +110,15 @@ static int Usage()
                                      step 10 "ffa-smoke" gate cell: one 4-slot free-for-all game
                                      (own-team-each), default 4 distinct 2k armies, must produce a
                                      GameResult with no fault
-          analyze <save.fdgsave> [--unit substr] [--no-board]   per-unit Tactician candidate-score
+          analyze <save.fdgsave> [--unit substr] [--no-board] [--scene] [--terms] [--candidates N]   per-unit Tactician candidate-score
                   dump + the action it would take from that exact state - point it at a parked
                   save from a hand-played game (#191 tooling); [--urgency] prepends each army's
                   activation-urgency table + the unit the resolver would pick next (#389)
+          ask <save.fdgsave> [--iters 48,192] [--seeds N] [--evaluator hand] [--top 6] [--brief] [--budget interactive]
+                  #474: what the
+                  Strategist's search plays from that position at each search effort (iterations per worker, no
+                  clock), with the root table (visits, value, scorer prior). The save is a replay cut at a
+                  ChooseUnitToActivateRequest step (FdgRaylib --replay F --at N --make-save S).
           b0      [--a <army>] [--b <army>] [--label L] [--profile P] [--boundary N | --round R]
                   [--round-trips N] [--advances N] [--soak N] [--timeout S]
                   [--search-iterations N [--search-budget benchmark|interactive] [--search-workers W]]
@@ -259,6 +273,18 @@ static async Task<int> RunBench(string[] args)
             out string? benchEvaluatorLabel))
         return 2;
 
+    // #474: --shard I/N plays every Nth game of the list, offset I (0-based) - one process per shard.
+    int shardIndex = 0, shardCount = 1;
+    if (Arg(args, "--shard") is { } shardArg)
+    {
+        string[] parts = shardArg.Split('/');
+        if (parts.Length != 2 || !int.TryParse(parts[0], out shardIndex) || !int.TryParse(parts[1], out shardCount)
+            || shardCount < 1 || shardIndex < 0 || shardIndex >= shardCount)
+        {
+            Console.Error.WriteLine("--shard takes I/N with 0 <= I < N (e.g. --shard 0/8).");
+            return 2;
+        }
+    }
     var options = new BenchmarkOptions(
         Matchups: matchups,
         GamesPerMatchup: IntArg(args, "--games", 200),
@@ -272,6 +298,10 @@ static async Task<int> RunBench(string[] args)
         PauseFilePath: Arg(args, "--pause-file"),
         DumpLogsDir: Arg(args, "--dump-logs"),
         Trace: args.Contains("--trace"),
+        Replays: args.Contains("--replays"),
+        LogDecisions: args.Contains("--log-decisions"),
+        ShardIndex: shardIndex,
+        ShardCount: shardCount,
         WeightOverrides: Arg(args, "--weights"),
         Fresh: args.Contains("--fresh"),
         SearchBudget: searchBudget,
@@ -280,6 +310,18 @@ static async Task<int> RunBench(string[] args)
         SearchBudgetLabelB: searchBudgetLabelB,
         Evaluator: benchEvaluator,
         EvaluatorLabel: benchEvaluatorLabel);
+
+    // #474 2026-11-14: one process does not scale searches across concurrent games. Under a CLOCK budget every
+    // search still spends its wall time but buys a fraction of the iterations (median nodes per worker: 252 at
+    // --dop 1, 63 at 3, 24 at 6), so the run silently measures a much weaker bot. iters:N is immune.
+    bool searches = benchProfileA == FDG.Ai.EAiProfile.Strategist || benchProfileB == FDG.Ai.EAiProfile.Strategist;
+    bool onTheClock = (searchBudget ?? GameRunner.LabSearchBudget).Iterations == null
+                      || (searchBudgetB != null && searchBudgetB.Iterations == null);
+    if (searches && onTheClock && options.DegreeOfParallelism > 1)
+        Console.Error.WriteLine(
+            $"WARNING: clock search budget at --dop {options.DegreeOfParallelism}: concurrent games in one process " +
+            "starve each other's searches (about a tenth of the iterations at --dop 6). For a number that means " +
+            "the stated budget use --search-budget iters:N, or --dop 1 with --shard I/N across processes (#474).");
 
     return await Benchmark.RunAsync(options);
 }
@@ -486,7 +528,7 @@ static int IntArg(string[] args, string name, int fallback) =>
 /// game in the cell and report it as a fault. An explicit --timeout still wins.
 /// </summary>
 static int DefaultWatchdogSeconds(params FDG.Ai.EAiProfile[] profiles) =>
-    profiles.Any(p => p == FDG.Ai.EAiProfile.Strategist) ? 900 : 120;
+    profiles.Any(p => p is FDG.Ai.EAiProfile.Strategist) ? 900 : 120;
 
 /// <summary>
 /// #191 step 10: --search-budget benchmark|interactive. The lab has always benched the 1-2s

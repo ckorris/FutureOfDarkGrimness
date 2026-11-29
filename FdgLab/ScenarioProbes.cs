@@ -1,8 +1,10 @@
 using System.Text.Json;
 using FDG;
+using FDG.Ai.Tactician;
 using FDG.Ai.Tactician.Search;
 using FDG.Data;
 using FDG.SaveLoad;
+using FDG.Stages;
 using FDG.Simulation;
 
 namespace FdgLab;
@@ -13,8 +15,10 @@ namespace FdgLab;
 /// (last-round-steal, charge-vs-shoot) gate the B-merge. Each probe is a <see cref="ScenarioCompiler"/>
 /// JSON (Scenarios/README.md format) under the probes directory, plus a sidecar
 /// "&lt;name&gt;.expect.json" naming the unit and the top-level action ("Move"/"Charge"/"Shoot"/
-/// "Cast"/"Pass" - <c>ChooseActionStage</c>'s vocabulary, or "*" when only the UNIT matters, e.g.
-/// the last-round tempo probes where the expected pick is "the irrelevant unit, doing anything")
+/// "Cast"/"Pass" - <c>ChooseActionStage</c>'s vocabulary; "A|B" accepts either (#474: an advance that fires
+/// the same volley is a "Move", so "Shoot|Move" is how a probe says "use the gun, do not charge"); or "*" when
+/// only the UNIT matters, e.g. the last-round tempo probes where the expected pick is "the irrelevant unit,
+/// doing anything")
 /// expected for that unit's very next activation. The scenario compiles to exactly the boundary <c>StrategistActivationResolver</c>
 /// snapshots at (<c>DeterminePlayerTurnStage.Enter</c>), so this drives the real B5 search
 /// (<see cref="UctSearch"/>) on the compiled position, not a plain-policy shortcut.
@@ -95,12 +99,20 @@ public static class ScenarioProbes
 
             string unitName = store.GetDataBinding<UnitData>(unitRef).GetValue().Name;
             bool unitOk = unitName.Contains(expect.UnitNameContains, StringComparison.OrdinalIgnoreCase);
+            // #474: a charge from range is prescribed as the Move that ends in contact (the engine's
+            // Charge menu entry only means "fight the enemy you already touch" - see
+            // TacticianActionSpace). The expectation names the PLAY, so that Move reads as "Charge".
+            // Only a charge that REACHES: a ChargeToContact approach (a Rush toward the enemy) is a Move.
+            string played = choice.Prescription.Action ?? "(unit only)";
+            bool chargeByMove = played == ChooseActionStage.MOVEMENT_CHOICE_NAME
+                && choice.Prescription.Macro is { Intent: EMacroIntent.ChargeToContact, ActionType: FDG.Rules.Definitions.EActionType.Charge };
+            if (chargeByMove) played = ChooseActionStage.CHARGE_CHOICE_NAME;
             bool actionOk = expect.Action == "*"
-                || string.Equals(choice.Prescription.Action, expect.Action, StringComparison.Ordinal);
+                || expect.Action.Split('|', StringSplitOptions.TrimEntries).Contains(played, StringComparer.Ordinal);
             bool pass = unitOk && actionOk;
             if (!pass) failed++;
             Console.WriteLine($"  {(pass ? "PASS" : "FAIL")}  {name}: expected [{expect.UnitNameContains}] -> " +
-                $"{expect.Action}, got [{unitName}] -> {choice.Prescription.Action} " +
+                $"{expect.Action}, got [{unitName}] -> {played}{(chargeByMove ? " (a Move into contact)" : "")} " +
                 $"({choice.Visits} visits, {result.Iterations} iterations)" +
                 (expect.Note != null ? $" | {expect.Note}" : ""));
             if (!pass)

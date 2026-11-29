@@ -15,6 +15,17 @@ Re-run a short self-play/benchmark pool afterwards so any Tactician baseline tha
 
 ## Notes
 
+- 2026-11-29 (merge with master): the 2026-11-13 note below arrived from another clone after the deletion was
+  done, so the two were written without sight of each other. Where they meet:
+  - Its order was "Chris's review of `armies/GDF/2k - *`, then delete or re-sync, not before #474's gate". #474's
+    gate closed 2026-11-15, and Chris asked for this item on 2026-11-28. **Whether the second hand review of the
+    eight lists happened is not recorded here** - if it changes a list, the pool follows automatically (the lab
+    now reads the shipped files), but any figure measured in between is on the pre-review list.
+  - **#474's 2k figures (2026-11-12 to 15) were played on the deleted twins** and join the pre-curation baselines
+    as not comparable with runs from here on. Its scripts were checked against the deletion at the merge (see
+    the 2026-11-29 note in the commit's verification).
+  - The untracked `armies/GDF/2k - High Elf Fleets.fdgarmy` it mentions is why `main-2k` is a named list of eight
+    files and not a directory scan.
 - 2026-11-28: done - the twins are deleted. **The filing note was wrong about `pool.json`:** it read the lab's
   own copies for every 2k cell (60 paths: both 2k held-out pairings, `points-2k`, `budget-probe`, `shape-2v2`,
   `shape-2v2-2k`); only the 1k/3k/4k cells already pointed at `armies/GDF`. Also naming the twins: the
@@ -30,7 +41,21 @@ Re-run a short self-play/benchmark pool afterwards so any Tactician baseline tha
   - **Baselines:** every 2k figure recorded before 2026-11-01 (the 83.9 main matrix, step 10's 70.1 vs A, the
     P4/C4 slices) was played on the pre-curation lists and is not comparable to a run from here on. No full
     re-baseline was run - that is a campaign-sized job (#191), not this cleanup.
-
+- 2026-11-13: **the twins are live, and #474 benchmarked on them.** Correction to the note below: `pool.json`'s
+  2k entries (heldOut, the 2v2-2k cell, `points-2k`) name `FdgLab/armies/...` 61 times; only the other levels
+  read `armies/GDF`. `bench --pool FdgLab/armies` reads the folder itself, and `B0Spike.cs` defaults to two of
+  the files. So every 2k pool figure in #474 (2026-11-12/13) is on the pre-curation conversions.
+  Sizes, entries / models / points - twin vs curated: Alien Hives 9/56/1900 vs 10/67/1995; Battle Brothers
+  7/17/1990 vs 8/22/2000; Dark Elf Raiders 9/36/2000 vs 9/36/2000; Dwarf Guilds 11/45/1990 vs 13/49/1990; High
+  Elf Fleets 8/29/1955 vs 10/29/2000; HDF 8/17/1910 vs 9/20/2000; Orks 10/54/1975 vs 9/59/2000; Robot Legions
+  9/30/1920 vs 10/33/2000.
+  **Chris (2026-11-13) wants to go through the eight lists by hand again** - all close to 2k and each one making
+  sense - before they are the benchmark pool. Asked for as a new ticket; folded in here because the curated
+  `armies/GDF` set already meets the points half and this item already owns the re-sync. Order: Chris's review
+  of `armies/GDF/2k - *`, then delete or re-sync the twins, then re-date the pool baselines. Not before #474's
+  gate unless Chris says so (it resets every #474 number).
+  Also in `armies/GDF`, untracked: `2k - High Elf Fleets.fdgarmy` (8 entries / 45 models / 2000), a second High
+  Elf list beside the Caster-Heavy one - Chris's file, left alone.
 - 2026-11-01: filed during the curation session. `FdgLab/armies/pool.json` references only `armies/GDF/...`;
   whether `FdgLab/Armies.cs` or any report under `FdgLab/reports/` names the twins directly is unchecked.
 
