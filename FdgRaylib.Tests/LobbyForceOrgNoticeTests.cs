@@ -22,7 +22,7 @@ public class LobbyForceOrgNoticeTests
         new("player", summary, ETeamOption.Team1, EPlayerType.Local, new ConnectionID(Guid.NewGuid()),
             new PlayerID(Guid.NewGuid()));
 
-    private static ArmyListSummary Army(string name, string? rulesVersion = "OPR v3.6.0", params string[] caps) =>
+    private static ArmyListSummary Army(string name, string? rulesVersion = OprRulesVersion.CurrentStamp, params string[] caps) =>
         new(true, name, "Demo", 1000, GameSystems.GrimdarkFuture, rulesVersion, caps);
 
     [Test]

@@ -29,7 +29,7 @@ Numbers 476-484 are reserved for the upgrade (filed 2026-11-28). Order and decis
 - [ ] 480 — 3.6.1 AI, Combat Calculator and GUI parity for both new conditions, with a bench. Landed, review-corrected 2026-11-29; awaiting GUI hand-verify (owner flags D2/D4/D9/D12/D19/D20 + a design fork). ([WorkItems/480](WorkItems/480-opr-3-6-1-ai-calculator-parity.md))
 - [ ] 481 — Re-bake all 88 books from the 3.6.1 snapshots: spells (528), new-weapon effect keywords, shipped-data re-pins. Landed; awaiting GUI hand-verify. ([WorkItems/481](WorkItems/481-opr-3-6-1-rebake-books.md))
 - [ ] 482 — 3.6.1 derived data: `--reforge` on major.minor, Random Army catalog, FdgLab pool, scenarios; amber notice for 3.6.0 armies. Landed; 5 lists out of bracket await Chris, plus owner flags and a design fork. ([WorkItems/482](WorkItems/482-opr-3-6-1-derived-data.md))
-- [ ] 483 — 3.6.1 version and docs: `CurrentStamp`, `RULES_VERSION` x2 plus a test tying them together, app 0.4.2, release notes.
+- [ ] 483 — 3.6.1 version and docs: `CurrentStamp`, `RULES_VERSION` x2 plus a test tying them together, app 0.4.2, release notes, D6 notice live. Landed; owner decision on replay `--verify` vs a pre-bump stamp. ([WorkItems/483](WorkItems/483-opr-3-6-1-version-docs.md))
 - [ ] 484 — 3.6.1 final verification and the GUI hand-verify list.
 - [ ] 485 — After a Counter / Unwieldy role swap the post-melee 1" disengage moved the charged unit, not the charger (pre-existing; found in the #477 review). Fixed; one GUI glance left. ([WorkItems/485](WorkItems/485-role-swap-disengage-wrong-unit.md))
 

@@ -93,7 +93,7 @@ in the shared tree; see section 6 for how they are run and checked.
 | 480 | Tactician / Strategist / Combat Calculator / GUI forecast parity for both new conditions; bench | 478, 479 | O | landed 2026-11-28, review corrections 2026-11-29 (readers per attack kind, strike-backs at a moved charger, approach forecast, per-model charge reach; re-benched on the 3.6.1 data); awaiting GUI hand-verify |
 | 481 | Re-bake all 88 books from the 3.6.1 snapshots; spells; effect-set keywords for new weapons; re-pin shipped-data tests | 477-479 | S | landed 2026-11-29, awaiting GUI hand-verify (88 books, 528 spells, Dead 0; live section-shapes pass not run) |
 | 482 | Derived data: Random Army catalog, FdgLab pool, scenarios; `--reforge` version match | 481 | S | landed 2026-11-29 (40 lists recompiled from their own picks by id, 5 units repaired, 0 nearest fits; 5 lists out of bracket listed for Chris, not re-fitted; 28/28 scenarios + 6 saves; D6 notice built, switches on with #483; owner review: D2, D3, D5, D6, D7 + design fork) |
-| 483 | Version + docs: `CurrentStamp`, `RULES_VERSION` x2, app version, release notes, CLAUDE.md / EngineNotes / ResolverGuide citations | 481 | S | - |
+| 483 | Version + docs: `CurrentStamp`, `RULES_VERSION` x2, app version, release notes, CLAUDE.md / EngineNotes / ResolverGuide citations | 481 | S | done 2026-11-29 (stamp 3.6.1, RULES_VERSION x2 + agreement test, app 0.4.2, release notes, D6 notice live; finding: `--replay --verify` fails on pre-bump replays, stamp only) |
 | 484 | Final verification and the GUI hand-verify list | all | O | - |
 
 ### #477 small batch
