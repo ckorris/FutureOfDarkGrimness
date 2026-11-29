@@ -209,8 +209,9 @@ Reviewed by exception. The ones I am least sure of are marked **(flag)**.
   still picks every model within 3", and the charger has moved into contact itself, so the melee resolves normally.
 - **D7 Consolidation is refused for whichever side would consolidate** (a wipeout survivor in either seat, or the
   disengaging attacker), with a log line. Caveats: "the disengaging attacker" is whoever sits in the `AttackingUnit` seat
-  when consolidation runs, and after a Counter / Unwieldy role swap that is the CHARGED unit, not the charger - the
-  pre-existing role-swap bug filed as #485, which changes which unit this check is asked about. And shipped Drop Pods
+  when consolidation runs, and after a Counter / Unwieldy role swap that was the CHARGED unit, not the charger - the
+  pre-existing role-swap bug filed and fixed as #485 (engine `087dbfed`): the disengaging unit is now the charger, so
+  this check is asked about the right unit. And shipped Drop Pods
   carry no melee weapon, so in real play an Immobile unit never wins a wipeout; the refusal is exercised by tests only.
 - **D8 AI.** The Tactician's spell valuation prices a move-only spell at 0 on an unmovable target. Nothing else
   needed changing: the Tactician never uses Mind Control-style before-attack abilities (it only takes the Spell Drain

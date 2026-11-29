@@ -845,3 +845,7 @@ A per-clone pre-push hook blocks duplicate numbers across the index and the arch
 > pushed first; then `git fetch origin`, `origin/master` at `b0ea325`: index + archive max **475**, no branch on
 > either remote above it. **476-484 = the OPR 3.6.1 hotfix upgrade** (`docs/opr-3.6.1-upgrade-plan.md`), reserved
 > on master in one docs-only commit; the work itself happens on `feature/opr-3.6.1`. No collision.
+> **2026-11-28 - number 485 filed clean on `feature/opr-3.6.1`.** `git fetch origin` before filing, `origin/master` at
+> `8c32c04`: index + archive max **484**; no remote branch's index carries 485-489. **485 = after a Counter / Unwieldy
+> role swap the post-melee disengage moved the wrong unit** (pre-existing, found by the #477 review), filed on the 3.6.1
+> branch rather than master because it was found and fixed there; it reaches master with the branch merge. No collision.

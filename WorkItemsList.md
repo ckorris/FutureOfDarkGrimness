@@ -31,6 +31,7 @@ Numbers 476-484 are reserved for the upgrade (filed 2026-11-28). Order and decis
 - [ ] 482 — 3.6.1 derived data: `--reforge` on major.minor, Random Army catalog, FdgLab pool, scenarios; amber notice for 3.6.0 armies.
 - [ ] 483 — 3.6.1 version and docs: `CurrentStamp`, `RULES_VERSION` x2 plus a test tying them together, app 0.4.2, release notes.
 - [ ] 484 — 3.6.1 final verification and the GUI hand-verify list.
+- [ ] 485 — After a Counter / Unwieldy role swap the post-melee 1" disengage moved the charged unit, not the charger (pre-existing; found in the #477 review). Fixed; one GUI glance left. ([WorkItems/485](WorkItems/485-role-swap-disengage-wrong-unit.md))
 
 ---
 
