@@ -10,7 +10,7 @@
         "choices": [
           {
             "sectionId": "6MPP9k8zNW",
-            "optionId": "GH6RGZy8FA",
+            "optionId": "g6tm7xp806",
             "count": 1
           },
           {
@@ -48,12 +48,7 @@
         "choices": [
           {
             "sectionId": "tqZhAqW",
-            "optionId": "S1Xqm-P",
-            "count": 1
-          },
-          {
-            "sectionId": "ZC5-d3C",
-            "optionId": "bZp_D-i",
+            "optionId": "J6-WttjuFN",
             "count": 1
           },
           {
@@ -8267,17 +8262,21 @@
           ]
         },
         {
-          "name": "Twin Heavy Gauss Coilgun",
+          "name": "Twin Homing AT-Missile Array",
           "quantity": 1,
-          "rangeInches": 30,
+          "rangeInches": 18,
           "attacks": 2,
           "armorPenetration": 4,
-          "effectSet": "gauss-particle",
+          "effectSet": "missile-rocket",
           "specialRules": [
             {
               "kind": "coreNumeric",
               "name": "Deadly",
               "numericValue": 6
+            },
+            {
+              "kind": "core",
+              "name": "Indirect"
             }
           ]
         },
@@ -8305,7 +8304,7 @@
           ]
         }
       ],
-      "pointCost": 485
+      "pointCost": 475
     },
     {
       "name": "Hover Tank",
@@ -8438,36 +8437,26 @@
           "specialRules": []
         },
         {
-          "name": "Heavy Gauss Tandem-Rifle",
+          "name": "Dual Missile Salvos",
           "quantity": 1,
-          "rangeInches": 36,
+          "rangeInches": 30,
           "attacks": 3,
-          "armorPenetration": 3,
-          "effectSet": "gauss-particle",
+          "armorPenetration": 2,
+          "effectSet": "missile-rocket",
           "specialRules": [
             {
               "kind": "coreNumeric",
               "name": "Deadly",
               "numericValue": 3
-            }
-          ]
-        },
-        {
-          "name": "Suit-Hull Plasma Rifles",
-          "quantity": 1,
-          "rangeInches": 12,
-          "attacks": 2,
-          "armorPenetration": 2,
-          "effectSet": "plasma-bolt",
-          "specialRules": [
+            },
             {
               "kind": "core",
-              "name": "Assault"
+              "name": "Unstoppable"
             }
           ]
         }
       ],
-      "pointCost": 410
+      "pointCost": 330
     },
     {
       "name": "Battle Suit Elite",

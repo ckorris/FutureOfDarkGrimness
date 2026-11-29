@@ -44,7 +44,7 @@ All 88 army books were re-baked from the 3.6.1 data.
 - Six artillery units gain Slow.
 - Some default weapons changed (for example DAO Union Tactical Grunts now carry Carbines), and some upgrades were renamed (for example the Dwarf Guilds Spectrum Scanner is now the Ore-Scanner).
 - 528 spells. Combat Possession (Age of Fantasy Shadow Stalkers) is no longer cut off in OPR's data, so it is castable now.
-- The pre-built army lists were recompiled on the new books, keeping their upgrade picks. Units whose default weapon changed now carry the new default. Because of the price changes, three lists are now over their points limit (the 2k and 3k High Elf Fleets lists by 5 and 20 points, the 3k DAO Union list by 90), so they cannot launch at that limit until they are trimmed.
+- The pre-built army lists were recompiled on the new books, keeping their upgrade picks. Units whose default weapon changed now carry the new default. The price changes pushed three lists over their points limit, so they were trimmed to stay inside it: the 3k DAO Union list (one Hover Tank and the Heavy Battle Suit take cheaper anti-tank guns) and the 2k High Elf Fleets - Caster-Heavy and 3k High Elf Fleets lists (the Great Elemental takes the Assault Burst Laser).
 
 ## AI
 

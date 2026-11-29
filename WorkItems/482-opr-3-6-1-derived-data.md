@@ -17,6 +17,35 @@ stamps, records written.
 
 ## Notes (newest first)
 
+- 2026-11-29 (owner-requested trim of the three over-limit catalog lists - owner decision 2 in #484). Hand-edit loop: the
+  selections edited, then `--reforge <that file>` (files passed explicitly). Rule for the cut: the fewest, least
+  character-changing upgrade changes that land at or under the limit and as close to it as possible; no hero, no caster,
+  no unit, no #482 repair touched. Candidates were trialled as scratch copies through `--reforge`; all below compiled with
+  no catalog issue.
+  - **`armies/GDF/3k - DAO Union.fdgarmy` 3090 -> 3000.** Chosen: Hover Tank (one of two) Twin Heavy Gauss Coilgun (65) ->
+    Twin Homing AT-Missile Array (55) - the same A2 AP(4) Deadly(6) profile at 18" Indirect instead of 30"; Heavy Battle Suit
+    Heavy Gauss Tandem-Rifle (95) -> Dual Missile Salvos (50, 30" A3 AP(2) Deadly(3) Unstoppable); Heavy Battle Suit drops
+    Suit-Hull Plasma Rifles (35). Hover Tank 485 -> 475, Heavy Battle Suit 410 -> 330. Every unit keeps its role (both
+    anti-tank platforms keep an anti-tank gun); no two-pick change reaches -90 without turning one of them into something
+    else. Considered: (a) Tandem-Rifle -> Dual Hypersonic Missiles alone (3000, one pick, but the Heavy Battle Suit stops
+    being anti-tank); (b) Coilgun -> Twin Heavy Helix Cannon + drop Suit-Hull Plasma Rifles (3000, two picks, but the
+    anti-tank tank becomes a second blast tank); (c) drop the Security Grunts combined copy + the AT-Rockets (3000, loses 5
+    models - rejected, upgrade cuts get there). Stealth Suits untouched (Recon Locator, Thrusters, Shredder Rifle x2).
+  - **`armies/GDF/3k - High Elf Fleets.fdgarmy` 3020 -> 3000.** Chosen: Great Elemental Assault Laser Cannon (75, 18" A1
+    AP(3) Deadly(3) Assault) -> Assault Burst Laser (55, 15" A2 AP(3) Assault), the sibling in the same pick; 460 -> 440.
+    Considered: drop Vanquishers' Psy-Marker (2985; the pick 3.6.1 raised 20 -> 35, but the unit loses its spotter); drop
+    Elemental Strikers' Ancient Spear + Combat Shield (3000; the unit loses AP and Armor(2)). Dropping one Shifters half's
+    Heavy Phaser Blaster would unbalance the combined pair - not considered.
+  - **`armies/GDF/2k - High Elf Fleets - Caster-Heavy.fdgarmy` 2005 -> 2000.** Chosen: Great Elemental Assault Missile
+    Launcher (60) -> Assault Burst Laser (55), same 15" Assault anti-armour slot; 480 -> 475. All five casters untouched.
+    Considered: Assault Shatter Cannon (55, 2000, but A3 Rending is anti-infantry); drop Acolytes' Ancient Spear or the
+    Great Elemental's Elemental Shield (1995 each).
+  - **Checks**: each list's report "N/N units re-applied by id, 0 fell back, 0 unsolved", in bracket (0 under), no catalog
+    issue (no Error, no Warning); a second `--reforge` is byte-identical (3/3 `cmp`); embedded book JSON-equal to the bundled
+    one, `OPR v3.6.1`; ASCII-only; `LaunchGate.BlockingProblems` at the list's limit (GDF) and `OverridableProblems` both empty
+    (called on the built assembly from a scratch F# script); `--headless --army <file> --no-replay --seed 482` exit 0, both
+    players loaded, `Game result:` (DAO Tie; both High Elf lists Win P2), 0 warnings. No test pins these lists (none
+    re-pinned).
 - 2026-11-29 (done). Commits: engine `eaf1cfc6` (notice); superproject `f081e83` (reforge + rulebook + notice surfaces +
   tests), then the data commit (40 lists, 6 saves, records; it also carries a report-only tweak to `ArmyReforge.Format`).
   - **Code.** `ArmyReforge.Reforge` now takes the recompile path when `SameRuleset(list stamp, book stamp)` - same
@@ -87,16 +116,16 @@ stamps, records written.
 | `armies/GDF/2k - Blessed Sisters.fdgarmy` | 11 / 0 | 2000 -> 1990 (-10) | 2000 (1900-2000) | in | - | - |
 | `armies/GDF/2k - Dark Elf Raiders - Transport.fdgarmy` | 9 / 0 | 2000 -> 2000 (+0) | 2000 (1900-2000) | in | - | - |
 | `armies/GDF/2k - Dwarf Guilds - Ambush and Scout-Heavy.fdgarmy` | 13 / 0 | 1990 -> 1980 (-10) | 2000 (1900-2000) | in | - | - |
-| `armies/GDF/2k - High Elf Fleets - Caster-Heavy.fdgarmy` | 10 / 0 | 2000 -> 2005 (+5) | 2000 (1900-2000) | **OVER by 5** | - | E: Over points limit 2005 / 2000 - **NEW** |
+| `armies/GDF/2k - High Elf Fleets - Caster-Heavy.fdgarmy` | 10 / 0 | 2000 -> 2005 (+5) | 2000 (1900-2000) | **OVER by 5** (trimmed to 2000, see Notes) | - | E: Over points limit 2005 / 2000 - **NEW** |
 | `armies/GDF/2k - Human Defense Force - Tough and Vehicle-Heavy.fdgarmy` | 9 / 0 | 2000 -> 2000 (+0) | 2000 (1900-2000) | in | - | - |
 | `armies/GDF/2k - Orks - Horde Mixed.fdgarmy` | 9 / 0 | 2000 -> 1975 (-25) | 2000 (1900-2000) | in | - | - |
 | `armies/GDF/2k - Robot Legions - Mixed.fdgarmy` | 10 / 0 | 2000 -> 1990 (-10) | 2000 (1900-2000) | in | - | - |
 | `armies/GDF/3k - Battle Brothers.fdgarmy` | 10 / 0 | 3000 -> 2975 (-25) | 3000 (2850-3000) | in | - | - |
-| `armies/GDF/3k - DAO Union.fdgarmy` | 11 / 1 | 2990 -> 3090 (+100) | 3000 (2850-3000) | **OVER by 90** | Stealth Suits | E: Over points limit 3090 / 3000 - **NEW** |
+| `armies/GDF/3k - DAO Union.fdgarmy` | 11 / 1 | 2990 -> 3090 (+100) | 3000 (2850-3000) | **OVER by 90** (trimmed to 3000, see Notes) | Stealth Suits | E: Over points limit 3090 / 3000 - **NEW** |
 | `armies/GDF/3k - Dark Elf Raiders.fdgarmy` | 12 / 0 | 3000 -> 3000 (+0) | 3000 (2850-3000) | in | - | - |
 | `armies/GDF/3k - Eternal Dynasty.fdgarmy` | 12 / 0 | 3000 -> 3000 (+0) | 3000 (2850-3000) | in | - | - |
 | `armies/GDF/3k - Goblin Reclaimers.fdgarmy` | 14 / 0 | 3000 -> 2980 (-20) | 3000 (2850-3000) | in | - | - |
-| `armies/GDF/3k - High Elf Fleets.fdgarmy` | 13 / 0 | 3000 -> 3020 (+20) | 3000 (2850-3000) | **OVER by 20** | - | E: Over points limit 3020 / 3000 - **NEW** |
+| `armies/GDF/3k - High Elf Fleets.fdgarmy` | 13 / 0 | 3000 -> 3020 (+20) | 3000 (2850-3000) | **OVER by 20** (trimmed to 3000, see Notes) | - | E: Over points limit 3020 / 3000 - **NEW** |
 | `armies/GDF/3k - Knight Brothers.fdgarmy` | 11 / 0 | 3000 -> 2935 (-65) | 3000 (2850-3000) | in | - | - |
 | `armies/GDF/3k - Robot Legions.fdgarmy` | 12 / 0 | 2995 -> 2970 (-25) | 3000 (2850-3000) | in | - | - |
 | `armies/GDF/3k - Saurian Starhosts.fdgarmy` | 13 / 0 | 3000 -> 2970 (-30) | 3000 (2850-3000) | in | - | - |
@@ -111,11 +140,14 @@ mean -7.5, 7 of 8 moved. 35 of 40 still sit in their band.
 
 ### Out of bracket - for Chris (reported, NOT re-fitted, per D7)
 
+The three over-limit catalog lists were trimmed by hand on Chris's request (2026-11-29 note above); the two FdgLab lists
+are left as they are.
+
 | List | 3.6.1 total | Miss | Effect today |
 |---|---|---|---|
-| `armies/GDF/3k - DAO Union.fdgarmy` | 3090 | over 3000 by 90 | **cannot launch in a 3000-pt lobby** (`LaunchGate.BlockingProblems`: over the lobby limit blocks); Random Army at 3000 offers it only from the over-limit last-resort pool (#372) |
-| `armies/GDF/3k - High Elf Fleets.fdgarmy` | 3020 | over 3000 by 20 | same |
-| `armies/GDF/2k - High Elf Fleets - Caster-Heavy.fdgarmy` | 2005 | over 2000 by 5 | same, in a 2000-pt lobby |
+| `armies/GDF/3k - DAO Union.fdgarmy` | 3090 -> **3000** (trimmed) | was over 3000 by 90; now in band | launches in a 3000-pt lobby; Random Army offers it in band |
+| `armies/GDF/3k - High Elf Fleets.fdgarmy` | 3020 -> **3000** (trimmed) | was over 3000 by 20; now in band | same |
+| `armies/GDF/2k - High Elf Fleets - Caster-Heavy.fdgarmy` | 2005 -> **2000** (trimmed) | was over 2000 by 5; now in band | same, in a 2000-pt lobby |
 | `FdgLab/armies/Alien Hives 2k - Horde Melee.fdgarmy` | 1895 | under the 1900 floor by 5 | lab pool only (not in the catalog); benches still run it |
 | `FdgLab/armies/Human Defense Force 2k - Tough and Vehicle-Heavy.fdgarmy` | 1895 | under the 1900 floor by 5 | same |
 
@@ -246,7 +278,8 @@ If B is chosen, the notice text can then say "use Update in the Forge". Needs a 
 
 ## Deferred (nothing silently cut)
 
-- **The five out-of-bracket lists and the two new force-org Warnings** - Chris's curation (D4). The tool supports the
+- **The two under-floor FdgLab lists and the two new force-org Warnings** - Chris's curation (D4); the three over-limit
+  catalog lists were trimmed 2026-11-29 (Notes). The tool supports the
   hand-edit loop: edit `selections`, `--reforge <file>`.
 - **The ten default-weapon units** (D5) - Chris's call.
 - **Design fork option B** - needs owner sign-off and a number; no number filed (482 was the only reservation, and filing
@@ -298,11 +331,11 @@ and Forge status on explicit stamps).
 
 ## GUI hand-verify (owner)
 
-- [ ] Lobby, Random Army: GDF at 1000 / 2000 / 3000 / 4000 and AoF at 1000, a few re-rolls each; at 2000 the 2k High Elf Fleets
-  list and at 3000 the DAO Union and High Elf Fleets lists now come up only after the in-band ones, and LAUNCH refuses them
-  (over the lobby limit) until they are trimmed.
+- [ ] Lobby, Random Army: GDF at 1000 / 2000 / 3000 / 4000 and AoF at 1000, a few re-rolls each; the trimmed 2k High Elf
+  Fleets - Caster-Heavy (2000), 3k DAO Union (3000) and 3k High Elf Fleets (3000) lists come up in band and LAUNCH accepts them.
 - [ ] Forge: open `armies/GDF/3k - DAO Union.fdgarmy` - Stealth Suits show "Replace any Fusion Carbine: Shredder Rifle" x2 with
-  the Recon Locator and Thrusters; Tactical Grunts carry Carbines. Total 3090 (over).
+  the Recon Locator and Thrusters; Tactical Grunts carry Carbines. Total 3000 (trimmed: one Hover Tank on the Twin Homing
+  AT-Missile Array, Heavy Battle Suit on Dual Missile Salvos without Suit-Hull Plasma Rifles).
 - [ ] Forge: open `armies/GDF/1k - Alien Hives.fdgarmy` - Hive Lord shows the "2x Claws, Great Smashing Club" pick plus the Great
   Slashing Blade swap; 355 pts with the amber 35% warning.
 - [ ] After #483 only: put one of your untracked 3.6.0 lists in a lobby - one amber line "Army '...' was built on OPR v3.6.0;

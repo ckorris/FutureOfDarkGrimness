@@ -180,7 +180,7 @@
           },
           {
             "sectionId": "UuUSA4E",
-            "optionId": "7fN9T",
+            "optionId": "v5qAr",
             "count": 1
           }
         ],
@@ -9647,18 +9647,13 @@
           "specialRules": []
         },
         {
-          "name": "Assault Laser Cannon",
+          "name": "Assault Burst Laser",
           "quantity": 1,
-          "rangeInches": 18,
-          "attacks": 1,
+          "rangeInches": 15,
+          "attacks": 2,
           "armorPenetration": 3,
           "effectSet": "laser-beam",
           "specialRules": [
-            {
-              "kind": "coreNumeric",
-              "name": "Deadly",
-              "numericValue": 3
-            },
             {
               "kind": "core",
               "name": "Assault"
@@ -9666,7 +9661,7 @@
           ]
         }
       ],
-      "pointCost": 460
+      "pointCost": 440
     },
     {
       "name": "Elemental Strikers",

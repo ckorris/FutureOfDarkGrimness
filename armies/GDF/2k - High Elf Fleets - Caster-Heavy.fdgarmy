@@ -171,7 +171,7 @@
           },
           {
             "sectionId": "UuUSA4E",
-            "optionId": "bghpy",
+            "optionId": "v5qAr",
             "count": 1
           },
           {
@@ -9671,30 +9671,21 @@
           "specialRules": []
         },
         {
-          "name": "Assault Missile Launcher",
+          "name": "Assault Burst Laser",
           "quantity": 1,
           "rangeInches": 15,
-          "attacks": 1,
-          "armorPenetration": 2,
-          "effectSet": "missile-rocket",
+          "attacks": 2,
+          "armorPenetration": 3,
+          "effectSet": "laser-beam",
           "specialRules": [
-            {
-              "kind": "coreNumeric",
-              "name": "Deadly",
-              "numericValue": 3
-            },
             {
               "kind": "core",
               "name": "Assault"
-            },
-            {
-              "kind": "core",
-              "name": "Unstoppable"
             }
           ]
         }
       ],
-      "pointCost": 480
+      "pointCost": 475
     },
     {
       "name": "Scorchers",

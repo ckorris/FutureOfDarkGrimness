@@ -120,8 +120,8 @@ owner one hand-verify checklist, one decisions list and a merge checklist.
    -> "keeping their upgrade picks. Units whose default weapon changed now carry the new default. ... three lists are now
    over their points limit (the 2k and 3k High Elf Fleets lists by 5 and 20 points, the 3k DAO Union list by 90), so they
    cannot launch at that limit until they are trimmed." (#482 D5: ten units took a new default; three catalog lists are
-   over and `LaunchGate` blocks them; the two under-floor lists are FdgLab-only.) If the owner trims the lists before
-   release, this sentence goes.
+   over and `LaunchGate` blocks them; the two under-floor lists are FdgLab-only.) The owner had the lists trimmed
+   (2026-11-29, decision 2): the bullet now says three were trimmed to stay inside their limit, naming them.
 3. AI: "The bot understands the new rules" -> "The Tactician and Strategist bots ... DerpBot plays as before." (#480 D18:
    the solo-rules bot, DerpBot in the lobby, is never modified.)
 4. Older files: the Replays bullet now says `--verify` passes on a pre-3.6.1 replay and notes the older stamp (Part A).
@@ -155,7 +155,8 @@ constructed scenarios: `--scenario <file>`).
   (Fighter / Shooter) "... AP(+1) on their weapons ..."; Ignores Cover / Ignores Regeneration (no Anti-Cover); the 3.6.1
   Versatile Expert, Mind Control and AoF Sergeant ("AP(+1) on its weapons when attacking") texts. (#477)
 - [ ] Open `armies/GDF/3k - DAO Union.fdgarmy`: Stealth Suits show "Replace any Fusion Carbine: Shredder Rifle" x2 with Recon
-  Locator and Thrusters; Tactical Grunts carry Carbines; total 3090 (over). (#482)
+  Locator and Thrusters; Tactical Grunts carry Carbines; total 3000 (trimmed: one Hover Tank on the Twin Homing AT-Missile
+  Array, the Heavy Battle Suit on Dual Missile Salvos without Suit-Hull Plasma Rifles). (#482)
 - [ ] Open `armies/GDF/1k - Alien Hives.fdgarmy`: Hive Lord shows the "2x Claws, Great Smashing Club" pick plus the Great
   Slashing Blade swap; 355 pts with the amber 35% warning. (#482)
 - [ ] Open one of your untracked 3.6.0 lists (e.g. `armies/_DeleteMeHeroesTest.fdgarmy`): the amber status line reads "Army
@@ -163,9 +164,8 @@ constructed scenarios: `--scenario <file>`).
 
 **Lobby**
 - [ ] Put the same 3.6.0 list in a slot: one amber line under the roster with that text, LAUNCH still enabled. (#482 / #483)
-- [ ] Random Army, GDF 1000 / 2000 / 3000 / 4000 and AoF 1000, a few re-rolls each: at 2000 the 2k High Elf Fleets list and
-  at 3000 the DAO Union and High Elf Fleets lists come up only after the in-band ones, and LAUNCH refuses them (over the
-  limit). (#482)
+- [ ] Random Army, GDF 1000 / 2000 / 3000 / 4000 and AoF 1000, a few re-rolls each: the trimmed 2k High Elf Fleets -
+  Caster-Heavy (2000) and 3k DAO Union / High Elf Fleets (3000) lists come up in band and LAUNCH accepts them. (#482)
 
 **In game - shooting** (e.g. Orc Marauders, Ferocious, vs anything; DAO Union; Havoc Brothers)
 - [ ] Orc Marauders shoot panel: the nearest OFFERED target of each weapon reads ", closest"; its Details reads "Closest valid
@@ -243,7 +243,7 @@ Upgrade-level (from the items' flagged D sets, the forks and the deferred lists)
 | # | Decision | Recommendation |
 |---|---|---|
 | 1 | #484 Part A: the verifier now rebuilds under the recorded stamp and notes an older one (decided by the orchestrator). | Keep - it recurs on every stamp bump otherwise, and nothing else was relaxed. |
-| 2 | #482: the five out-of-bracket lists - 3k DAO Union 3090 (+90), 3k High Elf Fleets 3020 (+20), 2k High Elf Fleets - Caster-Heavy 2005 (+5) (catalog, cannot launch at their limit); FdgLab Alien Hives 2k 1895 and HDF 2k 1895 (5 under the floor). | Trim the three over-limit catalog lists before tagging (hand-edit selections, `--reforge <file>`); leave the FdgLab two. |
+| 2 | #482: the five out-of-bracket lists - 3k DAO Union 3090 (+90), 3k High Elf Fleets 3020 (+20), 2k High Elf Fleets - Caster-Heavy 2005 (+5) (catalog, could not launch at their limit); FdgLab Alien Hives 2k 1895 and HDF 2k 1895 (5 under the floor). | **Done 2026-11-29 (owner asked):** the three catalog lists trimmed by upgrade swaps only - DAO Union 3000 (one Hover Tank Coilgun -> Twin Homing AT-Missile Array, Heavy Battle Suit Tandem-Rifle -> Dual Missile Salvos and no Suit-Hull Plasma Rifles), 3k High Elf Fleets 3000 and 2k Caster-Heavy 2000 (Great Elemental gun -> Assault Burst Laser); see #482 Notes. FdgLab two left. |
 | 3 | #482: two new force-org warnings - 1k Duchies of Vinci Automa Guard 355 (cap 350), 1k Alien Hives Hive Lord 355. | Fix together with item 2 (5 pts each); warnings never block. |
 | 4 | #482 D5: the ten units now on new default weapons (DAO Tactical Grunts x2, Eternal Dynasty Warriors x2, Robot Legions Eternals x3, Robot Legions Snipers, Saurian Gecko Snipers). | Keep the 3.6.1 defaults (OPR's own change; the +5 swap back would push lists over). |
 | 5 | #482 design fork: what "re-forge it to update" means in the app - A (built: text only), B (a Forge "Update to the bundled book" action), C (auto on load). | B as its own small item after the release (needs a number). |
