@@ -1,6 +1,6 @@
 # 463 — Networked client of a resumed game draws no model bases (labels only)
 
-**Status**: in-progress - fixed + tested; awaiting the two-process GUI check below
+**Status**: done (2026-11-28)
 **Related**: found by #457's two-process networked runs; #309 (client model instances replaced per update);
 `RaylibRenderer.SubscribeToModel` / `OnModelPlaced`
 
@@ -9,6 +9,15 @@ A remote client that joins a resumed save sees every model on the table from the
 Done when the repro below shows the model circles on the client at launch, and they stay drawn through the game.
 
 ## Notes
+- 2026-11-28 (later): the two-process GUI check, run at the owner's request (host in Xephyr `:5`, client in `:6`,
+  real TCP on 127.0.0.1, scratch config dirs, list server off). Host Load Game on `net457.fdgsave` - the
+  scenario-compiled save the bug was filed on - client Direct Connect, host Resume. The client's first frame shows
+  all 20 bases in both colours, matching the host. Then the host's Marksmen shot the client's (2 killed: the client
+  drew 18, the two dead bases gone) and the client auto-advanced its Marksmen (drawn at the new position); round 4
+  began with every base still drawn. Screenshots: `~/Projects/fdg-lab-scratch/463/` (`c4` first frame, `c6` after
+  the casualties, `c8` after the move; `h5` the host's first frame).
+  - Seen in passing, not looked into: both processes were ended with SIGTERM and neither wrote a replay to its
+    `--replay-out` dir. #452 says "on any exit"; a kill may simply not count, but it is unverified either way.
 - 2026-11-28: root cause found and fixed, app-side only (`FdgRaylib/Rendering/PlacedModels.cs`, new;
   `RaylibRenderer` draws from it).
   - **Cause.** The renderer registered a model for drawing in `OnModelPlaced`, and only if the owning unit could
@@ -63,4 +72,6 @@ Done when the repro below shows the model circles on the client at launch, and t
   keeps only the subscribe/unsubscribe and the draw loop.
 
 ## Outcome
-(open)
+Closed 2026-11-28. A client joining a resumed game draws every model base from its first frame and keeps them
+through play: models join the drawn set when they have a position and their unit is resolved at draw time
+(`FdgRaylib/Rendering/PlacedModels.cs`). Confirmed in a two-process run on the save the bug was filed on.
