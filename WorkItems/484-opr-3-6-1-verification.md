@@ -160,7 +160,7 @@ constructed scenarios: `--scenario <file>`).
 - [ ] Open `armies/GDF/1k - Alien Hives.fdgarmy`: Hive Lord shows the "2x Claws, Great Smashing Club" pick plus the Great
   Slashing Blade swap; 355 pts with the amber 35% warning. (#482)
 - [ ] Open one of your untracked 3.6.0 lists (e.g. `armies/_DeleteMeHeroesTest.fdgarmy`): the amber status line reads "Army
-  '...' was built on OPR v3.6.0; re-forge it to update to OPR v3.6.1". (#482 / #483)
+  '...' was built on OPR v3.6.0; it keeps the army rules and points of that version". (#482 / #483)
 
 **Lobby**
 - [ ] Put the same 3.6.0 list in a slot: one amber line under the roster with that text, LAUNCH still enabled. (#482 / #483)
@@ -246,7 +246,7 @@ Upgrade-level (from the items' flagged D sets, the forks and the deferred lists)
 | 2 | #482: the five out-of-bracket lists - 3k DAO Union 3090 (+90), 3k High Elf Fleets 3020 (+20), 2k High Elf Fleets - Caster-Heavy 2005 (+5) (catalog, could not launch at their limit); FdgLab Alien Hives 2k 1895 and HDF 2k 1895 (5 under the floor). | **Done 2026-11-29 (owner asked):** the three catalog lists trimmed by upgrade swaps only - DAO Union 3000 (one Hover Tank Coilgun -> Twin Homing AT-Missile Array, Heavy Battle Suit Tandem-Rifle -> Dual Missile Salvos and no Suit-Hull Plasma Rifles), 3k High Elf Fleets 3000 and 2k Caster-Heavy 2000 (Great Elemental gun -> Assault Burst Laser); see #482 Notes. FdgLab two left. |
 | 3 | #482: two new force-org warnings - 1k Duchies of Vinci Automa Guard 355 (cap 350), 1k Alien Hives Hive Lord 355. | Fix together with item 2 (5 pts each); warnings never block. |
 | 4 | #482 D5: the ten units now on new default weapons (DAO Tactical Grunts x2, Eternal Dynasty Warriors x2, Robot Legions Eternals x3, Robot Legions Snipers, Saurian Gecko Snipers). | Keep the 3.6.1 defaults (OPR's own change; the +5 swap back would push lists over). |
-| 5 | #482 design fork: what "re-forge it to update" means in the app - A (built: text only), B (a Forge "Update to the bundled book" action), C (auto on load). | B as its own small item after the release (needs a number). |
+| 5 | #482 design fork: what the 3.6.0-army notice asks of a player. **DECIDED 2026-11-29 (Chris): no in-app re-forge.** Old lists keep playing on their own book, as an opponent might allow at the table; the notice now only states that ("...; it keeps the army rules and points of that version"). | Done - notice reworded, no button. |
 | 6 | #480 D19: retrain the Strategist leaf with a "moved this round" input. | Not now; revisit only if hand-play shows the Strategist blind to holding still. |
 | 7 | #480 design fork 1: a stronger closest-target marker on the canvas (a ring colour / glyph). | Only if the labels prove hard to notice in hand-verify. |
 | 8 | #480 design fork 2: warn before moving that it forfeits a bonus ("Moving ends: Guarded ..."). | Yes, option (b), as its own small item. |

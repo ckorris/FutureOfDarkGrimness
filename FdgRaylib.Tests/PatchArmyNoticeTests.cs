@@ -34,7 +34,7 @@ public class PatchArmyNoticeTests
         Assert.That(LobbyScreen.LegacyArmyNotices(players, Build361), Is.EqualTo(new[]
         {
             "Army 'Old Guard' was built for OPR v3.5.3; it plays with 3.6 rules",
-            "Army 'Patch Behind' was built on OPR v3.6.0; re-forge it to update to OPR v3.6.1",
+            "Army 'Patch Behind' was built on OPR v3.6.0; it keeps the army rules and points of that version",
         }));
     }
 
@@ -49,7 +49,7 @@ public class PatchArmyNoticeTests
         };
 
         Assert.That(ArmyForgeScreen.LoadedStatus(list, "Patch.fdgarmy", Build361), Is.EqualTo((EForgeStatusKind.Notice,
-            "Loaded Patch.fdgarmy - Army 'Patch Behind' was built on OPR v3.6.0; re-forge it to update to OPR v3.6.1")));
+            "Loaded Patch.fdgarmy - Army 'Patch Behind' was built on OPR v3.6.0; it keeps the army rules and points of that version")));
         list.Book.Version = Build361;
         Assert.That(ArmyForgeScreen.LoadedStatus(list, "Patch.fdgarmy", Build361),
             Is.EqualTo((EForgeStatusKind.Success, "Loaded Patch.fdgarmy")));
@@ -60,7 +60,7 @@ public class PatchArmyNoticeTests
     public void AgainstTheLiveStamp_A360ArmyGetsThePatchLine_AndA3Point5ArmyTheLegacyLine()
     {
         string current = OprRulesVersion.CurrentStamp;
-        string[] patchBehind = { "Army 'Behind' was built on OPR v3.6.0; re-forge it to update to " + current };
+        string[] patchBehind = { "Army 'Behind' was built on OPR v3.6.0; it keeps the army rules and points of that version" };
         var players = new[]
         {
             Slot(new ArmyListSummary(true, "Behind", "Demo", 1000, GameSystems.GrimdarkFuture, "OPR v3.6.0")),

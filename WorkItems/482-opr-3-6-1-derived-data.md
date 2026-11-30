@@ -263,6 +263,8 @@ stamp `OPR v3.6.0` (CurrentStamp at compile time) and show no line.
 
 ## Design fork (D6) - what "re-forge it to update" means for a player
 
+**Resolved 2026-11-29 (Chris): no in-app re-forge action.** A list built on an older patch simply keeps playing on its embedded book. The notice no longer tells the player to re-forge; it now reads "Army '<name>' was built on OPR v3.6.0; it keeps the army rules and points of that version" (`LegacyArmyNotice.Line`). Quotes of the earlier "re-forge it to update" wording elsewhere in this file are the history of what #482 first shipped. The options below are kept as the record.
+
 The ruled wording points at a re-forge, but the only re-forge today is the dev CLI `--reforge`. The Forge reopens a list
 against its OWN embedded book (#441 F2), so opening a 3.6.0 list there and saving keeps it on 3.6.0. Options:
 
