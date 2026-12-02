@@ -50,8 +50,8 @@ public static class B0Spike
 
     public static async Task<int> RunAsync(string[] args)
     {
-        string armyA = Arg(args, "--a") ?? "FdgLab/armies/Alien Hives 2k - Horde Melee.fdgarmy";
-        string armyB = Arg(args, "--b") ?? "FdgLab/armies/Battle Brothers 2k - Elite Shooting.fdgarmy";
+        string armyA = Arg(args, "--a") ?? "armies/GDF/2k - Alien Hives - Horde Melee.fdgarmy";
+        string armyB = Arg(args, "--b") ?? "armies/GDF/2k - Battle Brothers - Elite Shooting.fdgarmy";
         string label = Arg(args, "--label") ?? "2k";
         int boundary = IntArg(args, "--boundary", 20);
         int roundTrips = IntArg(args, "--round-trips", 20);

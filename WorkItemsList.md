@@ -58,7 +58,6 @@ Numbers 415-447 are reserved for the upgrade. Released as v0.4.0 on 2026-11-02 (
 - [x] 434 — GDF supplement sweep to 3.6: remaining reworded definitions, new unit/aura/buff rules, weapon-scoped grants, Voidspace Stalkers. ([WorkItems/434](WorkItems/434-gdf-supplement-3-6.md))
   Done 2026-10-30; Enhanced family -> #433; owner review asked on D2, D3, D4, D7, D12, D13.
 - [x] 440 — Regenerate derived data (Random Army catalog, scenarios, fixtures, built-in test army) and prove legacy 3.5 `.fdgarmy` files still load (Q5 notice). ([WorkItems/440](WorkItems/440-regenerate-derived-data-3-6.md))
-- [ ] 441 — Army Forge + glossary UI for 3.6: built 2026-10-31; awaiting GUI hand-verify and sign-off on forks F1-F9. ([WorkItems/441](WorkItems/441-army-forge-ui-3-6.md))
 - [x] 442 — Tactician AI + Combat Calculator parity with 3.6 (3" melee, Assault threat, Parry/Brace, Cumbersome, Indirect). ([WorkItems/442](WorkItems/442-ai-and-calculator-parity-3-6.md))
   Done 2026-10-30; Assault / Parry / Enhanced halves -> #424 / #423 / #433; owner review asked on D7, D9.
 - [ ] 443 — Terrain 3.6: build Dense (forests block LoS through, not into/out); Unstable optional after it; Steep and Climbable out of scope (no elevation in this game). Scoped by Chris 2026-11-02, not started. ([WorkItems/443](WorkItems/443-terrain-3-6.md))
@@ -159,8 +158,6 @@ Corpus coverage is complete too: shipped `--rule-coverage FdgRaylib/Assets/Books
 
 ## Army Forge
 
-- [~] 460 — Import an Army Forge share link straight into a lobby slot: roster Actions now `Import | Load | Random | Remove`, auto-fetching paste popup, optional auto-named copy, confirm when the list breaks the lobby settings. Implemented on branch `460-lobby-army-import`; awaiting GUI hand-verify. ([WorkItems/460](WorkItems/460-lobby-army-import.md))
-- [ ] 461 — Dead upgrade picks: a chosen Replace option whose target is absent (never on the unit, or consumed by an earlier Replace All) compiles to nothing at 0 pts with no validator line - flag it, and audit the corpus with the compiler's matcher (Pathfinder Bikers sergeant swap is dead on every loadout). ([WorkItems/461](WorkItems/461-dead-upgrade-picks.md))
 - [ ] 410 — Decide which other one-model item rules (Shielded, Caster, Fear, Vengeance...) belong to the model; route those through #407's grants. ([WorkItems/410](WorkItems/410-per-model-item-rules.md))
 - [~] 383 — OPR "Any model may replace/take ..." sections imported as pick-one-per-option checkboxes; they are per-model counted steppers (section total = model count), so e.g. 3 Hive Warriors couldn't take 3x Ravager Gun. Importer classifier + `PerModelBudget` + 22 bundled sections re-stamped; fixed + tested, awaiting GUI hand-verify. ([WorkItems/383](WorkItems/383-per-model-any-upgrade-sections.md))
 - [~] 218 — "Replace All" charged per model instead of flat. Convention confirmed from a real share list and fixed 2026-07-19 (Havoc list reconciles 1120 both ways; 200 priced All options were overcharging). Open: `Affects.Any` pricing unverified (1185 options ride on it) + GUI hand-verify. ([WorkItems/218](WorkItems/218-army-forge-replace-all-cost.md))
@@ -200,7 +197,6 @@ Master plan: `docs/ai-agent-plan.md` (heuristics -> MCTS -> learned value net; g
 - [ ] 360 — Move-penalty shooters (Indirect/Mobile Artillery): retaliation never prices the Mobile Artillery unmoved-token forfeit; forced approaches should overshoot for range slack + objective coverage. Filed with fix sketches. Was #357 pre-reconciliation-55. ([WorkItems/360](WorkItems/360-artillery-move-economics.md))
 - [~] 362 — Move/placement input fixes: click on the selected model places (small moves for big bases), placement rotation gates split (wheel=mouse, R=keyboard), group mode faces the unit along ONE heading, Tab cycling added to single-mode consolidation. Implemented + tested; awaiting GUI hand-verify. ([WorkItems/362](WorkItems/362-move-placement-input-fixes.md))
 - [ ] 389 — Walled-in rear shooter (WarriorSistersMovedLaterally save) activates on a PHANTOM kill urgency, then slides laterally. Option 1 shipped (Chris's pick): urgency kill term grounded in standing room + the planner's #363/#384 sight gate; save re-measures 1.00->0.19 with the pick flipping front-first. Pool-gate A/B pending; options 2/3 held for re-observation. ([WorkItems/389](WorkItems/389-rear-shooter-phantom-urgency-lateral-slide.md))
-- [ ] 462 — `FdgLab/armies` twins of the eight 2k lists are stale after the 2026-11-01 hand-curation of `armies/GDF`, and the 2k bench pool still reads them (#474 ran on them). Chris reviews the curated lists by hand, then delete or re-sync the twins and re-date the baselines. ([WorkItems/462](WorkItems/462-fdglab-army-twins-stale.md))
 - [ ] 364 — Melee threat is straight-line: `MeleeThreatReach` prices a charge through Impassible terrain that the real charge has to walk around, so the AI over-fears melee behind hard cover. Path-side sibling of #363, split out of it. ([WorkItems/364](WorkItems/364-melee-threat-through-impassible.md))
 
 ## Networking & infrastructure
@@ -222,7 +218,6 @@ from the tree 2026-08-12 - recover it from git history if needed.) Remainders be
 ## Client / renderer
 
 - [ ] 469 — Teal weapon-range ring draws raw weapon range, no range rules (Highborn +4", a hero aura's Enhanced Highborn +4"); the green fire lines use the engine's effective range, so the two disagree. ([WorkItems/469](WorkItems/469-range-ring-ignores-range-rules.md))
-- [ ] 463 — A networked client of a resumed game drew unit labels but no model bases (seen with a scenario-compiled save; a game-written save drew fine). Pre-existing on master; found by #457's two-process runs. ([WorkItems/463](WorkItems/463-client-resume-models-not-drawn.md))
 - [~] 405 - Lobby could add local players and bots but never drop one, and the four add buttons
   said nothing about what each gets you. Per-row Remove (engine owns the policy; host's own row,
   connected clients, resumed/launched lobbies excluded) + tooltips. Implemented + tested;

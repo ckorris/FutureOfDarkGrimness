@@ -171,10 +171,11 @@ public class RaylibRenderer : IReplayCanvas
         screen.OnShown();
     }
 
-    // The owning unit rides along with the colour so DrawModels can ask whether the model is actually in
-    // play. A model belonging to an off-table unit (Ambush reserve, embarked, an Aircraft that flew off)
-    // sits at the world origin, which maps to the table's bottom-left corner - it must not be drawn there.
-    private readonly ConcurrentDictionary<IModel, (Color Color, IUnit Unit)> _placedModels = new();
+    // Every model with a position; DrawModels pairs each with its owning unit per frame (#309, #463) so it
+    // can ask whether the model is actually in play. A model belonging to an off-table unit (Ambush reserve,
+    // embarked, an Aircraft that flew off) sits at the world origin, which maps to the table's bottom-left
+    // corner - it must not be drawn there.
+    private PlacedModels _placedModels = new();
     private bool _autoScroll = true;
     private int  _lastLogCount = 0;
 
@@ -338,6 +339,7 @@ public class RaylibRenderer : IReplayCanvas
         // #230: lets the field anchor on a placement's ghosts when no move job is running.
         _tacticalOverlay.AttachResolverOverlay(_resolverOverlay);
 
+        _placedModels = new PlacedModels();
         tableState.Models.OnObjectCreated += SubscribeToModel;
         foreach (var model in tableState.Models.Objects)
             SubscribeToModel(model);
@@ -366,7 +368,7 @@ public class RaylibRenderer : IReplayCanvas
 
         _measurementOverlay.Reset();
         _tacticalOverlay.Detach();
-        _placedModels.Clear();
+        _placedModels.Detach();
         lock (_terrainLock)    _terrain.Clear();
         lock (_objectivesLock) _objectives.Clear();
         _tableState = null;
@@ -481,30 +483,8 @@ public class RaylibRenderer : IReplayCanvas
         _inGame                = false;
     }
 
-    private void SubscribeToModel(IModel model)
-    {
-        model.OnPositionChanged += (_, _) => OnModelPlaced(model);
-
-        // A model restored from a save already has its position set, so no OnPositionChanged will
-        // fire to register it for drawing — seed it now. (0,0,0) means unplaced, so skip those.
-        if (model.Position.x != 0f || model.Position.z != 0f)
-            OnModelPlaced(model);
-    }
-
-    private void OnModelPlaced(IModel model)
-    {
-        // A per-model OnPositionChanged subscription (wired via a lambda we can't unsubscribe) may fire
-        // after ExitGame has dropped the table state. Nothing to draw once the game is gone.
-        if (_tableState == null || _colorForPlayer == null) return;
-
-        // #309: match by ModelID, not instance. On a networked client every replicated update to a
-        // ModelData slot deserializes a NEW instance, so the instance this subscription captured at
-        // creation may no longer be the one the unit's bindings return - a reference Contains would
-        // then never find the unit and the model would never register for drawing.
-        var unit = _tableState.Units.Objects.FirstOrDefault(u => u.Models.Any(m => m.ID == model.ID));
-        if (unit != null)
-            _placedModels[model] = (_colorForPlayer(unit.PlayerID), unit);
-    }
+    // #463: registration no longer waits on the owning unit - see PlacedModels.
+    private void SubscribeToModel(IModel model) => _placedModels.Track(model);
 
     /// <summary>
     /// UI scale derived from the display height so the interface isn't oversized on a 1080p laptop yet
@@ -1197,24 +1177,18 @@ public class RaylibRenderer : IReplayCanvas
         // update (token changes ride a whole-object rebroadcast), so a captured instance keeps stale
         // token state forever - an ambush arrival registered between its position sync and its
         // reserve-clear sync read as still InReserve and its bases never drew, while the (live-read)
-        // label overlay did. The captured tuple stays as color source (PlayerID is immutable) and as
-        // fallback for the one-frame window where a unit isn't enumerable.
-        var liveUnitByModel = new Dictionary<ModelID, IUnit>();
-        if (_tableState != null)
-        {
-            foreach (IUnit u in _tableState.Units.Objects)
-                foreach (IModel m in u.Models)
-                    liveUnitByModel[m.ID] = u;
-        }
+        // label overlay did. PlacedModels does the lookup (and, #463, no longer needs the unit to exist
+        // when the model first appears).
+        if (_tableState == null || _colorForPlayer == null) return;
 
         // #472: models a pending reposition placement (Teleport etc.) has already given a new spot. Their
         // real base stays where it is until Done, so drawn solid it sat under the placement's cyan bases
         // and an old/new pair looked like one model stacked on another.
         IVacatingModelSource? vacating = _resolverOverlay?.ActiveVacatingSource;
 
-        foreach (var (model, (color, cachedUnit)) in _placedModels)
+        foreach ((IModel model, IUnit unit) in _placedModels.WithUnits(_tableState))
         {
-            IUnit unit = liveUnitByModel.TryGetValue(model.ID, out IUnit? live) ? live : cachedUnit;
+            Color color = _colorForPlayer(unit.PlayerID);
 
             // Not in play: held in Ambush reserve, riding a transport, or an Aircraft that flew off the
             // edge. Its models are parked at the origin, which is the table's bottom-left corner.

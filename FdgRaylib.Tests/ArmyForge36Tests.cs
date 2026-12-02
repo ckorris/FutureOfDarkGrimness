@@ -579,9 +579,11 @@ public class ArmyForge36Tests
         // Census over the 88 shipped books: 3663 Replace sections (counted from the 3.6.1 snapshots' upgrade packages,
         // #481; 3.6.0 had 3662 - Thunder Support gains one, Werewolf Champion loses two), 840 of which cannot land on the
         // base loadout alone (their target comes from another section - "Replace Sgt. Hand Weapon" below the Sergeant
-        // upgrade that grants it) and so report one line each (3.6.0: 841 - Werewolf Champion's "Replace Cursed Blade"
-        // section is gone); 51 D3 pass-through pairs, none reporting.
-        Assert.That((lonePicks, loneLines, passThroughPairs), Is.EqualTo((3663, 840, 51)), "census");
+        // upgrade that grants it) and so report one line each; 51 D3 pass-through pairs, none reporting.
+        // 3.6.0 had 841 lone lines. Two independent -1s: #481's 3.6.1 data drops Werewolf Champion's "Replace Cursed
+        // Blade" section, and #461's "-ies" plural fix lands AoF Ghostly Undead Banshees' "Replace all Banshee Cries"
+        // (never fed by another section: its target simply failed to match "Banshee Cry").
+        Assert.That((lonePicks, loneLines, passThroughPairs), Is.EqualTo((3663, 839, 51)), "census");
     }
 
     // After the 3.6 re-bake the import preview's "RULES NOT ENFORCED" list and the launch-time "N special rules ...

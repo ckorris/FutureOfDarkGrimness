@@ -23,8 +23,9 @@ NET2_WEIGHTS=${NET2_WEIGHTS:-FdgLab/python/models/serving-v2-weights.json}
 DOP=${DOP:-6}; SEED_BASE=${SEED_BASE:-1000}
 mkdir -p "$OUT"
 export DOTNET_GCHeapHardLimit=0x300000000 DOTNET_GCRetainVM=1 DOTNET_GCName=libclrgc.so
-A=FdgLab/armies
-declare -a P=("Alien Hives 2k - Horde Melee" "Battle Brothers 2k - Elite Shooting" "Dark Elf Raiders 2k - Transport" "Dwarf Guilds 2k - Ambush and Scout-Heavy" "High Elf Fleets 2k  - Caster-Heavy" "Human Defense Force 2k - Tough and Vehicle-Heavy" "Orks 2k - Horde Mixed" "Robot Legions 2k - Mixed")
+# #462: the shipped lists are the only copy (the lab's own twins went stale and were deleted).
+A=armies/GDF
+declare -a P=("2k - Alien Hives - Horde Melee" "2k - Battle Brothers - Elite Shooting" "2k - Dark Elf Raiders - Transport" "2k - Dwarf Guilds - Ambush and Scout-Heavy" "2k - High Elf Fleets - Caster-Heavy" "2k - Human Defense Force - Tough and Vehicle-Heavy" "2k - Orks - Horde Mixed" "2k - Robot Legions - Mixed")
 # The four ring pairs where the hand-leaf Strategist sits lowest on the P4 slice (45.8 / 66.7 / 37.5 / 50.0):
 # a leaf swap can only be seen where the control is not already at the ceiling.
 PAIRS=(2 3 5 7)

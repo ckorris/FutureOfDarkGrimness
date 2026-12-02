@@ -82,7 +82,7 @@ public class PatchArmyNoticeTests
         if (dir is null) { Assert.Ignore("Source tree not reachable from the test output."); return; }
 
         // Tracked lists only: untracked ones are the owner's own, and may legitimately be a patch behind.
-        var psi = new System.Diagnostics.ProcessStartInfo("git", "ls-files -- armies FdgLab/armies")
+        var psi = new System.Diagnostics.ProcessStartInfo("git", "ls-files -- armies")
         { WorkingDirectory = dir.FullName, RedirectStandardOutput = true, RedirectStandardError = true };
         using var git = System.Diagnostics.Process.Start(psi);
         string files = git!.StandardOutput.ReadToEnd();
@@ -97,7 +97,8 @@ public class PatchArmyNoticeTests
             string json = File.ReadAllText(Path.Combine(dir.FullName, rel));
             if (FdgRaylib.Cli.ArmyLoader.LegacyNotice(json) is { } line) behind.Add($"{rel}: {line}");
         }
-        Assert.That(seen, Is.GreaterThan(30), "expected the 32 catalog + 8 FdgLab lists");
+        // #462 deleted the 8 FdgLab/armies twins (merged into the 3.6.1 branch 2026-11-29); the lab reads these.
+        Assert.That(seen, Is.GreaterThan(30), "expected the 32 catalog lists");
         Assert.That(behind, Is.Empty);
     }
 }

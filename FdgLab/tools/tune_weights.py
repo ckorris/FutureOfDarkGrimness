@@ -41,7 +41,7 @@ Runs from the repo root; expects FdgLab built (bin/Debug/net8.0/FdgLab.dll) unle
 import argparse, json, os, re, subprocess, sys, time
 
 LAB = "FdgLab/bin/Debug/net8.0/FdgLab.dll"
-ARMIES = "FdgLab/armies"
+ARMIES = "armies/GDF"  # #462: the shipped lists are the only copy
 
 # (name, committed default). Candidates are multiples of the CURRENT value each round.
 # Ordered most-promising-first so a deadline truncates the tail: the last five were already
@@ -81,14 +81,14 @@ EXPLICIT = {
 
 # Tactician plays army A (profile A) vs the solo bot on army B.
 CELLS = [
-    ("Robot Legions 2k - Mixed", "Orks 2k - Horde Mixed"),
-    ("Robot Legions 2k - Mixed", "Alien Hives 2k - Horde Melee"),
-    ("Robot Legions 2k - Mixed", "High Elf Fleets 2k  - Caster-Heavy"),
-    ("Human Defense Force 2k - Tough and Vehicle-Heavy", "Alien Hives 2k - Horde Melee"),
-    ("Dark Elf Raiders 2k - Transport", "Alien Hives 2k - Horde Melee"),
-    ("Dark Elf Raiders 2k - Transport", "Orks 2k - Horde Mixed"),
-    ("Battle Brothers 2k - Elite Shooting", "Alien Hives 2k - Horde Melee"),
-    ("Dwarf Guilds 2k - Ambush and Scout-Heavy", "Orks 2k - Horde Mixed"),
+    ("2k - Robot Legions - Mixed", "2k - Orks - Horde Mixed"),
+    ("2k - Robot Legions - Mixed", "2k - Alien Hives - Horde Melee"),
+    ("2k - Robot Legions - Mixed", "2k - High Elf Fleets - Caster-Heavy"),
+    ("2k - Human Defense Force - Tough and Vehicle-Heavy", "2k - Alien Hives - Horde Melee"),
+    ("2k - Dark Elf Raiders - Transport", "2k - Alien Hives - Horde Melee"),
+    ("2k - Dark Elf Raiders - Transport", "2k - Orks - Horde Mixed"),
+    ("2k - Battle Brothers - Elite Shooting", "2k - Alien Hives - Horde Melee"),
+    ("2k - Dwarf Guilds - Ambush and Scout-Heavy", "2k - Orks - Horde Mixed"),
 ]
 
 SCORE_ROW = re.compile(r"^\|.*\|\s*\d+\s*\|\s*([0-9.]+)%")
