@@ -47,7 +47,17 @@ public static class WindowMode
     {
         if (!fullscreen || IsFullscreen) return;
         _restorePosition = null;
+        EnterBorderless();
+    }
+
+    // raylib's borderless mode also marks the window always-on-top (_NET_WM_STATE_ABOVE on X11), which
+    // keeps it drawn over every other window even when they have focus - including our own file dialogs,
+    // which block the app while open, so a save/load dialog was an invisible trap (owner report
+    // 2026-11-16). Covering the monitor does not need it; drop the flag straight away.
+    private static void EnterBorderless()
+    {
         Raylib.ToggleBorderlessWindowed();
+        Raylib.ClearWindowState(ConfigFlags.TopmostWindow);
     }
 
     /// <summary>Enter or leave borderless fullscreen; a no-op if already in that mode.</summary>
@@ -60,7 +70,7 @@ public static class WindowMode
             _restoreWidth = Raylib.GetScreenWidth();
             _restoreHeight = Raylib.GetScreenHeight();
             _restorePosition = Raylib.GetWindowPosition();
-            Raylib.ToggleBorderlessWindowed();
+            EnterBorderless();
             return;
         }
 

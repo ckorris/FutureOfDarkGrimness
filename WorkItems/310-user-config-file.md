@@ -19,6 +19,13 @@ it instead of hardcoding them:
 
 ## Notes
 
+- 2026-11-16: **Fullscreen sat on top of every other window, including our own file dialogs** (owner
+  report, Cinnamon/X11) - a save/load dialog opened invisibly behind the game while blocking it. Cause:
+  raylib's `ToggleBorderlessWindowed` also sets always-on-top; `xprop` on the fullscreen window showed
+  `_NET_WM_STATE_FULLSCREEN, _NET_WM_STATE_ABOVE`. Not caused by the 11-03 fix - raylib has set it since
+  fullscreen landed. Fix: `WindowMode.EnterBorderless` clears `TopmostWindow` right after the toggle
+  (startup and F11/checkbox paths both use it). Re-probed at startup: state is `_NET_WM_STATE_FULLSCREEN`
+  only, still 3840x2160 undecorated. Awaiting owner GUI check (dialog visible in fullscreen; F11 round trip).
 - 2026-11-03: **F11 went into fullscreen but never came back out** (owner report, Cinnamon/X11, 4K
   multi-monitor). Reproduced with a scratch raylib harness: after `ToggleBorderlessWindowed` back, raylib
   reports 1280x720 but the framebuffer stays 3840x2160 at the monitor origin - Muffin had promoted the
