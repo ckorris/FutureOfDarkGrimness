@@ -46,6 +46,39 @@ public class ArmyPathsTests
         Assert.That(ArmyPaths.FindIn(a, b), Is.EqualTo(Path.Combine(b, ArmyPaths.DirectoryName)));
     }
 
+    // An IDE launch runs with the working directory set to the output folder (bin/Debug/net8.0), so
+    // neither FindIn root has an armies folder; the repo's sits four levels above the executable.
+    [Test]
+    public void FindAbove_FindsTheRepoFolderFromAnIdeOutputDirectory()
+    {
+        string armies = Directory.CreateDirectory(Path.Combine(_root, ArmyPaths.DirectoryName)).FullName;
+        string output = Directory.CreateDirectory(
+            Path.Combine(_root, "FdgRaylib", "bin", "Debug", "net8.0")).FullName;
+
+        Assert.That(ArmyPaths.FindIn(output, output), Is.Null);
+        Assert.That(ArmyPaths.FindAbove(output, ArmyPaths.MaxLevelsUp), Is.EqualTo(armies));
+    }
+
+    [Test]
+    public void FindAbove_TakesTheNearestAncestor()
+    {
+        Directory.CreateDirectory(Path.Combine(_root, ArmyPaths.DirectoryName));
+        string near = Directory.CreateDirectory(Path.Combine(_root, "a", ArmyPaths.DirectoryName)).FullName;
+        string start = Directory.CreateDirectory(Path.Combine(_root, "a", "b", "c")).FullName;
+
+        Assert.That(ArmyPaths.FindAbove(start, ArmyPaths.MaxLevelsUp), Is.EqualTo(near));
+    }
+
+    [Test]
+    public void FindAbove_StopsAtItsLevelLimit()
+    {
+        Directory.CreateDirectory(Path.Combine(_root, ArmyPaths.DirectoryName));
+        string start = Directory.CreateDirectory(Path.Combine(_root, "a", "b", "c")).FullName;
+
+        Assert.That(ArmyPaths.FindAbove(start, 2), Is.Null);
+        Assert.That(ArmyPaths.FindAbove(start, 3), Is.Not.Null);
+    }
+
     // tinyfiledialogs reads a trailing separator as "open this directory, no preset file name" - without it
     // the Save dialog would pre-fill the file name box with "armies".
     [Test]
