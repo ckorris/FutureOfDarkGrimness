@@ -392,7 +392,7 @@ public class LobbyScreen : IAppScreen
                     // owns only its own. So nobody can roll another player's army, and a client cannot
                     // roll for a bot.
                     ImGui.SameLine();
-                    ImGui.BeginDisabled(!canModify || !ArmyCatalogReady);
+                    ImGui.BeginDisabled(!canModify || !ArmyCatalogReady || ArmyCatalogEmpty);
                     if (UiButton.NavigateSmall($"Random##{i}"))
                         AssignRandomArmy(info.PlayerID);
                     ImGui.EndDisabled();
@@ -520,6 +520,20 @@ public class LobbyScreen : IAppScreen
 
     private static bool ArmyCatalogReady => SharedArmyCatalog.Value.IsLoaded;
 
+    // The scan finished and found nothing to roll from: no armies folder at all, or one with no playable
+    // .fdgarmy in it. Random is greyed out and says so, rather than being a live button that does nothing.
+    // IsLoaded first - Entries blocks until the scan is in, and this runs on the draw thread.
+    private static bool ArmyCatalogEmpty =>
+        SharedArmyCatalog.Value.IsLoaded && SharedArmyCatalog.Value.Entries.Count == 0;
+
+    internal const string NoArmiesFolderTooltip =
+        "No armies folder was found next to the game, so there is nothing to\n" +
+        "roll from. Use Import or Load instead.";
+
+    internal const string EmptyArmiesFolderTooltip =
+        "The armies folder has no playable armies in it, so there is nothing\n" +
+        "to roll from. Use Import or Load instead.";
+
     // #405 (Chris's wording). UiText.Tooltip does not wrap, so these are hard-wrapped, same as
     // RandomArmyTooltip below. ASCII only - the ImGui atlas bakes no glyph past U+00FF.
     internal const string LocalPlayerTooltip =
@@ -552,6 +566,8 @@ public class LobbyScreen : IAppScreen
             return NotYourSlotTooltip(info);
         if (!ArmyCatalogReady)
             return "Reading the armies folder...";
+        if (ArmyCatalogEmpty)
+            return ArmyPaths.FolderPath is null ? NoArmiesFolderTooltip : EmptyArmiesFolderTooltip;
         return "Roll another army from the armies folder, closest to the points limit\n" +
                "first. Only armies this lobby's Army Source setting accepts. Skips armies\n" +
                "other players are using, never repeats one until this slot has seen them\n" +

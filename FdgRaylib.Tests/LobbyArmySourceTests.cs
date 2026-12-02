@@ -90,6 +90,9 @@ public class LobbyArmySourceTests
         strings.Add(LobbyScreen.LaunchTooltip(isHost: true, new[] { "Bob: no army assigned." })!);
         // #405: the add-player / add-bot button tooltips.
         strings.AddRange(LobbyScreen.AddPlayerTooltips);
+        // Random's greyed-out reasons when there is nothing to roll from.
+        strings.Add(LobbyScreen.NoArmiesFolderTooltip);
+        strings.Add(LobbyScreen.EmptyArmiesFolderTooltip);
 
         foreach (string text in strings)
             foreach (char c in text)
