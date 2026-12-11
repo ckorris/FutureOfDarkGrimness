@@ -18,6 +18,12 @@ When closing an item: write the Outcome in its detail file, tick the line, and m
 
 ---
 
+## PRIORITY - owner action
+
+- [ ] 486 — **Hand-verify the OPR 3.6.1 upgrade in the GUI (blocks the v0.4.2 tag).** Built and test-verified 2026-11-29 but never seen in the game window; start here on a fresh clone. ([WorkItems/486](WorkItems/486-opr-3-6-1-gui-hand-verify.md))
+
+---
+
 ## OPR 3.6.1 hotfix upgrade (branch `feature/opr-3.6.1`, plan: `docs/opr-3.6.1-upgrade-plan.md`)
 
 Numbers 476-484 are reserved for the upgrade (filed 2026-11-28). Order and decisions: plan sections 4 and 5.
