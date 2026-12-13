@@ -35,6 +35,13 @@ VALUES ARE NOT REPRODUCIBLE ACROSS PROCESSES AT `iters:N`.**
   5002 passed / 1 skipped; full build 0 errors. Schema doc sec 8.2.
 - *Checks:* v3 rows and game lines identical to the pre-change binary on three seeds. Token tables, candidates,
   priors and chosen edges identical across two runs.
+- *Generation 0 LAUNCHED 2026-12-12 about 20:30* (step D3): `FdgLab/armies/mix-d-gen0.json` (Strategist mirror,
+  `iters:128` x 4 workers, shipped leaf), 8 single-game processes from `fdg-lab-scratch/phaseD-gen0/run.sh`
+  (out-of-tree Release binary of engine `2f24ec5e`, restart-on-crash loop, 5 games a file, seed bases
+  1,000,000 + 100,000 per process) into `FdgLab/data/2026-12-12-v4-gen0/p0..p7`. Stop: `touch
+  fdg-lab-scratch/phaseD-gen0/STOP`; pause: `touch .../PAUSE`. Expected about 3k games a day; target about 5k.
+  NOT built: root exploration noise / visit-proportional sampling (plan 11.3) - generation 0 is the incumbent
+  playing greedily, its variety comes from dice, 20 pairings and five level/shape panels.
 - **Finding (pre-existing, not from this change):** two PROCESSES on the same seed at `iters:8`, run one after
   the other on an idle box, play the same game and record the same visits, but the root edges' backed-up values
   differ (first decision of the game: 0.4908 / 0.4959 / 0.5436 against 0.6749 / 0.6435 / 0.6847). So simulated
