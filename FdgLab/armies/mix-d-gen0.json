@@ -1,0 +1,13 @@
+{
+  "_comment": "Phase D generation 0 (docs/ai-agent-plan.md sec 11.6 step D3, 2026-12-12): the CURRENT Strategist (hand priors, shipped StrategistLeafV1 leaf) plays itself at iters:128 per worker x 4 workers (fork F4), writing schema v4 decision lines at every searched activation. Level mix as mix-strategist.json (F5: 2v2 stays at 25%). Run as 8 single-game processes (D1 sweep), --dop 1 each, each with its own --seed-base and --out; never one process at --dop 8 (#474).",
+  "profileMix": [
+    { "name": "strategist_mirror", "weight": 1.0, "profileA": "Strategist", "profileB": "Strategist", "searchBudget": "iters:128", "searchWorkers": 4 }
+  ],
+  "levels": [
+    { "panel": "points-1k", "weight": 0.2 },
+    { "panel": "points-2k", "weight": 0.2 },
+    { "panel": "points-3k", "weight": 0.2 },
+    { "panel": "points-4k", "weight": 0.15 },
+    { "panel": "shape-2v2", "weight": 0.25 }
+  ]
+}
