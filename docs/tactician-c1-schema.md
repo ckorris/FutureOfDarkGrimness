@@ -246,7 +246,7 @@ and the driver re-runs check 6 periodically as a canary.
 
 ---
 
-## 8. Schema v4 - per-unit tokens and search decisions (Phase D, 2026-12-12) - BUILT, AWAITING SIGN-OFF (plan 11.7 F3)
+## 8. Schema v4 - per-unit tokens and search decisions (Phase D, 2026-12-12) - SIGNED OFF by Chris 2026-12-12 with the rule-effect encoding of 8.2
 
 Phase D trains a policy net and a value net on per-unit inputs (plan sec 11, decisions D12/D13). v4 ADDS two
 line kinds to the same files; v3 `row` lines are written exactly as before (same sampling, same 79 floats), so
@@ -266,7 +266,7 @@ used as the net's global token, `HandValue`, `Result`, `ObjDiffNorm`, `RoundsPla
 
 | Field | Meaning |
 |---|---|
-| `Units` | one 76-float row per LIVING unit of every player (8.2), army then roster order, state BEFORE the decision |
+| `Units` | one 328-float row per LIVING unit of every player (8.2), army then roster order, state BEFORE the decision |
 | `Objectives` | one 8-float row per objective (8.3) |
 | `Branches` | the search's root, one entry per activatable unit in the hand policy's prior order: `Token` (row in `Units`), `Prior` (hand level-1 prior), `Visits`, `Edges` |
 | `Edges` | every candidate enumerated under that unit, opened or not: `F` (34 floats, 8.4), `TE` / `TO` / `TA` (target enemy row, objective row, ally row; -1 = none), `Prior` (hand level-2 prior), `Visits`, `Value` (mean backed-up value for the acting side), `Closed`. Empty when the search never widened to this unit |
@@ -278,7 +278,7 @@ Targets: unit head = `Visits` share over `Branches`; move head = `Visits` share 
 value = `Result` (and `ObjDiffNorm`), with `RootValue` as an auxiliary. A row exists only where a search ran
 and did not fall back to the A policy.
 
-### 8.2 Unit row (76 floats)
+### 8.2 Unit row (328 floats)
 
 | Index | Feature |
 |---|---|
@@ -296,11 +296,22 @@ and did not fall back to the A policy.
 | 31-35 | caster (name match, as v1's entity row), transport, has a joined hero, at half strength, can fight in melee |
 | 36-38 | centroid inside Cover / Dangerous / Difficult terrain |
 | 39 | living models / 20 - the one absolute (a count; seizing, contesting and melee mass turn on it) |
-| 40-63 | unit rule buckets: stable hash (FNV-1a, lower-cased name, argument stripped) of each rule name into 24 |
-| 64-75 | weapon rule buckets: the same hash of every living model's weapon rules into 12 |
+| 40-135 | what the unit's rules DO: one slot per engine `Effect` type (`RuleEffectVocabulary`, 84 listed of 96 slots), set when any of its own rules - or a rule it currently HOLDS through a RuleGrant token (aura, spell buff) - has an effect of that type |
+| 136-231 | the same 96 slots for the rules on its living models' weapons |
+| 232-295 | unit rule NAME buckets: stable hash (FNV-1a, lower-cased name, argument stripped) into 64; held rules included |
+| 296-327 | weapon rule name buckets, the same hash into 32 |
 
-No army id, unit name or roster index is a feature. The rule buckets are not identity either: two armies that
-share a rule share its bucket (and unrelated rules sometimes collide - accepted for generation 0).
+*Why effects and not just names (Chris, 2026-12-12: "I only see a little bit about special rules").* The first
+cut had 24 + 12 name buckets and nothing else; the 32 shipped armies alone carry 219 distinct rule names, so
+each slot was shared by 3 to 18 unrelated rules. A rule is data (hooks, conditions, effects from a fixed
+vocabulary), so the row now says what a unit's rules do, which also reads correctly for a rule no training
+game contained. The effect slot order is FROZEN and append-only (`RuleEffectVocabularyTests` fails on an
+unlisted type; slot 95 catches one until it is appended). Still not captured: magnitudes ("+1" vs "+2",
+Tough(3) vs Tough(6) beyond the wounds-per-model stat) and conditions ("when charging", "within 6 inches") -
+that needs each rule as its own small structure, a later schema.
+
+No army id, unit name or roster index is a feature. The name buckets are not identity either: two armies that
+share a rule share its bucket.
 
 ### 8.3 Objective row (8) and `terrain` line
 
@@ -320,9 +331,19 @@ half extents x, z (table fractions), then Cover, Impassible, Difficult, Dangerou
 
 ### 8.5 Measured (smoke, 2026-12-12, 3 games at `iters:8`: 1k, 3k, 2v2)
 
-173 decisions against 45 sampled v3 rows; token encoder 0.45 ms a call (v3 encoder 0.76 ms); 202 KB compressed
-for the file, about 1.2 KB a decision; 0 faults; every branch joined to a unit row and every decision has its
-chosen edge. 4,572 candidates recorded, 477 of them visited (at 8 iterations a worker).
+173 decisions against 45 sampled v3 rows; token encoder 0.59 ms a call (v3 encoder 0.68 ms); about 1.5 KB a
+decision compressed; 0 faults; every branch joined to a unit row and every decision has its chosen edge. 4,572
+candidates recorded, 477 of them visited (at 8 iterations a worker). Rule effects on real armies: 27 distinct
+unit-effect slots and 16 weapon-effect slots in use across 3,014 unit rows, 7.7 slots lit per unit on average,
+no hit on the unlisted slot.
+
+*Checks (sec 7 style), same three seeds:* v3 `row` and `game` lines are IDENTICAL to the pre-change binary's
+(45 rows). Token tables, candidates, priors and the chosen edge are identical across two runs of the new
+binary. **The search's own statistics are not:** edge `Value` and `RootValue` differ between two processes on
+the same seed (first decision of a game: 0.49 against 0.67 on every edge, visits equal), and a few edge visit
+counts differ under load. That is the search, not the exporter - the leaf values of simulated lines differ
+from process to process although `iters:N` is documented as deterministic. Open finding, see the #191 ledger
+(2026-12-12); it does not move the policy targets much (visit shares) but `Value` / `RootValue` are noisy.
 
 ### 8.6 Not in v4 (recorded, not dropped)
 

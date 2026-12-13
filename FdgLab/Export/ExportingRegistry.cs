@@ -49,6 +49,10 @@ public sealed class ExportingRegistry : IStageResolverRegistry
 
     private ExportRow? _openRow;
 
+    // Schema v4: resolves the names on RuleGrant tokens (aura / spell grants) so the unit row encodes
+    // what a held rule does. Its own lookup, not _queryEvaluator's: that one stays bare so v3 rows do not move.
+    private TacticianRuleLookup? _grantedRules;
+
     public ExportingRegistry(IStageResolverRegistry inner, GameExportState state, PlayerID playerID, int slotID,
         Func<ITableState> tableState, RuleEvaluator queryEvaluator, TacticianPlanner? planner, float totalGamePoints)
     {
@@ -99,7 +103,8 @@ public sealed class ExportingRegistry : IStageResolverRegistry
             if (_planner?.SearchLeaf != null)
             {
                 var tokenClock = System.Diagnostics.Stopwatch.StartNew();
-                unitTokens = TokenEncoder.EncodeUnits(tableState, _queryEvaluator, _playerID);
+                _grantedRules ??= new TacticianRuleLookup(tableState);
+                unitTokens = TokenEncoder.EncodeUnits(tableState, _queryEvaluator, _playerID, _grantedRules);
                 objectiveTokens = TokenEncoder.EncodeObjectives(tableState, _playerID);
                 _state.EnsureTerrain(() => TokenEncoder.EncodeTerrain(tableState));
                 tokenClock.Stop();

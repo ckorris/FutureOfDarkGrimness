@@ -23,6 +23,29 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-12 (evening, Fable 5.2) - SCHEMA v4 SIGNED OFF WITH A RULE-EFFECT ENCODING; ONE FINDING: THE SEARCH'S
+VALUES ARE NOT REPRODUCIBLE ACROSS PROCESSES AT `iters:N`.**
+
+- *Chris:* commit to `tactician-d` approved; data format approved except special rules ("I only see a little bit
+  about special rules. Why not more?"), then "Yes, let's" to encoding rules by effect.
+- *Built:* `Learning/RuleEffectVocabulary.cs` (84 engine `Effect` types in a frozen, append-only order, 96 slots);
+  the unit row is 328 floats: 40 base + 96 unit-rule effects (held RuleGrant rules included, resolved through a
+  per-game `TacticianRuleLookup` the exporter owns) + 96 weapon-rule effects + 64 + 32 name buckets. Tests: the
+  vocabulary lists every engine effect type exactly once; a unit's slots equal its rule's effects. Engine suite
+  5002 passed / 1 skipped; full build 0 errors. Schema doc sec 8.2.
+- *Checks:* v3 rows and game lines identical to the pre-change binary on three seeds. Token tables, candidates,
+  priors and chosen edges identical across two runs.
+- **Finding (pre-existing, not from this change):** two PROCESSES on the same seed at `iters:8`, run one after
+  the other on an idle box, play the same game and record the same visits, but the root edges' backed-up values
+  differ (first decision of the game: 0.4908 / 0.4959 / 0.5436 against 0.6749 / 0.6435 / 0.6847). So simulated
+  lines inside the search do not replay across processes, although `UctOptions.Iterations` documents the result
+  as exact and `UctSearchTests` pins it (in ONE process, where ids are shared). Untraced. Suspects: anything
+  ordered by a per-process identity (the #209 weapon-order ConcurrentDictionary, GUID-ordered collections - ids
+  are `Guid.NewGuid()` per process). Consequences: (a) v4 `Value` / `RootValue` are noisier than dice alone
+  explains; (b) "same seeds + same cap => same games" (the 2026-09-09 claim behind fixed-effort gates) needs
+  re-checking - these three games did replay, a longer run may not. Not investigated further here; wants its
+  own item before a gate leans on exact replay.
+
 **2026-12-12 (later, Fable 5.2) - D2 BUILT, NOT COMMITTED: PER-UNIT TOKEN ENCODER + SCHEMA v4 DECISION EXPORT.
 FORKS F1 / F2 / F4 RULED ("I agree with all your recommendations"); F3 (THE SCHEMA) IS THE OPEN STOP-AND-ASK.**
 
