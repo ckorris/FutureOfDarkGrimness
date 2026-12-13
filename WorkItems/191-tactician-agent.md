@@ -23,6 +23,45 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-13 (Fable 5.2) - D4 STARTED: LOADER, NET AND TRAINING SCRIPT; FIRST RUNS ON A PARTIAL GENERATION 0.
+BARS NOT YET CALLED - THE DATA IS 2,125 OF ABOUT 5,000 GAMES AND ONE FORK IS OPEN (HAND PRIOR AS A NET INPUT).**
+- *Generation 0 so far:* 2,125 games, 128,441 decisions, 0 faults, 0 process restarts; paused twice at Chris's
+  request (the PAUSE file), currently paused. Loader checks on every file: 0 width / index / NaN / range / held-out
+  hits, all 288 rule slots binary. 18.8 units, 4.0 searched units and 57.4 candidates a decision (20% visited).
+  **Only 20 distinct army pairings** in the mix - thin for a held-out-pairing test.
+- *Built (python, `FdgLab/python/`):* `d_load.py` (v4 lines -> one npz shard per file beside the data, cached,
+  incremental; ragged batch assembly; x/z mirroring), `d_model.py` (explicit-layer set transformer, width 64, 3
+  layers, 4 heads, about 216k weights; value head = result logit, obj diff, root value; unit head; move head),
+  `d_train.py` (one run, two evaluation sets: 10% of games held out, and 3 whole pairings held out; baselines on
+  the same rows = `StrategistLeafV1` raw on the 79 floats, the hand evaluator, the recorded hand priors).
+- *What the search's choice is:* the played branch and edge are ALWAYS a most-visited one (ties broken by value,
+  18.6% of decisions tie), the played edge holds a median 32% of its branch's visits, and the hand prior's top edge
+  is the most-visited one 66% of the time (widening opens in prior order). So top-1 agreement is a noisy yardstick
+  and the hand prior's score on it is inflated by construction.
+- *Runs (logs in `fdg-lab-scratch/phaseD-train`; held-out games / held-out pairings):*
+
+  | run | value log-loss (leaf v1 0.560 / 0.497) | unit top-1 (hand 0.378 / 0.344) | move top-1 (hand 0.564 / 0.573) | move cross-entropy (hand 2.46 / 2.43) |
+  |---|---|---|---|---|
+  | a: 30 epochs, no dropout | 1.79 / 1.36 (best 0.539 at epoch 2) | 0.452 / 0.404 | 0.332 / 0.307 | 2.12 / 2.30 |
+  | b: 10 epochs, dropout 0.1 | 0.625 / 0.471 | 0.462 / 0.421 | 0.321 / 0.299 | 2.14 / 2.25 |
+  | c: b + hand log-prior as a head input | 0.625 / 0.457 | 0.464 / 0.418 | 0.488 / 0.483 | 1.48 / 1.53 |
+  | d: c + loss on the played edge, 6 epochs | 0.537 / 0.458 | 0.469 / 0.442 | 0.550 / 0.536 | 1.55 / 1.58 |
+  | e: d without the prior input | 0.530 / 0.417 | 0.462 / 0.412 | 0.315 / 0.287 | 2.20 / 2.36 |
+
+- *Reading:* (1) the value head memorizes games within a few epochs (about 1,900 training games, 60 decisions each
+  sharing one label); stopped early it beats the shipped leaf on both sets, by a small margin on held-out games.
+  More games is the fix, not more epochs. (2) The unit head beats the hand prior everywhere, though the unit visit
+  target is nearly flat (cross-entropy 1.37 against ln 4 = 1.39). (3) The move head without the hand prior as an
+  input matches the visit distribution better than the hand prior does but picks the played edge far less often;
+  WITH the prior as an input (run d) it is within 1.4 points on held-out games, 3.7 on held-out pairings, and ahead
+  on unit-and-move together (0.241 / 0.222 against 0.209 / 0.186). The policy bar as written (top-1 beats the hand
+  prior) is not met at the move level by any run.
+- *Open fork (not ruled):* feed the hand log-prior to the policy heads (the net learns a correction to the hand
+  policy; costs nothing at inference, the priors are already computed) against the plan's prior-free net blended
+  afterwards. Runs c and d say the first is much stronger offline.
+- *Not done:* root exploration noise in self-play (plan 11.3), ONNX export, D5-D7.
+
+
 **2026-12-12 (evening, Fable 5.2) - SCHEMA v4 SIGNED OFF WITH A RULE-EFFECT ENCODING; ONE FINDING: THE SEARCH'S
 VALUES ARE NOT REPRODUCIBLE ACROSS PROCESSES AT `iters:N`.**
 
