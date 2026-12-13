@@ -492,7 +492,7 @@ L2 within the following week if the net clears the offline bar on the first seri
 
 ---
 
-## 11. Phase D — self-improvement loop (sketch only; full replan required first)
+## 11. Phase D — self-improvement loop (REPLANNED 2026-12-12, checkpoint 13.3; original sketch kept first)
 
 AlphaZero-shaped generation loop: self-play with search + root exploration noise -> record
 (state, search visit distribution over macro-actions, outcome) -> retrain value net + a **policy
@@ -502,6 +502,143 @@ League play (incumbent + past generations + solo-rules + Phase-A) resists self-p
 Compute envelope: ~100k games/day => a 20-50k-game generation is ~0.5-2 days; plan for tens of
 generations, not thousands. **Do not pre-build D infrastructure during earlier phases** (house
 design principle: grow vocabulary on demand).
+
+### 11.1 Replan record (2026-12-12, Fable 5.2, checkpoint 13.3) - signed off except F3 (schema v4)
+
+*Status: the two top-level decisions and forks F1, F2, F4 are signed off (11.7); schema v4 (F3) is still a
+stop-and-ask. Ledger: `WorkItems/191-tactician-agent.md`, 2026-12-12 entry.*
+
+**Decisions (Chris, 2026-12-12).**
+- **D12. D is worth doing, as policy net + value net** (not a leaf-only retrain). Reason recorded: the search
+  measured compute-bound, not knowledge-bound (4.3x thinking time = +13.5 vs the Tactician; the leaf swap =
+  about +2; about +2 per doubling of iterations), so the lever is where iterations are spent, which is what a
+  policy prior decides.
+- **D13. Per-unit inputs** ("go all the way with the deep learning"), not the 77 side-aggregate floats. The
+  side-aggregate encoder and `StrategistLeafV1` stay as the incumbent and the control arm.
+
+**Base.** Branch `tactician-d` off `feature/opr-3.6.1` (app 0.4.2, OPR 3.6.1, engine `8a6646aa`), verified
+2026-12-12: build 0 errors, engine suite 4993 passed / 1 skipped, headless smoke exit 0. The 3.6.1 GUI
+hand-verify (#486) is still open; a rule fix that comes out of it makes earlier self-play slightly stale
+(accepted). All self-play data on disk before this date is 3.5-era rules and policy: pipeline fixtures only.
+
+**Measured inputs.**
+- *Self-play throughput with search (probe, 2026-12-12, `fdg-lab-scratch/phaseD-probe-2026-12-12`):*
+  Strategist mirror, `iters:64` per worker x 4 workers, shipped leaf, 8 single-game processes, the
+  mix-strategist level mix: 112 games in 1500 s, 0 faults, 0 timeouts = about **6,500 games/day**. Mean game
+  wall 20 s (1k) / 61 s (2k) / 97 s (3k) / 121 s (4k) / 206 s (2v2); 2v2 is a quarter of games and about half
+  the compute. The sketch's "100k games/day" was the A-play rate and does not apply: a 5k-game generation is
+  one overnight run, a 20-50k generation is 3-8 days. Process count was not swept (32 search threads on 16
+  cores); do that before the first long run.
+- *Fixed effort only.* Every D self-play run and every D bench uses `iters:N` and single-game processes
+  (#474: one process does not scale searches across games, and a clock budget under load starves the search).
+- *The seams already exist.* The tree is PUCT with priors at both levels: `UnitBranch.Prior` (softmax of the A
+  policy's activation scores) and `SearchEdge.Prior` (softmax of `TacticianPlanner.Score` over the unit's
+  macro-action candidates), both produced in `TacticianActionSpace`; progressive widening opens in prior
+  order. `SearchResult` already carries the merged per-edge root visits (`RootEdgeStat`). `IPositionEvaluator`
+  is the value seam. So a policy net replaces or blends two softmaxes and one ordering; no new search machinery.
+- *The one earlier regeneration* (C4: retrain on 5k net-leaf B-play games) lost to v1 (46.9 vs 51.6). First
+  data point that the loop is not automatically monotone; the promotion gate is not optional.
+
+### 11.2 The net (proposal)
+
+One network, three outputs, evaluated once per opened tree node.
+
+- **Input: a set of tokens, from the acting player's perspective.** One token per unit on both sides (on the
+  table, embarked or in reserve), one per objective, one global token (round and activation clock, first-mover
+  flag - in practice the 79 v3 floats), and terrain pieces. Board coordinates stay in the table's own frame
+  (corrected at D2, 2026-12-12: the table state does not record deployment sides, so there is no cheap
+  "acting side plays up" frame); training mirrors rows on both axes instead. No positional encoding: position
+  is a feature, the set is unordered.
+- **Unit token (target about 40 floats, final list is fork F3).** Starts from the existing 16-wide entity row
+  (schema sec 5) and adds what a per-unit net needs: relation one-hot (self / ally / enemy), position,
+  models and wounds remaining as fractions, points share, Quality / Defense / Tough, move reach, ranged reach
+  and a ranged and a melee strength summary, status bits (activated, Shaken, fatigued, **moved this round** -
+  #480 D19, embarked, in reserve), and a short list of rule-family bits (caster, transport, hero, fearless,
+  flying, ambush, indirect, ...). **Stats only, never identity:** no army id, no unit name, no roster index as
+  a feature, so the net reads an army it never trained on (goal: any army vs any army; R6). G13 holds: every
+  value a fraction or normalized.
+- **Trunk:** a small transformer encoder (starting point: width 64-96, 2-3 layers, 4 heads; on the order of
+  100-200k weights). Sized by measured C# inference cost, not by taste (11.4).
+- **Value head:** from the global token: `result` in [0,1] and `obj_diff_norm` (auxiliary), as in C2. Two-side
+  symmetrization and n-side normalization exactly as `MlpPositionEvaluator` does today.
+- **Policy head, two levels, mirroring the tree.** (1) *Unit head:* one logit per own activatable unit token -
+  the prior over which unit to activate. (2) *Move head:* for one unit, one logit per macro-action candidate,
+  from the unit's embedding, the global embedding, the candidate's own features (intent M1-M15, action type,
+  feasibility, range band, projected centroid) and the embedding of the candidate's target token (enemy unit,
+  objective or ally) when it has one. **The net ranks the candidates `MacroActionGenerator` produces; it does
+  not invent moves** (fork F2) - every candidate stays an engine-valid move built through the planner ladder (G3).
+
+### 11.3 Data (schema v4 - a stop-and-ask, fork F3)
+
+Recorded at **every** Strategist decision (not one boundary in four - a policy target exists only where a
+search ran): the token table, the candidate list per opened unit branch with its features, the merged root
+visit counts per unit and per edge, the root's backed-up value, the chosen edge, and at game end the same
+labels as v3. Targets: unit head = visit share per unit branch; move head = visit share among a branch's
+edges (branches with too few visits are masked); value = game result, with the root value as an auxiliary.
+Rough size: 30-90 decisions a game at about 10-20 KB compressed = about 1 MB a game, about 5 GB per 5k-game
+generation (530 GB free). v3 rows keep being written beside it so the incumbent stays measurable.
+
+Self-play diversity: root exploration noise and visit-proportional sampling in the opening rounds, greedy after
+(numbers set at build time, recorded in the data header). Held-out pairings stay excluded from all training
+data (`pool.json`, unchanged).
+
+### 11.4 Inference (fork F1)
+
+Budget: one search iteration costs 20-30 ms at 2k today, so a trunk pass of up to about 2 ms per opened node is
+under 10% of an iteration; the move head is a small MLP per candidate. Proposal, following C3's precedent: a
+**plain C# forward pass** (`System.Numerics.Tensors`), weights from a JSON/binary asset, python exports ONNX
+too, and a parity test against onnxruntime to 1e-4 on recorded rows. No native dependency in the four unsigned
+archives. The alternative is ONNX Runtime in the engine (faster for bigger nets, brings R7 back). The trunk
+size in 11.2 is whatever fits the 2 ms budget on this box when measured.
+
+### 11.5 Search integration
+
+`TacticianActionSpace` takes an optional prior source. With a net: unit priors and move priors become
+`blend * net + (1 - blend) * hand softmax` and the ORDER follows the blended prior, so widening opens the
+net's preferred edges first. `blend` is a lab knob (0 = today's Strategist exactly, pinned by test). The value
+head goes behind `IPositionEvaluator` like any other leaf. Not in generation 1: pruning candidate generation
+by the unit prior (the real cost saver - enumeration is the expensive step - but only safe once the prior is
+trusted).
+
+### 11.6 Steps, bars and gates
+
+| Step | What | Bar |
+|---|---|---|
+| D1 | Process-count sweep (4 / 6 / 8 / 12 single-game processes, about 10 min each) | pick the count for all D runs |
+| D2 | Per-unit encoder + schema v4 exporter (engine + lab), encoder timing, determinism check | schema sec-7 style checks green; v3 rows unchanged |
+| D3 | Generation 0 data: the CURRENT Strategist plays itself, about 5k games | 0 faults; row counts and visit statistics read by hand (G2) |
+| D4 | Python: loader, model, training | value: held-out log-loss beats `StrategistLeafV1` on the same rows. policy: top-1 agreement with the search's choice beats the hand prior's, on held-out pairings too |
+| D5 | C# forward pass, parity test, timing | parity 1e-4; trunk pass inside the 11.4 budget |
+| D6 | Integration + slice: net priors / blend / net value vs the incumbent, fixed `iters:N`, mirrored | pooled +5 over incumbent, no pair 10 under (the C4 rule) |
+| D7 | Promotion gate, then generation 1 from the promoted bot | below |
+
+**Promotion gate (per generation):** candidate vs incumbent head to head at fixed iterations, mirrored arms:
+>= 55% on the 2k main matrix, every panel cell (1k / 3k / 4k / 2v2) >= 50, held-out pairings within about 5
+of trained, all search probes green, Chris's >= 2 games. League opponents in later generations' self-play:
+incumbent, earlier generations, the Tactician. A generation that fails promotion twice is a 13.4 stop.
+Plan for a handful of generations, each about a day of generation plus training and a gate.
+
+**Operating rules carried over:** Release lab binary copied out of tree; lab scripts and data under
+`/home/chris/Projects/fdg-lab-scratch` or `FdgLab/data`, never `/tmp`; one heavy job at a time (the box
+crashes under load; memtest86+ still recommended); training runs on the GPU only while no bench is being timed.
+
+### 11.7 Forks (F1, F2, F4 RULED by Chris 2026-12-12: "I agree with all your recommendations"; F3 still a stop-and-ask; F5 defaulted)
+
+*Rulings: F1 = plain C# forward pass. F2 = the net ranks the generator's candidates. F4 = `iters:128` for
+generation 0. F5 carried no recommendation when asked, so the standing decision applies (D8: 2v2 stays at 25%
+of self-play) until Chris says otherwise. F3 is presented with the encoder before any long run.*
+
+
+- **F1 inference runtime:** plain C# forward pass (recommended) vs ONNX Runtime in the engine.
+- **F2 action space:** the net ranks the generator's candidates (recommended) vs a net that proposes moves
+  directly (destination heatmaps) - much larger build, loses the G3 guarantee, not proposed for D.
+- **F3 schema v4:** the unit-token feature list and the per-decision record of 11.3 (stop-and-ask; it
+  invalidates data if changed after the first long run). Presented with the encoder at D2.
+- **F4 self-play effort:** `iters:64` per worker (about 6.5k games/day; 256 root visits a decision, thin over
+  about 7 units x 4 edges) vs `iters:128` (half the games, policy targets twice as sharp). Recommended: 128
+  for generation 0 unless the D1 sweep finds headroom; revisit per generation.
+- **F5 2v2 share of self-play:** 25% of games is about half the compute. Keep (D8: 2v2 is first-class) or drop
+  to 10-15% for generation 0.
 
 ---
 

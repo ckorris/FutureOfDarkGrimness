@@ -15,7 +15,8 @@ public static class JsonlGzWriter
 {
     public static string Write(string outDir, string fileNameNoExt, FileHeader header,
         IEnumerable<ExportRow> rows, IEnumerable<(int Boundary, string GameId, List<float[]> Entities)> entityRows,
-        IEnumerable<GameLine> games)
+        IEnumerable<GameLine> games, IEnumerable<ExportRow>? decisions = null,
+        IEnumerable<(string GameId, List<float[]> Pieces)>? terrain = null)
     {
         Directory.CreateDirectory(outDir);
         string finalPath = Path.Combine(outDir, fileNameNoExt + ".jsonl.gz");
@@ -32,6 +33,14 @@ public static class JsonlGzWriter
                 writer.WriteLine(JsonSerializer.Serialize(new RowLine(row)));
             foreach ((int boundary, string gameId, List<float[]> entities) in entityRows)
                 writer.WriteLine(JsonSerializer.Serialize(new EntityLine(gameId, boundary, entities)));
+            // Schema v4 (#191 Phase D): one terrain line per game, then one decision line per searched
+            // activation. IncludeFields: the decision's nested records are plain field holders.
+            if (terrain != null)
+                foreach ((string gameId, List<float[]> pieces) in terrain)
+                    writer.WriteLine(JsonSerializer.Serialize(new TerrainLine(gameId, pieces)));
+            if (decisions != null)
+                foreach (ExportRow row in decisions)
+                    writer.WriteLine(JsonSerializer.Serialize(new DecisionLine(row), DecisionJson));
         }
 
         File.Move(tmpPath, finalPath, overwrite: true);
@@ -45,6 +54,15 @@ public static class JsonlGzWriter
         double EncoderMsMean)
     {
         public string Kind => "header";
+
+        // Schema v4 (#191 Phase D): the decision lines' own schema and widths, so a loader can refuse
+        // a file whose token layout it does not know. Rows stay at Schema (v3).
+        public int DecisionSchema => FDG.Ai.Tactician.Learning.TokenEncoder.SchemaVersion;
+        public int UnitWidth => FDG.Ai.Tactician.Learning.TokenEncoder.UnitWidth;
+        public int ObjectiveWidth => FDG.Ai.Tactician.Learning.TokenEncoder.ObjectiveWidth;
+        public int TerrainWidth => FDG.Ai.Tactician.Learning.TokenEncoder.TerrainWidth;
+        public int CandidateWidth => FDG.Ai.Tactician.Learning.TokenEncoder.CandidateWidth;
+        public double TokenMsMean { get; init; }
     }
 
     private sealed record RowLine
@@ -83,6 +101,44 @@ public static class JsonlGzWriter
     private sealed record EntityLine(string GameId, int Boundary, List<float[]> Units)
     {
         public string Kind => "entity";
+    }
+
+    private static readonly JsonSerializerOptions DecisionJson = new() { IncludeFields = true };
+
+    private sealed record TerrainLine(string GameId, List<float[]> Pieces)
+    {
+        public string Kind => "terrain";
+    }
+
+    // Schema v4 decision line: the v3 row's identity, labels and 79 floats (the net's global token)
+    // plus the token tables and the search's root.
+    private sealed record DecisionLine
+    {
+        public string Kind => "decision";
+        public string GameId { get; }
+        public int Boundary { get; }
+        public int Round { get; }
+        public int ActingSlot { get; }
+        public float[] Features { get; }
+        public float HandValue { get; }
+        public float Result { get; }
+        public float ObjDiffNorm { get; }
+        public int RoundsPlayed { get; }
+        public ExportDecision Decision { get; }
+
+        public DecisionLine(ExportRow row)
+        {
+            GameId = row.GameId;
+            Boundary = row.Boundary;
+            Round = row.Round;
+            ActingSlot = row.ActingSlot;
+            Features = row.Features;
+            HandValue = row.HandValue;
+            Result = row.Result;
+            ObjDiffNorm = row.ObjDiffNorm;
+            RoundsPlayed = row.RoundsPlayed;
+            Decision = row.Decision!;
+        }
     }
 
     /// <summary>

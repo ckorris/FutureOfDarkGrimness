@@ -243,3 +243,90 @@ The campaign doc's step 4 gate, made concrete. A 10-minute sample must show:
 A silent encoder bug is the single most expensive failure mode available here: it wastes the
 whole unattended window and is invisible until training. Hence 1-6 run BEFORE the long launch,
 and the driver re-runs check 6 periodically as a canary.
+
+---
+
+## 8. Schema v4 - per-unit tokens and search decisions (Phase D, 2026-12-12) - BUILT, AWAITING SIGN-OFF (plan 11.7 F3)
+
+Phase D trains a policy net and a value net on per-unit inputs (plan sec 11, decisions D12/D13). v4 ADDS two
+line kinds to the same files; v3 `row` lines are written exactly as before (same sampling, same 79 floats), so
+the incumbent net stays measurable on new data. Engine: `Ai/Tactician/Learning/TokenEncoder.cs`
+(`SchemaVersion = 4`); the header gains `DecisionSchema`, the four widths and `TokenMsMean`.
+
+**Changing any list below after the first long run invalidates that run's data (stop-and-ask).**
+
+**Coordinates** are table fractions in the table's own frame (x / 72, z / 48). The encoder does not turn the
+board to face the acting player (the table state does not record who deployed where); training mirrors rows on
+both axes instead. Relation (self / ally / enemy) is always from the acting player's side.
+
+### 8.1 `decision` line - one per SEARCHED activation, never subsampled
+
+Identity and labels as a v3 row (`GameId`, `Boundary`, `Round`, `ActingSlot`, `Features` = the 79 v3 floats,
+used as the net's global token, `HandValue`, `Result`, `ObjDiffNorm`, `RoundsPlayed`), plus `Decision`:
+
+| Field | Meaning |
+|---|---|
+| `Units` | one 76-float row per LIVING unit of every player (8.2), army then roster order, state BEFORE the decision |
+| `Objectives` | one 8-float row per objective (8.3) |
+| `Branches` | the search's root, one entry per activatable unit in the hand policy's prior order: `Token` (row in `Units`), `Prior` (hand level-1 prior), `Visits`, `Edges` |
+| `Edges` | every candidate enumerated under that unit, opened or not: `F` (34 floats, 8.4), `TE` / `TO` / `TA` (target enemy row, objective row, ally row; -1 = none), `Prior` (hand level-2 prior), `Visits`, `Value` (mean backed-up value for the acting side), `Closed`. Empty when the search never widened to this unit |
+| `ChosenBranch`, `ChosenEdge` | the edge the search played (indices into `Branches` / its `Edges`) |
+| `RootValue` | visit-weighted mean value at the root, acting side |
+| `Iterations` | total search iterations across workers |
+
+Targets: unit head = `Visits` share over `Branches`; move head = `Visits` share over a branch's `Edges`;
+value = `Result` (and `ObjDiffNorm`), with `RootValue` as an auxiliary. A row exists only where a search ran
+and did not fall back to the A policy.
+
+### 8.2 Unit row (76 floats)
+
+| Index | Feature |
+|---|---|
+| 0-2 | relation one-hot: self, ally, enemy |
+| 3-4 | centroid x, z (0.5, 0.5 when off the table) |
+| 5-7 | on table, in reserve, embarked |
+| 8-12 | activated this round, Shaken, Fatigued, moved this round (#480 D19), was in melee this round |
+| 13-14 | models alive / models, wounds remaining / max |
+| 15-17 | wounds share of own side, value share of own side, value share of the whole game |
+| 18-20 | chance to hit (from Quality), chance to save at AP 0 (from Defense), wounds per model / 12 |
+| 21-22 | advance distance / 72, charge budget / 72 (0 when it cannot fight in melee) |
+| 23-26 | longest weapon range / 72, ranged output share, melee output share, best AP / 4 |
+| 27 | can seize objectives |
+| 28-30 | distance to nearest objective / diagonal, distance to nearest enemy / diagonal, share of on-table enemies inside its threat reach |
+| 31-35 | caster (name match, as v1's entity row), transport, has a joined hero, at half strength, can fight in melee |
+| 36-38 | centroid inside Cover / Dangerous / Difficult terrain |
+| 39 | living models / 20 - the one absolute (a count; seizing, contesting and melee mass turn on it) |
+| 40-63 | unit rule buckets: stable hash (FNV-1a, lower-cased name, argument stripped) of each rule name into 24 |
+| 64-75 | weapon rule buckets: the same hash of every living model's weapon rules into 12 |
+
+No army id, unit name or roster index is a feature. The rule buckets are not identity either: two armies that
+share a rule share its bucket (and unrelated rules sometimes collide - accepted for generation 0).
+
+### 8.3 Objective row (8) and `terrain` line
+
+Objective: x, z; owner one-hot self / ally / enemy / nobody; a friendly seizing unit in range; an enemy one.
+`terrain`: ONE line per game (`GameId`, `Pieces`), one 10-float row per piece: bounding-box centre x, z and
+half extents x, z (table fractions), then Cover, Impassible, Difficult, Dangerous, Blocking, Elevated.
+
+### 8.4 Candidate row (34 floats)
+
+| Index | Feature |
+|---|---|
+| 0-15 | macro intent one-hot M1-M15 in `EMacroIntent` order; 15 = no macro (Cast, Disembark) |
+| 16-21 | action: Hold, Advance, Rush, Charge, Cast, other rule action |
+| 22-25 | feasibility: Reachable, BudgetClipped, Blocked, none |
+| 26-29 | range band: MaxRange, HalfRange, SafeShooting, none |
+| 30-33 | projected centroid x, z; has-centroid flag; centroid displacement / diagonal |
+
+### 8.5 Measured (smoke, 2026-12-12, 3 games at `iters:8`: 1k, 3k, 2v2)
+
+173 decisions against 45 sampled v3 rows; token encoder 0.45 ms a call (v3 encoder 0.76 ms); 202 KB compressed
+for the file, about 1.2 KB a decision; 0 faults; every branch joined to a unit row and every decision has its
+chosen edge. 4,572 candidates recorded, 477 of them visited (at 8 iterations a worker).
+
+### 8.6 Not in v4 (recorded, not dropped)
+
+Per-model positions and unit facing; per-weapon rows (a unit's weapons are summarized as reach, output shares,
+best AP and rule buckets); spell lists and spell tokens; line-of-sight facts between unit pairs; a turn-the-
+board canonical frame; non-root search statistics. Each is a candidate for a later schema once generation 0
+shows what the net is short of.

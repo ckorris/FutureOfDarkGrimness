@@ -23,6 +23,46 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-12 (later, Fable 5.2) - D2 BUILT, NOT COMMITTED: PER-UNIT TOKEN ENCODER + SCHEMA v4 DECISION EXPORT.
+FORKS F1 / F2 / F4 RULED ("I agree with all your recommendations"); F3 (THE SCHEMA) IS THE OPEN STOP-AND-ASK.**
+
+- *Rulings (Chris):* F1 plain C# forward pass; F2 the net ranks the generator's candidates; F4 `iters:128` for
+  generation 0. F5 had no recommendation attached, so D8 stands (2v2 at 25% of self-play) until he says otherwise.
+- *Engine (branch `tactician-d`, uncommitted):* `Learning/TokenEncoder.cs` (unit 76 / objective 8 / terrain 10 /
+  candidate 34 floats, schema 4); `SearchResult.RootBranches` (every root unit branch and every candidate, opened
+  or not, visits and value merged across workers); `TacticianPlanner.LastSearch`, set by
+  `StrategistActivationResolver`. Tests: `TokenEncoderTests` (7) and the root-record asserts in
+  `UctSearchTests.Search_OnARealBoundary...`. Engine suite 5000 passed / 1 skipped; full build 0 errors.
+- *Lab (uncommitted):* `ExportingRegistry` records a decision at every searched activation; `selfplay` writes
+  `decision` and `terrain` lines beside the unchanged v3 rows; header carries `DecisionSchema` and widths.
+- *Smoke* (`fdg-lab-scratch/phaseD-v4-smoke`, 3 games at `iters:8`): 173 decisions, 0 faults, token encoder
+  0.45 ms a call, about 1.2 KB a decision compressed. Record: schema doc sec 8.
+- *Design change from plan 11.2 (G10):* no turn-the-board canonical frame - the table state does not record
+  deployment sides; training mirrors on both axes instead. Plan text corrected in the same change.
+- *D1 process sweep* (`fdg-lab-scratch/phaseD-sweep-2026-12-12`; 2k mirror, `iters:64`, 10 minutes an arm, 0 faults):
+  4 processes 50 games (quiet repeat; the first run, 47, overlapped a build) | 6: 58 | 8: 67 | 12: 72. One run an
+  arm. 8 is the setting for generation runs: 12 adds 7% for 50% more load on a box that crashes under load.
+- *Not done:* the fixed-seed byte-identity check on decision lines (schema sec 7 check 5) and the v3-rows-
+  unchanged diff against a pre-change binary; both before the generation 0 launch.
+
+**2026-12-12 (Fable 5.2) - PHASE D REPLAN (checkpoint 13.3) WRITTEN, TWO DECISIONS SIGNED OFF, FIVE FORKS OPEN.
+NOTHING BUILT.** Plan doc section 11.1-11.7 is the record; branch `tactician-d` off `feature/opr-3.6.1` (local,
+superproject only so far, uncommitted at the time of writing).
+
+- *Decisions (Chris, 2026-12-12):* D12 - D goes ahead as policy net + value net, not a leaf-only retrain;
+  D13 - per-unit inputs ("go all the way with the deep learning"), not the 77 side-aggregate floats.
+- *Base verified:* `feature/opr-3.6.1` at super `6917de4a` / engine `8a6646aa`: build 0 errors, engine 4993
+  passed / 1 skipped, headless smoke exit 0. #486 (GUI hand-verify) still open.
+- *Throughput probe* (`/home/chris/Projects/fdg-lab-scratch/phaseD-probe-2026-12-12`; Strategist mirror,
+  `iters:64` x 4 workers, shipped leaf, 8 single-game processes, mix-strategist levels, 25 minutes): 112 games,
+  0 faults, 0 timeouts, about 6,500 games/day. Mean game wall 20 / 61 / 97 / 121 / 206 s at 1k / 2k / 3k / 4k /
+  2v2; rows per game 8-22 at 1-in-4 boundary sampling. 88 decisive, 24 ties. The 8 in-flight games at the cut
+  are not counted. Process count not swept.
+- *Open forks (plan 11.7):* F1 inference runtime (plain C# recommended), F2 net ranks the generator's
+  candidates (recommended), F3 schema v4 (stop-and-ask, presented with the encoder at D2), F4 self-play effort
+  (iters:64 vs 128), F5 2v2 share of self-play.
+- *Next:* D1 process-count sweep, then D2 once F1-F3 are ruled on.
+
 **2026-10-30 (from #442, OPR 3.6 parity) - pointer, not a gate.** #442 changed the A policy and `CombatMath` for the
 3.6 rules (charge-origin and save-side range arms, Ravage / Hazardous / Scourge / granted tokens / markers, morale
 pass chance, Versatile picks, Spell Drain, the activation-start reposition move, Dangerous end positions). Small-game

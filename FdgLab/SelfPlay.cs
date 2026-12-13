@@ -118,6 +118,10 @@ public static class SelfPlay
             var overall = System.Diagnostics.Stopwatch.StartNew();
             var completedRows = new System.Collections.Concurrent.ConcurrentBag<ExportRow>();
             var completedEntities = new System.Collections.Concurrent.ConcurrentBag<(int, string, List<float[]>)>();
+            // Schema v4 (#191 Phase D): every searched activation's decision record, never subsampled.
+            var completedDecisions = new System.Collections.Concurrent.ConcurrentBag<ExportRow>();
+            var completedTerrain = new System.Collections.Concurrent.ConcurrentBag<(string, List<float[]>)>();
+            var tokenMs = new System.Collections.Concurrent.ConcurrentBag<double>();
             var encoderMs = new System.Collections.Concurrent.ConcurrentBag<double>();
             // #191 step 4 provenance gap: a batch mixes many matchups/profiles (the campaign doc's
             // per-game sampling), so the file HEADER's single profile_a/army_a/etc fields (schema
@@ -154,7 +158,8 @@ public static class SelfPlay
                     int objectiveCount = 5; // overwritten per row from its own objective_count_norm feature below
                     foreach (ExportRow row in export.Rows)
                     {
-                        if (row.Boundary % options.BoundarySampleEvery != 0) continue; // sec 5b uniform subsample
+                        bool sampled = row.Boundary % options.BoundarySampleEvery == 0; // sec 5b uniform subsample
+                        if (!sampled && row.Decision == null) continue;
                         objectiveCount = Math.Max(1, (int)Math.Round(row.Features[2] * 5f));
                         int team = slotTeams[row.ActingSlot];
                         int ownSum = 0, bestEnemy = 0;
@@ -171,7 +176,13 @@ public static class SelfPlay
                         row.RoundsPlayed = result.RoundsPlayed;
                         row.Result = result.Outcome == EGameOutcome.Tie ? 0.5f
                             : result.WinnerPlayers.Contains(slotIds[row.ActingSlot]) ? 1f : 0f;
-                        completedRows.Add(row);
+                        if (sampled) completedRows.Add(row);
+                        if (row.Decision != null) completedDecisions.Add(row);
+                    }
+                    if (export.Terrain != null)
+                    {
+                        completedTerrain.Add((export.GameId, export.Terrain));
+                        tokenMs.Add(export.TokenMsMean);
                     }
                     if (sample.Value.EntitySampled)
                         foreach ((int b, List<float[]> ent) in export.EntityRows)
@@ -201,14 +212,19 @@ public static class SelfPlay
                 $"{seedStart}-{seedStart + options.GamesPerFile - 1}",
                 firstSample.Value.Shape2v2 ? "2v2" : "1v1", firstSample.Value.Level,
                 firstSample.Value.ArmyA, firstSample.Value.ArmyB, false,
-                options.EntitySampleRate, 1.0 / options.BoundarySampleEvery, encMean);
+                options.EntitySampleRate, 1.0 / options.BoundarySampleEvery, encMean)
+            {
+                TokenMsMean = tokenMs.IsEmpty ? 0 : tokenMs.Average(),
+            };
 
             string fileName = $"selfplay_{seedStart:D8}-{seedStart + options.GamesPerFile - 1:D8}";
             string written = JsonlGzWriter.Write(options.OutDir, fileName, header, completedRows,
-                completedEntities.Select(e => (e.Item1, e.Item2, e.Item3)), completedGames);
+                completedEntities.Select(e => (e.Item1, e.Item2, e.Item3)), completedGames,
+                completedDecisions.OrderBy(d => d.GameId, StringComparer.Ordinal).ThenBy(d => d.Boundary),
+                completedTerrain.OrderBy(t => t.Item1, StringComparer.Ordinal));
 
             Console.WriteLine($"batch {batch}: seeds {seedStart}-{seedStart + options.GamesPerFile - 1}: " +
-                $"{played} played ({faults} faults), {completedRows.Count} rows -> {written} ({overall.Elapsed.TotalSeconds:F0}s)");
+                $"{played} played ({faults} faults), {completedRows.Count} rows, {completedDecisions.Count} decisions -> {written} ({overall.Elapsed.TotalSeconds:F0}s)");
             batch++;
         }
 

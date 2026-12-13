@@ -81,6 +81,26 @@ public sealed class GameExportState
 
     public double EncoderMsMean { get { lock (_lock) return _encoderCalls == 0 ? 0 : _encoderMsTotal / _encoderCalls; } }
 
+    // Schema v4 (#191 Phase D): the token encoder's own cost, kept apart from the v3 encoder's so the
+    // 5 ms v3 budget (schema sec 7 check 6) still reads what it always read.
+    private double _tokenMsTotal;
+    private int _tokenCalls;
+
+    public void RecordTokenMs(double ms)
+    {
+        lock (_lock) { _tokenMsTotal += ms; _tokenCalls++; }
+    }
+
+    public double TokenMsMean { get { lock (_lock) return _tokenCalls == 0 ? 0 : _tokenMsTotal / _tokenCalls; } }
+
+    /// <summary>Terrain rows (TokenEncoder.EncodeTerrain), captured once - terrain does not change in a game.</summary>
+    public List<float[]>? Terrain { get; private set; }
+
+    public void EnsureTerrain(Func<List<float[]>> encode)
+    {
+        lock (_lock) Terrain ??= encode();
+    }
+
     public void FlushRow(ExportRow row) { lock (_lock) _rows.Add(row); }
 
     public void AddEntityRows(int boundary, List<float[]> entities)

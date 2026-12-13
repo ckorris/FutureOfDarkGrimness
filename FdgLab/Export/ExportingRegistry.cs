@@ -92,6 +92,20 @@ public sealed class ExportingRegistry : IStageResolverRegistry
                 ? PositionEncoder.EncodeEntities(tableState, _queryEvaluator, _playerID)
                 : null;
 
+            // Schema v4 (#191 Phase D): only a searching profile has a decision record to make, and the
+            // tokens must describe the state BEFORE the decision, so they are taken here.
+            TokenEncoder.UnitTokens? unitTokens = null;
+            List<float[]>? objectiveTokens = null;
+            if (_planner?.SearchLeaf != null)
+            {
+                var tokenClock = System.Diagnostics.Stopwatch.StartNew();
+                unitTokens = TokenEncoder.EncodeUnits(tableState, _queryEvaluator, _playerID);
+                objectiveTokens = TokenEncoder.EncodeObjectives(tableState, _playerID);
+                _state.EnsureTerrain(() => TokenEncoder.EncodeTerrain(tableState));
+                tokenClock.Stop();
+                _state.RecordTokenMs(tokenClock.Elapsed.TotalMilliseconds);
+            }
+
             string replyJson = await _inner.ResolveRequestAsJson(typeFullName, requestJson, gameDataStore);
             JsonSerializerSettings wire = WireJsonSettings.For(gameDataStore);
             var chosen = JsonConvert.DeserializeObject<DataBinding<UnitData>>(replyJson, wire);
@@ -106,6 +120,8 @@ public sealed class ExportingRegistry : IStageResolverRegistry
                 HandValue = handValue,
                 ChosenUnit = chosen == null ? -1 : RosterIndex(tableState, _playerID, chosen),
             };
+            if (unitTokens != null && objectiveTokens != null && _planner?.LastSearch is { } search)
+                row.Decision = BuildDecision(tableState, search, unitTokens, objectiveTokens);
             if (entities != null) _state.AddEntityRows(row.Boundary, entities);
             _openRow = row;
             return replyJson;
@@ -153,6 +169,64 @@ public sealed class ExportingRegistry : IStageResolverRegistry
         {
             return float.NaN; // a player the slot records do not know: log nothing rather than a wrong number
         }
+    }
+
+    // The search's root as a v4 decision record. Unit branches are joined to token rows through the
+    // live table's own bindings (DataReference -> UnitID): the search ran on a typed copy of this
+    // store, so references and ids agree, and nothing from the copy is kept past this call.
+    private static ExportDecision BuildDecision(ITableState tableState, SearchResult search,
+        TokenEncoder.UnitTokens units, List<float[]> objectives)
+    {
+        var idByReference = new Dictionary<DataReference, UnitID>();
+        foreach (IArmy army in tableState.Armies.Objects)
+        {
+            if (army is not ArmyData data) continue;
+            foreach (DataBinding<UnitData> binding in data.UnitBindings)
+                idByReference[binding.Reference] = binding.GetValue().ID;
+        }
+
+        var decision = new ExportDecision
+        {
+            Units = units.Rows.ToList(),
+            Objectives = objectives,
+            Iterations = search.Iterations,
+        };
+
+        int visits = 0;
+        float valueSum = 0f;
+        foreach (RootUnitStat unit in search.RootBranches)
+        {
+            int token = idByReference.TryGetValue(unit.Unit, out UnitID id) ? units.IndexOf(id) : -1;
+            var branch = new ExportBranch { Token = token, Prior = unit.Prior, Visits = unit.Visits };
+            foreach (RootCandidateStat edge in unit.Edges)
+            {
+                TokenEncoder.CandidateTokens candidate =
+                    TokenEncoder.EncodeCandidate(edge.Prescription, units, objectives, token);
+                branch.Edges.Add(new ExportEdge
+                {
+                    F = candidate.Features,
+                    TE = candidate.TargetEnemy,
+                    TO = candidate.TargetObjective,
+                    TA = candidate.TargetAlly,
+                    Prior = edge.Prior,
+                    Visits = edge.Visits,
+                    Value = edge.Value,
+                    Closed = edge.Closed,
+                });
+                visits += edge.Visits;
+                valueSum += edge.ValueSum;
+
+                if (search.Choice is { } choice && choice.UnitIndex == edge.UnitIndex
+                    && choice.EdgeIndex == edge.EdgeIndex)
+                {
+                    decision.ChosenBranch = decision.Branches.Count;
+                    decision.ChosenEdge = branch.Edges.Count - 1;
+                }
+            }
+            decision.Branches.Add(branch);
+        }
+        decision.RootValue = visits == 0 ? 0f : valueSum / visits;
+        return decision;
     }
 
     private static int RosterIndex(ITableState tableState, PlayerID player, DataBinding<UnitData> chosen)
