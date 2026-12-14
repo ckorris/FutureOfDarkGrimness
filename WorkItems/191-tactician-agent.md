@@ -23,6 +23,19 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-13 (night, Fable 5.2) - D5 DONE: C# FORWARD PASS, PARITY AND TIMING.**
+- Engine `Ai/Tactician/Learning/TokenNet.cs`: loads the JSON `FdgLab/python/d_export.py` writes (config + every
+  tensor by name, shapes checked at load), `Trunk` once per board, then `Value` / `UnitLogit` / `MoveLogit` read
+  its rows. Plain C# with `System.Numerics.Vector`, no new dependency. Not wired into the search yet (D6).
+- *Parity (bar 1e-4):* `TokenNetTests`, fixture `Tests/Fixtures/token-net-parity.json` = a deliberately tiny net
+  (width 16, 2 layers, 18k weights; the test is of the arithmetic) and 8 recorded decisions: 3 value outputs, 40
+  unit logits, 570 move logits (485 with a target token), worst absolute error 3.6e-7.
+- *Timing (bar about 2 ms a trunk pass):* random weights at the real size (width 64, 3 layers, 216k weights), 34
+  tokens (20 units, 4 objectives, 9 terrain): **0.52 ms a trunk pass, 0.09 ms for value + 8 unit + 16 move logits**
+  in Release, measured with generation 0 running on all 8 processes (Debug: 5.6 ms). Room for a wider net.
+- Engine suite 5005 passed / 1 skipped; full build 0 errors. No playable path changed (the class has no caller).
+
+
 **2026-12-13 (Fable 5.2) - D4 STARTED: LOADER, NET AND TRAINING SCRIPT; FIRST RUNS ON A PARTIAL GENERATION 0.
 BARS NOT YET CALLED - THE DATA IS 2,125 OF ABOUT 5,000 GAMES AND ONE FORK IS OPEN (HAND PRIOR AS A NET INPUT).**
 - *Generation 0 so far:* 2,125 games, 128,441 decisions, 0 faults, 0 process restarts; paused twice at Chris's

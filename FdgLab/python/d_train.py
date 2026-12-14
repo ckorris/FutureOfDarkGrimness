@@ -223,6 +223,7 @@ def main() -> None:
     parser.add_argument("--layers", type=int, default=3)
     parser.add_argument("--heads", type=int, default=4)
     parser.add_argument("--ff", type=int, default=128)
+    parser.add_argument("--head", type=int, default=128)
     parser.add_argument("--no-terrain", action="store_true")
     parser.add_argument("--dropout", type=float, default=0.1)
     parser.add_argument("--no-prior-input", dest="prior_input", action="store_false",
@@ -251,7 +252,7 @@ def main() -> None:
           f"val-pairing {len(held)}")
     print("  held-out pairings: " + "; ".join(" + ".join(p) for p in held_pairs))
 
-    net = DNet(args.width, args.layers, args.heads, args.ff, terrain=not args.no_terrain, dropout=args.dropout,
+    net = DNet(args.width, args.layers, args.heads, args.ff, args.head, terrain=not args.no_terrain, dropout=args.dropout,
                prior_input=args.prior_input).to(device)
     params = sum(p.numel() for p in net.parameters())
     print(f"  net: {net.config}, {params:,} weights, device {device}")
