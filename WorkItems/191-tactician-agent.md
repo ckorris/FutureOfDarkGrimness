@@ -23,6 +23,27 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-13 (late, Fable 5.2) - SELF-PLAY EXPLORATION BUILT (PLAN 11.3); #487 FILED FOR THE SEARCH-VALUE FINDING.**
+- *Engine:* `Search/RootExploration.cs` (`RootExploration` = one search's noise, `ExplorationPlan` = a game's
+  settings), `UnitBranch.SearchPrior` / `SearchEdge.SearchPrior` (what widening order and PUCT read; `Prior` stays
+  the clean hand prior, which the exporter records and the net reads), noise applied at depth 0 only in
+  `SearchTree.UnitsOf` / `EdgesOf`, `UctSearch.SampleRoot` + `SearchResult.Explored`, and the resolver derives each
+  search's noise from `UctOptions.Exploration` (round, search index, game seed). Null everywhere by default.
+- *Lab:* mix entries take `"explore": { epsilon, alpha, sampleRounds, temperature }`; the game line's `SearchBudget`
+  label carries the numbers; decision lines gain `Explored`. `armies/mix-d-explore.json` = the generation 0 mix
+  plus eps 0.25 / alpha 0.5 / sample round 1 at temperature 0.5. `d_load.py` / `d_train.py` drop sampled decisions
+  from the played-edge loss and the top-1 scores (visit-share targets keep them).
+- *Checks:* `UctSearchTests` +2 (off by default; on = reproducible per seed, recorded priors unchanged, a visited
+  edge played, different seeds search and play differently; mix and sample are distributions). Smoke, 2 games at
+  1k / `iters:8` (`fdg-lab-scratch/phaseD-explore-smoke`): WITHOUT `explore` the new binary's v3 rows, game lines
+  and decision tokens / candidates / priors / chosen edges are identical to the generation 0 binary's (59
+  decisions); WITH it, 17 of 66 decisions are sampled, all in round 1, 15 of those 17 still the most-visited edge.
+  Engine suite 5007 passed / 1 skipped, full build 0 errors, headless smoke exit 0.
+- *Not tuned:* the four numbers are first guesses. Generation 0 keeps running on its own copied binary, without
+  exploration; generation 1 is the first run that would use it.
+- *#487 filed* (search edge values differ between processes on one seed), from `origin/master` after a fetch.
+
+
 **2026-12-13 (night, Fable 5.2) - D5 DONE: C# FORWARD PASS, PARITY AND TIMING.**
 - Engine `Ai/Tactician/Learning/TokenNet.cs`: loads the JSON `FdgLab/python/d_export.py` writes (config + every
   tensor by name, shapes checked at load), `Trunk` once per board, then `Value` / `UnitLogit` / `MoveLogit` read

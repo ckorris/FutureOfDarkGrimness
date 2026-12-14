@@ -46,6 +46,9 @@ public sealed class ExportDecision
     public int ChosenEdge = -1;
     public float RootValue;
     public int Iterations;
+    // True when the played edge was SAMPLED from the visits (self-play exploration, plan 11.3):
+    // ChosenBranch / ChosenEdge are then what was played, not the search's most-visited edge.
+    public bool Explored;
 }
 
 public sealed class ExportBranch

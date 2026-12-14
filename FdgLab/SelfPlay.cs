@@ -19,6 +19,10 @@ public sealed class MixEntry
     // default's cost. Workers default to lobby play's 4 (an ensemble setting, not a speed one).
     public string? SearchBudget { get; set; }
     public int SearchWorkers { get; set; } = SearchBudgets.DefaultWorkers;
+    // #191 Phase D (plan sec 11.3): self-play exploration for this entry's Strategists - Dirichlet
+    // noise on the root priors every search, and the played edge sampled from the visits in the
+    // first sampleRounds rounds. Absent = none (generation 0 and every earlier run).
+    public ExploreSpec? Explore { get; set; }
 
     public bool NamesStrategist =>
         ParseProfile(ProfileA) == EAiProfile.Strategist || ParseProfile(ProfileB) == EAiProfile.Strategist;
@@ -35,6 +39,17 @@ public sealed class MixEntry
                 $"mix entry '{Name}': unknown searchBudget '{SearchBudget}'. Known: {SearchBudgets.KnownNames}.");
         return (budget, SearchBudget.Trim().ToLowerInvariant());
     }
+}
+
+public sealed class ExploreSpec
+{
+    public float Epsilon { get; set; } = 0.25f;
+    public float Alpha { get; set; } = 0.5f;
+    public int SampleRounds { get; set; } = 1;
+    public float Temperature { get; set; } = 0.5f;
+
+    public FDG.Ai.Tactician.Search.ExplorationPlan ForGame(int seed) =>
+        new(Epsilon, Alpha, SampleRounds, Temperature, seed);
 }
 
 public sealed class LevelEntry
@@ -63,6 +78,12 @@ public sealed class MixConfig
             MixEntry.ParseProfile(entry.ProfileA);
             MixEntry.ParseProfile(entry.ProfileB);
             entry.ResolveSearchBudget();
+            if (entry.Explore != null && !entry.NamesStrategist)
+                throw new InvalidOperationException(
+                    $"{path}: mix entry '{entry.Name}' names explore but neither profile is Strategist.");
+            if (entry.Explore is { } explore && (explore.Epsilon is < 0f or > 1f || explore.Alpha <= 0f
+                    || explore.Temperature < 0f || explore.SampleRounds < 0))
+                throw new InvalidOperationException($"{path}: mix entry '{entry.Name}' has an explore value out of range.");
             if (entry.SearchBudget != null && !entry.NamesStrategist)
                 throw new InvalidOperationException(
                     $"{path}: mix entry '{entry.Name}' names searchBudget but neither profile is Strategist.");
@@ -270,6 +291,13 @@ public static class SelfPlay
         // the bench's 900s (Program.DefaultWatchdogSeconds) and a 2v2 twice that; A-play keeps
         // the 120/600 every v1-v3 run used. --timeout overrides all of it.
         (FDG.Ai.Tactician.Search.UctOptions? budget, string budgetLabel) = mixEntry.ResolveSearchBudget();
+        if (mixEntry.Explore is { } explore)
+        {
+            // Seeded by the GAME seed, so a game's exploration replays with it.
+            FDG.Ai.Tactician.Search.ExplorationPlan plan = explore.ForGame(seed);
+            budget = (budget ?? GameRunner.LabSearchBudget) with { Exploration = plan };
+            budgetLabel += " + " + plan.Label;
+        }
         int watchdog = watchdogOverride ?? (mixEntry.NamesStrategist ? (shape2v2 ? 1800 : 900) : (shape2v2 ? 600 : 120));
         spec = spec with { WatchdogSeconds = watchdog, SearchBudget = budget, Evaluator = evaluator };
 

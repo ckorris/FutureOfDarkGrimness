@@ -273,6 +273,7 @@ used as the net's global token, `HandValue`, `Result`, `ObjDiffNorm`, `RoundsPla
 | `ChosenBranch`, `ChosenEdge` | the edge the search played (indices into `Branches` / its `Edges`) |
 | `RootValue` | visit-weighted mean value at the root, acting side |
 | `Iterations` | total search iterations across workers |
+| `Explored` | (added 2026-12-13, additive; absent = false) true when the played edge was SAMPLED from the visits by self-play exploration (plan 11.3): `ChosenBranch` / `ChosenEdge` are then what was played, not the most-visited edge. `Prior` stays the clean hand prior either way |
 
 Targets: unit head = `Visits` share over `Branches`; move head = `Visits` share over a branch's `Edges`;
 value = `Result` (and `ObjDiffNorm`), with `RootValue` as an auxiliary. A row exists only where a search ran

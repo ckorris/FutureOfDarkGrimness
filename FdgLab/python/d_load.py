@@ -90,7 +90,7 @@ def convert_file(job: tuple[str, str]) -> dict:
         terr_off.append(len(terr_rows))
 
     dec = dict(g=[], round=[], slot=[], boundary=[], result=[], objdiff=[], hand=[], root=[], cb=[], ce=[],
-               iters=[])
+               iters=[], explored=[])
     feats, units, objs = [], [], []
     unit_off, obj_off, br_off, ed_off = [0], [0], [0], [0]
     br_token, br_prior, br_visits = [], [], []
@@ -133,6 +133,8 @@ def convert_file(job: tuple[str, str]) -> dict:
         dec["cb"].append(cb)
         dec["ce"].append(ce)
         dec["iters"].append(d["Iterations"])
+        # Self-play exploration (plan 11.3): the played edge was sampled, not the most-visited one.
+        dec["explored"].append(1 if d.get("Explored", False) else 0)
         feats.append(item["Features"])
         units += u
         unit_off.append(len(units))
@@ -246,6 +248,9 @@ class V4Data:
                     elif key == "dec_g":
                         arr = arr + len(self.games)
                     parts.setdefault(key, []).append(arr)
+                if "dec_explored" not in z.files:
+                    # A shard cached before exploration existed (generation 0): nothing was sampled.
+                    parts.setdefault("dec_explored", []).append(np.zeros(len(z["dec_result"]), np.int32))
                 for name in lengths:
                     lengths[name] += len(z[name])
                 self.games += games
@@ -314,7 +319,7 @@ class V4Data:
             ed_t=self.ed_t[ed_flat].astype(np.int64), ed_prior=self.ed_prior[ed_flat],
             ed_visits=self.ed_visits[ed_flat].astype(np.float32), ed_value=self.ed_value[ed_flat],
             result=self.dec_result[idx], objdiff=self.dec_objdiff[idx], root=self.dec_root[idx],
-            hand=self.dec_hand[idx], cb=self.dec_cb[idx].astype(np.int64), ce=self.dec_ce[idx].astype(np.int64),
+            hand=self.dec_hand[idx], explored=self.dec_explored[idx].astype(bool), cb=self.dec_cb[idx].astype(np.int64), ce=self.dec_ce[idx].astype(np.int64),
         )
 
 

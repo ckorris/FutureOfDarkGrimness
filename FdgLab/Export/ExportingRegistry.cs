@@ -230,6 +230,7 @@ public sealed class ExportingRegistry : IStageResolverRegistry
             }
             decision.Branches.Add(branch);
         }
+        decision.Explored = search.Explored;
         decision.RootValue = visits == 0 ? 0f : valueSum / visits;
         return decision;
     }

@@ -579,7 +579,14 @@ Rough size: 30-90 decisions a game at about 10-20 KB compressed = about 1 MB a g
 generation (530 GB free). v3 rows keep being written beside it so the incumbent stays measurable.
 
 Self-play diversity: root exploration noise and visit-proportional sampling in the opening rounds, greedy after
-(numbers set at build time, recorded in the data header). Held-out pairings stay excluded from all training
+(numbers set at build time, recorded in the data header). **Built 2026-12-13** (`RootExploration` /
+`ExplorationPlan` in the engine, the `explore` block of a self-play mix entry, `FdgLab/armies/mix-d-explore.json`):
+Dirichlet noise on the root's unit priors and each root unit's move priors, eps 0.25, alpha 0.5, ONE draw per search
+shared by all workers; the played unit and then its move sampled in proportion to visits^2 (temperature 0.5) in
+round 1 only - a game is four rounds, and root visits are flat (the played edge holds a median 32% of its branch),
+so plain proportional sampling over more rounds would be close to random play. Off unless a mix asks for it:
+generation 0 ran without it, lobby play and benches never set it. The numbers are recorded in each game line's
+`SearchBudget` label, and a sampled decision carries `Explored` (schema 8.1). These are first guesses, not tuned. Held-out pairings stay excluded from all training
 data (`pool.json`, unchanged).
 
 ### 11.4 Inference (fork F1)

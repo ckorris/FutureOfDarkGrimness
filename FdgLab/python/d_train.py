@@ -79,6 +79,9 @@ def policy_terms(b: dict, unit_logit: torch.Tensor, move_logit: torch.Tensor) ->
     total = torch.zeros(size, device=visits.device).index_add_(0, br_dec, visits)
     target = visits / total.clamp(min=1)[br_dec]
     unit_ok = (b["br_count"] >= 2) & (total > 0)
+    # Where self-play SAMPLED the played edge (plan 11.3) "what was played" is not the search's
+    # answer: those decisions keep their visit-share targets and drop out of everything hard.
+    played = ~b["explored"]
     net_lp = segment_log_softmax(unit_logit, br_dec, size)
     unit_lp_net = net_lp
     hand_lp = segment_log_softmax(b["br_prior"].clamp(min=1e-6).log(), br_dec, size)
@@ -103,7 +106,7 @@ def policy_terms(b: dict, unit_logit: torch.Tensor, move_logit: torch.Tensor) ->
     move_ce = zero.index_add(0, ed_br, -e_target * net_lp)
     move_ce_hand = zero.index_add(0, ed_br, -e_target * hand_lp)
     # Top-1 is scored inside the branch the search actually played.
-    is_chosen = (b["br_pos"] == b["cb"][br_dec]) & (b["ed_count"] >= 2)
+    is_chosen = (b["br_pos"] == b["cb"][br_dec]) & (b["ed_count"] >= 2) & played[br_dec]
     move_hit = segment_argmax(move_logit, ed_br, b["ed_pos"], branches) == b["ce"][br_dec]
     move_hit_hand = segment_argmax(b["ed_prior"], ed_br, b["ed_pos"], branches) == b["ce"][br_dec]
     move_hit_blend = segment_argmax(torch.logaddexp(net_lp + half, hand_lp + half), ed_br, b["ed_pos"],
@@ -114,7 +117,7 @@ def policy_terms(b: dict, unit_logit: torch.Tensor, move_logit: torch.Tensor) ->
     unit_nll = torch.zeros(size, device=visits.device).index_add(0, br_dec, -unit_lp_net * chosen_branch)
     chosen_edge = chosen_branch[ed_br] & (b["ed_pos"] == b["ce"][br_dec][ed_br])
     move_nll = torch.zeros(branches, device=visits.device).index_add(0, ed_br, -net_lp * chosen_edge)
-    return dict(unit_nll=unit_nll, move_nll=move_nll, unit_ok=unit_ok, unit_ce=unit_ce, unit_ce_hand=unit_ce_hand, unit_hit=unit_hit,
+    return dict(unit_nll=unit_nll, move_nll=move_nll, unit_ok=unit_ok, unit_hard=unit_ok & played, unit_ce=unit_ce, unit_ce_hand=unit_ce_hand, unit_hit=unit_hit,
                 unit_hit_hand=unit_hit_hand, move_ok=move_ok, move_ce=move_ce, move_ce_hand=move_ce_hand,
                 is_chosen=is_chosen, move_hit=move_hit, move_hit_hand=move_hit_hand,
                 unit_hit_blend=unit_hit_blend, move_hit_blend=move_hit_blend)
@@ -129,7 +132,7 @@ def loss_fn(b: dict, out, weights: dict):
     l_unit = terms["unit_ce"][terms["unit_ok"]].mean()
     l_move = terms["move_ce"][terms["move_ok"]].mean()
     if weights["hard"] > 0:
-        l_unit = l_unit + weights["hard"] * terms["unit_nll"][terms["unit_ok"]].mean()
+        l_unit = l_unit + weights["hard"] * terms["unit_nll"][terms["unit_hard"]].mean()
         l_move = l_move + weights["hard"] * terms["move_nll"][terms["is_chosen"]].mean()
     total = (weights["result"] * l_result + weights["obj"] * l_obj + weights["root"] * l_root
              + weights["unit"] * l_unit + weights["move"] * l_move)
@@ -147,7 +150,7 @@ def evaluate(net: DNet, data: V4Data, idx: np.ndarray, device: str, batch_size: 
         chosen_dec = b["br_dec"][t["is_chosen"]]
         rows = dict(
             pred=torch.sigmoid(value[:, 0]),
-            unit_ok=t["unit_ok"], unit_ce=t["unit_ce"], unit_ce_hand=t["unit_ce_hand"],
+            unit_ok=t["unit_ok"], unit_hard=t["unit_hard"], unit_ce=t["unit_ce"], unit_ce_hand=t["unit_ce_hand"],
             unit_hit=t["unit_hit"], unit_hit_hand=t["unit_hit_hand"], unit_hit_blend=t["unit_hit_blend"],
             move_hit_blend=t["move_hit_blend"][t["is_chosen"]],
             move_ce=t["move_ce"][t["move_ok"]], move_ce_hand=t["move_ce_hand"][t["move_ok"]],
@@ -176,10 +179,10 @@ def evaluate(net: DNet, data: V4Data, idx: np.ndarray, device: str, batch_size: 
                                     leaf_v1=metrics(leaf_v1(data.feat[idx][m]), label[m]))
     out["value_by_round"] = by_round
 
-    ok = r["unit_ok"] > 0
+    ok, hard = r["unit_ok"] > 0, r["unit_hard"] > 0
     unit_hit, unit_hit_hand = r["unit_hit"] > 0, r["unit_hit_hand"] > 0
-    out["unit"] = dict(n=int(ok.sum()), top1_net=float(unit_hit[ok].mean()),
-                       top1_hand=float(unit_hit_hand[ok].mean()), top1_blend=float((r["unit_hit_blend"] > 0)[ok].mean()),
+    out["unit"] = dict(n=int(hard.sum()), top1_net=float(unit_hit[hard].mean()),
+                       top1_hand=float(unit_hit_hand[hard].mean()), top1_blend=float((r["unit_hit_blend"] > 0)[hard].mean()),
                        ce_net=float(r["unit_ce"][ok].mean()), ce_hand=float(r["unit_ce_hand"][ok].mean()))
     out["move"] = dict(n_top1=int(len(r["move_hit"])), top1_net=float(r["move_hit"].mean()),
                        top1_hand=float(r["move_hit_hand"].mean()), top1_blend=float(r["move_hit_blend"].mean()),
@@ -187,7 +190,7 @@ def evaluate(net: DNet, data: V4Data, idx: np.ndarray, device: str, batch_size: 
                        ce_net=float(r["move_ce"].mean()), ce_hand=float(r["move_ce_hand"].mean()))
     # Joint: the unit AND its move both match the search, over decisions with a choice at both levels.
     dec = r["move_dec"]
-    both = ok[dec]
+    both = hard[dec]
     out["joint"] = dict(n=int(both.sum()),
                         top1_net=float((unit_hit[dec] & (r["move_hit"] > 0))[both].mean()),
                         top1_hand=float((unit_hit_hand[dec] & (r["move_hit_hand"] > 0))[both].mean()),
