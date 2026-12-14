@@ -215,7 +215,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--tag", default="d-gen0")
-    parser.add_argument("--epochs", type=int, default=12)
+    parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--batch", type=int, default=256)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--weight-decay", type=float, default=1e-2)
@@ -225,9 +225,10 @@ def main() -> None:
     parser.add_argument("--ff", type=int, default=128)
     parser.add_argument("--no-terrain", action="store_true")
     parser.add_argument("--dropout", type=float, default=0.1)
-    parser.add_argument("--prior-input", action="store_true",
-                        help="feed each candidate's hand log-prior to the policy heads (learn a correction)")
-    parser.add_argument("--hard-weight", type=float, default=0.0,
+    parser.add_argument("--no-prior-input", dest="prior_input", action="store_false",
+                        help="do NOT feed each candidate's hand log-prior to the policy heads (fork F6, plan 11.7: "
+                             "the default is a net that learns a correction to the hand policy)")
+    parser.add_argument("--hard-weight", type=float, default=1.0,
                         help="extra loss on the played edge itself (visit shares are flat; ties are common)")
     parser.add_argument("--value-weight", type=float, default=1.0, help="weight of the game-result loss")
     parser.add_argument("--no-mirror", action="store_true", help="turn the x/z mirroring augmentation off")

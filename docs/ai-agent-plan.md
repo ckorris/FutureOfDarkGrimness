@@ -637,6 +637,11 @@ of self-play) until Chris says otherwise. F3 is presented with the encoder befor
 - **F4 self-play effort:** `iters:64` per worker (about 6.5k games/day; 256 root visits a decision, thin over
   about 7 units x 4 edges) vs `iters:128` (half the games, policy targets twice as sharp). Recommended: 128
   for generation 0 unless the D1 sweep finds headroom; revisit per generation.
+- **F6 hand prior as a net input (RULED 2026-12-13, Chris: "do whatever you think is best"):** both policy
+  heads read the hand prior's log-probability for their own candidate, so the net learns a correction to the hand
+  policy instead of replacing it. Measured on the partial generation 0 (#191 ledger, 2026-12-13): the played move
+  picked 55% of the time with it, 32% without (hand prior alone 56%). Free at inference - both hand softmaxes are
+  already computed in `TacticianActionSpace`. The `blend` knob of 11.5 stays (0 = today's Strategist exactly).
 - **F5 2v2 share of self-play:** 25% of games is about half the compute. Keep (D8: 2v2 is first-class) or drop
   to 10-15% for generation 0.
 

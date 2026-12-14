@@ -56,7 +56,10 @@ BARS NOT YET CALLED - THE DATA IS 2,125 OF ABOUT 5,000 GAMES AND ONE FORK IS OPE
   WITH the prior as an input (run d) it is within 1.4 points on held-out games, 3.7 on held-out pairings, and ahead
   on unit-and-move together (0.241 / 0.222 against 0.209 / 0.186). The policy bar as written (top-1 beats the hand
   prior) is not met at the move level by any run.
-- *Open fork (not ruled):* feed the hand log-prior to the policy heads (the net learns a correction to the hand
+- *RULED 2026-12-13 evening (Chris left it to the agent's judgment): the hand prior IS a net input* (plan 11.7 F6);
+  `d_train.py` defaults are now run d (prior input, loss on the played edge, 6 epochs, dropout 0.1). Generation 0
+  resumed the same evening.
+- *The fork as it stood:* feed the hand log-prior to the policy heads (the net learns a correction to the hand
   policy; costs nothing at inference, the priors are already computed) against the plan's prior-free net blended
   afterwards. Runs c and d say the first is much stronger offline.
 - *Not done:* root exploration noise in self-play (plan 11.3), ONNX export, D5-D7.
