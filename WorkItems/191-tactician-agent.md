@@ -23,6 +23,24 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-15 (Fable 5.2) - D6 SLICE RESULT: GENERATION-0 NET DOES NOT BEAT THE STRATEGIST. NO PROMOTION.**
+- *Setup:* `d-gen0-g` on side A vs the plain Strategist, `--pool main-2k` (64 ordered pairs x 4 = 256 games per
+  arm), iters:128 both sides, seed-base 20000, 0 faults in all 1,024 games. Score = net side, +- 1 SE.
+  | arm | policy blend | value blend | net side | W / T / L |
+  |---|---|---|---|---|
+  | value | 0 | 0.5 | 52.3% +- 2.9 | 117 / 34 / 105 |
+  | both | 0.5 | 0.5 | 48.2% +- 2.9 | 104 / 39 / 113 |
+  | policy | 0.5 | 0 | 45.5% +- 2.9 | 96 / 41 / 119 |
+  | full | 1 | 1 | 44.5% +- 2.9 | 94 / 40 / 122 |
+- *Reading:* nothing clears the 55% bar; D7 is not attempted. The policy half costs strength (policy and full are
+  ~1.5-2 SE under even), the value half is neutral to slightly positive (within 1 SE of even). Consistent with
+  training: move top-1 equalled the hand prior (0.557 vs 0.563), so the blend displaces a prior that already works.
+  Early readings of the first arm (72.7% at 22 games, 60.6% at 71) were noise - do not read an arm before it ends.
+- *Caveats:* equal ITERATIONS, not equal time - the net side also spends ~50% more wall clock, so at equal time
+  it is worse than shown. One blend value per half tried; no value-only arm at 1.0 or 0.25.
+- *Next (needs Chris):* options are (a) value-only at other blends, (b) D8 wide-pool data then retrain, (c) train
+  the policy on visit counts with more search per decision. Not started.
+
 **2026-12-15 (Fable 5.2) - 31 NEW ARMY LISTS FOR THE WIDE POOL (D8) AND THE BOT ROSTER; `--build-list`.**
 - *Why (Chris):* generation 0 saw 20 pairings; AoF is thin and plays differently. Lists also ship as bot choices.
 - *Lists:* 20 AoF (1k Goblins, Dark Elves, Saurians, Chivalrous Kingdoms; twelve 2k; 3k Kingdom of Angels,
