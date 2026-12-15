@@ -687,6 +687,34 @@ if (reforgeIdx >= 0 && reforgeIdx + 1 < args.Length)
     return;
 }
 
+// --build-list <spec.json> [more...] [--dry-run]: compile hand-written list specs against the bundled books
+// (ArmyListSpec) and write each .fdgarmy the Army Forge would save. A spec with an Error is reported and not written.
+int buildListIdx = Array.IndexOf(args, "--build-list");
+if (buildListIdx >= 0 && buildListIdx + 1 < args.Length)
+{
+    bool dryRun = args.Contains("--dry-run");
+    string booksDir = Path.Combine(AppContext.BaseDirectory, "Assets", "Books");
+    int written = 0, refused = 0;
+    foreach (string specPath in args.Skip(buildListIdx + 1).TakeWhile(a => !a.StartsWith("--")))
+    {
+        ArmyListSpec.Result built;
+        try { built = ArmyListSpec.Build(ArmyListSpec.Read(specPath), booksDir); }
+        catch (Exception ex) { Console.WriteLine($"== {specPath}\n   UNREADABLE: {ex.Message}"); refused++; continue; }
+        if (built.Lines.Count == 0) Console.WriteLine($"== {specPath}");
+        foreach (string line in built.Lines) Console.WriteLine(line);
+        foreach (string error in built.Errors) Console.WriteLine($"   ERROR: {error}");
+        foreach (string warning in built.Warnings) Console.WriteLine($"   warning: {warning}");
+        if (built.Army is null || built.Errors.Count > 0) { refused++; continue; }
+        if (!dryRun)
+        {
+            File.WriteAllText(built.OutPath, JsonSerializer.Serialize(built.Army, built.Army.GetType(), RuleJson.Options));
+            written++;
+        }
+    }
+    Console.WriteLine($"Build complete: {(dryRun ? "[dry run - nothing written]" : $"{written} written")}, {refused} refused.");
+    return;
+}
+
 // --retrofit-effects <fileOrDir> [more...]  (#239): stamp weapon effect-set keys into existing data.
 // Books get their faction's default sets; armies get army-level defaults plus per-weapon keyword keys
 // (explicit keys already in a file are never touched). Idempotent — re-run after a keyword-table change.

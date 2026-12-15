@@ -23,6 +23,70 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-15 (Fable 5.2) - 31 NEW ARMY LISTS FOR THE WIDE POOL (D8) AND THE BOT ROSTER; `--build-list`.**
+- *Why (Chris):* generation 0 saw 20 pairings; AoF is thin and plays differently. Lists also ship as bot choices.
+- *Lists:* 20 AoF (1k Goblins, Dark Elves, Saurians, Chivalrous Kingdoms; twelve 2k; 3k Kingdom of Angels,
+  Mummified Undead, Dragon Empire, Eternal Wardens) and 11 GDF (1k Elven Jesters, Custodian Brothers, Human
+  Inquisition; six 2k; 4k Robot Legions, Battle Brothers). Catalog now 39 GDF + 24 AoF. All exactly at the limit,
+  no validator / force-org warning, file naming as shipped, ASCII.
+- *Tool:* `FdgRaylib --build-list spec.json [...] [--dry-run]` (`Cli/ArmyListSpec.cs`) compiles a small spec through
+  `ListCompiler` + the validators; rebuilding shipped `1k - Ogres` from a spec gave a byte-identical file. Specs in
+  `fdg-lab-scratch/phaseD-lists/specs`. `combineWith` goes on the second copy only.
+- *Checks:* each list played 2 Tactician games vs another new list of its system and level (31 cells, 62 games):
+  0 faults. `FdgRaylib.Tests` 4304 passed; build 0 errors; headless smoke exit 0.
+- *Not done / open:* balance is by eye plus those 62 games, not measured - 4k Battle Brothers lost all 4 to 4k
+  Robot Legions (same pairing twice; tiny sample) and wants a look once the wide pool has real numbers. Rules the
+  lists use that were NOT checked against the engine's support list (they ran without fault, which says nothing
+  about being enforced): Unpredictable Fighter, Hit & Run Shooter Aura, Spell Drain, Casting Buff, Versatile
+  Expert/Warrior, Protection Feat, Spell Accumulator, Coordinate, Crossing Strike, Precision Spotter, Retreating
+  Strike, Speed Feat Aura, Evasive, Precision Growth, Deathstrike, Ambushing Piercing Shot. Book data oddities seen
+  (negative-cost options, "Wolf  Axe" double space, a trailing-space unit name) left alone. Plan 11.8 / row D8.
+
+**2026-12-15 (Fable 5.2) - D3 CLOSED AT 5,745 GAMES; FULL RETRAIN + DATA-SIZE CURVE; D6 WIRING BUILT; SLICE RUNNING.**
+- *D3 (generation 0):* stopped on Chris's call ("let's call it where we're at") at 5,745 games / 347,476 decisions,
+  0 faults, 0 restarts, 1,149 files (`FdgLab/data/2026-12-12-v4-gen0`). Loader checks all 0. Levels 1,146 / 1,152 /
+  1,146 / 862 / 1,439 (1k / 2k / 3k / 4k / 2v2), 20 pairings, ties 20.3%. Each game draws level and pairing from its
+  own seed, so the stop point does not skew the mix.
+- *Observation, not yet a finding:* side A scores 57.8% over the run (`phaseD-train/winrates.py`). Every pairing
+  keeps the same army on side A, so this data cannot separate a seat advantage from which armies sit there. To
+  check before generation 1 (random seat per game would remove it either way).
+- *Retrain, same settings as run d (6 epochs, dropout 0.1, prior input, hard loss):* `d-gen0-full`, held-out games
+  / held-out pairings: value log-loss 0.523 / 0.460 (leaf v1 0.567 / 0.514), unit top-1 0.481 / 0.446 (hand 0.376 /
+  0.345), move top-1 0.557 / 0.536 (hand 0.563 / 0.571; move cross-entropy 1.52 vs 2.46). Value and unit bars
+  met; the move head still does not beat the hand prior on top-1 (its score is inflated by construction: the
+  search opens edges in hand-prior order).
+- *Data-size curve* (`d_train.py --train-fraction`, same validation sets; 25% / 50% / 100% of 4,263 training
+  games): held-out-game value log-loss 0.544 / 0.534 / 0.523, unit top-1 0.465 / 0.472 / 0.481, move top-1 0.557 /
+  0.556 / 0.557. Value and unit still improve about 0.01 per doubling; the move head is flat, so more games of this
+  kind will not fix it. (The three held-out pairings are too few to read a curve from: 0.452 / 0.487 / 0.460.)
+- *Serving decision:* the two activation-boundary globals (`activation_frac`, `acting_side_is_first`, vector
+  indices 5 and 6) are zeroed in training (`d_train.py` default; `--keep-boundary` restores them) and served as 0,
+  the C3 precedent - a node inside a tree has no observed activation order. Cost: none (`d-gen0-g`: 0.523 / 0.450,
+  unit 0.481 / 0.446, move 0.558 / 0.536). The export records `zero_globals`; `TokenNet.TrainedWithoutBoundary`
+  reads it and the lab refuses weights trained the other way.
+- *D6 wiring (engine `6624ed8c`):* `Search/NetGuidance.cs` - `NetGuidance(Net, PolicyBlend, ValueBlend)` on
+  `UctOptions.Net`, null by default. Policy: `TacticianActionSpace` sets `SearchPrior = blend x net + (1 - blend) x
+  hand` at both levels and reorders by it; `Prior` stays the hand prior (what the exporter writes and the net reads,
+  F6) and `Index` stays hand order (what workers merge by). A branch's net share is scaled to its hand-prior total
+  (Cast / Disembark edges sit on top of the softmax). Root noise now mixes into `SearchPrior`. Value:
+  `TokenNetEvaluator`, one read per side from one member's seat, two sides averaged into a complementary pair
+  (as `MlpPositionEvaluator`), blended with the given leaf by `BlendedPositionEvaluator`. Tokens are encoded as the
+  exporter did (bare evaluator, granted rules through a `TacticianRuleLookup`).
+- *Lab:* `bench --net PATH [--net-policy W] [--net-value W]` puts the net in SIDE A's search; side B keeps the
+  budget it had, so a run is candidate vs incumbent.
+- *Checks:* `UctSearchTests` +1 (both blends 0 = the same visit distribution and choice as no net; policy 1 and
+  value 1 each change the search; guided searches reproducible; recorded priors stay the hand priors; the value leaf
+  is complementary). Engine suite 5008 passed / 1 skipped, full build 0 errors, headless smoke exit 0.
+- *Cost, 2 games at 2k `iters:128`:* 2:03 without, 2:37 with the net on one side - about 50% more search time for
+  the net side (token encode once per opened node and twice per leaf). Not optimised; at fixed iterations it does
+  not change strength. Sharing one encode between the two seats of a leaf is the obvious first cut.
+- *D6 slice design:* candidate (A) vs incumbent (B), both `iters:128` x 4 workers, `--pool main-2k` (64 ordered
+  pairs, so the candidate plays every army against every army), 4 games a pair = 256 games an arm, 8 single-game
+  processes (`--shard I/8`), `fdg-lab-scratch/phaseD-d6/arm.sh` + `summary.py`. Arms: both 0.5, value 0.5 only,
+  policy 0.5 only, both 1.0. One arm reads to about +-3 points (1 SE). Results below when they land.
+- *Deferred, recorded:* the panels (1k / 3k / 4k / 2v2) and held-out pairings belong to the D7 gate, not this
+  slice; the net's inference cost; the exploration numbers (untuned); #487.
+
 **2026-12-13 (late, Fable 5.2) - SELF-PLAY EXPLORATION BUILT (PLAN 11.3); #487 FILED FOR THE SEARCH-VALUE FINDING.**
 - *Engine:* `Search/RootExploration.cs` (`RootExploration` = one search's noise, `ExplorationPlan` = a game's
   settings), `UnitBranch.SearchPrior` / `SearchEdge.SearchPrior` (what widening order and PUCT read; `Prior` stays

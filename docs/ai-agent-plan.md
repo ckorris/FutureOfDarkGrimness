@@ -618,6 +618,7 @@ trusted).
 | D5 | C# forward pass, parity test, timing | parity 1e-4; trunk pass inside the 11.4 budget |
 | D6 | Integration + slice: net priors / blend / net value vs the incumbent, fixed `iters:N`, mirrored | pooled +5 over incumbent, no pair 10 under (the C4 rule) |
 | D7 | Promotion gate, then generation 1 from the promoted bot | below |
+| D8 | Wide-pool generation: new lists (AoF especially) + random pairings, then retrain (sec 11.8) | 0 faults on every new list; AoF held-out scores reported beside GDF; the gate gains AoF panels |
 
 **Promotion gate (per generation):** candidate vs incumbent head to head at fixed iterations, mirrored arms:
 >= 55% on the 2k main matrix, every panel cell (1k / 3k / 4k / 2v2) >= 50, held-out pairings within about 5
@@ -628,6 +629,48 @@ Plan for a handful of generations, each about a day of generation plus training 
 **Operating rules carried over:** Release lab binary copied out of tree; lab scripts and data under
 `/home/chris/Projects/fdg-lab-scratch` or `FdgLab/data`, never `/tmp`; one heavy job at a time (the box
 crashes under load; memtest86+ still recommended); training runs on the GPU only while no bench is being timed.
+
+### 11.8 Wide-pool generation: more lists, random pairings (added 2026-12-15, Chris)
+
+*Chris, 2026-12-15: make new lists (shippable as bot army choices), "add to the current plan a point where we
+would do additional training with these new lists, and also with more randomized pairings... I expect that we are
+especially lacking in AoF training data since there are fewer armies, and they generally play differently (more
+melee-oriented, and with a number of abilities that are very common but near-absent in GDF)."*
+
+**Why.** Generation 0 is 5,745 games over 20 fixed pairings of 26 Grimdark Future lists and NOT ONE Age of
+Fantasy game. The data-size curve (#191 ledger 2026-12-15) says more games of that kind buy about 0.01 log-loss a
+doubling for value and nothing for the move head: the limit is variety. The net reads each unit's stats and rule
+effects, so it can only price a rule it has seen played - and the AoF books carry rules the GDF pool barely
+touches.
+
+**Lists.** 31 new lists authored 2026-12-15 with the `--build-list` dev flag (`FdgRaylib/Cli/ArmyListSpec.cs`:
+the Forge's own compiler and validators; specs kept in `fdg-lab-scratch/phaseD-lists/specs`): 20 AoF (4 at 1k
+beside the 4 that existed, 12 at 2k, 4 at 3k - 16 factions that had no list) and 11 GDF (9 factions that had no
+list, at 1k and 2k, and two 4k lists for the thin level). Catalog after: 39 GDF + 24 AoF. Every list is exactly at
+its points limit with no validator or force-org warning.
+
+**Random pairings (lab change, not built yet).** A mix level gains `"draw": "random"`: each game draws its lists
+from the catalog by the game's seed - two different lists of the same points level AND game system for 1v1, four
+of one system for 2v2 - instead of picking a fixed `pool.json` cell. The seat is drawn too (generation 0 kept one
+army on side A per pairing and side A scored 57.8%; a drawn seat removes that whether it is seat or army). GDF
+never meets AoF in one game unless Chris says otherwise (a stop-and-ask: the lobby's "All" source allows it).
+Fixed panels stay what benches and gates read.
+
+**Held-out.** The six held-out pairings stay excluded. Added: two or three WHOLE lists per system that never
+appear in training at all (picked before the first wide game, recorded in `pool.json`), because with random
+pairings "an unseen pairing of seen lists" stops being a hard test.
+
+**Share.** AoF gets an explicit weight, proposed 40-50% of games in the first wide generation (it starts from
+zero), levels inside each system as generation 0 (2v2 at 25%, F5).
+
+**Order.** After the D7 gate decision, whichever way it goes. Promoted: generation 1 is the promoted bot playing
+the wide mix with exploration on (`mix-d-explore.json`'s numbers). Not promoted: the same mix played by the
+incumbent ("generation 0b"), and the retrain reads generation 0 + 0b together - the variety is worth having
+before another gate either way. About the same box time as generation 0 (two days for about 5k games).
+
+**Bars.** Every new list plays a smoke game to a result with 0 faults before the run (both systems; the engine
+has real gaps and AoF has had far fewer bot games than GDF). The retrain reports held-out scores per system. The
+promotion gate gains AoF panels beside the GDF ones (cells picked with the held-out lists), same thresholds.
 
 ### 11.7 Forks (F1, F2, F4 RULED by Chris 2026-12-12: "I agree with all your recommendations"; F3 still a stop-and-ask; F5 defaulted)
 
