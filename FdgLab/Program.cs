@@ -149,6 +149,9 @@ static int Usage()
                   games, writes gzipped JSONL batches under --out (schema docs/tactician-c1-
                   schema.md); restartable - resumes after the last complete batch found in --out.
                   --max-batches bounds the run (omit for the real unattended launch).
+                  --sample-only N prints what seeds seed-base..+N-1 would play and plays nothing.
+                  A mix level may be {"draw":"random","system":"AoF","points":"2k","shape":"1v1|2v2"}
+                  (#191 D8): lists drawn from armies/<system>, minus pool.json heldOutLists.
                   #191 step 12b (B-play channel): a mix entry may name "searchBudget":
                   benchmark|interactive and "searchWorkers" (default 4) - a Strategist in that
                   entry thinks under it (unnamed = the bench's benchmark/4). Each game line in
@@ -510,6 +513,11 @@ static async Task<int> RunSelfPlay(string[] args)
         MaxBatches: Arg(args, "--max-batches") is string mb ? int.Parse(mb) : null,
         Evaluator: evaluator,
         EvaluatorLabel: evaluatorLabel);
+
+    // #191 Phase D8: print what the first N seeds would play (level, armies per side) and play nothing -
+    // the check on a mix's draw before a multi-day run.
+    if (Arg(args, "--sample-only") is string sampleOnly)
+        return FdgLab.SelfPlay.PrintSamples(options, int.Parse(sampleOnly));
 
     return await FdgLab.SelfPlay.RunAsync(options);
 }

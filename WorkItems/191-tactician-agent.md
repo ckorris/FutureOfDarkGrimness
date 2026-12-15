@@ -23,6 +23,19 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-15 (Fable 5.2) - CHRIS: GO ON (1) WIDE-POOL DATA AND (2) VALUE-ONLY AT OTHER BLENDS; GDF NEVER MEETS AOF.**
+- *Random draw built:* a mix level `{"draw":"random","system","points","shape"}` draws distinct lists of one system
+  and level from `armies/<system>` in a drawn order (seat drawn too); `pool.json` `heldOutLists` (3 per system, all
+  new lists) never appear, held-out pairings are redrawn. Game-line level reads `wide-AoF-2k` / `wide-GDF-2v2-2k`.
+- *Mix `mix-d-gen0b.json`:* the incumbent Strategist, iters:128 x 4, NO exploration (as generation 0); AoF 45%;
+  2v2 a quarter of each system at 2k; AoF has no 4k.
+- *Checks:* `--sample-only 20000`: shares on target, 57 lists all drawn (348-1,482 appearances), 462 ordered 1v1
+  pairs, 0 held-out lists, 0 held-out pairings, 0 mirror games, seat balanced. Six real games (incl. the first AoF
+  2v2 and a GDF 2v2): 0 faults, loader checks all 0.
+- *Run:* `fdg-lab-scratch/phaseD-gen0b/run.sh` -> `FdgLab/data/2026-12-15-v4-gen0b`, seeds from 2,000,000; starts
+  when the value-blend benches (value 1.0, value 0.25) finish - one heavy job at a time.
+- *Not done:* no evaluation set for the held-out LISTS yet (needs its own small generation); AoF gate panels.
+
 **2026-12-15 (Fable 5.2) - D6 SLICE RESULT: GENERATION-0 NET DOES NOT BEAT THE STRATEGIST. NO PROMOTION.**
 - *Setup:* `d-gen0-g` on side A vs the plain Strategist, `--pool main-2k` (64 ordered pairs x 4 = 256 games per
   arm), iters:128 both sides, seed-base 20000, 0 faults in all 1,024 games. Score = net side, +- 1 SE.

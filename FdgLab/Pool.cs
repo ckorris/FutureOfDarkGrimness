@@ -53,6 +53,25 @@ public static class Pool
         return armies;
     }
 
+    /// <summary>
+    /// #191 Phase D8: the shipped lists a random-draw level may use - every armies/&lt;system&gt;/"&lt;points&gt; - *.fdgarmy"
+    /// file, sorted by name (so a seed draws the same game on any machine), minus <c>heldOutLists</c>:
+    /// whole lists that never appear in training data.
+    /// </summary>
+    public static IReadOnlyList<string> Catalog(string system, string points)
+    {
+        string dir = Path.Combine("armies", system);
+        if (!Directory.Exists(dir)) return Array.Empty<string>();
+        var heldOut = new HashSet<string>(
+            (Load()?.HeldOutLists ?? new List<string>()).Select(p => Path.GetFileName(p).Trim()),
+            StringComparer.OrdinalIgnoreCase);
+        return Directory.GetFiles(dir, points + " - *.fdgarmy")
+            .Where(f => !heldOut.Contains(Path.GetFileName(f)))
+            .Select(f => f.Replace('\\', '/'))
+            .OrderBy(f => f, StringComparer.Ordinal)
+            .ToList();
+    }
+
     public static IReadOnlyList<HeldOutEntry>? LoadHeldOut()
     {
         PoolManifest? manifest = Load();
@@ -79,6 +98,7 @@ public static class Pool
     private sealed class PoolManifest
     {
         public List<HeldOutEntry> HeldOut { get; set; } = new();
+        public List<string> HeldOutLists { get; set; } = new();
         public Dictionary<string, List<string>> Pools { get; set; } = new();
         public Dictionary<string, List<PanelCell>> Panels { get; set; } = new();
     }

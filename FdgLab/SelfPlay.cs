@@ -56,6 +56,19 @@ public sealed class LevelEntry
 {
     public string Panel { get; set; } = "";
     public double Weight { get; set; }
+    // #191 Phase D8 (plan sec 11.8): "random" draws the game's lists from the shipped catalog by the game's
+    // seed instead of picking a fixed pool.json cell - distinct lists of ONE game system (armies/<System>)
+    // and ONE points level, two for 1v1 and four for 2v2, in a drawn order (so the seat is drawn too).
+    // pool.json's heldOutLists never appear and its heldOut pairings are redrawn.
+    public string? Draw { get; set; }
+    public string System { get; set; } = "";
+    public string Points { get; set; } = "";
+    public string Shape { get; set; } = "1v1";
+
+    public bool IsRandomDraw => string.Equals(Draw, "random", StringComparison.OrdinalIgnoreCase);
+    public bool Is2v2 => string.Equals(Shape, "2v2", StringComparison.OrdinalIgnoreCase);
+    /// <summary>What the game line records as its level: the panel name, or e.g. "wide-AoF-2k" / "wide-AoF-2v2-2k".</summary>
+    public string Label => IsRandomDraw ? $"wide-{System}-{(Is2v2 ? "2v2-" : "")}{Points}" : Panel;
 }
 
 public sealed class MixConfig
@@ -89,6 +102,19 @@ public sealed class MixConfig
                     $"{path}: mix entry '{entry.Name}' names searchBudget but neither profile is Strategist.");
             if (entry.SearchWorkers < 1)
                 throw new InvalidOperationException($"{path}: mix entry '{entry.Name}': searchWorkers must be >= 1.");
+        }
+        foreach (LevelEntry level in config.Levels)
+        {
+            if (level.Draw != null && !level.IsRandomDraw)
+                throw new InvalidOperationException($"{path}: level draw '{level.Draw}' is not known (only \"random\").");
+            if (!level.IsRandomDraw) continue;
+            if (level.Shape is not ("1v1" or "2v2"))
+                throw new InvalidOperationException($"{path}: level {level.Label}: shape must be 1v1 or 2v2.");
+            int have = Pool.Catalog(level.System, level.Points).Count;
+            int need = level.Is2v2 ? 4 : 2;
+            if (have < need)
+                throw new InvalidOperationException(
+                    $"{path}: level {level.Label}: {have} drawable lists under armies/{level.System} at {level.Points}, need {need}.");
         }
         return config;
     }
@@ -252,6 +278,20 @@ public static class SelfPlay
         return 0;
     }
 
+    public static int PrintSamples(SelfPlayOptions options, int count)
+    {
+        MixConfig mix = MixConfig.Load(options.MixPath);
+        IReadOnlyList<Pool.HeldOutEntry> heldOut = Pool.LoadHeldOut() ?? Array.Empty<Pool.HeldOutEntry>();
+        for (int i = 0; i < count; i++)
+        {
+            var sample = SampleGame(mix, heldOut, options.SeedBase + i, 0, options.WatchdogSeconds, null);
+            Console.WriteLine(sample == null
+                ? $"{options.SeedBase + i}\tNONE"
+                : $"{options.SeedBase + i}\t{sample.Value.Level}\t{sample.Value.ArmyA}\t{sample.Value.ArmyB}");
+        }
+        return 0;
+    }
+
     public const int PositionEncoderSchema = FDG.Ai.Tactician.Learning.PositionEncoder.SchemaVersion;
 
     private static (GameSpec Spec, string Level, bool Shape2v2, string ArmyA, string ArmyB,
@@ -263,11 +303,21 @@ public static class SelfPlay
         MixEntry mixEntry = WeightedPick(mix.ProfileMix, e => e.Weight, rnd);
         LevelEntry levelEntry = WeightedPick(mix.Levels, e => e.Weight, rnd);
 
-        IReadOnlyList<Matchup>? cells = Pool.LoadPanel(levelEntry.Panel);
-        if (cells == null || cells.Count == 0) return null;
-        List<Matchup> allowed = cells.Where(c => !IsHeldOut(c, heldOut)).ToList();
-        if (allowed.Count == 0) return null;
-        Matchup matchup = allowed[rnd.Next(allowed.Count)];
+        Matchup matchup;
+        if (levelEntry.IsRandomDraw)
+        {
+            Matchup? drawn = DrawRandom(levelEntry, heldOut, rnd);
+            if (drawn == null) return null;
+            matchup = drawn;
+        }
+        else
+        {
+            IReadOnlyList<Matchup>? cells = Pool.LoadPanel(levelEntry.Panel);
+            if (cells == null || cells.Count == 0) return null;
+            List<Matchup> allowed = cells.Where(c => !IsHeldOut(c, heldOut)).ToList();
+            if (allowed.Count == 0) return null;
+            matchup = allowed[rnd.Next(allowed.Count)];
+        }
 
         bool swap = rnd.NextDouble() < 0.5; // #392/Program.cs lesson: don't always bind profile A to side A
         EAiProfile profileA = MixEntry.ParseProfile(mixEntry.ProfileA);
@@ -303,7 +353,33 @@ public static class SelfPlay
 
         string armyA = string.Join("+", matchup.SideA.Select(Path.GetFileNameWithoutExtension));
         string armyB = string.Join("+", matchup.SideB.Select(Path.GetFileNameWithoutExtension));
-        return (spec, levelEntry.Panel, shape2v2, armyA, armyB, profileA, profileB, entitySampled, totalPoints, budgetLabel);
+        return (spec, levelEntry.Label, shape2v2, armyA, armyB, profileA, profileB, entitySampled, totalPoints, budgetLabel);
+    }
+
+    /// <summary>
+    /// D8: distinct lists of one system and level in a drawn order (a partial shuffle), redrawn while the
+    /// result is a held-out pairing. Null only if 64 draws in a row were held out (a catalog of two lists
+    /// that ARE a held-out pair).
+    /// </summary>
+    private static Matchup? DrawRandom(LevelEntry level, IReadOnlyList<Pool.HeldOutEntry> heldOut, Random rnd)
+    {
+        IReadOnlyList<string> catalog = Pool.Catalog(level.System, level.Points);
+        int perSide = level.Is2v2 ? 2 : 1;
+        if (catalog.Count < perSide * 2) return null;
+        for (int attempt = 0; attempt < 64; attempt++)
+        {
+            List<string> bag = catalog.ToList();
+            var picks = new List<string>();
+            for (int i = 0; i < perSide * 2; i++)
+            {
+                int at = rnd.Next(bag.Count);
+                picks.Add(bag[at]);
+                bag.RemoveAt(at);
+            }
+            var matchup = new Matchup(picks.Take(perSide).ToList(), picks.Skip(perSide).ToList());
+            if (!IsHeldOut(matchup, heldOut)) return matchup;
+        }
+        return null;
     }
 
     private static bool IsHeldOut(Matchup m, IReadOnlyList<Pool.HeldOutEntry> heldOut)

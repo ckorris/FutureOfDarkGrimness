@@ -649,18 +649,19 @@ beside the 4 that existed, 12 at 2k, 4 at 3k - 16 factions that had no list) and
 list, at 1k and 2k, and two 4k lists for the thin level). Catalog after: 39 GDF + 24 AoF. Every list is exactly at
 its points limit with no validator or force-org warning.
 
-**Random pairings (lab change, not built yet).** A mix level gains `"draw": "random"`: each game draws its lists
+**Random pairings (built 2026-12-15: `LevelEntry.Draw`, `Pool.Catalog`, `selfplay --sample-only`, mix `mix-d-gen0b.json`).** A mix level gains `"draw": "random"`: each game draws its lists
 from the catalog by the game's seed - two different lists of the same points level AND game system for 1v1, four
 of one system for 2v2 - instead of picking a fixed `pool.json` cell. The seat is drawn too (generation 0 kept one
 army on side A per pairing and side A scored 57.8%; a drawn seat removes that whether it is seat or army). GDF
 never meets AoF in one game unless Chris says otherwise (a stop-and-ask: the lobby's "All" source allows it).
 Fixed panels stay what benches and gates read.
 
-**Held-out.** The six held-out pairings stay excluded. Added: two or three WHOLE lists per system that never
-appear in training at all (picked before the first wide game, recorded in `pool.json`), because with random
+**Held-out.** The six held-out pairings stay excluded. Added: three WHOLE lists per system that never
+appear in training at all (`pool.json` `heldOutLists`: GDF 1k Elven Jesters, 2k Machine Cults, 2k Jackals; AoF 1k
+Saurians, 2k Wood Elves, 2k Orcs), because with random
 pairings "an unseen pairing of seen lists" stops being a hard test.
 
-**Share.** AoF gets an explicit weight, proposed 40-50% of games in the first wide generation (it starts from
+**Share.** AoF gets an explicit weight, 45% of games in the first wide generation (it starts from
 zero), levels inside each system as generation 0 (2v2 at 25%, F5).
 
 **Order.** After the D7 gate decision, whichever way it goes. Promoted: generation 1 is the promoted bot playing
