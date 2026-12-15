@@ -242,6 +242,11 @@ def main() -> None:
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--workers", type=int, default=6, help="processes for building missing shards")
     parser.add_argument("--limit-files", type=int, default=None)
+    parser.add_argument("--keep-boundary", action="store_true",
+                        help="keep activation_frac / acting_side_is_first (global columns 5, 6). Default: zeroed, "
+                             "because a node inside a search has no boundary to read them from (TokenNetBoard)")
+    parser.add_argument("--train-fraction", type=float, default=1.0,
+                        help="train on this share of the training games (validation sets unchanged): data-size curve")
     parser.add_argument("--cpu", action="store_true")
     args = parser.parse_args()
 
@@ -250,7 +255,16 @@ def main() -> None:
     device = "cpu" if args.cpu or not torch.cuda.is_available() else "cuda"
 
     data = V4Data(build_cache(args.data, args.workers, args.limit_files))
+    zero_globals = [] if args.keep_boundary else [5, 6]
+    if zero_globals:
+        data.feat = data.feat.copy()
+        data.feat[:, zero_globals] = 0.0
     train, val, held, held_pairs = make_splits(data, args.val_fraction, args.holdout_pairings, args.seed)
+    if args.train_fraction < 1.0:
+        train_games = np.unique(data.dec_g[train])
+        keep = np.random.default_rng(args.seed + 1).permutation(train_games)[:int(len(train_games) * args.train_fraction)]
+        train = train[np.isin(data.dec_g[train], keep)]
+        print(f"  train fraction {args.train_fraction}: {len(keep)} of {len(train_games)} training games")
     print(f"{len(data.games)} games, {data.n} decisions | train {len(train)} | val-game {len(val)} | "
           f"val-pairing {len(held)}")
     print("  held-out pairings: " + "; ".join(" + ".join(p) for p in held_pairs))
@@ -293,7 +307,7 @@ def main() -> None:
         history.append(dict(epoch=epoch + 1, train={k: v / count for k, v in sums.items()},
                             val_logloss=rep["value"]["net"]["logloss"], val_unit_top1=rep["unit"]["top1_net"],
                             val_move_top1=rep["move"]["top1_net"]))
-        torch.save(dict(config=net.config, state=net.state_dict()), MODELS_DIR / f"{args.tag}.pt")
+        torch.save(dict(config=net.config, state=net.state_dict(), zero_globals=zero_globals), MODELS_DIR / f"{args.tag}.pt")
 
     reports = {"val-game": evaluate(net, data, val, device, 1024)}
     if len(held):

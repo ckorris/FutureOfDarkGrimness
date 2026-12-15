@@ -47,6 +47,7 @@ def main() -> None:
         note="Linear weights are [out][in] row-major; qkv rows are q, k, v; LayerNorm eps 1e-5; "
              "token order global, units, objectives, terrain",
         config=saved["config"],
+        zero_globals=saved.get("zero_globals", []),
         tensors={name: dict(shape=list(t.shape), data=floats(t.numpy())) for name, t in saved["state"].items()},
     )
 

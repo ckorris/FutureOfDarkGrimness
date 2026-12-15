@@ -269,6 +269,39 @@ static async Task<int> RunBench(string[] args)
         searchBudgetLabelB = $"{searchBudgetLabelB ?? searchBudgetLabel ?? "benchmark (1-2s/activation)"}"
                            + $", shape {benchShapeB.Label}";
     }
+    // #191 Phase D step D6: --net PATH puts a token net (d_export.py weights) into SIDE A's search:
+    // --net-policy W blends it into both prior levels, --net-value W into the leaf value (each in
+    // [0, 1], default 0 = that half is today's Strategist). Side B keeps the budget it would have had
+    // without the flag, so the run is candidate (A) against incumbent (B), seats swapped every other game.
+    if (Arg(args, "--net") is string netPath)
+    {
+        if (!File.Exists(netPath)) { Console.Error.WriteLine($"--net: no such file '{netPath}'."); return 2; }
+        if (!TryBlendArg(args, "--net-policy", out float netPolicy) || !TryBlendArg(args, "--net-value", out float netValue))
+            return 2;
+        FDG.Ai.Tactician.Learning.TokenNet tokenNet;
+        try { tokenNet = FDG.Ai.Tactician.Learning.TokenNet.FromFile(netPath); }
+        catch (Exception error) { Console.Error.WriteLine($"--net: {error.Message}"); return 2; }
+        if (!tokenNet.TrainedWithoutBoundary)
+        {
+            Console.Error.WriteLine("--net: these weights were trained WITH the activation-boundary globals; a search "
+                + "serves them as zero. Retrain with d_train.py's default (no --keep-boundary) and export again.");
+            return 2;
+        }
+        FDG.Ai.Tactician.Search.UctOptions incumbent = searchBudget ?? GameRunner.LabSearchBudget;
+        searchBudgetB ??= incumbent;
+        searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
+        searchBudget = incumbent with
+        {
+            Net = FDG.Ai.Tactician.Search.NetGuidance.Create(tokenNet, netPolicy, netValue),
+        };
+        searchBudgetLabel = $"{searchBudgetLabel ?? "benchmark (1-2s/activation)"}, token net {Path.GetFileName(netPath)} "
+            + string.Create(System.Globalization.CultureInfo.InvariantCulture, $"(policy {netPolicy:0.##}, value {netValue:0.##})");
+    }
+    else if (Arg(args, "--net-policy") != null || Arg(args, "--net-value") != null)
+    {
+        Console.Error.WriteLine("--net-policy / --net-value need --net PATH.");
+        return 2;
+    }
     if (!TryEvaluatorArg(args, out FDG.Ai.Tactician.Search.IPositionEvaluator? benchEvaluator,
             out string? benchEvaluatorLabel))
         return 2;
@@ -537,6 +570,17 @@ static int DefaultWatchdogSeconds(params FDG.Ai.EAiProfile[] profiles) =>
 /// deliberately handicapped bot. Worker count stays 4 either way: root parallelism is an ensemble
 /// over determinizations, so changing it would measure a different bot rather than a faster one.
 /// </summary>
+static bool TryBlendArg(string[] args, string flag, out float weight)
+{
+    weight = 0f;
+    if (Arg(args, flag) is not string raw) return true;
+    if (float.TryParse(raw, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+            out weight) && weight >= 0f && weight <= 1f)
+        return true;
+    Console.Error.WriteLine($"{flag}: '{raw}' is not a weight in [0, 1].");
+    return false;
+}
+
 // #191 step 14: --evaluator PATH loads a learned leaf evaluator from the weights JSON that
 // FdgLab/python/train.py --export writes. Absent = the hand-weighted evaluator, so every existing
 // command line keeps meaning exactly what it meant.
