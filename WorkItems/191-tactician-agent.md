@@ -23,6 +23,15 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-15 (Fable 5.2) - VALUE-ONLY AT OTHER BLENDS: POSITIVE EVERY TIME, NEVER PAST THE BAR. GENERATION 0b STARTED.**
+- Same slice as the D6 note (256 games, main-2k, iters:128, policy blend 0, 0 faults), net side +- 1 SE:
+  value 0.25 -> 52.9% +- 2.8 (111 / 49 / 96); value 0.5 -> 52.3% +- 2.9; value 1.0 -> 54.5% +- 2.9 (121 / 37 / 98).
+- *Reading:* three arms, three results above even, none individually past ~1.5 SE and none at 55. Pooled (768
+  games, not independent of seed choice: same 256 seeds each) about 53.2%. The net's value alone can stand in for
+  the hand leaf without losing strength; it is not yet a promotion. Still equal iterations, not equal time.
+- *Generation 0b* launched after the benches (`phaseD-gen0b/run.sh`, task in the session); stop with
+  `touch fdg-lab-scratch/phaseD-gen0b/STOP`, pause with `PAUSE`.
+
 **2026-12-15 (Fable 5.2) - CHRIS: GO ON (1) WIDE-POOL DATA AND (2) VALUE-ONLY AT OTHER BLENDS; GDF NEVER MEETS AOF.**
 - *Random draw built:* a mix level `{"draw":"random","system","points","shape"}` draws distinct lists of one system
   and level from `armies/<system>` in a drawn order (seat drawn too); `pool.json` `heldOutLists` (3 per system, all
