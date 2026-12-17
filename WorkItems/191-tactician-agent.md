@@ -23,6 +23,17 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-17 (Fable 5.2) - ROUND-END CORRECTION BENCHED: W 0.5 SCORES 56.2%, W 1.0 DOES NOTHING.**
+- Round-end side (A) vs the current Strategist, 256 games each, main-2k, iters:128 both sides, 0 faults
+  (`fdg-lab-scratch/phaseD-roundend`, generation 0b paused for the run and resumed after):
+  | W | score +- 1 SE | W / T / L | slot 0 / slot 1 | same army |
+  |---|---|---|---|---|
+  | 1.0 | 48.6% +- 2.9 | 107 / 35 / 114 | 56.6 / 40.6 | 35.9% |
+  | 0.5 | 56.2% +- 2.8 | 117 / 54 / 85 | 56.2 / 56.2 | 67.2% |
+- W 0.5 is over the 55% bar by less than 1 SE and 2.2 SE above even; it is the better of two weights tried, so
+  it needs a confirming run (fresh seeds) before it counts. More ties at 0.5 (54 vs 35). Not promoted, still off.
+- *Not done:* confirm run at 0.5; weights between (0.25, 0.75); nothing for blunder (a). Replays still owed by Chris.
+
 **2026-12-17 (Fable 5.2) - CHECKPOINT RETRAIN (VARIETY HELPS); ROUND-END CORRECTION BUILT, OFF BY DEFAULT.**
 - *Generation 0b* at 3,004 games (45% AoF, 6 faults = the games frozen at a pause, 0 restarts); runs to ~5,000.
 - *Checkpoint `d-gen0b-ckpt`* (gen 0 + 3,004 wide games, `data/2026-12-17-v4-combined` symlinks, no pairing
@@ -46,7 +57,7 @@ campaigns re-base.)*
   margin (any round, threatened marker half); `UctOptions.RoundEndWeight` (0 = off = shipped); `Project(..., out
   heldNow)`. Lab: `bench --round-end W` (side A). Test added; engine 5,009 / 1 skipped / 0 failed; build clean;
   4-game smoke at W=1 no faults.
-- *Not done:* the bench (256 games at W 0.5 and 1.0) waits for generation 0b to end. Nothing for blunder (a).
+- *Not done (then):* the bench - see the note above. Nothing for blunder (a).
 
 **2026-12-15 (Fable 5.2) - VALUE-ONLY AT OTHER BLENDS: POSITIVE EVERY TIME, NEVER PAST THE BAR. GENERATION 0b STARTED.**
 - Same slice as the D6 note (256 games, main-2k, iters:128, policy blend 0, 0 faults), net side +- 1 SE:
