@@ -68,6 +68,8 @@ static int Usage()
                                        '--evaluator hand' to reproduce one. Stamped in every report.
                   [--blend W]          #191 C4: with --evaluator PATH, play W net + (1-W) hand (the
                                        slice's middle arm; W in (0,1)). Also honoured by selfplay.
+                  [--round-end W]   #191: side A's Strategist adds W x the round-end projection's change in
+                                       objective margin to every leaf value (W in [0, 2]); side B does not.
                   [--candidate-budget N]   #191 search perf pass: macro-actions planned+scored per
                                      unit per opened node (default 16). Breadth vs depth; stamped
                                      in the report header beside the search budget.
@@ -300,7 +302,25 @@ static async Task<int> RunBench(string[] args)
         searchBudgetLabel = $"{searchBudgetLabel ?? "benchmark (1-2s/activation)"}, token net {Path.GetFileName(netPath)} "
             + string.Create(System.Globalization.CultureInfo.InvariantCulture, $"(policy {netPolicy:0.##}, value {netValue:0.##})");
     }
-    else if (Arg(args, "--net-policy") != null || Arg(args, "--net-value") != null)
+    // #191 (2026-12-17): --round-end W gives side A's Strategist the round-end correction on its leaf
+    // (RoundEndCorrectedEvaluator, W in [0, 2]); side B keeps the budget it would have had. Composes
+    // with --net (A gets both).
+    if (Arg(args, "--round-end") is string roundEndRaw)
+    {
+        if (!float.TryParse(roundEndRaw, System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float roundEnd) || roundEnd < 0f || roundEnd > 2f)
+        {
+            Console.Error.WriteLine($"--round-end: '{roundEndRaw}' is not a weight in [0, 2].");
+            return 2;
+        }
+        FDG.Ai.Tactician.Search.UctOptions baseBudget = searchBudget ?? GameRunner.LabSearchBudget;
+        searchBudgetB ??= baseBudget;
+        searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
+        searchBudget = baseBudget with { RoundEndWeight = roundEnd };
+        searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)")
+            + string.Create(System.Globalization.CultureInfo.InvariantCulture, $", round-end {roundEnd:0.##}");
+    }
+    if (Arg(args, "--net") == null && (Arg(args, "--net-policy") != null || Arg(args, "--net-value") != null))
     {
         Console.Error.WriteLine("--net-policy / --net-value need --net PATH.");
         return 2;

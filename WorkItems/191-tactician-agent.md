@@ -23,6 +23,31 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-17 (Fable 5.2) - CHECKPOINT RETRAIN (VARIETY HELPS); ROUND-END CORRECTION BUILT, OFF BY DEFAULT.**
+- *Generation 0b* at 3,004 games (45% AoF, 6 faults = the games frozen at a pause, 0 restarts); runs to ~5,000.
+- *Checkpoint `d-gen0b-ckpt`* (gen 0 + 3,004 wide games, `data/2026-12-17-v4-combined` symlinks, no pairing
+  hold-out) vs `d-gen0-g` on the same seed-hash validation games (`phaseD-train/by_source.py`), value log-loss
+  (leaf v1) / unit top-1 (hand) / move top-1 (hand):
+  | games | net | value | unit | move |
+  |---|---|---|---|---|
+  | GDF gen0 | g | 0.5126 (0.5590) | 0.477 (0.372) | 0.557 (0.566) |
+  | GDF gen0 | ckpt | 0.5012 | 0.488 | 0.559 |
+  | GDF wide | g | 0.5627 (0.5505) | 0.456 (0.368) | 0.555 (0.557) |
+  | GDF wide | ckpt | 0.5283 | 0.485 | 0.555 |
+  | AoF wide | g | 0.5988 (0.5899) | 0.334 (0.285) | 0.587 (0.641) |
+  | AoF wide | ckpt | 0.5874 | 0.402 | 0.597 |
+  Generation 0's net was WORSE than leaf v1 on unseen lists; the wide data fixes that for GDF, barely for AoF.
+- *Chris's play notes:* the Strategist's visible blunders are (a) back ranks left no room and shuffle, (b) an
+  objective plainly lost a few activations later. Fork put to him (A correction on the leaf / B play the round out
+  / C plan layer); **Chris: "Let's do A".** He will supply replays of both blunders - REMIND HIM.
+- *Found:* `RoundEndProjection` already existed but only the hand evaluator read it, and only in the last round;
+  the shipped learned leaf never did.
+- *Built (engine):* `RoundEndCorrectedEvaluator` wraps any leaf and adds `W x` the projected change in objective
+  margin (any round, threatened marker half); `UctOptions.RoundEndWeight` (0 = off = shipped); `Project(..., out
+  heldNow)`. Lab: `bench --round-end W` (side A). Test added; engine 5,009 / 1 skipped / 0 failed; build clean;
+  4-game smoke at W=1 no faults.
+- *Not done:* the bench (256 games at W 0.5 and 1.0) waits for generation 0b to end. Nothing for blunder (a).
+
 **2026-12-15 (Fable 5.2) - VALUE-ONLY AT OTHER BLENDS: POSITIVE EVERY TIME, NEVER PAST THE BAR. GENERATION 0b STARTED.**
 - Same slice as the D6 note (256 games, main-2k, iters:128, policy blend 0, 0 faults), net side +- 1 SE:
   value 0.25 -> 52.9% +- 2.8 (111 / 49 / 96); value 0.5 -> 52.3% +- 2.9; value 1.0 -> 54.5% +- 2.9 (121 / 37 / 98).
