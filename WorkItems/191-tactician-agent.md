@@ -23,6 +23,25 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-19 (Fable 5.2) - GENERATION 0b AT 5,594 GAMES (PAUSED); CHRIS'S REPLAY READ (3k, Strategist as Saurian Starhosts, lost 0-4).**
+- *Generation 0b:* 5,594 games, AoF 45.0%, every level 462-767 games, ties 23%, 0 restarts. Paused; stop/continue is Chris's call.
+- *`BotChoseWoundsThatLostItTheGame.fdgsave`* is from 2026-09-04 (no replay inside); it is the game behind the
+  2026-09-05 marker-aware wound fix. Nothing new in it.
+- *`replay-20261208-155901-Knight-Brothers-vs-Saurian-Starhosts.fdgreplay`* (positions via `--export`), what the bot did:
+  - Caster Saurian Warriors (11 models, deployed (66,45)): R1 stay put + cast, R2 PASS (no move, no cast), R3 rush
+    to (56,41), R4 shot dead. The marker the bot itself placed at (70,24), 21in away, stayed neutral all game.
+  - Triceratops: R1 12in right, R2 12in back left, R3 6in + pass, first fight in R4. Vulturedactyls embarked in it
+    at deployment (cost them a round). Ripjawdactyl Riders: one volley in four rounds (R1 sideways, R3 rush + pass).
+  - Saurian Guardians (melee only) rushed 12in alone to (52,33) in front of an unactivated 11-man gun unit and the
+    Walker: 10 -> 5 and Shaken in R1, 1 left after R2, no attack made. Saurian Warriors (33,45) advanced alone to
+    (34,36): 11 -> 1 before their R2 activation. Gecko Snipers scouted into the open and then rushed (no shot).
+  - R1 buffs ("next time") cast on units that could not fight that round; Toxin Mist on the Aircraft.
+- *Reading (mine, not traced):* (1) no credit for progress toward a marker more than one move away - the plan-layer
+  gap; (2) no price on ending a move inside the fire of enemy units that have not activated yet when the mover
+  cannot strike this round; (3) units judged one at a time, so nothing arrives together.
+- *Not done:* cutting saves at these decisions (`--at 72`, `--at 266`, `--at 264`, `--at 115`) and reading the
+  search's own candidate scores; none of the three readings is confirmed until then.
+
 **2026-12-17 (Fable 5.2) - ROUND-END CORRECTION BENCHED: W 0.5 SCORES 56.2%, W 1.0 DOES NOTHING.**
 - Round-end side (A) vs the current Strategist, 256 games each, main-2k, iters:128 both sides, 0 faults
   (`fdg-lab-scratch/phaseD-roundend`, generation 0b paused for the run and resumed after):
