@@ -23,6 +23,29 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-19 (Fable 5.2) - GENERATION 0b ENDED AT 5,605 GAMES; REPLAY DECISIONS ASKED OF THE SEARCH.**
+- *Chris:* end generation 0b, proceed. Ended at 5,605 games (1,121 files). Running: `fdg-lab-scratch/phaseD-full/
+  pipeline.sh` = retrain `d-gen0b-full` on `data/2026-12-19-v4-full` (gen 0 + all of gen 0b), per-source scores, export,
+  then 256-game arms `re050-confirm` (round-end 0.5, seed base 30000), `net-value100`, `net-value050`.
+- *Lab:* `ask --branches` prints every root unit and every candidate offered (visited or not); unit names carry
+  their position. Saves cut at steps 71, 99, 114, 145, 263, 266 of the 2026-12-08 replay; output in
+  `fdg-lab-scratch/phaseD-replay-ask/s*.txt` (iters:128, shipped leaf, one seed).
+- *Found (from those tables):*
+  - Corner Saurian Warriors @(66,45): FOUR candidates only (charge-approach Walker, Cast, Hold, EngageAtRange); in
+    R2 Hold / Cast / Advance and Rush on the marker at (12,24), 54in away. Nothing toward (70,24) or (61,24). The
+    search never saw the right move - this is candidate generation, not evaluation. Cause not traced; suspect the
+    pocket behind the bot's own containers at (65,31)/(63,18) and formation-sized clearance (#361).
+  - `MacroActionGenerator.LivingEnemies` does not drop off-table units: "ChargeToContact target=Knight Destroyers
+    approach" (in Ambush at (0,0)) is offered, and ranked first or second for several units in R1. Also offered:
+    charge-approach on the Aircraft.
+  - Triceratops: 16 candidates with priors 0.05-0.08 and values equal to 3 decimals; top pick is a different goal
+    each round (R1 Rush (61,24)/(70,24)/gunship, R2 Concentrate / Rush (12,24)). No persistence = the zigzag.
+  - Guardians @(61,41): Rush on the centre marker (39,25), 27in away across the gun line, ranked first; Advance
+    on (61,24) straight ahead ranked last; values 0.726-0.735 either way - exposure is not priced.
+  - Root values fall from 0.6-0.8 (R1) to 0.04-0.09 (R2) with every option equal: once behind, the choice is arbitrary.
+- *Corrects the note below:* reading (1) is wrong for the corner unit (it was never offered the move); (2) and (3) stand.
+- *Not done:* why the near-marker candidates are missing; the off-table filter; anything about the plan layer.
+
 **2026-12-19 (Fable 5.2) - GENERATION 0b AT 5,594 GAMES (PAUSED); CHRIS'S REPLAY READ (3k, Strategist as Saurian Starhosts, lost 0-4).**
 - *Generation 0b:* 5,594 games, AoF 45.0%, every level 462-767 games, ties 23%, 0 restarts. Paused; stop/continue is Chris's call.
 - *`BotChoseWoundsThatLostItTheGame.fdgsave`* is from 2026-09-04 (no replay inside); it is the game behind the

@@ -34,6 +34,7 @@ public static class Ask
         int seeds = int.TryParse(Value(args, "--seeds"), out int s) ? Math.Max(1, s) : 1;
         int top = int.TryParse(Value(args, "--top"), out int t) ? t : 6;
         bool brief = args.Contains("--brief");
+        bool branches = args.Contains("--branches");
         // --budget interactive|benchmark: also ask under that CLOCK budget (what a real game runs) and report the
         // iterations it bought. Not reproducible: the count depends on the box and on what else is running.
         string? clock = Value(args, "--budget");
@@ -70,6 +71,7 @@ public static class Ask
                 foreach (RootEdgeStat edge in result.Root.OrderByDescending(e => e.Visits).Take(top))
                     Console.WriteLine($"        {edge.Visits,6} visits  value={edge.Value:F3}  prior={edge.Prior:F3}  " +
                                       $"[{UnitName(store, edge)}] {edge.Label}");
+                if (branches) PrintBranches(store, result);
             }
         }
         if (clock != null)
@@ -90,8 +92,32 @@ public static class Ask
         return 0;
     }
 
+    // Name plus where the unit stands: two units of one kind are otherwise indistinguishable in the table.
     private static string UnitName(GameDataStore store, RootEdgeStat edge) =>
-        edge.Prescription.Unit is { } unit ? store.GetDataBinding<UnitData>(unit).GetValue().Name : "?";
+        edge.Prescription.Unit is { } unit ? UnitName(store, unit) : "?";
+
+    private static string UnitName(GameDataStore store, DataReference unit)
+    {
+        UnitData data = store.GetDataBinding<UnitData>(unit).GetValue();
+        var alive = data.Models.Where(m => m.GetIsAlive()).ToList();
+        return alive.Count == 0
+            ? data.Name
+            : $"{data.Name} @({alive.Average(m => m.Position.x):F0},{alive.Average(m => m.Position.z):F0})";
+    }
+
+    // --branches: every root unit and every candidate enumerated under it, visited or not - what the scorer
+    // offered the search, as opposed to what the search opened.
+    private static void PrintBranches(GameDataStore store, SearchResult result)
+    {
+        foreach (RootUnitStat branch in result.RootBranches.OrderByDescending(b => b.Prior))
+        {
+            Console.WriteLine($"      unit prior={branch.Prior:F3} visits={branch.Visits,4}  [{UnitName(store, branch.Unit)}]" +
+                              (branch.Edges.Count == 0 ? "  (not widened to)" : ""));
+            foreach (RootCandidateStat edge in branch.Edges.OrderByDescending(e => e.Prior))
+                Console.WriteLine($"          prior={edge.Prior:F3} visits={edge.Visits,4} value={edge.Value:F3}" +
+                                  $"{(edge.Closed ? " CLOSED" : "")}  {edge.Label}");
+        }
+    }
 
     private static string? Value(string[] args, string flag)
     {
