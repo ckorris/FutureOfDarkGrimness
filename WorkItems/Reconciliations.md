@@ -856,3 +856,8 @@ A per-clone pre-push hook blocks duplicate numbers across the index and the arch
 > `0f6c3e64`: index + archive max **484** (485 and 486 live on `feature/opr-3.6.1`, which this branch is cut from); no
 > remote branch's index carries 487 or above. **487 = search edge values differ between processes on the same
 > seed** (found in Phase D, #191). No collision.
+> **2026-12-19 - numbers 488-491 filed clean on `tactician-d`.** `git fetch origin` before filing, `origin/master` at
+> `0f6c3e64`: index + archive max **484** (485-486 on `feature/opr-3.6.1`, 487 on this branch); no remote branch's
+> index carries 488 or above. **488 = AI candidates aim at off-table units**, **489 = boxed-in unit offered no
+> objective move**, **490 = AI embarks fast units at deployment**, **491 = AI casts one-shot buffs that go unused**
+> (all four from a Phase D replay review, #191). No collision.

@@ -1,0 +1,36 @@
+# 489 — A boxed-in unit is offered no move toward the objectives in front of it
+
+**Status**: todo
+**Related**: #191 (ledger note 2026-12-19), #359 (lane clearing), #361 (terrain clearance radius), #363, #488
+
+## Goal
+Find why the Strategist's corner unit was offered only four candidates, none toward either nearby marker, and fix
+it. Done = the cause is traced to a line (pruning, feasibility grading or pathing), a test reproduces it from a
+small scenario, and in the two repro saves the unit is offered - and can execute - a move that makes progress
+toward (70,24) or (61,24).
+
+## Notes
+- 2026-12-19: Filed. From Chris's 3k game (Strategist as Saurian Starhosts): the caster Saurian Warriors (11 models,
+  deployed at about (66,45), x 64-68, z 43-46, top-right corner of a 72x48 table) stood still in round 1, passed
+  in round 2, and the marker the bot itself placed at (70,24) stayed neutral all game.
+- Repro 1: `FdgLab ask Scenarios/488-ai-candidates-round1.fdgsave --iters 128 --branches`. Saurian Warriors @(66,45)
+  has FOUR candidates: `ChargeToContact target=Knight Veteran Combat Walker approach`, `Cast`, `Pass / intent=Hold`,
+  `EngageAtRange band=MaxRange target=Knight Battle Brothers d=17.5`. Every other unit has 10-16, including
+  Rush/Advance on each marker. In the game the chosen "Move" resolved to a zero-length path ("stay put").
+- Repro 2: `FdgLab ask Scenarios/489-ai-boxed-in-round2.fdgsave --iters 128 --branches` (round 2, step 266). Same
+  unit: `Hold`, `Cast`, `AdvanceOnObjective obj=(12,24)`, `RushObjective obj=(12,24)` - a marker 54in away on the
+  far flank. Nothing toward (70,24) at 21in or (61,24).
+- Terrain around it (placed by the bot): Shipping container near (65,31), Sandbag corner (cover) near (68,33),
+  Shipping container near (63,18), Sunken mire (difficult, dangerous) near (56,26). Friendly Gecko Snipers scouted
+  to (70,36) and Saurian Guardians stood at (61,41) in round 1; both had moved on by round 2.
+- Suspects, none traced: (a) the objective plans grade `EFeasibility.Blocked` (MacroActionGenerator about lines
+  742-818) and are pruned, because the route through the gap between the container and the table edge fails the
+  formation-wide clearance radius (#361) although models could file through; (b) family pruning keeps the wrong
+  survivor; (c) a caster-specific cut. The generator does add Advance and Rush for every marker (about line 145),
+  so something removes them later.
+- Related but out of scope: the bot built this pocket itself (terrain placement, then deployment behind it). If the
+  trace shows the pocket is truly impassable for the unit, say so and file the placement/deployment side separately.
+
+## Decisions
+
+## Outcome
