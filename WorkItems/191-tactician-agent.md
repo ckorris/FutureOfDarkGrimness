@@ -44,7 +44,8 @@ campaigns re-base.)*
     on (61,24) straight ahead ranked last; values 0.726-0.735 either way - exposure is not priced.
   - Root values fall from 0.6-0.8 (R1) to 0.04-0.09 (R2) with every option equal: once behind, the choice is arbitrary.
 - *Corrects the note below:* reading (1) is wrong for the corner unit (it was never offered the move); (2) and (3) stand.
-- *Not done:* why the near-marker candidates are missing; the off-table filter; anything about the plan layer.
+- *Handed off (Chris asked for separate items):* #488 off-table targets, #489 boxed-in unit's missing candidates,
+  #490 embark at deployment, #491 unused one-shot buffs. Not started here. Still mine: the plan-layer fork.
 
 **2026-12-19 (Fable 5.2) - GENERATION 0b AT 5,594 GAMES (PAUSED); CHRIS'S REPLAY READ (3k, Strategist as Saurian Starhosts, lost 0-4).**
 - *Generation 0b:* 5,594 games, AoF 45.0%, every level 462-767 games, ties 23%, 0 restarts. Paused; stop/continue is Chris's call.
