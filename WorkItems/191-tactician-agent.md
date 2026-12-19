@@ -23,6 +23,23 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-19 (Fable 5.2) - FULL RETRAIN + THREE BENCHES: NOTHING CLEARS THE BAR.**
+- Retrain `d-gen0b-full` on gen 0 + all of gen 0b (2,270 files, `--holdout-pairings 0`, so the scores below are
+  in-sample for this model). Value log-loss vs the shipped leaf: GDF-gen0 0.507 (leaf 0.559), GDF-wide 0.481 (0.559),
+  AoF-wide 0.577 (0.588) - first model to beat the leaf on AoF. Unit top-1 0.49/0.49/0.41 (hand 0.37/0.37/0.28).
+  Move top-1 still at or under the hand scorer (0.560/0.563/0.603 vs 0.566/0.565/0.645).
+- Benches, 256 games each vs the current Strategist, main-2k, iters:128, 0 faults, bar 55%:
+  - `re050-confirm` (round-end 0.5, fresh seeds 30000+): **51.4% +- 2.7** (99/65/92). The earlier 56.2% did not
+    hold; pooled over 512 games 53.8% +- ~2.0. Stays off by default.
+  - `net-value100` (net value replaces the leaf, policy 0): 52.1% +- 2.9 (113/41/102), slot 0 58.2 / slot 1 46.1.
+  - `net-value050` (half net, half leaf): 50.8% +- 2.9 (115/30/111).
+- Reading: three different value signals, all a coin flip against the Strategist. Better value estimates over the
+  same candidates and the same one-round horizon do not buy wins - consistent with the replay read (#488-#491 and
+  the plan-layer fork): the losses come from what is offered and from the horizon, not from scoring.
+- Unchecked: the export logged "0 parity cases", so the C# forward pass of `net-full.json` was not compared
+  against PyTorch for this net.
+- Scratch: `fdg-lab-scratch/phaseD-full/` (`pipeline.log`, `by-source.log`, arm dirs).
+
 **2026-12-19 (Fable 5.2) - GENERATION 0b ENDED AT 5,605 GAMES; REPLAY DECISIONS ASKED OF THE SEARCH.**
 - *Chris:* end generation 0b, proceed. Ended at 5,605 games (1,121 files). Running: `fdg-lab-scratch/phaseD-full/
   pipeline.sh` = retrain `d-gen0b-full` on `data/2026-12-19-v4-full` (gen 0 + all of gen 0b), per-source scores, export,
