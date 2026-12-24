@@ -23,6 +23,29 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-24 (Fable 5.2) - PLAN LAYER SWEEP 1: ALL FOUR ARMS LOSE TO THE SHIPPED STRATEGIST.**
+- 256 games each, main-2k, iters:128, seed base 40000, 0 faults: `--plan 1,1,0` 43.2% +- 2.8 (87/47/122);
+  `1,1,0.25` 42.4% (88/41/127); `2,1,0` 37.3% (74/43/139); `1,0,0` 44.9% (92/46/118).
+  More job credit is worse; the leaf term and the focus price make no measurable difference either way.
+- Two games read move by move (High Elf mirror, seed 40000, `--plan 2,1,0`, both seats; `phaseD-plan/review/`,
+  boards via the new `ask --board`). Same seat, near-identical positions, plan bot vs shipped bot:
+  - Round 2: the plan bot rushed Retributors (11) and Protectors onto its centre job marker into four enemy units
+    (Retributors 11 -> 1, Protectors dead by round 3); the shipped bot held the Retributors back and walked onto
+    the same marker in round 4 with 7 models.
+  - Round 4, down 2-3: the plan bot's Great Elemental stood 6" from an enemy-held marker and held ("Hold" job
+    on the marker beside it); the shipped bot's, in the same spot, advanced and contested it for a 2-2 tie.
+  - Design error exposed: a seized marker stays owned until an enemy takes it, so a `Hold` job on an
+    unthreatened marker pays a unit to do nothing and charges it for leaving.
+- Chris (2026-12-24): some mistakes are too specific to justify re-weighing every decision; a plain opportunity or
+  threat is recognised, not weighed. Direction taken from that: triggers that fire only on a plain case and leave
+  every other decision as shipped, each pinned by a saved position. Not built yet.
+- Decision time is unchanged by the plan layer (356-366 ms mean vs 343-374 ms without). Benches are fixed-iteration,
+  so a slow feature would not be penalised by them; an 8-game run of `--plan 2,1,0` under the shipping clock
+  (`--search-budget interactive`, 4 processes) is running as a first check that fixed-iteration results carry over.
+- Perf review by a sub-agent (read-only, nothing verified): the 8-shard bench leaves ~40% of the CPU idle
+  (16 cores / 32 threads, each shard ~2.5 cores); suggests 10-16 shards and pinning shards per cache group.
+  Chris: the September crashes were bad RAM, since replaced, so load is no longer limited for that reason.
+
 **2026-12-24 (Fable 5.2) - PLAN LAYER BUILT (fork A + exposure price, signed off by Chris), OFF BY DEFAULT; FIRST SWEEP RUNNING.**
 - Engine `ad6fdc9e`, app `6190a8a6`. `Ai/Tactician/UnitJobs.cs` (`PlanOptions`, `JobPlan`), `Search/JobProgressEvaluator.cs`,
   `Tests/TacticianJobPlanTests.cs` (8 tests). Lab: `bench --plan P[,F[,L]]` (side A only), `ask --plan ...`.
