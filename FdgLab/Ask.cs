@@ -48,6 +48,11 @@ public static class Ask
             return 2;
         }
         if (plan != null) Console.WriteLine(plan);
+        if (args.Contains("--moves"))
+        {
+            PrintMoves(GameSaveSerializer.Load(File.ReadAllText(savePath)), args.Contains("--route-units"));
+            return 0;
+        }
         if (args.Contains("--board"))
         {
             PrintBoard(GameSaveSerializer.Load(File.ReadAllText(savePath)));
@@ -67,7 +72,7 @@ public static class Ask
                     Workers = SearchBudgets.DefaultWorkers,
                     Iterations = iterations,
                     RootSeed = 4242 + rep,
-                    Plan = plan,
+                    Plan = plan, RouteAroundUnits = args.Contains("--route-units"),
                 }, evaluator);
                 if (result.Choice is not { } choice)
                 {
@@ -92,7 +97,7 @@ public static class Ask
             UctOptions timed = string.Equals(clock, "interactive", StringComparison.OrdinalIgnoreCase)
                 ? UctOptions.Interactive : UctOptions.Benchmark;
             SearchResult result = await UctSearch.RunAsync(snapshot,
-                timed with { Workers = SearchBudgets.DefaultWorkers, RootSeed = 4242, Plan = plan }, evaluator);
+                timed with { Workers = SearchBudgets.DefaultWorkers, RootSeed = 4242, Plan = plan, RouteAroundUnits = args.Contains("--route-units") }, evaluator);
             string play = result.Choice is { } c ? $"[{UnitName(store, c)}] {c.Label}" : $"no choice ({result.Note})";
             Console.WriteLine($"  clock {clock}: plays {play}  ({result.Iterations} iterations over {result.Workers} workers, " +
                               $"{result.ElapsedMs} ms of {result.BudgetMs} ms, {result.RootUnits} root units, " +
@@ -129,6 +134,48 @@ public static class Ask
             foreach (RootCandidateStat edge in branch.Edges.OrderByDescending(e => e.Prior))
                 Console.WriteLine($"          prior={edge.Prior:F3} visits={edge.Visits,4} value={edge.Value:F3}" +
                                   $"{(edge.Closed ? " CLOSED" : "")}  {edge.Label}");
+        }
+    }
+
+    // --moves: no search - every unactivated unit's generated candidates (unpruned), with the feasibility grade,
+    // where the move ends and the longest single model move. For reading what the generator could build.
+    private static void PrintMoves(GameDataStore store, bool routeAroundUnits)
+    {
+        var table = new TableState(store);
+        var evaluator = new FDG.Rules.Dispatch.RuleEvaluator(new ProbabilisticDiceRoller());
+        foreach (ArmyData army in store.GetAllValues<ArmyData>())
+            foreach (DataBinding<UnitData> binding in army.UnitBindings)
+                foreach (var m in binding.GetValue().Models.Where(m => m.GetIsAlive()))
+                    Console.WriteLine($"  model {binding.GetValue().Name,-16} owner {army.PlayerID.ID.ToString()[..4]} " +
+                                      $"({m.Position.x,5:F1},{m.Position.z,5:F1}) r {m.BaseShape.CircumscribedRadiusInches:F2}");
+        foreach (ArmyData army in store.GetAllValues<ArmyData>())
+        {
+            foreach (DataBinding<UnitData> binding in army.UnitBindings)
+            {
+                UnitData unit = binding.GetValue();
+                var alive = unit.Models.Where(m => m.GetIsAlive()).ToList();
+                if (alive.Count == 0 || !unit.GetIsOnBattlefield()
+                    || unit.Tokens.HasToken(FDG.Rules.Foundation.TokenType.ActivatedThisRound)) continue;
+                Console.WriteLine($"{unit.Name} @({alive.Average(m => m.Position.x):F1},{alive.Average(m => m.Position.z):F1})");
+                foreach (var candidate in FDG.Ai.Tactician.MacroActionGenerator.Enumerate(evaluator, table, binding,
+                             candidateBudget: 1000, routeAroundUnits: routeAroundUnits))
+                {
+                    float longest = 0f;
+                    foreach (var entry in candidate.Move)
+                    {
+                        float walked = 0f;
+                        Position at = entry.Model.GetValue().Position;
+                        foreach (Position next in entry.Positions)
+                        {
+                            walked += MathF.Sqrt((next.x - at.x) * (next.x - at.x) + (next.z - at.z) * (next.z - at.z));
+                            at = next;
+                        }
+                        longest = Math.Max(longest, walked);
+                    }
+                    Console.WriteLine($"    {candidate.Feasibility,-13} end ({candidate.ProjectedCentroid.x,5:F1},{candidate.ProjectedCentroid.z,5:F1}) " +
+                                      $"walk {longest,4:F1}  {candidate.ActionType,-7} {candidate.Rationale}");
+                }
+            }
         }
     }
 

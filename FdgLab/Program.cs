@@ -73,6 +73,8 @@ static int Usage()
                   [--plan P[,F[,L]]]  #191 plan layer: side A's Strategist gives every unit a marker job -
                                        P x job progress in the move priors, F x the replies beyond the worst
                                        one, L x job closeness on the leaf (defaults 1,1,0); side B does not.
+                  [--route-units]   #191: side A's Strategist re-routes move candidates around enemy units
+                                       standing in the lane; side B keeps terrain-only routes.
                   [--candidate-budget N]   #191 search perf pass: macro-actions planned+scored per
                                      unit per opened node (default 16). Breadth vs depth; stamped
                                      in the report header beside the search budget.
@@ -119,7 +121,7 @@ static int Usage()
                   dump + the action it would take from that exact state - point it at a parked
                   save from a hand-played game (#191 tooling); [--urgency] prepends each army's
                   activation-urgency table + the unit the resolver would pick next (#389)
-          ask <save.fdgsave> [--iters 48,192] [--seeds N] [--evaluator hand] [--top 6] [--brief] [--branches] [--board] [--plan P[,F[,L]]] [--budget interactive]
+          ask <save.fdgsave> [--iters 48,192] [--seeds N] [--evaluator hand] [--top 6] [--brief] [--branches] [--board] [--plan P[,F[,L]]] [--route-units] [--budget interactive]
                   #474: what the
                   Strategist's search plays from that position at each search effort (iterations per worker, no
                   clock), with the root table (visits, value, scorer prior). The save is a replay cut at a
@@ -337,6 +339,16 @@ static async Task<int> RunBench(string[] args)
         searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
         searchBudget = baseBudget with { Plan = plan };
         searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", " + plan;
+    }
+    // #191 Phase D (2026-12-24): --route-units makes side A's Strategist re-route move candidates around
+    // enemy units standing in the lane; side B keeps the terrain-only routes.
+    if (args.Contains("--route-units"))
+    {
+        FDG.Ai.Tactician.Search.UctOptions baseBudget = searchBudget ?? GameRunner.LabSearchBudget;
+        searchBudgetB ??= baseBudget;
+        searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
+        searchBudget = baseBudget with { RouteAroundUnits = true };
+        searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", route around units";
     }
     if (Arg(args, "--net") == null && (Arg(args, "--net-policy") != null || Arg(args, "--net-value") != null))
     {
