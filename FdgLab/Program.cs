@@ -70,6 +70,9 @@ static int Usage()
                                        slice's middle arm; W in (0,1)). Also honoured by selfplay.
                   [--round-end W]   #191: side A's Strategist adds W x the round-end projection's change in
                                        objective margin to every leaf value (W in [0, 2]); side B does not.
+                  [--plan P[,F[,L]]]  #191 plan layer: side A's Strategist gives every unit a marker job -
+                                       P x job progress in the move priors, F x the replies beyond the worst
+                                       one, L x job closeness on the leaf (defaults 1,1,0); side B does not.
                   [--candidate-budget N]   #191 search perf pass: macro-actions planned+scored per
                                      unit per opened node (default 16). Breadth vs depth; stamped
                                      in the report header beside the search budget.
@@ -116,7 +119,7 @@ static int Usage()
                   dump + the action it would take from that exact state - point it at a parked
                   save from a hand-played game (#191 tooling); [--urgency] prepends each army's
                   activation-urgency table + the unit the resolver would pick next (#389)
-          ask <save.fdgsave> [--iters 48,192] [--seeds N] [--evaluator hand] [--top 6] [--brief] [--branches] [--budget interactive]
+          ask <save.fdgsave> [--iters 48,192] [--seeds N] [--evaluator hand] [--top 6] [--brief] [--branches] [--plan P[,F[,L]]] [--budget interactive]
                   #474: what the
                   Strategist's search plays from that position at each search effort (iterations per worker, no
                   clock), with the root table (visits, value, scorer prior). The save is a replay cut at a
@@ -319,6 +322,21 @@ static async Task<int> RunBench(string[] args)
         searchBudget = baseBudget with { RoundEndWeight = roundEnd };
         searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)")
             + string.Create(System.Globalization.CultureInfo.InvariantCulture, $", round-end {roundEnd:0.##}");
+    }
+    // #191 plan layer (2026-12-24): --plan PRIOR[,FOCUS[,LEAF]] gives side A's Strategist unit jobs
+    // (PlanOptions); side B keeps the budget it would have had. Composes with --net and --round-end.
+    if (Arg(args, "--plan") is string planRaw)
+    {
+        if (FDG.Ai.Tactician.PlanOptions.Parse(planRaw) is not { } plan)
+        {
+            Console.Error.WriteLine($"--plan: '{planRaw}' is not PRIOR[,FOCUS[,LEAF]] (0-4, 0-4, 0-2).");
+            return 2;
+        }
+        FDG.Ai.Tactician.Search.UctOptions baseBudget = searchBudget ?? GameRunner.LabSearchBudget;
+        searchBudgetB ??= baseBudget;
+        searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
+        searchBudget = baseBudget with { Plan = plan };
+        searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", " + plan;
     }
     if (Arg(args, "--net") == null && (Arg(args, "--net-policy") != null || Arg(args, "--net-value") != null))
     {

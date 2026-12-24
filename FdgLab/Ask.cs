@@ -41,6 +41,13 @@ public static class Ask
         bool hand = string.Equals(Value(args, "--evaluator"), "hand", StringComparison.OrdinalIgnoreCase);
         IPositionEvaluator evaluator = hand ? new HandWeightedEvaluator() : AiProfileFactory.DefaultStrategistLeaf;
 
+        FDG.Ai.Tactician.PlanOptions? plan = null;
+        if (Value(args, "--plan") is string planRaw && (plan = FDG.Ai.Tactician.PlanOptions.Parse(planRaw)) == null)
+        {
+            Console.Error.WriteLine($"--plan: '{planRaw}' is not PRIOR[,FOCUS[,LEAF]].");
+            return 2;
+        }
+        if (plan != null) Console.WriteLine(plan);
         GameDataStore store = GameSaveSerializer.Load(File.ReadAllText(savePath));
         string snapshot = SimulationService.Snapshot(store);
         Console.WriteLine($"ask {Path.GetFileName(savePath)} | leaf: {(hand ? "hand" : "shipped net")} | " +
@@ -55,6 +62,7 @@ public static class Ask
                     Workers = SearchBudgets.DefaultWorkers,
                     Iterations = iterations,
                     RootSeed = 4242 + rep,
+                    Plan = plan,
                 }, evaluator);
                 if (result.Choice is not { } choice)
                 {
@@ -79,7 +87,7 @@ public static class Ask
             UctOptions timed = string.Equals(clock, "interactive", StringComparison.OrdinalIgnoreCase)
                 ? UctOptions.Interactive : UctOptions.Benchmark;
             SearchResult result = await UctSearch.RunAsync(snapshot,
-                timed with { Workers = SearchBudgets.DefaultWorkers, RootSeed = 4242 }, evaluator);
+                timed with { Workers = SearchBudgets.DefaultWorkers, RootSeed = 4242, Plan = plan }, evaluator);
             string play = result.Choice is { } c ? $"[{UnitName(store, c)}] {c.Label}" : $"no choice ({result.Note})";
             Console.WriteLine($"  clock {clock}: plays {play}  ({result.Iterations} iterations over {result.Workers} workers, " +
                               $"{result.ElapsedMs} ms of {result.BudgetMs} ms, {result.RootUnits} root units, " +
