@@ -48,6 +48,11 @@ public static class Ask
             return 2;
         }
         if (plan != null) Console.WriteLine(plan);
+        if (Value(args, "--map") is string mapUnit)
+        {
+            PrintMap(GameSaveSerializer.Load(File.ReadAllText(savePath)), mapUnit, args.Contains("--route-units"));
+            return 0;
+        }
         if (args.Contains("--moves"))
         {
             PrintMoves(GameSaveSerializer.Load(File.ReadAllText(savePath)), args.Contains("--route-units"));
@@ -143,6 +148,7 @@ public static class Ask
     {
         var table = new TableState(store);
         var evaluator = new FDG.Rules.Dispatch.RuleEvaluator(new ProbabilisticDiceRoller());
+        var markers = FDG.Ai.Tactician.TacticalAnalysis.ProjectObjectives(table).Select(p => p.Objective).ToList();
         foreach (ArmyData army in store.GetAllValues<ArmyData>())
             foreach (DataBinding<UnitData> binding in army.UnitBindings)
                 foreach (var m in binding.GetValue().Models.Where(m => m.GetIsAlive()))
@@ -173,10 +179,91 @@ public static class Ask
                         longest = Math.Max(longest, walked);
                     }
                     Console.WriteLine($"    {candidate.Feasibility,-13} end ({candidate.ProjectedCentroid.x,5:F1},{candidate.ProjectedCentroid.z,5:F1}) " +
-                                      $"walk {longest,4:F1}  {candidate.ActionType,-7} {candidate.Rationale}");
+                                      $"walk {longest,4:F1}  {candidate.ActionType,-7} {candidate.Rationale}" +
+                                      string.Concat(markers.Where(o => candidate.Move.Count > 0
+                                              && FDG.Ai.Tactician.TacticalAnalysis.MinEndBaseEdgeDistanceToPoint(candidate.Move, o.Position)
+                                                  <= FDG.Ai.Tactician.TacticalAnalysis.ObjectiveSeizureRadiusInches)
+                                          .Select(o => $" on=({o.Position.x:F0},{o.Position.z:F0})")));
                 }
             }
         }
+    }
+
+    // --map UNIT[:N]: a text picture of the table, 1in per character, north (z=0) at the top. '#' impassible,
+    // '~' difficult, 'e'/'f' enemy/friendly models of the named unit's owner, 'U' the unit, 'M' markers, and the
+    // lead model's path for each objective candidate as its letter (listed below the map). For reading routes.
+    private static void PrintMap(GameDataStore store, string spec, bool routeAroundUnits)
+    {
+        var table = new TableState(store);
+        var evaluator = new FDG.Rules.Dispatch.RuleEvaluator(new ProbabilisticDiceRoller());
+        string wanted = spec.Split(':')[0];
+        int nth = spec.Contains(':') ? int.Parse(spec.Split(':')[1]) : 0;
+        var matches = store.GetAllValues<ArmyData>().SelectMany(a => a.UnitBindings)
+            .Where(b => b.GetValue().Name == wanted && b.GetValue().Models.Any(m => m.GetIsAlive())
+                        && !b.GetValue().Tokens.HasToken(FDG.Rules.Foundation.TokenType.ActivatedThisRound)).ToList();
+        if (nth >= matches.Count) { Console.WriteLine($"no unactivated living unit '{wanted}' #{nth}"); return; }
+        DataBinding<UnitData> binding = matches[nth];
+        UnitData unit = binding.GetValue();
+        const int W = 72, H = 48;
+        var grid = new char[H, W];
+        for (int z = 0; z < H; z++) for (int x = 0; x < W; x++) grid[z, x] = '.';
+        void Put(float x, float z, char c, bool force = true)
+        {
+            int cx = (int)x, cz = (int)z;
+            if (cx < 0 || cx >= W || cz < 0 || cz >= H) return;
+            if (force || grid[cz, cx] == '.') grid[cz, cx] = c;
+        }
+        foreach (var piece in table.Terrain.Objects)
+        {
+            bool imp = piece.TerrainType.HasFlag(ETerrainType.Impassible), dif = piece.TerrainType.HasFlag(ETerrainType.Difficult);
+            if (!imp && !dif) continue;
+            for (int z = 0; z < H; z++) for (int x = 0; x < W; x++)
+            {
+                var c = new Float2(x + 0.5f, z + 0.5f);
+                if (piece.Shape.DoesPathIntersectZone(c, c, 0.01f)) grid[z, x] = imp ? '#' : '~';
+            }
+        }
+        var candidates = FDG.Ai.Tactician.MacroActionGenerator.Enumerate(evaluator, table, binding,
+            candidateBudget: 1000, routeAroundUnits: routeAroundUnits).Where(c => c.TargetObjective != null).ToList();
+        var legend = new List<string>();
+        for (int i = 0; i < candidates.Count && i < 26; i++)
+        {
+            char letter = (char)('a' + i);
+            var c = candidates[i];
+            var lead = c.Move.Where(e => e.Positions.Count > 0)
+                .OrderBy(e => { var q = e.Positions[^1]; var o = c.TargetObjective!.Position; return (q.x - o.x) * (q.x - o.x) + (q.z - o.z) * (q.z - o.z); })
+                .FirstOrDefault();
+            if (lead != null)
+            {
+                Position at = lead.Model.GetValue().Position;
+                foreach (Position next in lead.Positions)
+                {
+                    float d = MathF.Sqrt((next.x - at.x) * (next.x - at.x) + (next.z - at.z) * (next.z - at.z));
+                    int n = Math.Max(1, (int)(d * 2));
+                    for (int k = 1; k <= n; k++) Put(at.x + (next.x - at.x) * k / n, at.z + (next.z - at.z) * k / n, letter, force: false);
+                    at = next;
+                }
+            }
+            legend.Add($"  {letter}  {c.Feasibility,-13} end ({c.ProjectedCentroid.x:F1},{c.ProjectedCentroid.z:F1})  {c.ActionType,-7} {c.Rationale}");
+        }
+        foreach (ArmyData army in store.GetAllValues<ArmyData>())
+            foreach (DataBinding<UnitData> other in army.UnitBindings)
+                foreach (var m in other.GetValue().Models.Where(m => m.GetIsAlive()))
+                {
+                    if (!other.GetValue().GetIsOnBattlefield()) continue;
+                    char c = ReferenceEquals(other.GetValue(), unit) ? 'U'
+                        : FDG.Ai.Tactician.TacticalAnalysis.AreAllied(table, unit.PlayerID, army.PlayerID) ? 'f' : 'e';
+                    int r = (int)MathF.Max(0f, m.BaseShape.CircumscribedRadiusInches - 0.5f);
+                    for (int dz = -r; dz <= r; dz++) for (int dx = -r; dx <= r; dx++)
+                        if (dx * dx + dz * dz <= r * r + 1) Put(m.Position.x + dx, m.Position.z + dz, c);
+                }
+        foreach (var projection in FDG.Ai.Tactician.TacticalAnalysis.ProjectObjectives(table))
+            Put(projection.Objective.Position.x, projection.Objective.Position.z, 'M');
+        Console.WriteLine($"{unit.Name} (U), route around units: {routeAroundUnits}");
+        Console.WriteLine("    " + string.Concat(Enumerable.Range(0, W).Select(x => x % 10 == 0 ? (char)('0' + x / 10) : ' ')));
+        for (int z = 0; z < H; z++)
+            Console.WriteLine($"{z,3} " + new string(Enumerable.Range(0, W).Select(x => grid[z, x]).ToArray()));
+        foreach (string line in legend) Console.WriteLine(line);
     }
 
     // --board: no search - the round, every marker with its owner, and every unit of every player with
