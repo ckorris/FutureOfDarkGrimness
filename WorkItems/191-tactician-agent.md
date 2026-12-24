@@ -23,6 +23,14 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-24 (Fable 5.2) - UNIT-AWARE ROUTING IS NOW THE DEFAULT.**
+Chris: a fix for a visibly silly mistake does not need the 55% bar ("it looks very bad when the bot makes such a silly
+mistake"); both benches were above even (53.1%, 52.5%) at no measurable time cost. No user toggle, per his earlier
+call. Defaults flipped to on in `MacroActionGenerator.Enumerate`, `UctOptions`, `SearchOptions`; that also covers the
+Tactician and Gunline planners, which call `Enumerate` with the default. Lab switch is now `--no-route-units`
+(bench: side A off; ask: off). Not done: a shipping-clock check of the routing; the solo movement resolver's own
+`PlanMoveToward` calls pass no scene flag, so they still route on terrain only.
+
 **2026-12-24 (Fable 5.2) - MIXED-BASE UNITS COULD NOT MOVE (#489 TRACED AND FIXED).**
 Looking for the friendly-units-in-the-way case in #489's two saves found something else: the corner unit stands in
 open ground and every move it builds fails `EndedOnOwnUnitModel`. `ImprovePairing` swapped the joined hero's big

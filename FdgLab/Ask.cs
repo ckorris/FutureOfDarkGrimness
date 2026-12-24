@@ -50,12 +50,12 @@ public static class Ask
         if (plan != null) Console.WriteLine(plan);
         if (Value(args, "--map") is string mapUnit)
         {
-            PrintMap(GameSaveSerializer.Load(File.ReadAllText(savePath)), mapUnit, args.Contains("--route-units"));
+            PrintMap(GameSaveSerializer.Load(File.ReadAllText(savePath)), mapUnit, !args.Contains("--no-route-units"));
             return 0;
         }
         if (args.Contains("--moves"))
         {
-            PrintMoves(GameSaveSerializer.Load(File.ReadAllText(savePath)), args.Contains("--route-units"));
+            PrintMoves(GameSaveSerializer.Load(File.ReadAllText(savePath)), !args.Contains("--no-route-units"));
             return 0;
         }
         if (args.Contains("--board"))
@@ -77,7 +77,7 @@ public static class Ask
                     Workers = SearchBudgets.DefaultWorkers,
                     Iterations = iterations,
                     RootSeed = 4242 + rep,
-                    Plan = plan, RouteAroundUnits = args.Contains("--route-units"),
+                    Plan = plan, RouteAroundUnits = !args.Contains("--no-route-units"),
                 }, evaluator);
                 if (result.Choice is not { } choice)
                 {
@@ -102,7 +102,7 @@ public static class Ask
             UctOptions timed = string.Equals(clock, "interactive", StringComparison.OrdinalIgnoreCase)
                 ? UctOptions.Interactive : UctOptions.Benchmark;
             SearchResult result = await UctSearch.RunAsync(snapshot,
-                timed with { Workers = SearchBudgets.DefaultWorkers, RootSeed = 4242, Plan = plan, RouteAroundUnits = args.Contains("--route-units") }, evaluator);
+                timed with { Workers = SearchBudgets.DefaultWorkers, RootSeed = 4242, Plan = plan, RouteAroundUnits = !args.Contains("--no-route-units") }, evaluator);
             string play = result.Choice is { } c ? $"[{UnitName(store, c)}] {c.Label}" : $"no choice ({result.Note})";
             Console.WriteLine($"  clock {clock}: plays {play}  ({result.Iterations} iterations over {result.Workers} workers, " +
                               $"{result.ElapsedMs} ms of {result.BudgetMs} ms, {result.RootUnits} root units, " +
