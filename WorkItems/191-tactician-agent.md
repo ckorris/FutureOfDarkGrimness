@@ -23,6 +23,18 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-24 (Fable 5.2) - BENCH SPEED ON THE NEW BOX: NOTHING TO GAIN; LAST-ROUND AUDIT ADDED (LOG ONLY).**
+- Same 48 games (shipped both sides, iters:128, seed base 50000) through a pool of P processes: P=8 250 games/hour,
+  12 259, 16 262, 24 261. Eight processes x 4 search workers already fill the 32 threads. Outcomes identical at every
+  P (same hash), so process count does not change results. A 256-game bench is about an hour.
+- Pinning each of 8 processes to two cores plus SMT siblings: 242 games/hour against 233 unpinned on the same static
+  split - inside noise, not adopted. GC/tiering settings not tried.
+- `PlainCases` (engine, new): detectors for cases plain enough to recognise instead of score (Chris's thought).
+  First one, `LastRoundOpenMarkers`: markers a unit does not own, is not on, and can reach this activation in the last
+  round (straight line, an upper bound). `StrategistActivationResolver` narrates it as `audit last-round ...
+  took=yes|no` in the decision log (`--log-decisions`). No decision changes. 2 tests.
+- Next: 64 shipped-vs-shipped games with the audit (`fdg-lab-scratch/phaseD-speed/audit`), read the took=no cases.
+
 **2026-12-24 (Fable 5.2) - SHIPPING-CLOCK CHECK OF THE PLAN LAYER: SAME ANSWER AS FIXED ITERATIONS.**
 Chris asked whether the bench's fixed `iters:128` budget distorts results against the shipping time budget.
 - 8 games, `--plan 2,1,0`, `--search-budget interactive`, 4 processes: W1 T1 L6; the same 8 at iters:128 were W1 T0 L7.
