@@ -48,6 +48,11 @@ public static class Ask
             return 2;
         }
         if (plan != null) Console.WriteLine(plan);
+        if (args.Contains("--board"))
+        {
+            PrintBoard(GameSaveSerializer.Load(File.ReadAllText(savePath)));
+            return 0;
+        }
         GameDataStore store = GameSaveSerializer.Load(File.ReadAllText(savePath));
         string snapshot = SimulationService.Snapshot(store);
         Console.WriteLine($"ask {Path.GetFileName(savePath)} | leaf: {(hand ? "hand" : "shipped net")} | " +
@@ -124,6 +129,44 @@ public static class Ask
             foreach (RootCandidateStat edge in branch.Edges.OrderByDescending(e => e.Prior))
                 Console.WriteLine($"          prior={edge.Prior:F3} visits={edge.Visits,4} value={edge.Value:F3}" +
                                   $"{(edge.Closed ? " CLOSED" : "")}  {edge.Label}");
+        }
+    }
+
+    // --board: no search - the round, every marker with its owner, and every unit of every player with
+    // where it stands, what is left of it, and the marker job the plan layer would give it (#191).
+    private static void PrintBoard(GameDataStore store)
+    {
+        var table = new TableState(store);
+        var evaluator = new FDG.Rules.Dispatch.RuleEvaluator(new ProbabilisticDiceRoller());
+        var slots = store.GetAllValues<FDG.Players.PlayerSlotInfo>().OrderBy(info => info.SlotID).ToList();
+        string Slot(PlayerID? id) => id is { } p && slots.FirstOrDefault(i => i.PlayerID.Equals(p)) is { } info
+            ? $"slot {info.SlotID}" : "nobody";
+        Console.WriteLine($"round {table.Progress.RoundCount ?? 0} of {table.Progress.TotalRounds}");
+        foreach (var projection in FDG.Ai.Tactician.TacticalAnalysis.ProjectObjectives(table))
+            Console.WriteLine($"  marker ({projection.Objective.Position.x:F0},{projection.Objective.Position.z:F0})  " +
+                              $"owner {Slot(projection.Objective.OwnerID)}  if the round ended now: {Slot(projection.ProjectedOwner)}");
+        foreach (var info in slots)
+        {
+            Console.WriteLine($"  slot {info.SlotID} (team {info.TeamNumber})");
+            FDG.Ai.Tactician.JobPlan jobs = FDG.Ai.Tactician.JobPlan.Build(table, evaluator, info.PlayerID);
+            foreach (ArmyData army in store.GetAllValues<ArmyData>())
+            {
+                if (!army.IsOwnedBy(info.PlayerID)) continue;
+                foreach (DataBinding<UnitData> binding in army.UnitBindings)
+                {
+                    UnitData unit = binding.GetValue();
+                    var alive = unit.Models.Where(m => m.GetIsAlive()).ToList();
+                    if (alive.Count == 0) { Console.WriteLine($"    {unit.Name,-28} dead"); continue; }
+                    FDG.Ai.Tactician.UnitJob job = jobs.JobOf(unit);
+                    string jobText = job.Objective == null ? "-"
+                        : $"{job.Kind} ({job.Objective.Position.x:F0},{job.Objective.Position.z:F0}) {job.Rounds:F1} rounds";
+                    string state = (unit.GetIsOnBattlefield() ? "" : " off-table")
+                        + (unit.Tokens.HasToken(FDG.Rules.Foundation.TokenType.ActivatedThisRound) ? " activated" : "")
+                        + (unit.Tokens.HasToken(FDG.Rules.Foundation.TokenType.Shaken) ? " shaken" : "");
+                    Console.WriteLine($"    {unit.Name,-28} @({alive.Average(m => m.Position.x),3:F0},{alive.Average(m => m.Position.z),3:F0})  " +
+                                      $"{alive.Count}/{unit.Models.Count()} models {unit.RemainingWounds:F0} wounds  job: {jobText}{state}");
+                }
+            }
         }
     }
 
