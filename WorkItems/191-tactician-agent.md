@@ -23,6 +23,17 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-24 (Fable 5.2) - SHIPPING-CLOCK CHECK OF THE PLAN LAYER: SAME ANSWER AS FIXED ITERATIONS.**
+Chris asked whether the bench's fixed `iters:128` budget distorts results against the shipping time budget.
+- 8 games, `--plan 2,1,0`, `--search-budget interactive`, 4 processes: W1 T1 L6; the same 8 at iters:128 were W1 T0 L7.
+- 64 games (`--shard 0..3/16`, seed base 40000, 0 faults): candidate **37.5% +- 5.6** (19/10/35). The same 64 games
+  at iters:128 scored 38.3%; paired difference -0.8 +- 6.4 points; 36 of 64 games had the identical outcome.
+  Coverage: all 8 candidate armies, but only Alien Hives and High Elf Fleets as opponents.
+- Reading: no sign that the fixed budget flatters or hurts the plan layer. One arm only; says nothing about other changes.
+- Timing: a shipping-clock game takes about 5 minutes (mean decision under 1 s), so 64 games on 4 processes took 77
+  minutes. My earlier "12 hours" estimate was wrong.
+- Scratch: `fdg-lab-scratch/phaseD-plan/timed-p2-f1-l0`, `timed64-p2-f1-l0`, `timed64.log`.
+
 **2026-12-24 (Fable 5.2) - PLAN LAYER SWEEP 1: ALL FOUR ARMS LOSE TO THE SHIPPED STRATEGIST.**
 - 256 games each, main-2k, iters:128, seed base 40000, 0 faults: `--plan 1,1,0` 43.2% +- 2.8 (87/47/122);
   `1,1,0.25` 42.4% (88/41/127); `2,1,0` 37.3% (74/43/139); `1,0,0` 44.9% (92/46/118).
