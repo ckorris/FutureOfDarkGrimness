@@ -23,6 +23,24 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-24 (Fable 5.2) - LAST-ROUND AUDIT, 64 SHIPPED-VS-SHIPPED GAMES: THE MISSES ARE MOVES THAT NEVER GET OFFERED, NOT MOVES WEIGHED WRONG.**
+Audit line now counts only markers where one more body changes the count (empty neutral, or enemy-projected), and adds
+`offered` (some generated candidate ends a body on one), `friendsLeft`/`enemyLeft` (units still to activate), and
+`onOwn=yes|sticky|no`. Seed base 60000, `--shard 0..15/64`, iters:128. 267 last-round decisions had such a marker in
+straight-line rush reach.
+- Nobody left to respond (enemyLeft=0), 69 decisions: offered and taken 22, offered and NOT taken 3, **not offered 44**.
+- Enemy still to act, 198 decisions: offered and taken 61, offered not taken 11, not offered 123 (3 took anyway).
+- So when the move is on the list and nothing can answer it, the bot takes it 22 times in 25. A "take the free marker"
+  trigger on the offered list would change about 3 decisions in 64 games. The bulk is `offered=no`: straight-line reach
+  says yes, no candidate ends there. Unknown yet how many are truly unreachable (route, bodies in the way).
+- One traced (`phaseD-speed/saves/de-283.fdgsave`, Dark Elf mirror s60000 swp, the last activation of a 1-1 tie):
+  Light Skimmer at (35,20), rush 16, marker (44,31) enemy-owned with no enemy body on it, 14.2" away. Six candidates
+  name that marker or the centre; none arrives. Chosen AdvanceOnObjective (44,31) moved 1.0" and stopped within 1" of
+  the enemy Heavy Skimmer, which forced a Charge (fatigued, no effect). Every candidate read value 0.500 at depth 1.
+  Two faults: no route around the blocking unit was tried, and a move was planned to end inside an enemy's 1" zone.
+- Next: add a routed reach check (GridPathfinder) to the audit to split `offered=no` into unreachable vs generator gap.
+- Scratch: `fdg-lab-scratch/phaseD-speed/audit` (logs + replays), `audit-v1`, `audit-v2` (earlier, looser definitions).
+
 **2026-12-24 (Fable 5.2) - BENCH SPEED ON THE NEW BOX: NOTHING TO GAIN; LAST-ROUND AUDIT ADDED (LOG ONLY).**
 - Same 48 games (shipped both sides, iters:128, seed base 50000) through a pool of P processes: P=8 250 games/hour,
   12 259, 16 262, 24 261. Eight processes x 4 search workers already fill the 32 threads. Outcomes identical at every
