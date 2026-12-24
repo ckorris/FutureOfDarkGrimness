@@ -10,6 +10,18 @@ small scenario, and in the two repro saves the unit is offered - and can execute
 toward (70,24) or (61,24).
 
 ## Notes
+- 2026-12-24 (later): **Traced and fixed, from the #191 session.** Not terrain, not pruning, not units in the way:
+  the unit stands in open ground. Every move it built failed `EndedOnOwnUnitModel` at every step of the ladder.
+  `MovementPlanner.ImprovePairing` swaps models between pack slots to shorten the worst move, on the assumption
+  that slots are interchangeable; `PackGrid` sizes each cell for the model placed in it, so swapping the joined
+  hero's 1.18in base into a 0.63in trooper cell overlapped two neighbours. Any unit mixing base sizes could not
+  make a grid-pack move. Fix: only swap between models with the same footprint. Test:
+  `BuildCandidate_MixedBaseSizes_DoesNotStackTheUnitOnItself` (the save's positions; fails without the fix).
+  Both repro saves now offer Advance and Rush on (70,24) and (61,24); in repro 2 the Rush on (70,24) walks its
+  full 12in and is the unit's top candidate.
+  Still open: its Contest candidates on those markers grade `Blocked` (walk 3.2, end unchanged) - the sliver
+  path, not looked at; and in repro 1 the Rush stops at 6.7 of 12in (the friendly Guardians at (61,41) / Snipers
+  at (70,36) stood ahead in round 1 - the friendly-in-the-way case, untraced).
 - 2026-12-24: A fourth suspect, from the #191 last-round audit (ledger note of that date): **the planner never
   routes around units.** `MovementPlanner.RouteToward` builds its route from terrain only; when a body is in the lane,
   `ValidateWithBackoff` halves the step until the move validates (16 -> 8 -> 4 -> 2 -> 1in, then stay in place). Its

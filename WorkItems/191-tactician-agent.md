@@ -23,7 +23,15 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
-**2026-12-24 (Fable 5.2) - UNIT-AWARE MOVE BUILDING (`--route-units`, off by default): BUILT, FIRST BENCH 53.1%, SECOND RUNNING.**
+**2026-12-24 (Fable 5.2) - MIXED-BASE UNITS COULD NOT MOVE (#489 TRACED AND FIXED).**
+Looking for the friendly-units-in-the-way case in #489's two saves found something else: the corner unit stands in
+open ground and every move it builds fails `EndedOnOwnUnitModel`. `ImprovePairing` swapped the joined hero's big
+base into a trooper-sized pack cell. Fix: swap only between equal footprints. Detail and what is still open in
+`WorkItems/489-*.md`. This is in the shipped planner, so both bench sides had it; no bench isolates it (no switch -
+the old behaviour submits no legal move). Suite 5,022 passed / 1 skipped, build and headless smoke clean.
+Not done: a count of how many units in the list pool mix base sizes (how much play this touched).
+
+**2026-12-24 (Fable 5.2) - UNIT-AWARE MOVE BUILDING (`--route-units`, off by default): BUILT, FIRST BENCH 53.1%, SECOND 52.5%.**
 Chris signed off fork A (re-route when blocked), no user toggle if it wins; his B (always route around units) is partly
 met: the trigger is "an enemy base in the swept lane", a distance test, so unblocked moves pay nothing. Unit-aware
 DISTANCES in the scorer (the rest of B) are not built.
