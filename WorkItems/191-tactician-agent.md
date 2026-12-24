@@ -23,6 +23,26 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-24 (Fable 5.2) - PLAN LAYER BUILT (fork A + exposure price, signed off by Chris), OFF BY DEFAULT; FIRST SWEEP RUNNING.**
+- Engine `ad6fdc9e`, app `6190a8a6`. `Ai/Tactician/UnitJobs.cs` (`PlanOptions`, `JobPlan`), `Search/JobProgressEvaluator.cs`,
+  `Tests/TacticianJobPlanTests.cs` (8 tests). Lab: `bench --plan P[,F[,L]]` (side A only), `ask --plan ...`.
+- What it does when `UctOptions.Plan` is set:
+  - **Jobs**: every unit of a side gets one marker (`Take`, or `Hold` if it stands on it). Greedy by travel time,
+    nearest-first, +1 round of cost per unit beyond a marker's need (enemy units within one rush, 1-3).
+  - **Prior**: `P x JobPlan.Progress` added to the scratch planner's `Score` (so it also ranks the generator's
+    pruning): 1 for a full rush toward the job along the walking route, -0.5 for walking away or leaving a held marker.
+  - **Focus fire**: `F x MoveRetaliation x (sum of replies - worst reply)`; the shipped term charges only the worst.
+    An enemy that already activated this round counts half.
+  - **Lanes**: a friendly's lane points at its job marker, a holder owns none, an activated friendly keeps half a lane.
+  - **Leaf** (`L > 0`): value-weighted job closeness, own minus enemy, over 2.
+- Deliberate limits, not done: jobs are recomputed from the board at every read, not stored (they persist only
+  because assignment is by distance); assignment distance is straight-line; marker jobs only (no hunt/screen/cover
+  job); "unanswered" fire is not netted against our own unactivated units; natural in-simulation activations and
+  the Tactician profile do not see the plan (only the search's priors and leaf do); option B (search over
+  assignments) not built.
+- Sweep 1, `fdg-lab-scratch/phaseD-plan/`, seed base 40000 for all four (paired), 256 games each vs the shipped
+  Strategist: `--plan 1,1,0`, `1,1,0.25`, `2,1,0`, `1,0,0`. A winner needs a confirming run on fresh seeds.
+
 **2026-12-19 (Fable 5.2) - FULL RETRAIN + THREE BENCHES: NOTHING CLEARS THE BAR.**
 - Retrain `d-gen0b-full` on gen 0 + all of gen 0b (2,270 files, `--holdout-pairings 0`, so the scores below are
   in-sample for this model). Value log-loss vs the shipped leaf: GDF-gen0 0.507 (leaf 0.559), GDF-wide 0.481 (0.559),
