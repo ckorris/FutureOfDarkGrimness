@@ -44,7 +44,10 @@ DISTANCES in the scorer (the rest of B) are not built.
   positions, so that comparison was not usable. Many of the remaining "neither" are markers fully ringed by their
   holders (seen on the text map, `ask --map`).
 - Bench 1 (first version: lane re-route only, no ring search, no fallback), seed base 70000, 256 games, 0 faults:
-  **53.1% +- 2.8** (110/52/94), mirror 54.7%. Bench 2 (everything above) running as `phaseD-route/route2`.
+  **53.1% +- 2.8** (110/52/94), mirror 54.7%. Bench 2 (everything above), same seeds,
+  `phaseD-route/route2`: **52.5% +- 2.8** (110/49/97), mirror 56.2%, slot 0 50.0% / slot 1 55.1%, 0 faults. Under the
+  55% bar both times; the ring search and fallback did not move the result. Shard wall time matches bench 1 (about
+  3,840s a shard, roughly 4% over the earlier shipped-vs-shipped speed runs), so the time cost is small.
 - Not covered: friendly units (the back-rank case, #489), unit-aware distances, the Tactician/solo paths (only the
   search's candidate generation passes the flag).
 
