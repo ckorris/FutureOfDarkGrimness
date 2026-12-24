@@ -23,6 +23,31 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-24 (Fable 5.2) - UNIT-AWARE MOVE BUILDING (`--route-units`, off by default): BUILT, FIRST BENCH 53.1%, SECOND RUNNING.**
+Chris signed off fork A (re-route when blocked), no user toggle if it wins; his B (always route around units) is partly
+met: the trigger is "an enemy base in the swept lane", a distance test, so unblocked moves pay nothing. Unit-aware
+DISTANCES in the scorer (the rest of B) are not built.
+- Engine: `GridPathfinder.FindPathAroundUnits` (A* over the cached terrain grid plus a per-call overlay of enemy
+  bases; uncached), `MovementPlanner.RouteAroundEnemies`, `PlanningScene.RouteAroundUnits`, threaded from
+  `UctOptions.RouteAroundUnits` -> `SearchOptions` -> `MacroActionGenerator.Enumerate(routeAroundUnits:)`.
+- Found on the way: `RouteLegsFor`'s per-model string-pull tested terrain only and straightened every detour back
+  through the enemy. `GridPathfinder.AmbientObstacles` (thread-static, set only while a re-routed plan is built)
+  makes `StringPull` respect the bases.
+- Contest (one model on the marker): when the straight-line aim on the seizure ring is occupied, try aims round the
+  ring (5 steps of 24 degrees each way), single-file clearance. Charges are never re-routed (their target is an enemy).
+- The re-routed move is an alternative: kept only if it ends 0.25" nearer the goal than the terrain-only move.
+- de-283 skimmer: Rush now ends on the marker; search value 1.000 against 0.500 for the rest.
+- Paired check, the 267 last-round audit positions cut to saves (`phaseD-route/paired.py`), marker-taking candidate
+  exists off -> on: gained 46, lost 0, both 119, neither 102. (First version: gained 45, lost 6 - charges routed
+  round their own target, and padded zones sending moves the long way.)
+- Unpaired audits (one side routed, in-game) showed no drop in "unoffered"; the two sides do not meet the same
+  positions, so that comparison was not usable. Many of the remaining "neither" are markers fully ringed by their
+  holders (seen on the text map, `ask --map`).
+- Bench 1 (first version: lane re-route only, no ring search, no fallback), seed base 70000, 256 games, 0 faults:
+  **53.1% +- 2.8** (110/52/94), mirror 54.7%. Bench 2 (everything above) running as `phaseD-route/route2`.
+- Not covered: friendly units (the back-rank case, #489), unit-aware distances, the Tactician/solo paths (only the
+  search's candidate generation passes the flag).
+
 **2026-12-24 (Fable 5.2) - WHY THE MARKER MOVE IS NOT OFFERED: UNITS IN THE LANE, NOT TERRAIN (137 OF 170).**
 Audit line gained `why=terrain|bodies` for `offered=no`: "terrain" = the terrain route to the nearest open marker is
 longer than the rush; "bodies" = it fits, so the residual is units in the lane or the formation. Same 64 games
