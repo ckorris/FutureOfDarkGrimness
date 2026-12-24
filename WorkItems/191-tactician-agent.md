@@ -23,6 +23,18 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-24 (Fable 5.2) - WHY THE MARKER MOVE IS NOT OFFERED: UNITS IN THE LANE, NOT TERRAIN (137 OF 170).**
+Audit line gained `why=terrain|bodies` for `offered=no`: "terrain" = the terrain route to the nearest open marker is
+longer than the rush; "bodies" = it fits, so the residual is units in the lane or the formation. Same 64 games
+(deterministic, same 267 decisions): not offered 170 = **bodies 137**, terrain 33. With nobody left to respond: 38
+bodies, 6 terrain, against 22 taken and 3 declined.
+- Cause read in code: `MovementPlanner.RouteToward` routes on terrain only. A unit in the lane fails validation and
+  `ValidateWithBackoff` halves the step (the lateral re-aim is for a friendly on the arrival spot only). The
+  de-283 skimmer: enemy Heavy Skimmer 0.85" off the straight line, 6" along it; 16 -> 1.0" in four halvings.
+- "bodies" is a residual, not a proof: it also holds formation-width and 1"-zone cases. Not yet split.
+- Chris (2026-12-24) connected this to the back ranks that shuffle and do nothing; noted on #489.
+- Fork for Chris (not built): route around units in the planner. See the session message of this date.
+
 **2026-12-24 (Fable 5.2) - LAST-ROUND AUDIT, 64 SHIPPED-VS-SHIPPED GAMES: THE MISSES ARE MOVES THAT NEVER GET OFFERED, NOT MOVES WEIGHED WRONG.**
 Audit line now counts only markers where one more body changes the count (empty neutral, or enemy-projected), and adds
 `offered` (some generated candidate ends a body on one), `friendsLeft`/`enemyLeft` (units still to activate), and
