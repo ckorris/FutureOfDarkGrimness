@@ -10,6 +10,13 @@ small scenario, and in the two repro saves the unit is offered - and can execute
 toward (70,24) or (61,24).
 
 ## Notes
+- 2026-12-24: A fourth suspect, from the #191 last-round audit (ledger note of that date): **the planner never
+  routes around units.** `MovementPlanner.RouteToward` builds its route from terrain only; when a body is in the lane,
+  `ValidateWithBackoff` halves the step until the move validates (16 -> 8 -> 4 -> 2 -> 1in, then stay in place). Its
+  lateral re-aim only fires for a friendly parked on the ARRIVAL spot, and nothing handles an enemy in the lane. A
+  move halved to nothing would then grade `Blocked` and be pruned, which matches "four candidates" here and the
+  zero-length "Move" in the game. Traced instance (enemy in lane): `fdg-lab-scratch/phaseD-speed/saves/de-283.fdgsave`.
+  Not yet checked against the two repro saves in this item - check which fault kinds the ladder sees there first.
 - 2026-12-19: Filed. From Chris's 3k game (Strategist as Saurian Starhosts): the caster Saurian Warriors (11 models,
   deployed at about (66,45), x 64-68, z 43-46, top-right corner of a 72x48 table) stood still in round 1, passed
   in round 2, and the marker the bot itself placed at (70,24) stayed neutral all game.
