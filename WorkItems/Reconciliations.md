@@ -861,3 +861,7 @@ A per-clone pre-push hook blocks duplicate numbers across the index and the arch
 > index carries 488 or above. **488 = AI candidates aim at off-table units**, **489 = boxed-in unit offered no
 > objective move**, **490 = AI embarks fast units at deployment**, **491 = AI casts one-shot buffs that go unused**
 > (all four from a Phase D replay review, #191). No collision.
+> **2026-12-25 - number 500 filed clean on `500-spell-buff-pricing`.** `git fetch origin` before filing, `origin/master`
+> at `90176a5`: index + archive + detail files max **499**; no recent remote branch and neither sibling clone carries
+> 500 or above. **500 = AI casts one-shot buffs and debuffs instead of damage spells** (from the faction win-rate
+> investigation). No collision.
