@@ -23,6 +23,25 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-25 (Fable 5.2) - STALL AUDIT BY INTENT; TWO MORE FORMATION FIXES; SHORT MOVES 24.0% -> 22.8%.**
+The audit line now tags each short ladder run with the intent being planned (`MovementPlanner.LadderTag`), and
+`ask --moves` prints the line per unit. Run 2 (`phaseD-route/stalls2`, before the fixes): Contest is 13,532 of the
+31,106 short runs (its ring search runs several ladders per candidate, so it is over-counted); then ChargeToContact
+4,430, EngageAtRange 3,049, RushObjective 2,801, AdvanceOnObjective 2,768.
+- Fixed (#489 family): a multi-file snake placed a small base a big-base spacing from its rank-mates, and spacing by
+  circumscribed radius left non-round bases with real gaps over 1in. Files are now offset by the two neighbouring
+  bases, and the rank gap gives up each base's (circumscribed - inscribed) slack. Test
+  `BuildSnakeCandidate_TwoFiles_MixedBaseSizes_KeepsTheSmallBaseInCoherency` (passes; NOT shown to fail without the
+  fix - the old file no longer compiles against the audit changes).
+- Fixed: `MacroActionGenerator.Plan` clamps its aim a formation half-width (at most 4in) inside the table. Charges
+  and Contest do not go through `Plan`, so their off-table first attempts remain.
+- Run 3 (`phaseD-route/stalls3`, after): short 29,322 of 128,818 (22.8%); TooFarFromAnyUnitModel 2,265 -> 534;
+  EndedOffTable 2,380 -> 1,587; chosen-Blocked 55 -> 61 of 2,765 (noise). No faults in the 64 games.
+- Not touched: EndedOnFriendlyUnit (about 15,000 fault mentions, 7,800 in Contest) and MovingThroughEnemyUnit
+  (about 17,700, inflated by charge-type moves and by the terrain-only first attempt that routing then replaces).
+  The ladder count cannot tell a real loss from these, so the audit line now also reports, per intent, how many
+  candidates end graded Blocked out of those built (`blocked=Intent:n/total`, before pruning). Run 4 pending.
+
 **2026-12-25 (Fable 5.2) - STALL AUDIT: A QUARTER OF CANDIDATE MOVES ARE CUT TO UNDER HALF; `--refine-ladder` BUILT, BENCHED 48.2%, LEFT OFF.**
 Measurement: `PlainCases.AuditStalls` (log line `audit stalls`, only when decisions are logged) re-enumerates the
 unit's candidates with `MovementPlanner.LadderTrace` set and counts ladder runs that ended under half the step asked.
