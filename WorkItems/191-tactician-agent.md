@@ -23,6 +23,40 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-25 (Fable 5.2) - REVIEW OF SIX LOPSIDED GAMES; CAST-ASSIST OVERSPEND FIXED; PLAN LAYER AND TRIGGERS DEFERRED TO MASTERMIND.**
+Chris asked for a manual read of games one side lost badly. A sub-agent read the six most lopsided of the `stalls4`
+games (0-5 x5, 0-4); saves and digests in `fdg-lab-scratch/phaseD-route/review/<tag>/`. Counts below are the
+sub-agent's log counts, not re-checked by me. In all six the loser was (nearly) tabled by round 4.
+- **Fixed - casters over-assist a friendly cast.** Each helper spent to the 2+ floor from the caster's own threshold,
+  blind to the other helpers ("base 4+, assists +8"); 58 such casts in the 16 High Elf logs, ~13 tokens a game, and
+  later casters then lacked tokens. `CastAssistRequest.PriorModifier` (self-boost + relay bonus + earlier assists)
+  is filled by `CastSpellStage.CollectCastAssist`; `TacticianCastAssistResolver` measures the floor/ceiling from it.
+  Tests: `Assist_CountsWhatEarlierHelpersAlreadySpent`, `CastSpellStage_AssistPrompt_CarriesTheRunningModifier`.
+  Not done: the GUI/CLI assist prompts do not show the running modifier to a human; enemy hindrance declared after
+  the friendly helpers is still unknown to them. Effect on High Elf results (0 wins in 16) not measured.
+- **Open - a charge 2.2" away is not offered** (`review/orah2/at148.fdgsave`, Berserkers -> Hive Lord beside an
+  impassible block at x 27-31, z 21-25). Traced: `BuildCharge` takes the routed branch, the ladder halves 12 -> 1.5",
+  the unit ends 0.96" short, and `NudgeToContact` fails `MovingThroughImpassibleTerrain` (a rigid translation of the
+  10-model grid clips the block's corner; even half the closing step does). Tried and reverted: per-model nudge
+  (only one flank model is free and it does not close the gap), shorter nudge steps. Needs a non-rigid closing move
+  (file in through the gap); seen once in six games.
+- **Judging, not touched** (re-weighing): gun units rush instead of shooting (`review/hebb6/at130.fdgsave`; the
+  shoot options are offered but get 0 visits - only the five highest-prior moves per unit are opened; 52/31/15 such
+  rushes in rounds 2/3/4 over 64 logs, not all wrong); Dark Elf gun skimmers charge monsters/tanks with a 2-attack
+  ram (`review/ahdr10/at151.fdgsave`: charge 0.182, advance 0.179, shoot 0.151; 13 such charges in 28 logs).
+  Minor: advance/rush onto an own empty marker is generated but absent from the search's list (`review/drbb6/at205`).
+- At iters:128 choices are mostly prior-driven: 4-5 candidates per unit get visits, values within 0.03.
+- 8 of the 64 `stalls*` games are duplicates (swp of A-B = fwd of B-A at one seed; mirrors duplicate themselves),
+  so the stall and last-round audit counts rest on 56 distinct games.
+- **Chris (2026-12-25): the plan layer and triggers are saved for the later "Mastermind" bot** - both need a lot of
+  work and no trigger exists yet. For then: the sweep-1 plan layer was a per-unit bonus, not a plan; what weights
+  and triggers cannot express is timing (take it in round 4, not 2), coordination (go in together) and commitment.
+  The review points the same way (units rush in one at a time and die by round 2). First idea to try: a plan about
+  WHEN to commit (hold and shoot / go now / go with the group), not where to go.
+- Still wanted by Chris for the patch notes: a whole-bot win rate against the old bot, which needs temporary
+  switches on the formation fixes (they sit on both sides of every bench so far). Not started.
+- Verified: engine 5,027 passed / 1 skipped; full build; headless smoke.
+
 **2026-12-25 (Fable 5.2) - STALL AUDIT RUN 4 (OUTCOMES) AND LAST-ROUND RE-AUDIT: NO LARGE HOLE LEFT IN MOVE BUILDING.**
 What it measures: 64 games, current bot both sides (`phaseD-route/stalls4`), per decision and intent, candidates
 graded Blocked out of those built (before pruning).
