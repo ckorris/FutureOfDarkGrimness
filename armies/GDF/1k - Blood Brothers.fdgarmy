@@ -8208,12 +8208,12 @@
           },
           {
             "id": "KdpDRSHe",
-            "label": "Replace one Heavy Rifle and Hand Weapon",
+            "label": "Replace one Heavy Rifle and Strike",
             "variant": "Replace",
             "affects": "One",
             "targets": [
               "Heavy Rifle",
-              "Hand Weapon"
+              "Strike"
             ],
             "maxApplications": 0,
             "minPicks": 0,
@@ -13273,7 +13273,7 @@
               "dieValue": 6
             },
             "effect": {
-              "kind": "addExtraHit",
+              "kind": "addBonusAttackOnHit",
               "onRollValue": 6,
               "count": 1
             },
@@ -13538,7 +13538,7 @@
               }
             },
             "effect": {
-              "kind": "addExtraHit",
+              "kind": "addBonusAttackOnHit",
               "onRollValue": 5,
               "count": 1
             },
@@ -14346,7 +14346,7 @@
             "dieValue": 6
           },
           "effect": {
-            "kind": "addExtraHit",
+            "kind": "addBonusAttackOnHit",
             "onRollValue": 6,
             "count": 1
           },
@@ -14611,7 +14611,7 @@
             }
           },
           "effect": {
-            "kind": "addExtraHit",
+            "kind": "addBonusAttackOnHit",
             "onRollValue": 5,
             "count": 1
           },

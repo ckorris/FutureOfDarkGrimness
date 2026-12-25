@@ -231,7 +231,7 @@
           "dieValue": 6
         },
         "effect": {
-          "kind": "addExtraHit",
+          "kind": "addBonusAttackOnHit",
           "onRollValue": 6,
           "count": 1
         },
@@ -2114,7 +2114,7 @@
           }
         },
         "effect": {
-          "kind": "addExtraHit",
+          "kind": "addBonusAttackOnHit",
           "onRollValue": 5,
           "count": 1
         },

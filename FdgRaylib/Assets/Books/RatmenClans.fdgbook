@@ -7213,7 +7213,7 @@
             }
           },
           "effect": {
-            "kind": "addExtraHit",
+            "kind": "addBonusAttackOnHit",
             "onRollValue": 6,
             "count": 1
           },

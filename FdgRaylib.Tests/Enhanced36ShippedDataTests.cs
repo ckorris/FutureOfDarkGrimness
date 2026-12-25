@@ -179,8 +179,9 @@ public class Enhanced36ShippedDataTests
 
     private static HookEntry[] HitsOnFive(string x) => new[]
     {
+        // #499: a follow-up ATTACK per successful 5, like the base rule's per 6 (it was an extra hit, #434 D7).
         new HookEntry(EHookID.Shooting_OnHitRollComplete, And(Has(x), new Condition.UnmodifiedRollHits(5)),
-            new Effect.AddExtraHit(5, 1), ELifetime.ThisAttack),
+            new Effect.AddBonusAttackOnHit(5, 1), ELifetime.ThisAttack),
     };
 
     private static HookEntry[] TwoD3(string x) => new[]
@@ -594,7 +595,7 @@ public class Enhanced36ShippedDataTests
     }
 
     [Test]
-    public void ShippedBloodbornAndEnhancedBloodborn_OneExtraHitPerSuccessfulFiveOrSix()
+    public void ShippedBloodbornAndEnhancedBloodborn_OneFollowUpAttackPerSuccessfulFiveOrSix()
     {
         var world = new World();
         UnitData target = world.Unit();
@@ -603,11 +604,11 @@ public class Enhanced36ShippedDataTests
 
         float Extra(UnitData attacker, int needed, params int[] faces)
         {
-            var sink = new HitInjectionSink();
+            var sink = new BonusAttackSink();
             sink.ApplyFrom(world.Evaluator.EvaluateAll(
                 new HitRollCompleteContext(attacker, target, TestFaces(faces), 10f, HitRollNeeded: needed),
                 RuleParticipant.Actor(attacker), RuleParticipant.Subject(target)));
-            return sink.TotalExtraHits;
+            return sink.TotalBonusAttacks;
         }
 
         Assert.That(Extra(berserkers, 4, 5, 6), Is.EqualTo(2f), "one from the 5, one from the 6");

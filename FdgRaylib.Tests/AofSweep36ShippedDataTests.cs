@@ -194,7 +194,7 @@ public class AofSweep36ShippedDataTests
     [TestCase("Royal Warrior", "Predator")]
     public void TheTextOnlyRule_IsItsTestedSiblingsShape(string name, string sibling)
     {
-        // Royal Warrior shares Predator's extra-hit approximation of "may roll +1 attack" (#434 D7).
+        // Royal Warrior shares Predator's shape: a follow-up attack per natural 6 (#499; an extra hit until then, #434 D7).
         Assert.That(AofShipped(name).Passive, Is.EqualTo(Shipped(sibling).Passive));
     }
 
