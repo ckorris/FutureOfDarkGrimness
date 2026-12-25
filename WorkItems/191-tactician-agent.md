@@ -23,7 +23,7 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
-**2026-12-25 (Fable 5.2) - STALL AUDIT: A QUARTER OF CANDIDATE MOVES ARE CUT TO UNDER HALF; `--refine-ladder` BUILT, BENCH RUNNING.**
+**2026-12-25 (Fable 5.2) - STALL AUDIT: A QUARTER OF CANDIDATE MOVES ARE CUT TO UNDER HALF; `--refine-ladder` BUILT, BENCHED 48.2%, LEFT OFF.**
 Measurement: `PlainCases.AuditStalls` (log line `audit stalls`, only when decisions are logged) re-enumerates the
 unit's candidates with `MovementPlanner.LadderTrace` set and counts ladder runs that ended under half the step asked.
 64 games, current bot both sides (`phaseD-route/stalls`, seed base 60000): 2,765 decisions, 129,862 ladder runs,
@@ -36,7 +36,10 @@ the enemy-unit figure overstates; the trace does not know the candidate's intent
 - Built, off by default: `MovementPlanner.RefineLadder` (thread-static, set by `Enumerate` from
   `UctOptions.RefineLadder`): after halving, two bisections between the step that validated and the one above it.
   A move blocked at 9in of 12 now stops near 9, not at 6. Costs up to two more candidate builds per halved ladder.
-  Lab: `bench --refine-ladder` (side A). Bench `phaseD-route/refine1`, seed base 80000, running.
+  Lab: `bench --refine-ladder` (side A). Bench `phaseD-route/refine1`, seed base 80000: 256 games, 0 faults,
+  **48.2% +- 2.8** (96/55/105), mirror 56.2%. Shard wall time up about 12% (mean 4,390s against about 3,930s).
+  No gain shown and a real time cost, so it STAYS OFF. Likely reading (mine, untested): stopping nearer whatever
+  blocked the move is not in itself a better move, and the extra candidate builds are paid on a quarter of ladders.
 - Not looked at yet: EndedOffTable as a first fault (2,186 - which intents aim off the table?), and the remaining
   TooFarFromAnyUnitModel.
 
