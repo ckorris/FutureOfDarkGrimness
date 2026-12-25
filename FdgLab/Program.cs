@@ -73,6 +73,7 @@ static int Usage()
                   [--plan P[,F[,L]]]  #191 plan layer: side A's Strategist gives every unit a marker job -
                                        P x job progress in the move priors, F x the replies beyond the worst
                                        one, L x job closeness on the leaf (defaults 1,1,0); side B does not.
+                  [--refine-ladder]  #191: side A's halved moves search back up toward what blocked them
                   [--no-route-units] #191: side A's Strategist stops re-routing move candidates around enemy units
                                        standing in the lane; side B keeps terrain-only routes.
                   [--candidate-budget N]   #191 search perf pass: macro-actions planned+scored per
@@ -342,6 +343,15 @@ static async Task<int> RunBench(string[] args)
     }
     // #191 Phase D (2026-12-24): re-routing move candidates around enemy units standing in
     // the lane is the default; --no-route-units turns it off for side A (a regression check, read inverted).
+    // #191 Phase D (2026-12-25): --refine-ladder makes side A's halved moves search back up toward the obstacle.
+    if (args.Contains("--refine-ladder"))
+    {
+        FDG.Ai.Tactician.Search.UctOptions baseBudget = searchBudget ?? GameRunner.LabSearchBudget;
+        searchBudgetB ??= baseBudget;
+        searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
+        searchBudget = baseBudget with { RefineLadder = true };
+        searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", refined ladder";
+    }
     if (args.Contains("--no-route-units"))
     {
         FDG.Ai.Tactician.Search.UctOptions baseBudget = searchBudget ?? GameRunner.LabSearchBudget;

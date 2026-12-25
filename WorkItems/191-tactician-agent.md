@@ -23,6 +23,23 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-25 (Fable 5.2) - STALL AUDIT: A QUARTER OF CANDIDATE MOVES ARE CUT TO UNDER HALF; `--refine-ladder` BUILT, BENCH RUNNING.**
+Measurement: `PlainCases.AuditStalls` (log line `audit stalls`, only when decisions are logged) re-enumerates the
+unit's candidates with `MovementPlanner.LadderTrace` set and counts ladder runs that ended under half the step asked.
+64 games, current bot both sides (`phaseD-route/stalls`, seed base 60000): 2,765 decisions, 129,862 ladder runs,
+**31,106 short (24%)**, 4,937 of them a stay. 2,207 decisions had at least one short candidate. The move actually
+CHOSEN graded Blocked in only 55 decisions (2%; 22 AdvanceOnObjective, 11 Contest) - the cost is in what is on offer.
+First-attempt faults of the short runs: MovingThroughEnemyUnit 10,943; EndedOnFriendlyUnit 7,326; both 5,143;
+EndedOffTable 2,186; TooFarFromAnyUnitModel 930; impassible 779. Caveats: the count includes the terrain-only attempt
+that the around-units alternative then replaces, and charge / block / engage candidates whose goal IS an enemy, so
+the enemy-unit figure overstates; the trace does not know the candidate's intent.
+- Built, off by default: `MovementPlanner.RefineLadder` (thread-static, set by `Enumerate` from
+  `UctOptions.RefineLadder`): after halving, two bisections between the step that validated and the one above it.
+  A move blocked at 9in of 12 now stops near 9, not at 6. Costs up to two more candidate builds per halved ladder.
+  Lab: `bench --refine-ladder` (side A). Bench `phaseD-route/refine1`, seed base 80000, running.
+- Not looked at yet: EndedOffTable as a first fault (2,186 - which intents aim off the table?), and the remaining
+  TooFarFromAnyUnitModel.
+
 **2026-12-25 (Fable 5.2) - THREE MORE MIXED-BASE / TABLE-EDGE FORMATION FAULTS FIXED (#489).**
 Line formation and single-file spacing for units that mix base sizes, and snake files fanning off the table edge.
 Detail in `WorkItems/489-*.md`. Suite 5,024 passed / 1 skipped, build and smoke clean. Uniform-base units keep their
