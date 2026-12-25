@@ -163,6 +163,8 @@ public static class Ask
                 if (alive.Count == 0 || !unit.GetIsOnBattlefield()
                     || unit.Tokens.HasToken(FDG.Rules.Foundation.TokenType.ActivatedThisRound)) continue;
                 Console.WriteLine($"{unit.Name} @({alive.Average(m => m.Position.x):F1},{alive.Average(m => m.Position.z):F1})");
+                if (FDG.Ai.Tactician.PlainCases.AuditStalls(table, evaluator, binding, null, routeAroundUnits) is { } stalls)
+                    Console.WriteLine("    " + stalls);
                 foreach (var candidate in FDG.Ai.Tactician.MacroActionGenerator.Enumerate(evaluator, table, binding,
                              candidateBudget: 1000, routeAroundUnits: routeAroundUnits))
                 {
