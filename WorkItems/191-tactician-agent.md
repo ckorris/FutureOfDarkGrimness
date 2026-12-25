@@ -23,6 +23,28 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-25 (Fable 5.2) - STALL AUDIT RUN 4 (OUTCOMES) AND LAST-ROUND RE-AUDIT: NO LARGE HOLE LEFT IN MOVE BUILDING.**
+What it measures: 64 games, current bot both sides (`phaseD-route/stalls4`), per decision and intent, candidates
+graded Blocked out of those built (before pruning).
+- Blocked share: Contest 17.0% (2,315/13,656), Block 12.9%, SideStep 12.2%, AdvanceOnObjective 10.5%, Concentrate
+  9.4%, EngageAtRange 8.5%, ChargeToContact 7.7%, Escort 7.2%, FallBack 7.1%, RushObjective 6.3%. Only 9 of 2,765
+  decisions had EVERY Advance/Rush-on-objective candidate blocked. "Blocked" includes a unit already standing where
+  the move aims, so these are upper bounds. The friendly-on-arrival and enemy-in-lane ladder counts are therefore
+  mostly harmless; not pursuing them.
+- Last-round audit on the same games (same definition as the 2026-12-24 note, which had 267 decisions on the old
+  bot: taken 83, declined 14, unoffered 170): now 249 decisions, **taken 107 (43%, was 31%)**, declined 27,
+  unoffered 115 (94 bodies, 21 terrain). With nobody left to respond (56): taken 27, declined 6, unoffered 23.
+  Different games (play diverged), so read the shift as indicative.
+- The 6 "declined with nobody left to respond" are not established as mistakes. Traced one
+  (`phaseD-route/saves/witches-291.fdgsave`, Dark Elf mirror s60001 fwd, final activation of a 1-2 loss): every
+  candidate has search value 0.000 with both evaluators. Taking the open marker meant leaving one the unit was
+  contesting, which the enemy then seizes - still a loss. The audit does not model what the unit gives up by
+  leaving; "declined" over-counts for that reason.
+- Where this leaves the move-building line: the plain faults found (mixed-base packing x4, table-edge fan, off-table
+  aims, enemy in lane) are fixed and on by default; what remains is small. Next candidates need Chris's call:
+  unit-aware distances in the scorer (a re-weighing change, so the 55% bar applies - my reading), or new replays of
+  "silly" play to trace.
+
 **2026-12-25 (Fable 5.2) - STALL AUDIT BY INTENT; TWO MORE FORMATION FIXES; SHORT MOVES 24.0% -> 22.8%.**
 The audit line now tags each short ladder run with the intent being planned (`MovementPlanner.LadderTag`), and
 `ask --moves` prints the line per unit. Run 2 (`phaseD-route/stalls2`, before the fixes): Contest is 13,532 of the
