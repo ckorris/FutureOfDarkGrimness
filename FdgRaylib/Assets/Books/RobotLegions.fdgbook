@@ -7250,13 +7250,13 @@
       "name": "Swift",
       "passive": [
         {
-          "hookID": "Movement_OnMoveThroughTerrain",
+          "hookID": "Movement_OnMoveActionDeclared",
           "condition": {
             "kind": "always"
           },
           "effect": {
-            "kind": "ignoreTerrainEffects",
-            "scope": "DifficultOnly"
+            "kind": "ignoreRule",
+            "ruleName": "Slow"
           },
           "lifetime": "ThisActivation",
           "seat": "Actor"
