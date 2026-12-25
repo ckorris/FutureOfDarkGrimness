@@ -195,7 +195,9 @@ Corpus coverage is complete too: shipped `--rule-coverage FdgRaylib/Assets/Books
 
 Master plan: `docs/ai-agent-plan.md` (heuristics -> MCTS -> learned value net; gates, invariants, vocabulary).
 
-- [ ] 497 — Verify the 31 new bot army lists (special rules, points, 4k Battle Brothers balance) before they ship. ([WorkItems/497](WorkItems/497-verify-new-bot-army-lists.md))
+- [ ] 497 — Verify the 31 new bot army lists before they ship: verified 2026-12-25 (load, points, rules, spells clean; 4k Battle Brothers mid-table), awaiting Chris's review. ([WorkItems/497](WorkItems/497-verify-new-bot-army-lists.md))
+- [ ] 498 — Swift should ignore Slow; the engine ignores Difficult terrain instead (two shipped AoF lists rely on it). ([WorkItems/498](WorkItems/498-swift-ignores-slow.md))
+- [ ] 499 — Primal / Royal Warrior family: a 6 to hit should give an extra attack, not an automatic hit. ([WorkItems/499](WorkItems/499-extra-attack-on-six.md))
 - [ ] 496 — Remove the old-bot measurement switch (`UctOptions.Legacy`, `bench --old-bot`) once the patch notes are written. ([WorkItems/496](WorkItems/496-remove-old-bot-measurement-switch.md))
 - [ ] 495 — "Mastermind" bot: a planning layer above the Strategist (timing, coordination, commitment; triggers); design fork first. ([WorkItems/495](WorkItems/495-mastermind-bot-planning-layer.md))
 - [ ] 494 — Cast-assist prompt does not show a human what is already committed to the roll (the bot now reads it). ([WorkItems/494](WorkItems/494-cast-assist-prompt-shows-running-modifier.md))
