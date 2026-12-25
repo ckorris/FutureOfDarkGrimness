@@ -27,8 +27,10 @@ campaigns re-base.)*
 Line formation and single-file spacing for units that mix base sizes, and snake files fanning off the table edge.
 Detail in `WorkItems/489-*.md`. Suite 5,024 passed / 1 skipped, build and smoke clean. Uniform-base units keep their
 exact old spacing. The friendly-in-the-way case in repro 1 was looked at and is a real squeeze, not a planner fault.
-Not done: a bench of the current build (routing default + formation fixes) as a no-harm check; the count of
-mixed-base units in the pool.
+No-harm bench of that build, side A with `--no-route-units` (so read inverted), seed base 70000,
+`phaseD-route/noroute3`: 256 games, **0 faults**, routing-off side 48.4% +- 2.8 (102/44/110), i.e. routing 51.6%.
+Three benches now put routing at 53.1 / 52.5 / 51.6: small, consistently above even. Shard wall time unchanged.
+Not done: the count of mixed-base units in the pool.
 
 **2026-12-24 (Fable 5.2) - UNIT-AWARE ROUTING IS NOW THE DEFAULT.**
 Chris: a fix for a visibly silly mistake does not need the 55% bar ("it looks very bad when the bot makes such a silly
