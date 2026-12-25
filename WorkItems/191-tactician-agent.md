@@ -23,6 +23,24 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-25 (Fable 5.2) - WHOLE-BOT BENCH: CURRENT BOT 54.5% +- 2.8 AGAINST THE SHIPPED BOT.**
+What it measures: the Strategist as shipped against the Strategist with everything from this line of work on
+(unit-aware routing, the #489 formation fixes, the table aim clamp, the cast-assist fix). Chris wants the number
+for the patch notes.
+- Switch: `UctOptions.Legacy` / `bench --old-bot` (side A; read inverted). Sets `MovementPlanner.Legacy` per
+  enumeration (pairing swap, PackLine and snake spacing, snake off-table side, aim clamp), forces terrain-only routes,
+  and makes that player's cast-assist resolver ignore `PriorModifier`. The player's own planner and its search's
+  scratch planners carry it too. Measurement only; never set in play.
+- `phaseD-route/oldbot1`, 256 games, main-2k, iters:128, seed base 90000, 0 faults: old bot 45.5% +- 2.8
+  (93/47/116) -> **current bot 54.5%** (116 W / 47 T / 93 L). Same army both sides: current bot 67.2% over 32.
+  By army the old bot scored: Alien Hives 66, HDF 62, Dark Elves 56, Robots 56, Battle Brothers 44, Dwarfs 30,
+  Orks 30, High Elves 20.
+- One run; 1.6 SE above 50. Routing alone benched 53.1 / 52.5 / 51.6. Not repeated on a second seed base.
+- Checked before building the option-ratio idea (Chris: open shoot/melee options in proportion to the unit's
+  strengths): `review/hebb6/at130.fdgsave` at iters 2048 - the shoot options are explored (80-200 visits) and still
+  valued below the rushes (net leaf 0.34-0.37 vs 0.45; hand leaf 0.455-0.462 vs 0.477). In that case the cause is
+  valuation, not exploration. Ratio not built; Chris to decide.
+
 **2026-12-25 (Fable 5.2) - REVIEW OF SIX LOPSIDED GAMES; CAST-ASSIST OVERSPEND FIXED; PLAN LAYER AND TRIGGERS DEFERRED TO MASTERMIND.**
 Chris asked for a manual read of games one side lost badly. A sub-agent read the six most lopsided of the `stalls4`
 games (0-5 x5, 0-4); saves and digests in `fdg-lab-scratch/phaseD-route/review/<tag>/`. Counts below are the
