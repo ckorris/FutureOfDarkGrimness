@@ -10,6 +10,19 @@ small scenario, and in the two repro saves the unit is offered - and can execute
 toward (70,24) or (61,24).
 
 ## Notes
+- 2026-12-25: Three more causes on the same unit, all fixed, each with a test that fails without it
+  (`*_MixedBaseSizes_*` in MovementPlannerTests):
+  (1) `PackLine` spaced the whole line by the largest base, leaving troopers 1.2in apart (`TooFarFromAnyUnitModel`
+  at every step) - ranks are now re-spaced by the bases standing next to each other.
+  (2) The snake / sliver did the same along the file - each rank is now spaced off the one ahead by the bases in
+  the two ranks.
+  (3) A multi-file snake beside the table edge fanned its extra files off the board and never tried the other
+  side (`EndedOffTable` at every step) - off-table now counts like a wall when choosing the side.
+  Repro 2 now: Rush Contest on (70,24) walks 9.9in (lead 18.6 -> 10.0), every ladder for the unit reaches a valid
+  move. Left as is: its 6in Advance Contest candidates stay put - forming a single file out of the blob costs more
+  than 6in, and the Advance-on-objective candidates cover that move. Repro 1: several candidates still stop short
+  with `EndedOnFriendlyUnit` (its own Guardians and Snipers, and an enemy gunship, crowd the only lane north);
+  there is no step between 6.7in and 12in that clears the Snipers. Not changed.
 - 2026-12-24 (later): **Traced and fixed, from the #191 session.** Not terrain, not pruning, not units in the way:
   the unit stands in open ground. Every move it built failed `EndedOnOwnUnitModel` at every step of the ladder.
   `MovementPlanner.ImprovePairing` swaps models between pack slots to shorten the worst move, on the assumption

@@ -23,6 +23,13 @@ campaigns re-base.)*
 
 ## Notes (newest first)
 
+**2026-12-25 (Fable 5.2) - THREE MORE MIXED-BASE / TABLE-EDGE FORMATION FAULTS FIXED (#489).**
+Line formation and single-file spacing for units that mix base sizes, and snake files fanning off the table edge.
+Detail in `WorkItems/489-*.md`. Suite 5,024 passed / 1 skipped, build and smoke clean. Uniform-base units keep their
+exact old spacing. The friendly-in-the-way case in repro 1 was looked at and is a real squeeze, not a planner fault.
+Not done: a bench of the current build (routing default + formation fixes) as a no-harm check; the count of
+mixed-base units in the pool.
+
 **2026-12-24 (Fable 5.2) - UNIT-AWARE ROUTING IS NOW THE DEFAULT.**
 Chris: a fix for a visibly silly mistake does not need the 55% bar ("it looks very bad when the bot makes such a silly
 mistake"); both benches were above even (53.1%, 52.5%) at no measurable time cost. No user toggle, per his earlier
