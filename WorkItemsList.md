@@ -195,9 +195,15 @@ Corpus coverage is complete too: shipped `--rule-coverage FdgRaylib/Assets/Books
 
 Master plan: `docs/ai-agent-plan.md` (heuristics -> MCTS -> learned value net; gates, invariants, vocabulary).
 
+- [ ] 497 — Verify the 31 new bot army lists (special rules, points, 4k Battle Brothers balance) before they ship. ([WorkItems/497](WorkItems/497-verify-new-bot-army-lists.md))
+- [ ] 496 — Remove the old-bot measurement switch (`UctOptions.Legacy`, `bench --old-bot`) once the patch notes are written. ([WorkItems/496](WorkItems/496-remove-old-bot-measurement-switch.md))
+- [ ] 495 — "Mastermind" bot: a planning layer above the Strategist (timing, coordination, commitment; triggers); design fork first. ([WorkItems/495](WorkItems/495-mastermind-bot-planning-layer.md))
+- [ ] 494 — Cast-assist prompt does not show a human what is already committed to the roll (the bot now reads it). ([WorkItems/494](WorkItems/494-cast-assist-prompt-shows-running-modifier.md))
+- [ ] 493 — AI gun units rush forward or ram instead of shooting; valuation, not exploration; two saved positions. ([WorkItems/493](WorkItems/493-ai-gun-units-rush-or-ram-instead-of-shooting.md))
+- [ ] 492 — AI is not offered a charge on an enemy 2.2" away beside impassable terrain; traced, repro save. ([WorkItems/492](WorkItems/492-ai-charge-not-offered-beside-impassable-terrain.md))
 - [ ] 491 — AI casts one-shot "next attack" buffs on units that cannot attack that round and marks targets nobody can exploit (Celestial Roar / Toxin Mist, round 1). ([WorkItems/491](WorkItems/491-ai-casts-next-attack-buffs-that-expire-unused.md))
 - [ ] 490 — AI embarks fast flyers into a transport at deployment, costing them a round for no gain. ([WorkItems/490](WorkItems/490-ai-embarks-fast-units-at-deployment.md))
-- [ ] 489 — A boxed-in unit is offered no move toward the objectives in front of it (four candidates, none useful); cause untraced, two repro saves. ([WorkItems/489](WorkItems/489-ai-boxed-in-unit-gets-no-objective-candidates.md))
+- [ ] 489 — A boxed-in unit was offered no move toward the objectives in front of it: cause fixed (mixed-base formations); a 6" Contest and one crowded rush remain. ([WorkItems/489](WorkItems/489-ai-boxed-in-unit-gets-no-objective-candidates.md))
 - [ ] 488 — AI move candidates aim at units not on the table (enemy in Ambush at (0,0)), and at an Aircraft for a charge; the generator's enemy list has no reserve filter. ([WorkItems/488](WorkItems/488-ai-candidates-aim-at-off-table-units.md))
 - [ ] 487 — Search edge values (and under load a few visit counts) differ between two PROCESSES on the same seed at `iters:N`, though one process reproduces exactly; cause untraced. Found in Phase D. ([WorkItems/487](WorkItems/487-search-values-differ-between-processes.md))
 - [ ] 475 — The AI never uses Teleport (no candidate, no placement resolver: it plays a Teleport unit as if the rule were blank), and Dash, Hit & Run and the Hero morale aura are likewise unbuilt (#474 phase 3 left them; no lab-pool army carries them). Needs armies that field them and Chris's games to judge. ([WorkItems/474](WorkItems/474-strategist-3-6-retune.md) notes 2026-11-12/13)
