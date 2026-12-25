@@ -74,6 +74,7 @@ static int Usage()
                                        P x job progress in the move priors, F x the replies beyond the worst
                                        one, L x job closeness on the leaf (defaults 1,1,0); side B does not.
                   [--refine-ladder]  #191: side A's halved moves search back up toward what blocked them
+                  [--old-bot]        #191: side A plays as the shipped Strategist (no routing, formation or assist fixes)
                   [--no-route-units] #191: side A's Strategist stops re-routing move candidates around enemy units
                                        standing in the lane; side B keeps terrain-only routes.
                   [--candidate-budget N]   #191 search perf pass: macro-actions planned+scored per
@@ -351,6 +352,16 @@ static async Task<int> RunBench(string[] args)
         searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
         searchBudget = baseBudget with { RefineLadder = true };
         searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", refined ladder";
+    }
+    // #191 (2026-12-25): --old-bot makes side A the shipped (pre-Phase-D) Strategist - terrain-only routes, no
+    // #489 formation fixes, cast assists blind to earlier assists - so the whole set scores against it (read inverted).
+    if (args.Contains("--old-bot"))
+    {
+        FDG.Ai.Tactician.Search.UctOptions baseBudget = searchBudget ?? GameRunner.LabSearchBudget;
+        searchBudgetB ??= baseBudget;
+        searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
+        searchBudget = baseBudget with { Legacy = true };
+        searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", old bot";
     }
     if (args.Contains("--no-route-units"))
     {
