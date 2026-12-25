@@ -9,6 +9,10 @@ every special rule on it is one the engine implements (see "Known stubs" in `doc
 total is legal. The 4,000-point Battle Brothers list's balance is looked at (it stood out in self-play results).
 
 ## Notes (newest first)
+- 2026-12-25 (later): both engine gaps found here are implemented and awaiting review - #498 (Swift ignores Slow) and
+  #499 (a 6 to hit earns a follow-up attack). 17 tracked lists were reforged against the re-baked books (7 for Swift,
+  10 for the extra-attack family); points and selections are unchanged in all of them. The self-play win rates quoted
+  below for lists carrying those rules predate the fixes.
 - 2026-12-25 (Fable 5.2, Green clone at app 11b370dc / engine fb02f8ed): verified. The 31 files are exactly the ones
   commit 897ca61a added. Nothing in `armies/` was edited.
   - **Loads with no warnings: 31 / 31.** Checked with the functions the Forge's Load calls, not by clicking through
