@@ -59,6 +59,11 @@ reason recorded here. One facet per slice.
   rule level at best, finer scoring has little to act on; I would close it as not worth it. Chris's call.
 - **Limits as before:** search-less bot; side B is always the seat that won the side roll-off.
 - Scratch: `matchup2-treat`, `run_tac8.sh`.
+- **Facet 6, found while reading:** objectives are auto-placed by default in the app as well as the lab
+  (`GameSettings.ObjectivePlacementMode` defaults to `AutoPlaced`), so the bot's objective placement only plays
+  when a host picks player-placed objectives. Measuring it needs a lab option for that mode; not built. Given
+  that and how little the deployment levers moved, I would close the rest of facet 6 (marker behind a sight
+  blocker, the enemy's army) as not worth it. Chris's call.
 
 ### 2026-12-26 (night, later) - Facet 4: the existing matchup lane choice measured - it costs about 4 points
 
