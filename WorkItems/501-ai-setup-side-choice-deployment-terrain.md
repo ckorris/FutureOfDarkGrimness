@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facet 1 built (not yet benched); facets 2-7 open
+**Status**: in progress - facets 1 and 2 built (not yet benched); facets 3-7 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,41 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+- 2026-12-25: **Findings from reading ahead (nothing built for these).**
+  - *Facet 3:* at deployment the two forward edges are 24"+ apart, so the only round-1 threat to a deployed
+    unit is a deployed enemy gun with range plus advance reaching it and a sight line; charges do not reach
+    (bar Scout). So facet 3 is in practice a sight-line question both ways: can this spot see the marker it
+    covers, and which deployed enemy guns can see it. What it trades for safety (depth, lateral offset,
+    leaving the lane) is a valuation choice, so it wants a short design note and Chris's nod before building.
+  - *Facet 5:* the lab bench does not use the bot's terrain placer. Its game logs read "Terrain is placed
+    automatically ... skipping the terrain roll-off" and the pieces come from `PlaceTerrainStage`'s auto
+    layout, which also skips Impassible pieces in the deployment strips. So army-aware terrain placement
+    cannot be measured with the current bench invocation; it needs a bench mode with alternating placement
+    first: FdgLab has no terrain option (grep of its sources), so games run on the default
+    game settings and `PlaceTerrainStage.NeedsTerrainRollOff` is false.
+  - *Facet 7:* confirmed absent. `ClearestRouteLane` accepts any lane within a fixed 4" detour whatever the
+    unit's speed, and its detour is route length minus the straight line from the PROBE, so the extra ground
+    a sideways probe adds is not counted. Units also take objectives round-robin by deploy order
+    (`deployIndex % objectives`), so a slow unit can draw the marker furthest up the table. A fix changes
+    lane choice for every unit, so it should wait for a bench.
+- 2026-12-25: **Seed determinism confirmed.** Two separate runs of the same pairing and seed (Alien Hives
+  Horde Melee vs Battle Brothers Elite Shooting, seed 70000, strategist both sides, `iters:128`, the #500
+  binary, box under heavy load) produced the same game: the 1388-line game logs are identical once player
+  GUIDs are masked, including terrain, objectives, side roll, deployment and the result (2-1). So an
+  old-versus-new bench on the same seeds compares the same tables. (The `.fdgreplay` files differ in bytes
+  because they carry the per-run GUIDs.)
+- 2026-12-25: **Facet 2 built.** `TacticianPlaceObjectsResolver.CoverSpotNear`: after the objective lane and
+  depth are chosen, the block centre moves to the nearest spot that stands the unit in cover (at least 70% of
+  the block footprint inside a Cover piece, no part on Impassible or Dangerous ground), within 6" sideways
+  of the lane. A unit with a 12"+ gun may use the zone's whole depth and may take Difficult cover; any other
+  unit gives up at most 2" of depth and never takes Difficult cover (it would cost its first move). A cover
+  spot whose walk to the objective is walled off, when the lane's is open, is refused. Deployment and Scout
+  placement only; Ambush arrival is unchanged. Tests: `TacticianDeploymentCoverTests` (7); the walled-pocket
+  guard was mutation-checked. Not benched yet (same reason as facet 1).
+  - **Left for facet 3:** standing BEHIND cover relative to enemy guns, and staying out of the enemy's opening
+    lines of fire. Facet 2 only stands units IN cover and does not look at the enemy at all.
+  - **Known limits:** every unit takes cover when it is in reach, with no weighing of how fragile or valuable
+    the unit is; the first unit to deploy gets the nearest cover, not the unit that needs it most.
 - 2026-12-25: **Facet 1 built** (branch `501-ai-setup`, cut from `500-spell-buff-pricing`).
   `Ai/Tactician/Resolvers/TacticianChooseDeploymentZoneResolver.cs`, registered in the Tactician factory; the
   solo bot still takes the first zone. Each zone scores, in inches-equivalent: minus the mean walking distance
