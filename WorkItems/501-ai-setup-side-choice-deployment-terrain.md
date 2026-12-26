@@ -41,6 +41,14 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+- 2026-12-25: **Bench switch sanity-checked on real games** (seed 70000, Battle Brothers Fist and Tank vs Robot
+  Legions Mixed, both seats). With Robot Legions as side A, switching its facets off changed one of the two
+  games (1714 log lines differ) and left the other identical; the changed game matches the pre-501 binary's
+  difference count, so "all off" reproduces the old bot. With Battle Brothers as side A nothing changed in
+  either game: its facets never fired. So expect the facets to act in only a fraction of games, which dilutes
+  whatever the bench measures.
+  - The bench also auto-places objectives ("Objectives are auto-placed"), so the facet 6 change is not
+    exercised by it; its evidence is its tests only.
 - 2026-12-25: **Bench method and plan.** Running one binary on both sides only shows list win rates moving,
   not whether setup got better, so the measure is head to head: `FdgLab bench --setup-off LIST` (side,
   cover, hide, objective, or all) makes side A play WITHOUT those facets (`ESetupFacet`,
