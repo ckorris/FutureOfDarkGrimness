@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facets 1-3 and part of 6 built (not yet benched); 5 closed by decision; 4, 7 and the rest of 6 open
+**Status**: in progress - facets 1-3 benched 2026-12-26: hiding shooters (3) loses games, cover (2) is neutral, side choice (1) is unproven and lost on the one table where it changed the side; waiting on Chris for what to do with 3 and 1. 5 closed by decision; 4, 7 and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,43 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+
+### 2026-12-26 - Overnight bench: the new setup loses, and hiding shooters is why
+
+Three runs on Blue's baseline settings (the 8 lists of pool3, seeds 90000-90007, 16 games per ordered pairing,
+strategist both sides, iters:128, 32 shards). Baseline = Blue's `faction-spread/pool3big` (old bot both sides, same
+seeds), so every game has a twin that differs only in side B's setup. Scratch: `fdg-lab-scratch/501-setup/`
+(`h2h-all`, `h2h-nohide`, `h2h-coveronly`; scripts `run.sh`, `run_b.sh`, `paired.py`, `split.py`, `seed.py`).
+
+1. **All facets (side A none, side B all), 1,024 games, 0 faulted.** New setup scores 46.8% +- 1.3. Against the
+   baseline twin of each game, side B is 3.2 points +- 0.9 worse. 720 games are line-for-line the baseline game (no
+   facet fired); in the 304 that changed, side B is 10.9 points +- 2.8 worse. By list, in the games its setup changed:
+   High Elf -18.8 (69 games), Battle Brothers -18.4 (19), HDF -12.8 (39), Orks -9.4 (32), Dark Elf -9.3 (43),
+   Robots -7.6 (86); Alien Hives and Dwarf Guilds +12.5 on 8 games each (noise).
+2. **Hiding left out (side B: side choice + cover), the 304 changed games replayed.** Only 86 games still differ
+   from the baseline, so hiding alone had changed 218. Over all 1,024 games side B is now -0.8 +- 0.5 against the
+   baseline; the hide facet by itself is worth -2.4 +- 0.8. Outside one table (below) the remainder is -0.1 +- 0.3.
+3. **Cover only (side B: cover), the 86 replayed - cut off at 06:55 with 27 played.** The 22 games outside the one
+   table all finished: cover changes 22 games in 1,024 and is neutral in them (-2.3 +- 12). It rarely fires.
+
+**Side choice changed the side on one table only.** The roll-off is seeded, so one seed gives the same roll-off winner
+in every pairing. On seed 90005 with the lists swapped, side B wins the roll-off and the new scoring takes the other
+zone from the old bot in all 64 games; on the other seeds it agrees with "first zone offered" (or side A chose). On
+that table side B is 12.5 points +- 6.3 worse without hiding (-15.6 with). The five cover-only games that finished
+there are identical to the baseline, so cover is not what changed them. That is one table: suggestive that the zone
+score is wrong there, not proof. Worth looking at what that table has (replays in `h2h-nohide/logs11`, `logs27`).
+
+**Reading.** Decision B for facet 3 assumed the hidden shooter controls when it comes out. The bot does not: it
+gives up round-1 shooting and then plays the rest of the game from a worse spot. As built, hiding costs games.
+Nothing was changed in the engine after the bench - facet 3 was Chris's call, so what to do with it is his too
+(options: switch it off by default; keep it only where the hidden spot still sees the unit's objective; or teach the
+mid-game bot to step out). Facets 4 and 7 stay open; nothing in these runs speaks to them.
+
+**Method notes.** `FdgLab bench --setup-off-b LIST` (new) switches facets off for side B, so one facet can be left
+out while side A has none. A game whose log matches its baseline twin (GUIDs masked, `[ai ` decision lines dropped)
+had no facet fire, and stays unchanged for any subset of facets, so follow-up runs pre-record those rows in
+`bench.progress.jsonl` and the lab's resume plays only the changed games (`seed.py`). The game log carries no
+deployment positions or zone, so "which facet fired" is only readable by switching facets off.
 - 2026-12-25: **Bench switch sanity-checked on real games** (seed 70000, Battle Brothers Fist and Tank vs Robot
   Legions Mixed, both seats). With Robot Legions as side A, switching its facets off changed one of the two
   games (1714 log lines differ) and left the other identical; the changed game matches the pre-501 binary's
