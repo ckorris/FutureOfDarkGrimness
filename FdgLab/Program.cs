@@ -383,10 +383,11 @@ static async Task<int> RunBench(string[] args)
                 "hide" => FDG.Ai.Tactician.ESetupFacet.Hide,
                 "objective" => FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain,
                 "lane" => FDG.Ai.Tactician.ESetupFacet.LaneSpeed,
+                "matchup" => FDG.Ai.Tactician.ESetupFacet.MatchupLane, // #191 A5-9, not part of "all"
                 "all" => FDG.Ai.Tactician.ESetupFacet.SideChoice | FDG.Ai.Tactician.ESetupFacet.Cover
                     | FDG.Ai.Tactician.ESetupFacet.Hide | FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain
                     | FDG.Ai.Tactician.ESetupFacet.LaneSpeed,
-                _ => throw new ArgumentException($"{flag}: unknown facet '{name}' (side, cover, hide, objective, lane, all)."),
+                _ => throw new ArgumentException($"{flag}: unknown facet '{name}' (side, cover, hide, objective, lane, matchup, all)."),
             };
         return facets;
     }

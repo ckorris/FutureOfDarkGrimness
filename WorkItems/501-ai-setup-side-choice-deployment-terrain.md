@@ -42,6 +42,26 @@ reason recorded here. One facet per slice.
 
 ## Notes
 
+### 2026-12-26 (night, later) - Facet 4: the existing matchup lane choice measured - it costs about 4 points
+
+Before refining the rough matchup scoring (facet 4), measured what the shipped rule is worth. New bench-only
+switch `ESetupFacet.MatchupLane` (`--setup-off matchup`; not part of `all`, the rule predates #501 and plays).
+Test: `MatchupLaneSwitch_...` in `TacticianDeploymentMatchupTests`.
+
+- **Bench:** same method and games (search-less Tactician both sides, `sidebench-tac.games`, 10,472 games per
+  arm, 0 faulted, snapshot `src7`). Control: neither side uses the matchup lane choice (#191 A5-9), so units
+  take markers in turn. Treatment: side B uses it, as the shipped bot does.
+- **Result:** side B scores 54.0% without it and 50.0% with it: **-3.98 points +- 0.59** over 187 tables
+  (z = -6.8); objective margin -0.137 +- 0.020. It loses on 121 tables and gains on 58. 6,993 games end
+  differently, so unlike the other deployment rules this one acts in most games.
+- **Every list loses with it:** Battle Brothers -7.0, Robot Legions -6.3, Dark Elf -4.1, Orks -3.9, Alien Hives
+  -3.7, High Elf -3.5, Dwarf Guilds -2.8 (each +- about 1.4), HDF -0.5.
+- **Likely cause (not confirmed):** the override replaces the spread across markers, so units pile into the lane
+  with the best matchup and leave markers uncovered; the objective margin drops with the score.
+- **Limits:** search-less bot only; side B is the seat that won the side roll-off in every game, so the result is
+  for that seat.
+- Scratch: `matchup-control`, `matchup-treat`, `bylist.py` (gain per list side B plays).
+
 ### 2026-12-26 (night) - Cover (facet 2) re-checked on the fast bench: rarely acts, leans negative
 
 - **Bench:** same method and games as the facet 7 runs (search-less Tactician both sides, `sidebench-tac.games`,
