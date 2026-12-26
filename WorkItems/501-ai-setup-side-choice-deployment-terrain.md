@@ -41,6 +41,17 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+- 2026-12-25: **Bench method and plan.** Running one binary on both sides only shows list win rates moving,
+  not whether setup got better, so the measure is head to head: `FdgLab bench --setup-off LIST` (side,
+  cover, hide, objective, or all) makes side A play WITHOUT those facets (`ESetupFacet`,
+  `UctOptions.SetupOff`) while side B keeps them, same seeds, both seats of every pairing. Read inverted:
+  side B's score is the new setup's score against the bot without it.
+  - Kit: `/home/chris/Projects/fdg-lab-scratch/501-setup/` - `src` (snapshot of the commit in `src.commit`),
+    `bin` (Release build), `pool` (the 8 lists of Blue's pool3), `run.sh <tag> <facets> <games-per-pairing>
+    <seed-base>` (64 ordered pairings, strategist both sides, `iters:128`, 32 shards),
+    `score.py <tag>...`.
+  - Plan once the box is free (Chris, 2026-12-25: run it overnight when Blue signals, and iterate until 7am
+    if there is time): first `all` at 16 games per pairing (1024 games), then the facets one at a time.
 - 2026-12-25: **Facet 6, first part built.** `TacticianPlaceObjectiveResolver` now takes the nearest legal
   spot to its target that is not inside Dangerous terrain; a spot inside one is used only when the band has
   nothing else. Tests: two added to `TacticianObjectivePlacementTests`.
