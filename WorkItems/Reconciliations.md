@@ -865,3 +865,7 @@ A per-clone pre-push hook blocks duplicate numbers across the index and the arch
 > at `90176a5`: index + archive + detail files max **499**; no recent remote branch and neither sibling clone carries
 > 500 or above. **500 = AI casts one-shot buffs and debuffs instead of damage spells** (from the faction win-rate
 > investigation). No collision.
+> **2026-12-25 - number 501 filed clean on `500-spell-buff-pricing`.** `git fetch origin` before filing, `origin/master`
+> at `90176a5`: index + archive + detail files max **499** (500 on this branch); no remote branch and neither sibling
+> clone carries 501 or above. **501 = AI game setup: side choice, deployment and terrain placement** (from the
+> faction win-rate investigation). No collision.
