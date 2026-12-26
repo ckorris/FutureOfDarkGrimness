@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facets 1-3 built (not yet benched); 5 closed by decision; 4, 6, 7 open
+**Status**: in progress - facets 1-3 and part of 6 built (not yet benched); 5 closed by decision; 4, 7 and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,12 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+- 2026-12-25: **Facet 6, first part built.** `TacticianPlaceObjectiveResolver` now takes the nearest legal
+  spot to its target that is not inside Dangerous terrain; a spot inside one is used only when the band has
+  nothing else. Tests: two added to `TacticianObjectivePlacementTests`.
+  - **Still open in facet 6:** a marker behind a sight blocker, and the enemy's army (the cluster-or-spread
+    lever still reads only the bot's own list). Sides are unknown when objectives go down, so "behind" has
+    no direction yet; both need a design before a build.
 - 2026-12-25: **Facet 3 built** to Chris's decision (see Decisions). `TacticianPlaceObjectsResolver.HiddenSpotNear`,
   run after the lane and cover steps, for units with a 12"+ gun only. Watchers are the enemy gun units on the
   table (centroid, reach = advance + longest range, weight 1 each) and, while the enemy still has guns to
