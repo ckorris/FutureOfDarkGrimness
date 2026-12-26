@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) kept for now but leans negative on the fast bench (-0.15 +- 0.09, acts for one list only; decision open); facet 3 (hiding) built but off in play; facet 7 done (lane slice neutral and kept; slow-unit marker slice showed no gain and was dropped); part of 6 built; 5 closed by decision; 4 and the rest of 6 open
+**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) built but off in play (leaned negative on the fast bench, -0.15 +- 0.09, acting for one list only); facet 3 (hiding) built but off in play; facet 7 done (lane slice neutral and kept; slow-unit marker slice showed no gain and was dropped); part of 6 built; 5 closed by decision; 4 and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -56,7 +56,10 @@ reason recorded here. One facet per slice.
   games) and the same shape as hiding: where the unit steps off its lane for cover, it does worse. Why only one
   list ever takes cover was not looked at (70% of the block inside the piece is a high bar for big units; that is
   a guess).
-- **Not changed:** cover is still on in play. Whether to switch it off (`SetupFacets.OffInPlay`) is put to Chris.
+- **Switched off in play** the same evening on Chris's word ("let's keep it off but leave the mechanism in"):
+  `SetupFacets.OffInPlay = Hide | Cover`. The code and its tests stay; the resolver built directly still takes
+  cover. Test: `CoverIsOffInPlay_TheBuiltRegistryKeepsTheShooterInItsLane`. As with hiding, `--setup-off cover`
+  is now a no-op in the lab, so benching cover again needs a way to switch it on.
 - Scratch: `cover-control`, `cover-treat`.
 
 ### 2026-12-26 (evening, later) - Facet 7, second slice: Slow units off the far markers - benched, no gain, not kept
@@ -308,6 +311,8 @@ deployment positions or zone, so "which facet fired" is only readable by switchi
   earlier pool results.
 
 ## Decisions
+- 2026-12-26, Chris, **facet 2: cover off in play, mechanism kept** ("let's keep it off but leave the mechanism in"),
+  after the fast-bench re-check.
 - Facet 5 (and any change to which terrain pieces the bot picks) is a design fork for Chris; the others are
   bot-quality fixes within the existing design.
 - 2026-12-25, Chris, **facet 3: shooters hide properly** (option B over a small nudge): "Under proper cover,
