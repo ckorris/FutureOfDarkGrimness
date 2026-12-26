@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) built but off in play (leaned negative on the fast bench, -0.15 +- 0.09, acting for one list only); facet 3 (hiding) built but off in play; facet 7 done (lane slice neutral and kept; slow-unit marker slice showed no gain and was dropped); part of 6 built; 5 closed by decision; 4 and the rest of 6 open
+**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) built but off in play (leaned negative on the fast bench, -0.15 +- 0.09, acting for one list only); facet 3 (hiding) built but off in play; facet 7 done (lane slice neutral and kept; slow-unit marker slice showed no gain and was dropped); matchup lane choice (the rule facet 4 would refine) cost about 4 points by stacking lanes and is fixed (now level); part of 6 built; 5 closed by decision; 4 as filed and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,24 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+
+### 2026-12-26 (late night) - Facet 4: matchup lane choice limited to the least-covered lanes - the 4 points come back
+
+- **Fix.** `TacticianPlaceObjectsResolver.BestMatchupLane` now scores only the lanes holding the fewest of our
+  units already on the table (`LeastCoveredLanes`; a unit counts for the marker nearest it sideways). So the
+  matchup decides WHICH thin lane a unit takes and never stacks a lane while another is empty. Test:
+  `AntiTankPlatform_LeavesTheTankLane_WhenAFriendAlreadyCoversIt` (fails without the fix).
+- **Bench (one new arm against `matchup-control`, same games, 10,472, 0 faulted, snapshot `src8`):** side B with
+  the limited rule scores 53.8% against 54.0% with no matchup choice at all: **-0.19 points +- 0.55**; objective
+  margin -0.015 +- 0.019; 87 tables up, 88 down. So stacking was the cause, and the fix is worth about **+3.8
+  points against the shipped rule** (-3.98 before, -0.19 after, same control).
+- **What it does not show:** a gain from matchup lanes over plain turn-taking. Limited this way the rule is
+  level with not having it. By list it ranges from Robot Legions -2.8 to HDF +1.9 (each +- about 1.5).
+- **Kept on** as Chris's #191 A5-9 design, now harmless; `--setup-off matchup` still switches it off.
+- **Facet 4 as filed** (rough matchup scoring: one nominal range, best weapon set only): not touched. With the
+  rule level at best, finer scoring has little to act on; I would close it as not worth it. Chris's call.
+- **Limits as before:** search-less bot; side B is always the seat that won the side roll-off.
+- Scratch: `matchup2-treat`, `run_tac8.sh`.
 
 ### 2026-12-26 (night, later) - Facet 4: the existing matchup lane choice measured - it costs about 4 points
 
