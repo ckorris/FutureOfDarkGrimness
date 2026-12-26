@@ -75,6 +75,8 @@ static int Usage()
                                        one, L x job closeness on the leaf (defaults 1,1,0); side B does not.
                   [--refine-ladder]  #191: side A's halved moves search back up toward what blocked them
                   [--old-bot]        #191: side A plays as the shipped Strategist (no routing, formation or assist fixes)
+                  [--setup-off LIST] #501: side A plays without these game-setup facets (side, cover, hide, objective,
+                                       or all); side B keeps them. Read inverted.
                   [--no-route-units] #191: side A's Strategist stops re-routing move candidates around enemy units
                                        standing in the lane; side B keeps terrain-only routes.
                   [--candidate-budget N]   #191 search perf pass: macro-actions planned+scored per
@@ -362,6 +364,28 @@ static async Task<int> RunBench(string[] args)
         searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
         searchBudget = baseBudget with { Legacy = true };
         searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", old bot";
+    }
+    // #501: --setup-off side,cover,hide,objective (or all) switches those game-setup facets off for side A, so
+    // side B's setup plays against the bot without them on the same seeds (read inverted).
+    if (Arg(args, "--setup-off") is string setupOffText)
+    {
+        var setupOff = FDG.Ai.Tactician.ESetupFacet.None;
+        foreach (string name in setupOffText.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            setupOff |= name.ToLowerInvariant() switch
+            {
+                "side" => FDG.Ai.Tactician.ESetupFacet.SideChoice,
+                "cover" => FDG.Ai.Tactician.ESetupFacet.Cover,
+                "hide" => FDG.Ai.Tactician.ESetupFacet.Hide,
+                "objective" => FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain,
+                "all" => FDG.Ai.Tactician.ESetupFacet.SideChoice | FDG.Ai.Tactician.ESetupFacet.Cover
+                    | FDG.Ai.Tactician.ESetupFacet.Hide | FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain,
+                _ => throw new ArgumentException($"--setup-off: unknown facet '{name}' (side, cover, hide, objective, all)."),
+            };
+        FDG.Ai.Tactician.Search.UctOptions baseBudget = searchBudget ?? GameRunner.LabSearchBudget;
+        searchBudgetB ??= baseBudget;
+        searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
+        searchBudget = baseBudget with { SetupOff = setupOff };
+        searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", setup off: " + setupOff;
     }
     if (args.Contains("--no-route-units"))
     {
