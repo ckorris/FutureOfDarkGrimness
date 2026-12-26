@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facet 3 (hiding) built but switched off in play after the 2026-12-26 bench; facet 2 (cover) neutral, kept; facet 1 (side choice) kept with a route fix, its benefit still unmeasured; part of 6 built; 5 closed by decision; 4, 7 and the rest of 6 open
+**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) neutral, kept; facet 3 (hiding) built but off in play; part of 6 built; 5 closed by decision; 4, 7 and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,28 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+
+### 2026-12-26 (afternoon) - Side choice measured: +6.9 points where it changes the side
+
+Chris expected a real but small effect and asked for a smaller, sound bench instead of the 3.5-hour Strategist
+run. Done with the search-less Tactician profile on both sides (well under a second a game); the Strategist run
+was stopped at 92 control games (`side-control`, resumable). Engine change needed first: the Tactician profile
+now takes the setup switch (`TacticianOptions.SetupOff`, fed from the budget argument).
+
+- **Design, fixed before running:** all 187 tables of seeds 100000-100399 where the scorer leaves the first zone in
+  every pairing; all 56 non-mirror ordered pairings on each; the seat where side B wins the side roll-off;
+  10,472 games per arm, 0 faulted. Control: neither side has side choice. Treatment: side B has it. Same seeds,
+  lists and seats in both arms. Error computed over tables, not games.
+- **Result:** side B scores 46.4% in control and 53.3% with side choice: **+6.9 points +- 0.85** (187 tables).
+  It gains on 130 tables and loses on 57; per-table gain runs from -20 to +39, median +6. Objective margin
+  +0.25 +- 0.03. So the side the scorer prefers really is the better side by about 3.5 points, and the bot that
+  takes the first zone was sitting on the worse one.
+- **Scale:** this is the gain in games where the bot wins the roll-off AND the scorer disagrees with the first
+  zone - about a quarter of all games - so roughly 1.7 points over all games. Small overall, as Chris expected.
+- **Limits:** measured on the search-less bot; not confirmed on the Strategist (same deployment and movement code,
+  so the direction should hold). The 2"/0.5" route rates for Dangerous/Difficult ground are untuned. 57 losing
+  tables say the scorer is still wrong sometimes; not looked at.
+- Scratch: `fdg-lab-scratch/501-setup/` `tac-control`, `tac-treat`, `sidebench-tac.games`, `sidescore.py`.
 
 ### 2026-12-26 (midday) - Side-choice bench prepared; the baseline seeds were an unlucky sample
 
