@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) neutral, kept; facet 3 (hiding) built but off in play; part of 6 built; 5 closed by decision; 4, 7 and the rest of 6 open
+**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) neutral, kept; facet 3 (hiding) built but off in play; facet 7 lane slice built, neutral, kept (marker assignment for slow units still open); part of 6 built; 5 closed by decision; 4 and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,33 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+
+### 2026-12-26 (evening) - Facet 7, first slice: lane choice by walk length and unit speed - built, benched, neutral
+
+Picked up from master on branch `501-ai-setup` (both repos) in a different clone; nothing pushed.
+
+- **Built.** `TacticianPlaceObjectsResolver.ClearestRouteLane`: (a) the detour a unit accepts before it leaves its
+  lane is scaled to its own Advance - 4" for a standard 6" move, 2.7" for a Slow unit; quicker units keep 4".
+  (b) When a lane is given up, the replacement is the probe with the shortest walk to the marker measured from the
+  probe (so the ground a sideways step adds counts), not the nearest probe whose own detour is within tolerance.
+  New switch `ESetupFacet.LaneSpeed` (`--setup-off lane` in the lab, included in `all`). Tests:
+  `TacticianDeploymentLaneTests` (5).
+- **Finding on (b):** I could not build a table where the old "nearest lane that looks clear" rule picks a longer
+  walk than the new one; in the long-wall test scene both pick the same lane. So (b) is a tidier measure, not a
+  behaviour change worth much.
+- **Bench (fast, search-less Tactician both sides):** the 10,472 games of `sidebench-tac.games` (187 tables, 56
+  pairings each). Control: neither side has the lane change. Treatment: side B has it. Side B scores 53.3% in both
+  arms: **+0.04 points +- 0.08** over tables. Only 156 games (on 15 tables) end differently, and those split
+  evenly. So the lane change rarely acts and is neutral where it does. Kept on (it is the more defensible rule
+  and costs nothing); `--setup-off lane` switches it off.
+- **Why it rarely acts:** a lane is only reconsidered when Impassible terrain puts a detour on it, and the lab's
+  automatic terrain layout keeps Impassible pieces out of the deployment strips.
+- **Limit:** the game sample is the side-choice table set (tables where the zone scorer leaves the first zone),
+  not a random draw of tables.
+- Scratch: `fdg-lab-scratch/501-setup/` `lane-control`, `lane-treat`, `run_tac5.sh` (same as `run_tac.sh` on the
+  `src5`/`bin5` snapshot). One arm takes about 19 minutes at 28 processes.
+- **Still open in facet 7:** units take markers round-robin by deploy order, so a Slow unit can draw the marker
+  furthest from the zone. Next slice.
 
 ### 2026-12-26 (afternoon) - Side choice measured: +6.9 points where it changes the side
 

@@ -370,7 +370,7 @@ static async Task<int> RunBench(string[] args)
         searchBudget = baseBudget with { Legacy = true };
         searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", old bot";
     }
-    // #501: --setup-off side,cover,hide,objective (or all) switches those game-setup facets off for side A, so
+    // #501: --setup-off side,cover,hide,objective,lane (or all) switches those game-setup facets off for side A, so
     // side B's setup plays against the bot without them on the same seeds (read inverted).
     FDG.Ai.Tactician.ESetupFacet ParseSetupFacets(string flag, string text)
     {
@@ -382,9 +382,11 @@ static async Task<int> RunBench(string[] args)
                 "cover" => FDG.Ai.Tactician.ESetupFacet.Cover,
                 "hide" => FDG.Ai.Tactician.ESetupFacet.Hide,
                 "objective" => FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain,
+                "lane" => FDG.Ai.Tactician.ESetupFacet.LaneSpeed,
                 "all" => FDG.Ai.Tactician.ESetupFacet.SideChoice | FDG.Ai.Tactician.ESetupFacet.Cover
-                    | FDG.Ai.Tactician.ESetupFacet.Hide | FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain,
-                _ => throw new ArgumentException($"{flag}: unknown facet '{name}' (side, cover, hide, objective, all)."),
+                    | FDG.Ai.Tactician.ESetupFacet.Hide | FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain
+                    | FDG.Ai.Tactician.ESetupFacet.LaneSpeed,
+                _ => throw new ArgumentException($"{flag}: unknown facet '{name}' (side, cover, hide, objective, lane, all)."),
             };
         return facets;
     }
