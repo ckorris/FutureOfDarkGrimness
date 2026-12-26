@@ -63,6 +63,10 @@ now takes the setup switch (`TacticianOptions.SetupOff`, fed from the budget arg
   so the direction should hold). The 2"/0.5" route rates for Dangerous/Difficult ground are untuned. 57 losing
   tables say the scorer is still wrong sometimes; not looked at.
 - Scratch: `fdg-lab-scratch/501-setup/` `tac-control`, `tac-treat`, `sidebench-tac.games`, `sidescore.py`.
+- **To pick this up:** branch `501-ai-setup` in both repos, nothing pushed. `run_tac.sh` in the scratch folder
+  reruns a fast bench (its header has the exact commands); `src4`/`bin4` there are a snapshot of this branch and
+  need rebuilding after code changes. The lab only benches the box when Blue's session is not using it - ask.
+  Next: facet 7, and cover (facet 2) deserves a fast-bench re-check - the overnight run gave it only 22 games.
 
 ### 2026-12-26 (midday) - Side-choice bench prepared; the baseline seeds were an unlucky sample
 
