@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: todo - filed 2026-12-25, not started
+**Status**: in progress - facet 1 built (not yet benched); facets 2-7 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,24 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+- 2026-12-25: **Facet 1 built** (branch `501-ai-setup`, cut from `500-spell-buff-pricing`).
+  `Ai/Tactician/Resolvers/TacticianChooseDeploymentZoneResolver.cs`, registered in the Tactician factory; the
+  solo bot still takes the first zone. Each zone scores, in inches-equivalent: minus the mean walking distance
+  from its forward edge to each objective (starts every 3" along the edge, best route per marker, impassible
+  terrain only, one 0.5" base); minus 10 x the share of zone ground under Impassible or Dangerous terrain;
+  plus 10 x (the army's shooting share of output) x the share of ground in the zone or 6" ahead of it that is
+  standable cover. With two zones the pick is our score for a zone minus the enemy's score for the other, which
+  only moves the choice through the cover term (a melee army takes the cover side to deny a gunline). A tie
+  keeps the first zone, so a symmetric table plays as before. Tests: `TacticianSideChoiceTests` (8).
+  - **Dropped on purpose:** the "open lanes for a fast or melee army" term. A route across the table is the
+    same length from either end, so it cannot separate the two sides beyond the objective routes already
+    measured.
+  - **Not done yet:** the bench. The weights (10 / 10 / 6" reach / 0.25" tie margin) are first guesses with no
+    game data behind them. Held because the shared box is running Blue's 1024-game bench; run old-versus-new
+    on the same seeds when it is free.
+  - **Known limits:** Difficult terrain is not priced (neither in the route nor as ground); the army's own
+    speed does not weight the route term (it cannot change which side wins it); Elevated ground is ignored;
+    zones are assumed to face the table's centre line along Z.
 - 2026-12-25: Filed from the faction win-rate investigation (`fdg-lab-scratch/faction-spread`). Evidence that
   setup matters: with `iters:128` the same list swings widely by seed. Dwarf Guilds "Walker Guild" scored
   14-93% across four seeds against the same seven opponents (64% overall), and 32% on two other seeds in a
