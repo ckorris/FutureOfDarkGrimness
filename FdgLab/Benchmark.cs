@@ -69,7 +69,13 @@ public sealed record BenchmarkOptions(
     // report header for the same reason SearchBudgetLabel does: a run with a learned evaluator must
     // never be mistakable for a default one.
     FDG.Ai.Tactician.Search.IPositionEvaluator? Evaluator = null,
-    string? EvaluatorLabel = null);
+    string? EvaluatorLabel = null,
+    // #501: play only the games listed in this file (one "matchupIndex seed fwd|swp" per line). Shards then
+    // split the LISTED games, so a sparse list still spreads evenly over the processes.
+    string? OnlyGamesFile = null,
+    // #501: play nothing. Start each game only as far as the side choice, and write to this file whether the
+    // Tactician's zone scoring would pick a different zone from the first one offered, and which side chose.
+    string? ScanSideChoiceFile = null);
 
 /// <summary>
 /// The seeded, side-swapped benchmark matrix (#194; plan sec. 6.1). Scoring: for a matchup (A, B),
@@ -119,6 +125,21 @@ public static class Benchmark
         // Build every game spec up front: per matchup, seeds seedBase..seedBase+N/2-1, each seed played
         // twice with sides swapped. Same options => same specs => (via #193) same outcomes.
         var work = new List<(int MatchupIndex, Matchup Matchup, int Seed, bool Swapped, GameSpec Spec)>();
+        HashSet<(int MatchupIndex, int Seed, bool Swapped)>? only = null;
+        if (options.OnlyGamesFile != null)
+        {
+            only = new HashSet<(int, int, bool)>();
+            foreach (string line in File.ReadLines(options.OnlyGamesFile))
+            {
+                string[] parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length == 0) continue;
+                if (parts.Length != 3 || (parts[2] != "fwd" && parts[2] != "swp"))
+                    throw new ArgumentException($"--only-games: expected 'matchupIndex seed fwd|swp', got '{line}'.");
+                only.Add((int.Parse(parts[0]), int.Parse(parts[1]), parts[2] == "swp"));
+            }
+        }
+        bool scan = options.ScanSideChoiceFile != null;
+        if (scan) dump = false;
         int ordinal = 0;
         for (int m = 0; m < options.Matchups.Count; m++)
         {
@@ -136,8 +157,10 @@ public static class Benchmark
                 int seed = options.SeedBase + s;
                 // The shard key counts every game of the full list, played or not, so a resumed shard keeps
                 // exactly the games it had.
-                bool mineForward = ordinal++ % options.ShardCount == options.ShardIndex;
-                bool mineSwapped = ordinal++ % options.ShardCount == options.ShardIndex;
+                bool Mine(bool swapped) => (only == null || only.Contains((m, seed, swapped)))
+                    && ordinal++ % options.ShardCount == options.ShardIndex;
+                bool mineForward = Mine(false);
+                bool mineSwapped = Mine(true);
                 if (mineForward && !alreadyDone.Contains((m, seed, false)))
                     work.Add((m, matchup, seed, false, BuildSpec(matchup, seed, swapped: false, options, dump)));
                 if (mineSwapped && !alreadyDone.Contains((m, seed, true)))
@@ -149,6 +172,12 @@ public static class Benchmark
                           $"({resumedRows.Count} resumed, {work.Count} to play), " +
                           $"DOP {options.DegreeOfParallelism}, seeds from {options.SeedBase}, {options.Randomness} dice, " +
                           $"A={options.ProfileA} B={options.ProfileB}.");
+
+        if (scan)
+        {
+            await ScanSideChoice(work.Select(w => (w.MatchupIndex, w.Seed, w.Swapped, w.Spec)).ToList(), options);
+            return 0;
+        }
 
         var records = new GameRecord[work.Count];
         int done = 0;
@@ -184,6 +213,64 @@ public static class Benchmark
 
         int faults = rows.Count(r => r.Record.Result.Outcome == EGameOutcome.Fault);
         return faults == rows.Count ? 1 : 0; // all-fault run means the harness itself is broken
+    }
+
+    // #501: which games would the Tactician's side choice change? Each game is started with a resolver that
+    // answers the side-choice request by asking the zone scorer, writing the answer down, and throwing - the
+    // engine ends the game as a fault there, so a scan costs a table setup per game, not a game.
+    private static async Task ScanSideChoice(
+        IReadOnlyList<(int MatchupIndex, int Seed, bool Swapped, GameSpec Spec)> games, BenchmarkOptions options)
+    {
+        var fileLock = new object();
+        int done = 0, differs = 0;
+        await Parallel.ForEachAsync(games,
+            new ParallelOptions { MaxDegreeOfParallelism = options.DegreeOfParallelism },
+            async (game, ct) =>
+            {
+                int nextSlot = 0;
+                SideChoiceProbe? asked = null;
+                await GameRunner.RunGameAsync(game.Spec, (registry, aiGame) =>
+                    // Layered over the profile's own registry, which already answers this request.
+                    new FDG.Ai.Tactician.TacticianRegistry(registry).RegisterResolver(
+                        new SideChoiceProbe(aiGame.TableState, nextSlot++, probe => asked = probe)));
+                if (asked == null) return; // the game never asked (not a two-zone table)
+                // One army per side: side B sits in slot 0 when swapped, slot 1 otherwise (BuildSpec).
+                bool chooserIsB = asked.Slot == (game.Swapped ? 0 : 1);
+                string row = JsonSerializer.Serialize(new
+                {
+                    game.MatchupIndex, game.Seed, game.Swapped, ChooserIsB = chooserIsB, asked.Differs,
+                });
+                lock (fileLock) File.AppendAllText(options.ScanSideChoiceFile!, row + "\n");
+                if (asked.Differs) Interlocked.Increment(ref differs);
+                Interlocked.Increment(ref done);
+            });
+        Console.WriteLine($"Side-choice scan: {done} game(s) asked, the zone scorer leaves the first zone in {differs}.");
+    }
+
+    private sealed class SideChoiceProbe : FDG.StageResolution.IStageResolver<
+        FDG.StageResolution.Requests.ChooseDeploymentZoneRequest, FDG.Data.DataBinding<FDG.RectangularZone>>
+    {
+        private readonly FDG.ITableState _tableState;
+        private readonly Action<SideChoiceProbe> _asked;
+        public int Slot { get; }
+        public bool Differs { get; private set; }
+
+        public SideChoiceProbe(FDG.ITableState tableState, int slot, Action<SideChoiceProbe> asked)
+        {
+            _tableState = tableState;
+            Slot = slot;
+            _asked = asked;
+        }
+
+        public async Task<FDG.Data.DataBinding<FDG.RectangularZone>> Resolve(
+            FDG.StageResolution.Requests.ChooseDeploymentZoneRequest request)
+        {
+            var scorer = new FDG.Ai.Tactician.Resolvers.TacticianChooseDeploymentZoneResolver(_tableState);
+            FDG.Data.DataBinding<FDG.RectangularZone> choice = await scorer.Resolve(request);
+            Differs = request.AvailableZones.Count > 1 && !ReferenceEquals(choice, request.AvailableZones[0]);
+            _asked(this);
+            throw new InvalidOperationException("side-choice scan: stopping the game here.");
+        }
     }
 
     // #191: just enough of a GameRow to rebuild it after a restart - matchup identity comes back

@@ -78,6 +78,10 @@ static int Usage()
                   [--setup-off LIST] #501: side A plays without these game-setup facets (side, cover, hide, objective,
                                        or all); side B keeps them. Read inverted.
                   [--setup-off-b LIST] #501: the same switch for side B (leave one facet out of the new setup).
+                  [--only-games FILE] #501: play only the games listed ("matchupIndex seed fwd|swp" per line);
+                                       shards split the listed games.
+                  [--scan-side-choice FILE] #501: play nothing; record per game whether the Tactician's side
+                                       choice would leave the first zone offered, and which side chose.
                   [--no-route-units] #191: side A's Strategist stops re-routing move candidates around enemy units
                                        standing in the lane; side B keeps terrain-only routes.
                   [--candidate-budget N]   #191 search perf pass: macro-actions planned+scored per
@@ -455,7 +459,9 @@ static async Task<int> RunBench(string[] args)
         SearchBudgetB: searchBudgetB,
         SearchBudgetLabelB: searchBudgetLabelB,
         Evaluator: benchEvaluator,
-        EvaluatorLabel: benchEvaluatorLabel);
+        EvaluatorLabel: benchEvaluatorLabel,
+        OnlyGamesFile: Arg(args, "--only-games"),
+        ScanSideChoiceFile: Arg(args, "--scan-side-choice"));
 
     // #474 2026-11-14: one process does not scale searches across concurrent games. Under a CLOCK budget every
     // search still spends its wall time but buys a fraction of the iterations (median nodes per worker: 252 at
