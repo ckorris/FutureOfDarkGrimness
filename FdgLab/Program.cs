@@ -77,6 +77,7 @@ static int Usage()
                   [--old-bot]        #191: side A plays as the shipped Strategist (no routing, formation or assist fixes)
                   [--setup-off LIST] #501: side A plays without these game-setup facets (side, cover, hide, objective,
                                        or all); side B keeps them. Read inverted.
+                  [--setup-off-b LIST] #501: the same switch for side B (leave one facet out of the new setup).
                   [--no-route-units] #191: side A's Strategist stops re-routing move candidates around enemy units
                                        standing in the lane; side B keeps terrain-only routes.
                   [--candidate-budget N]   #191 search perf pass: macro-actions planned+scored per
@@ -367,11 +368,11 @@ static async Task<int> RunBench(string[] args)
     }
     // #501: --setup-off side,cover,hide,objective (or all) switches those game-setup facets off for side A, so
     // side B's setup plays against the bot without them on the same seeds (read inverted).
-    if (Arg(args, "--setup-off") is string setupOffText)
+    FDG.Ai.Tactician.ESetupFacet ParseSetupFacets(string flag, string text)
     {
-        var setupOff = FDG.Ai.Tactician.ESetupFacet.None;
-        foreach (string name in setupOffText.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-            setupOff |= name.ToLowerInvariant() switch
+        var facets = FDG.Ai.Tactician.ESetupFacet.None;
+        foreach (string name in text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            facets |= name.ToLowerInvariant() switch
             {
                 "side" => FDG.Ai.Tactician.ESetupFacet.SideChoice,
                 "cover" => FDG.Ai.Tactician.ESetupFacet.Cover,
@@ -379,13 +380,27 @@ static async Task<int> RunBench(string[] args)
                 "objective" => FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain,
                 "all" => FDG.Ai.Tactician.ESetupFacet.SideChoice | FDG.Ai.Tactician.ESetupFacet.Cover
                     | FDG.Ai.Tactician.ESetupFacet.Hide | FDG.Ai.Tactician.ESetupFacet.ObjectiveTerrain,
-                _ => throw new ArgumentException($"--setup-off: unknown facet '{name}' (side, cover, hide, objective, all)."),
+                _ => throw new ArgumentException($"{flag}: unknown facet '{name}' (side, cover, hide, objective, all)."),
             };
+        return facets;
+    }
+    if (Arg(args, "--setup-off") is string setupOffText)
+    {
+        FDG.Ai.Tactician.ESetupFacet setupOff = ParseSetupFacets("--setup-off", setupOffText);
         FDG.Ai.Tactician.Search.UctOptions baseBudget = searchBudget ?? GameRunner.LabSearchBudget;
         searchBudgetB ??= baseBudget;
         searchBudgetLabelB ??= searchBudgetLabel ?? "benchmark (1-2s/activation)";
         searchBudget = baseBudget with { SetupOff = setupOff };
         searchBudgetLabel = (searchBudgetLabel ?? "benchmark (1-2s/activation)") + ", setup off: " + setupOff;
+    }
+    // --setup-off-b does the same for side B, so one facet can be left out of the new setup while side A plays
+    // with none of it (isolates which facet carries a result).
+    if (Arg(args, "--setup-off-b") is string setupOffTextB)
+    {
+        FDG.Ai.Tactician.ESetupFacet setupOffB = ParseSetupFacets("--setup-off-b", setupOffTextB);
+        searchBudgetB = (searchBudgetB ?? searchBudget ?? GameRunner.LabSearchBudget) with { SetupOff = setupOffB };
+        searchBudgetLabelB = (searchBudgetLabelB ?? searchBudgetLabel ?? "benchmark (1-2s/activation)")
+            + ", setup off: " + setupOffB;
     }
     if (args.Contains("--no-route-units"))
     {
