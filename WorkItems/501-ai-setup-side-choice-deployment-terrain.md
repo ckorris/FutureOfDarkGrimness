@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facets 1 and 2 built (not yet benched); facets 3-7 open
+**Status**: in progress - facets 1-3 built (not yet benched); 5 closed by decision; 4, 6, 7 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -28,7 +28,7 @@ reason recorded here. One facet per slice.
    (gun units that then rush forward).
 4. **Deployment matchup scoring is deliberately rough** (#191 A5-9: one nominal engagement range, best weapon
    set only). Revisit only if facets 1-3 leave a measurable gap.
-5. **Terrain placement does not suit the bot's own army.** Deferred in #467 as an open design fork and never
+5. **(Closed 2026-12-25 by decision, see Decisions.) Terrain placement does not suit the bot's own army.** Deferred in #467 as an open design fork and never
    put to Chris: zones are unknown at terrain time, so it can only be "terrain my army likes somewhere
    mid-table" (line-of-sight blockers for a melee army, open fire lanes for a gunline), and it needs a scoring
    pass over the army list. #467 also left the template draw random on purpose (it interacts with the terrain
@@ -41,6 +41,22 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+- 2026-12-25: **Facet 3 built** to Chris's decision (see Decisions). `TacticianPlaceObjectsResolver.HiddenSpotNear`,
+  run after the lane and cover steps, for units with a 12"+ gun only. Watchers are the enemy gun units on the
+  table (centroid, reach = advance + longest range, weight 1 each) and, while the enemy still has guns to
+  deploy, points every 6" along their forward edge that together weigh 1. A spot's exposure is the weight of
+  watchers in reach with a sight line to the block (centre or either end); cover halves it. Cost = exposure
+  + inches off the lane / 24. The search covers 12" either side of the lane and the zone's whole depth; the
+  cheapest spot that beats the default by 0.1 and can still walk to its marker with at most 8" of detour is
+  taken. No sight-blocking terrain, no watchers, or an unseen default: nothing changes. Tests:
+  `TacticianDeploymentHidingTests` (5). Not benched yet.
+  - **Not built from the facet as filed:** "can the spot see the objective it is covering". Under the decision
+    a shooter prefers being unseen to seeing its marker, so sight to the marker is not scored at all.
+  - **Known limits:** melee and short-range units never hide; Indirect weapons and Elevated ground are not
+    modelled; sight is tested to three points of the block, not per model; the enemy edge is assumed at the
+    standard deployment depth (a Scout-extended zone is not followed); a hidden unit's later decision to come
+    out is the planner's, unchanged (#493 says gun units already rush too readily - watch for that in the
+    bench).
 - 2026-12-25: **Findings from reading ahead (nothing built for these).**
   - *Facet 3:* at deployment the two forward edges are 24"+ apart, so the only round-1 threat to a deployed
     unit is a deployed enemy gun with range plus advance reaching it and a sight line; charges do not reach
@@ -106,5 +122,12 @@ reason recorded here. One facet per slice.
 ## Decisions
 - Facet 5 (and any change to which terrain pieces the bot picks) is a design fork for Chris; the others are
   bot-quality fixes within the existing design.
+- 2026-12-25, Chris, **facet 3: shooters hide properly** (option B over a small nudge): "Under proper cover,
+  you control when you come out and shoot. You have four rounds at that point to get the objective. You can
+  afford to be a little safe as a shooter and give your opponent a chance to expose some units." A shooter may
+  leave its lane or drop back in the zone to deploy unseen.
+- 2026-12-25, Chris, **facet 5: closed, not building.** Army-aware terrain placement is parked "not because it
+  wouldn't help, but because it's more in the spirit of the game to keep it random." The bot's terrain placer
+  stays as #467 left it.
 
 ## Outcome
