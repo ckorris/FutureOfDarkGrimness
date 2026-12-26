@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) neutral, kept; facet 3 (hiding) built but off in play; facet 7 done (lane slice neutral and kept; slow-unit marker slice showed no gain and was dropped); part of 6 built; 5 closed by decision; 4 and the rest of 6 open
+**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) kept for now but leans negative on the fast bench (-0.15 +- 0.09, acts for one list only; decision open); facet 3 (hiding) built but off in play; facet 7 done (lane slice neutral and kept; slow-unit marker slice showed no gain and was dropped); part of 6 built; 5 closed by decision; 4 and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,23 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+
+### 2026-12-26 (night) - Cover (facet 2) re-checked on the fast bench: rarely acts, leans negative
+
+- **Bench:** same method and games as the facet 7 runs (search-less Tactician both sides, `sidebench-tac.games`,
+  10,472 games per arm, 0 faulted, build `src5` = engine 39882f97). Control: neither side takes cover at
+  deployment. Treatment: side B does.
+- **Result:** side B 53.5% without cover, 53.4% with: **-0.15 points +- 0.09** over 187 tables (z = -1.7);
+  objective margin -0.007 +- 0.003. It gains on 16 tables and loses on 25.
+- **It acts in 132 games of 10,472 (1.3%), and every one has Robot Legions Mixed as side B.** No other list's
+  deployment changed a single result. For that list the gain is -1.18 points +- 0.71; inside the 132 changed
+  games side B is about 12 points worse.
+- **Reading:** not proof (1.7 standard errors), but it is the same sign as the overnight run (-2.3 +- 12 on 22
+  games) and the same shape as hiding: where the unit steps off its lane for cover, it does worse. Why only one
+  list ever takes cover was not looked at (70% of the block inside the piece is a high bar for big units; that is
+  a guess).
+- **Not changed:** cover is still on in play. Whether to switch it off (`SetupFacets.OffInPlay`) is put to Chris.
+- Scratch: `cover-control`, `cover-treat`.
 
 ### 2026-12-26 (evening, later) - Facet 7, second slice: Slow units off the far markers - benched, no gain, not kept
 
