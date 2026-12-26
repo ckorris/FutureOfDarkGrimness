@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facets 1-3 benched 2026-12-26: hiding shooters (3) loses games, cover (2) is neutral, side choice (1) is unproven and lost on the one table where it changed the side; waiting on Chris for what to do with 3 and 1. 5 closed by decision; 4, 7 and the rest of 6 open
+**Status**: in progress - facet 3 (hiding) built but switched off in play after the 2026-12-26 bench; facet 2 (cover) neutral, kept; facet 1 (side choice) kept with a route fix, its benefit still unmeasured; part of 6 built; 5 closed by decision; 4, 7 and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -41,6 +41,28 @@ reason recorded here. One facet per slice.
    lane is walled off.
 
 ## Notes
+
+### 2026-12-26 (later) - Hiding switched off in play; the seed 90005 table inspected and side choice fixed
+
+Chris: "Sure, please go for these" to (1) switching hiding off by default and (2) inspecting the seed 90005 table
+before deciding whether side choice stays.
+
+- **Hiding off in play.** `SetupFacets.OffInPlay = ESetupFacet.Hide`; the registry factory adds it to whatever a
+  bench switched off. The code and its tests stay (the resolver built directly still hides), so it can be benched
+  again if the mid-game bot learns to use a hidden start. Test: `HidingIsOffInPlay_...` (fails if `OffInPlay` is
+  emptied). Note `--setup-off hide` is now a no-op in the lab; re-benching hiding needs a way to switch it on.
+- **The 90005 table.** Markers at (3,18), (68,28), (4,27), (48,24). The top side is about half an inch nearer on
+  average and has less blocked ground, so the zone score preferred it by roughly 0.9" (doubled by the "what we
+  leave the enemy" term). But a minefield (x 1.6-7.6, z 28-34) sits between the top side and the (4,27) marker, and
+  a forest between it and (48,24). The route measure only knew Impassible terrain, so both read as open ground.
+- **Fix.** Objective routes in the zone score now cost 2" extra per inch through Dangerous ground and 0.5" per inch
+  through Difficult. On the 90005 table the top goes from -14.97 to -18.30 (bottom stays -15.89), so the bot now
+  takes the bottom there, as the old bot did. Tests: `AMinefieldOnTheWayToAMarker_...`,
+  `ARouteThroughDifficultGround_...`, `BenchTable90005_BottomSideScoresHigher`.
+- **Not benched.** On these eight tables side choice now most likely agrees with "first zone offered" everywhere, so
+  it would show as no change: the fix removes the one measured loss but side choice still has no measured gain.
+  Measuring it needs tables where the choice differs - scan many seeds for those without playing them, then play
+  only those games. Not built; needs box time.
 
 ### 2026-12-26 - Overnight bench: the new setup loses, and hiding shooters is why
 
