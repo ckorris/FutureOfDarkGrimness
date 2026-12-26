@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) neutral, kept; facet 3 (hiding) built but off in play; facet 7 lane slice built, neutral, kept (marker assignment for slow units still open); part of 6 built; 5 closed by decision; 4 and the rest of 6 open
+**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) neutral, kept; facet 3 (hiding) built but off in play; facet 7 done (lane slice neutral and kept; slow-unit marker slice showed no gain and was dropped); part of 6 built; 5 closed by decision; 4 and the rest of 6 open
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -42,6 +42,25 @@ reason recorded here. One facet per slice.
 
 ## Notes
 
+### 2026-12-26 (evening, later) - Facet 7, second slice: Slow units off the far markers - benched, no gain, not kept
+
+- **Tried.** Units take markers in turn by deploy order (`deployIndex % markers`, nearest the zone first). The slice
+  sent a Slow unit (Advance under 6") that drew a marker from the far half to its counterpart in the near half
+  instead (three or more markers only). Switch `ESetupFacet.SlowMarkers`, four tests.
+- **Bench (same method and games as the lane slice, 10,472 per arm, 0 faulted):** side B 53.4% without it, 53.3%
+  with it: **-0.08 points +- 0.16** over 187 tables; objective margin -0.008 +- 0.005. 665 games end differently.
+  Only two of the eight lists have Slow units that deploy: Dwarf Guilds Walker Guild (316 games changed,
+  -0.15 points +- 0.92) and Robot Legions Mixed (349 changed, -0.50 +- 0.90). No sign of a gain in either.
+- **Decision (mine, a bot-quality call):** not kept. The code was never committed; it survives only in the scratch
+  snapshot `fdg-lab-scratch/501-setup/src6` (`TacticianPlaceObjectsResolver.MarkerIndexFor`). Arms: `slow-control`,
+  `slow-treat`.
+- **Not tried:** judging "slow" against the army's own median speed instead of the standard 6" (it would leave
+  the mostly-Slow Dwarf list alone and act only on mixed lists). Given the result above I expect it inside the
+  noise too.
+- **Reading for facet 7 as a whole:** which lane and which marker a unit starts on moves results very little on
+  the lab's tables; the mid-game planner picks its own markers from round 1. Facet 7 is done as far as I would
+  take it: lane slice kept (neutral), marker slice dropped.
+
 ### 2026-12-26 (evening) - Facet 7, first slice: lane choice by walk length and unit speed - built, benched, neutral
 
 Picked up from master on branch `501-ai-setup` (both repos) in a different clone; nothing pushed.
@@ -66,8 +85,8 @@ Picked up from master on branch `501-ai-setup` (both repos) in a different clone
   not a random draw of tables.
 - Scratch: `fdg-lab-scratch/501-setup/` `lane-control`, `lane-treat`, `run_tac5.sh` (same as `run_tac.sh` on the
   `src5`/`bin5` snapshot). One arm takes about 19 minutes at 28 processes.
-- **Still open in facet 7:** units take markers round-robin by deploy order, so a Slow unit can draw the marker
-  furthest from the zone. Next slice.
+- **Still open in facet 7 at this point:** units take markers round-robin by deploy order, so a Slow unit can
+  draw the marker furthest from the zone. See the next note up.
 
 ### 2026-12-26 (afternoon) - Side choice measured: +6.9 points where it changes the side
 
