@@ -42,6 +42,21 @@ reason recorded here. One facet per slice.
 
 ## Notes
 
+### 2026-12-26 (midday) - Side-choice bench prepared; the baseline seeds were an unlucky sample
+
+Chris agreed to a targeted bench for side choice. New lab options: `bench --scan-side-choice FILE` starts each
+game only as far as the side choice and records whether the zone scorer would leave the first zone offered and
+which side chose (51,200 games scanned in about 15 minutes); `bench --only-games FILE` plays only listed games.
+
+- Scan of seeds 100000-100399 (8 lists, all pairings, both seats): the scorer leaves the first zone on 196 of
+  400 tables - on 187 of them in every pairing, so it is the table that decides, not the armies. Seeds
+  90000-90007 (the baseline) have none after the route fix and had one before it; 90008-90039 have 17 of 32. So
+  the overnight bench saw side choice act on one table by bad luck, and that one was a mistake.
+- Bench plan (`fdg-lab-scratch/501-setup/sidebench.games`, `run_side.sh`): 106 such tables, the seat where side
+  B wins the roll-off, 4 pairings each rotating through the 56 non-mirror ordered pairings = 424 games. Two arms on
+  the same games: control (neither side has side choice) and treatment (side B has it). Paired difference is the
+  result. Waiting for the box.
+
 ### 2026-12-26 (later) - Hiding switched off in play; the seed 90005 table inspected and side choice fixed
 
 Chris: "Sure, please go for these" to (1) switching hiding off by default and (2) inspecting the seed 90005 table
