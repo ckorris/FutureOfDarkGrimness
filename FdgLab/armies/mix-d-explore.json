@@ -1,0 +1,14 @@
+{
+  "_comment": "Phase D self-play WITH exploration (docs/ai-agent-plan.md sec 11.3, built 2026-12-13): mix-d-gen0.json plus root Dirichlet noise on every search (eps 0.25, alpha 0.5) and the played edge sampled from visits^2 in round 1 only (temperature 0.5), most-visited after. For generation 1 onward; generation 0 ran without it. Same run shape: 8 single-game processes, --dop 1 each.",
+  "profileMix": [
+    { "name": "strategist_mirror_explore", "weight": 1.0, "profileA": "Strategist", "profileB": "Strategist", "searchBudget": "iters:128", "searchWorkers": 4,
+      "explore": { "epsilon": 0.25, "alpha": 0.5, "sampleRounds": 1, "temperature": 0.5 } }
+  ],
+  "levels": [
+    { "panel": "points-1k", "weight": 0.2 },
+    { "panel": "points-2k", "weight": 0.2 },
+    { "panel": "points-3k", "weight": 0.2 },
+    { "panel": "points-4k", "weight": 0.15 },
+    { "panel": "shape-2v2", "weight": 0.25 }
+  ]
+}

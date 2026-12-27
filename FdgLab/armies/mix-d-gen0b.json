@@ -1,0 +1,78 @@
+{
+  "_comment": "Phase D generation 0b, the wide pool (docs/ai-agent-plan.md sec 11.8 / D8, 2026-12-15): the CURRENT Strategist (hand priors, shipped leaf, no net - the generation-0 net failed the D6 slice) plays itself exactly as generation 0 did (iters:128 x 4 workers, no exploration), but every game DRAWS its lists from the shipped catalog: distinct lists of one system and one points level, drawn order. GDF never meets AoF (Chris, 2026-12-15). AoF 45% of games (it had none); inside a system the levels follow generation 0 (2v2 at 25%, at 2k), AoF has no 4k lists so its 4k share goes to 1k and 2k. pool.json heldOutLists never appear. Run as 8 single-game processes, --dop 1 each (#474).",
+  "profileMix": [
+    {
+      "name": "strategist_mirror",
+      "weight": 1.0,
+      "profileA": "Strategist",
+      "profileB": "Strategist",
+      "searchBudget": "iters:128",
+      "searchWorkers": 4
+    }
+  ],
+  "levels": [
+    {
+      "draw": "random",
+      "system": "GDF",
+      "points": "1k",
+      "shape": "1v1",
+      "weight": 0.11
+    },
+    {
+      "draw": "random",
+      "system": "GDF",
+      "points": "2k",
+      "shape": "1v1",
+      "weight": 0.11
+    },
+    {
+      "draw": "random",
+      "system": "GDF",
+      "points": "3k",
+      "shape": "1v1",
+      "weight": 0.11
+    },
+    {
+      "draw": "random",
+      "system": "GDF",
+      "points": "4k",
+      "shape": "1v1",
+      "weight": 0.0825
+    },
+    {
+      "draw": "random",
+      "system": "GDF",
+      "points": "2k",
+      "shape": "2v2",
+      "weight": 0.1375
+    },
+    {
+      "draw": "random",
+      "system": "AoF",
+      "points": "1k",
+      "shape": "1v1",
+      "weight": 0.1125
+    },
+    {
+      "draw": "random",
+      "system": "AoF",
+      "points": "2k",
+      "shape": "1v1",
+      "weight": 0.135
+    },
+    {
+      "draw": "random",
+      "system": "AoF",
+      "points": "3k",
+      "shape": "1v1",
+      "weight": 0.09
+    },
+    {
+      "draw": "random",
+      "system": "AoF",
+      "points": "2k",
+      "shape": "2v2",
+      "weight": 0.1125
+    }
+  ]
+}
