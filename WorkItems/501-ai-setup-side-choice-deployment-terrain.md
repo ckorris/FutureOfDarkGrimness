@@ -1,6 +1,6 @@
 # 501 — AI game setup: side choice, deployment and terrain placement
 
-**Status**: in progress - facet 1 (side choice) benched and kept (+6.9 points on the tables where it changes the side, search-less bot); facet 2 (cover) built but off in play (leaned negative on the fast bench, -0.15 +- 0.09, acting for one list only); facet 3 (hiding) built but off in play; facet 7 done (lane slice neutral and kept; slow-unit marker slice showed no gain and was dropped); matchup lane choice (the rule facet 4 would refine) cost about 4 points by stacking lanes and is fixed (now level); part of 6 built; 5 closed by decision; 4 as filed and the rest of 6 open
+**Status**: done (2026-12-26) - side choice kept (+6.9 points where it changes the side); matchup lane stacking fixed (about +3.8 points against the shipped rule); lane choice kept (neutral); cover and hiding built but off in play; facets 4, 5 and the rest of 6 closed by decision
 **Related**: #191 (A4b, A4b-2, A5-9), #466, #467, #493, #500, `Ai/Resolvers/AiChooseDeploymentZoneResolver.cs`,
 `Ai/Tactician/Resolvers/TacticianPlaceObjectsResolver.cs`, `Ai/Tactician/Resolvers/TacticianPlaceObjectiveResolver.cs`,
 `Ai/Resolvers/AiPlaceOneTerrainResolver.cs`, `Ai/Tactician/DeploymentMatchup.cs`
@@ -354,6 +354,9 @@ deployment positions or zone, so "which facet fired" is only readable by switchi
   earlier pool results.
 
 ## Decisions
+- 2026-12-26, Chris, **close facet 4 as filed, close the rest of facet 6, archive the item and merge to master**
+  ("Yes please") on my recommendation: the matchup rule is level at best after its fix, so finer scoring has
+  little to act on; objectives are auto-placed by default, so the bot's objective placement rarely plays.
 - 2026-12-26, Chris, **facet 2: cover off in play, mechanism kept** ("let's keep it off but leave the mechanism in"),
   after the fast-bench re-check.
 - Facet 5 (and any change to which terrain pieces the bot picks) is a design fork for Chris; the others are
@@ -367,3 +370,23 @@ deployment positions or zone, so "which facet fired" is only readable by switchi
   stays as #467 left it.
 
 ## Outcome
+Closed 2026-12-26. All benches: search-less Tactician on both sides, 187 tables x 56 pairings (10,472 games per
+arm), paired per table; the measured side is always the seat that won the side roll-off. Nothing here was
+confirmed on the Strategist.
+
+| Facet | Result | In play |
+|---|---|---|
+| 1 side choice | +6.9 points +- 0.85 where it changes the side (about 1.7 over all games) | on |
+| 2 cover at deployment | -0.15 +- 0.09; acts in 1.3% of games, one list only | off, code kept |
+| 3 hiding shooters | about -2.4 over 1,024 Strategist games | off, code kept |
+| 4 matchup scoring | the shipped lane rule cost -3.98 +- 0.59 by stacking lanes; limited to the least-covered lanes it is level (-0.19 +- 0.55). Finer scoring not built, closed | fix on |
+| 5 army-aware terrain | closed by Chris: keep terrain random | - |
+| 6 objective placement | markers stay out of Dangerous terrain (tests only, never benched); the rest closed | on |
+| 7 slow armies / lanes | lane by walk length and unit speed: +0.04 +- 0.08, kept. Slow units off far markers: -0.08 +- 0.16, dropped | lane on |
+
+Left behind, not filed as new items:
+- Side choice lost on 57 of 187 tables (not looked at); its route costs for Dangerous/Difficult ground are untuned.
+- `--setup-off cover` and `--setup-off hide` are no-ops in the lab now; re-benching either needs a way to switch
+  a facet on.
+- Why only Robot Legions ever took cover was not investigated.
+- The bench kit and all arms are in `fdg-lab-scratch/501-setup/` (outside the repo).
